@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e26">
+<title>Time Master Galaxy · Past / To Typing</title>
+<style>
+:root{color-scheme:dark;--bg:#090e26;--panel:#111a36;--ink:#f2f6ff;--muted:#b9c7e1;--cyan:#79efff;--gold:#ffe080;--line:#354464;--red:#ff9cae;--green:#80f5c4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:system-ui,"Leelawadee UI",sans-serif;min-height:100vh;background:radial-gradient(ellipse at 82% 18%,#30245d 0%,transparent 45%),radial-gradient(ellipse at 16% 62%,#12334b 0%,transparent 46%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 14px 29px,#cceaff99 0 1px,transparent 1.7px) 0 0/93px 117px,radial-gradient(circle at 43px 11px,#aab8fc88 0 1px,transparent 1.6px) 0 0/137px 83px;pointer-events:none}
+main{width:min(1120px,100%);margin:auto;padding:clamp(14px,4vw,42px)}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px;font-weight:750;color:var(--cyan)}
+section{border:1px solid var(--line);border-radius:26px;background:#111a36ee;box-shadow:0 20px 60px #04071780;padding:clamp(17px,4vw,44px)}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,56px)}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(3rem,8vw,6.3rem);line-height:.92;letter-spacing:-.075em}
+h1 span{display:block;color:var(--cyan);text-shadow:0 0 32px #65e3ff60}
+h2{font-size:clamp(1.55rem,4vw,2.7rem);line-height:1.2}
+.kicker{color:var(--gold);font-weight:850;letter-spacing:.1em}
+.muted{color:var(--muted);line-height:1.65}
+label{display:block;margin:12px 0 6px;font-weight:750}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;background:#080f25;border:1px solid #617a9f;border-radius:13px;padding:12px;color:var(--ink);font-size:clamp(1rem,2.5vw,1.5rem)}
+textarea{display:block;min-height:92px;resize:vertical}
+textarea:read-only{color:var(--muted)}
+button{border:1px solid transparent;border-radius:13px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:850;background:var(--cyan);color:#08172d}
+button.secondary{background:#1a274b;border-color:#576b94;color:var(--ink)}
+button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--cyan)}
+.clock-panel{text-align:center;padding:clamp(12px,3vw,24px);background:radial-gradient(circle,#23385c 0%,#0d1531 70%);border:1px solid var(--line);border-radius:22px}
+.face{width:min(100%,310px);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;border:4px solid var(--cyan);background:radial-gradient(circle,#253859,#081328 72%);box-shadow:0 0 33px #56dafa42,inset 0 0 24px #56dafa33}
+.number{position:absolute;transform:translate(-50%,-50%);font-size:clamp(1rem,3vw,1.55rem);font-weight:850;color:var(--ink)}
+.hand{position:absolute;left:50%;bottom:50%;border-radius:8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--angle));width:9px;height:25%;background:var(--gold)}
+.minute{height:36%;width:6px;background:var(--cyan)}
+.pin{position:absolute;top:50%;left:50%;width:15px;height:15px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.digital{min-height:clamp(170px,35vw,310px);display:grid;place-items:center;font:850 clamp(3rem,9vw,6.5rem)/1 ui-monospace,monospace;color:var(--cyan);letter-spacing:-.07em;text-shadow:0 0 22px #56dafa80}
+.switch{justify-content:center}
+#feedback{margin-top:13px;line-height:1.55;overflow-wrap:anywhere}
+#feedback p{margin:0 0 8px}
+.wrong-word{color:var(--red);text-decoration:underline;text-underline-offset:4px;font-weight:850}
+.right{color:var(--green);font-weight:800}.wrong{color:var(--red);font-weight:800}
+.answer{color:var(--gold);font-size:clamp(1.15rem,2.8vw,1.65rem);font-weight:850}
+#scoreFinal{font-size:clamp(3rem,10vw,6rem);color:var(--gold);font-weight:900}
+li{margin:9px 0}summary{cursor:pointer;font-weight:800;color:var(--cyan)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.face{max-width:220px}.digital{min-height:175px}.clock-panel{padding:12px}h1{font-size:clamp(3rem,11vw,5rem)}}
+
+/* Full-screen presentation and clock effects */
+main{min-height:100dvh;display:flex;flex-direction:column;width:min(1440px,100%)}
+main:-webkit-full-screen{width:100%;max-width:none;height:100%;overflow:auto;background:var(--bg)}
+main:fullscreen{width:100%;max-width:none;height:100%;overflow:auto;background:radial-gradient(ellipse at 82% 18%,#30245d,transparent 53%),radial-gradient(ellipse at 16% 62%,#12334b,transparent 50%),var(--bg)}
+.header-tools{display:flex;align-items:center;gap:10px}
+#fullscreen{padding:8px 12px}
+#fullscreenStatus{color:var(--gold)}
+#cover,#game,#summary{flex:1}
+#cover{position:relative;overflow:hidden;background:radial-gradient(ellipse at 77% 51%,#272568 0%,transparent 55%),linear-gradient(145deg,#142144,#090e26 76%);display:grid;align-items:center}
+#cover .grid{position:relative;z-index:1}
+#cover h1{font-size:clamp(3rem,7.8vw,8.8rem)}
+#cover h1 span{background:linear-gradient(105deg,#fff 0%,#79efff 42%,#ac91ff 97%);color:#8ff1ff;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover-visual{position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center;max-width:580px;width:100%;margin:auto;background:radial-gradient(circle,#4b44a955,transparent 64%),radial-gradient(circle at 17px 13px,#cfefff99 1px,transparent 2px) 0 0/53px 67px}
+.cover-visual::before,.cover-visual::after{content:"";position:absolute;z-index:-1;border:1px solid #8deaff70;border-radius:50%;width:96%;height:51%;transform:rotate(-30deg);box-shadow:0 0 25px #68dfff55}
+.cover-visual::after{border-color:#a488f299;transform:rotate(36deg);width:98%;height:62%}
+.cover-visual .face{width:58%;max-width:none}
+.cover-readout{position:absolute;bottom:8%;right:2%;padding:8px 15px;background:#080e23;border:1px solid #8cb3ff;border-radius:10px;box-shadow:0 0 22px #7765fb80;color:var(--cyan);font:800 clamp(1.3rem,4vw,3.1rem)/1.1 ui-monospace,monospace}
+#game{display:flex;flex-direction:column}
+#game .grid{flex:1}
+.clock-panel{overflow:hidden}
+.clock-stage{display:grid;place-items:center;perspective:950px}
+.clock-stage .face{max-width:min(100%,50dvh,540px);width:100%}
+.digital{width:100%;min-height:0;aspect-ratio:1.7;position:relative;isolation:isolate;border:1px solid #91e7ff;border-radius:18px;background:repeating-linear-gradient(0deg,#80efff09 0 1px,transparent 1px 6px),linear-gradient(145deg,#07162e,#111938);box-shadow:inset 0 0 34px #62dfff33,0 0 22px #62dfff4d;font-size:clamp(3.1rem,10vw,10rem);font-variant-numeric:tabular-nums}
+#clockKind{margin:13px 0 0;color:var(--muted);font-weight:800}
+.clock-win{animation:clock-spin .86s cubic-bezier(.27,.75,.38,1)}
+@keyframes clock-spin{0%{transform:rotateY(0)}45%{filter:drop-shadow(0 0 22px #79efff);transform:rotateY(172deg) scale(.9)}100%{transform:rotateY(360deg)}}
+.praise{color:var(--green);font-size:clamp(1.4rem,3.8vw,3.5rem);font-weight:950;text-shadow:0 0 24px #80f5c45c}
+@media(min-width:1000px) and (min-height:620px){
+  main:fullscreen{padding:clamp(20px,3vw,56px)}
+  main:fullscreen .statusbar,main:fullscreen label,main:fullscreen .muted,main:fullscreen button{font-size:clamp(1rem,1.55vw,1.9rem)}
+  main:fullscreen .number{font-size:clamp(1.25rem,2vw,2.4rem)}
+  main:fullscreen textarea{font-size:clamp(1.4rem,2.6vw,3rem)}
+  main:fullscreen #feedback,main:fullscreen .answer{font-size:clamp(1.1rem,1.8vw,2.2rem)}
+}
+@media(max-width:720px){
+  .cover-visual{max-width:310px}
+  .clock-stage .face{max-width:min(220px,42dvh)}
+  .digital{min-height:0;max-width:350px;aspect-ratio:2.4}
+}
+@media(prefers-reduced-motion:reduce){.clock-win{animation:none}}
+
+select{width:100%;font:inherit;color:var(--ink);background:#080f25;border:1px solid #617a9f;border-radius:13px;padding:10px}
+select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.question-strip{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+.question-chip{display:inline-grid;place-items:center;min-width:36px;min-height:34px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-weight:850}
+.question-chip[aria-current="true"]{outline:2px solid var(--cyan);outline-offset:1px}
+.question-chip[data-status="correct"],.question-chip[data-status="corrected"]{background:#123a34;color:var(--green)}
+.question-chip[data-status="wrong"],.question-chip[data-status="expired"]{background:#4b2139;color:var(--red)}
+.question-chip[data-status="retry"]{color:var(--gold)}
+#timeLeft{display:inline-block;margin:10px 0 0;font-size:clamp(1.2rem,2.8vw,2rem);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+#timeLeft.urgent{color:var(--red)}
+.clock-stage.urgent{animation:clock-shake 1s ease-in-out infinite}
+@keyframes clock-shake{0%,48%,100%{transform:translateX(0)}12%,36%{transform:translateX(-2px)}24%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.clock-stage.urgent{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>KRU PAI CLASSROOM</span><div class="header-tools"><button id="fullscreen" class="secondary" type="button" aria-pressed="false">⛶ เต็มจอ</button></div></header>
+<p id="fullscreenStatus" role="status" hidden></p>
+<section id="cover">
+  <div class="grid">
+    <div>
+      <p class="kicker">PAST / TO TYPING</p>
+      <h1>TIME MASTER <span>GALAXY</span></h1>
+      <p class="muted">ดูนาฬิกาแล้วพิมพ์ประโยคบอกเวลาเป็นภาษาอังกฤษ 15 ข้อ</p>
+      <form id="startForm">
+        <label for="timeMode">โหมดเวลา</label>
+        <select id="timeMode">
+          <option value="free">ไม่จับเวลา</option>
+          <option value="timed">90 วินาทีต่อข้อ</option>
+        </select>
+        <label for="player">ชื่อนักเรียน</label>
+        <input id="player" maxlength="60" placeholder="พิมพ์ชื่อของหนู">
+        <div class="actions"><button>START MISSION 🚀</button></div>
+      </form>
+    </div>
+    <div class="cover-visual" aria-hidden="true"><div id="coverFace" class="face"></div><div class="cover-readout">08:28</div></div>
+  </div>
+</section>
+<section id="game" hidden>
+  <div class="statusbar"><span id="questionNumber"></span><span id="score"></span></div>
+  <div id="questionStrip" class="question-strip" aria-label="สถานะรายข้อ"></div>
+  <div class="grid">
+    <div class="clock-panel">
+      <div class="clock-stage">
+        <div id="face" class="face" role="img" aria-label="นาฬิกาเข็มสำหรับโจทย์ข้อนี้"></div>
+        <div id="digital" class="digital" hidden></div>
+      </div>
+      <p id="clockKind"></p>
+      <p id="timeLeft" role="timer" aria-label="เวลาที่เหลือ" hidden></p>
+    </div>
+    <div>
+      <h2 lang="en">What time is it?</h2>
+      <form id="answerForm" novalidate>
+        <label for="typed">พิมพ์ประโยคด้วย past หรือ to</label>
+        <textarea id="typed" lang="en" rows="2" maxlength="140" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="hint" placeholder="It is …"></textarea>
+        <p id="hint" class="muted">เขียนตัวเลขเป็นคำภาษาอังกฤษ ตอบได้สูงสุด 2 ครั้ง</p>
+        <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+        <div class="actions">
+          <button id="check">CHECK ANSWER ✓</button>
+          <button id="retry" type="button" hidden>TRY AGAIN ↻</button>
+          <button id="next" type="button" hidden>NEXT →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<section id="summary" hidden>
+  <p class="kicker">MISSION COMPLETE</p>
+  <h2 id="summaryName" tabindex="-1"></h2>
+  <p id="scoreFinal"></p>
+  <p id="rounds" class="muted"></p>
+  <div id="summaryStrip" class="question-strip" aria-label="ผลคะแนนรายข้อ"></div>
+  <p class="muted">✓ ถูกครั้งแรก · ✓↻ แก้ถูก · ✕ ตอบผิด · ⏳ หมดเวลา</p>
+  <details id="review"><summary>ดูข้อที่ควรทบทวน</summary><ul id="reviewList"></ul></details>
+  <div class="actions"><button id="replay">PLAY AGAIN ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+
+const hours = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+const smallNumbers = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const times = [[2,5],[8,28],[3,15],[10,37],[6,10],[11,59],[4,30],[8,42],[5,20],[12,47],[9,25],[11,21],[1,55],[12,3],[6,45]];
+const praise = ['SO GOOD!', 'TIME MASTER!', 'YOU NAILED IT!', 'GALAXY LEVEL!', 'MISSION ACED!'];
+
+function numberWords(number) {
+  if (number < 20) return smallNumbers[number];
+  if (number === 30) return 'thirty';
+  return number === 20 ? 'twenty' : 'twenty-' + smallNumbers[number - 20];
+}
+
+function makeQuestion([hour, minute]) {
+  const isPast = minute <= 30;
+  const distance = isPast ? minute : 60 - minute;
+  const hourWord = hours[(hour + (isPast ? 0 : 1)) % 12];
+  const ending = (isPast ? 'past ' : 'to ') + hourWord;
+  const number = numberWords(distance);
+  const amount = distance === 15 ? 'a quarter' : distance === 30 ? 'half' : number;
+  const forms = [amount, number, number + (distance === 1 ? ' minute' : ' minutes')];
+  if (distance === 15) forms.push('quarter');
+  return {
+    hour, minute,
+    time: [hour, minute].map(n => String(n).padStart(2,'0')).join(':'),
+    example: 'It is ' + amount + ' ' + ending + '.',
+    variants: forms.map(form => normalize(form + ' ' + ending))
+  };
+}
+
+function normalize(value) {
+  return value.toLowerCase().replace(/[’‘]/g,"'").replace(/[‐‑–-]/g,' ')
+    .replace(/^[\s]*(?:it\s+is\b|it's\b)\s*/,'').replace(/[.!?]+\s*$/,'').trim().split(/\s+/).filter(Boolean);
+}
+
+// Match words in order so that a missing or extra word does not mark the rest of the sentence wrong.
+function compareWords(typed, expected) {
+  const rows = Array.from({length: typed.length + 1}, () => Array(expected.length + 1).fill(0));
+  for (let i = typed.length - 1; i >= 0; i--) {
+    for (let j = expected.length - 1; j >= 0; j--) {
+      rows[i][j] = typed[i] === expected[j] ? 1 + rows[i+1][j+1] : Math.max(rows[i+1][j], rows[i][j+1]);
+    }
+  }
+  const matched = new Set();
+  let i = 0, j = 0;
+  while (i < typed.length && j < expected.length) {
+    if (typed[i] === expected[j]) {matched.add(i++); j++;}
+    else if (rows[i+1][j] >= rows[i][j+1]) i++;
+    else j++;
+  }
+  return {matched, missing: expected.length - matched.size, distance: typed.length + expected.length - 2 * matched.size};
+}
+
+const questions = times.map(makeQuestion);
+const $ = id => document.getElementById(id);
+const game = $('game'), cover = $('cover'), summary = $('summary'), typed = $('typed');
+const feedback = $('feedback'), check = $('check'), retry = $('retry'), next = $('next');
+let index = 0, attempt = 1, phase = 'ready', history = [];
+let player = '';
+let timed = false, deadline = 0, timer = null;
+const roundMs = 90000;
+const warningSeconds = 10;
+const clockStage = document.querySelector('.clock-stage');
+const timeLeft = $('timeLeft');
+const statuses = {
+  pending: ['', 'ยังไม่ได้ตอบ'], retry: ['↻', 'รอแก้คำตอบ'],
+  correct: ['✓', 'ถูกครั้งแรก'], corrected: ['✓↻', 'แก้ถูกครั้งที่สอง'],
+  wrong: ['✕', 'ตอบผิด'], expired: ['⏳', 'หมดเวลา']
+};
+let audio;
+
+function tone(correct) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audio ||= new Audio();
+    audio.resume().catch(() => {});
+    const at = audio.currentTime;
+    (correct ? [523,659,784] : [230,175]).forEach((frequency,i) => {
+      const note = audio.createOscillator();
+      const gain = audio.createGain();
+      const start = at + i * .09;
+      note.frequency.value = frequency;
+      gain.gain.setValueAtTime(.07,start);
+      gain.gain.exponentialRampToValueAtTime(.001,start+.17);
+      note.connect(gain).connect(audio.destination);
+      note.start(start);
+      note.stop(start+.18);
+    });
+  } catch {}
+}
+
+function drawClock(face, hour, minute) {
+  const numbers = Array.from({length:12}, (_, i) => {
+    const angle = i * Math.PI / 6;
+    return '<span class="number" aria-hidden="true" style="left:' + (50+39*Math.sin(angle)) + '%;top:' + (50-39*Math.cos(angle)) + '%">' + (i || 12) + '</span>';
+  });
+  face.innerHTML = numbers.join('') +
+    '<span class="hand" aria-hidden="true" style="--angle:' + (hour*30+minute*.5) + 'deg"></span>' +
+    '<span class="hand minute" aria-hidden="true" style="--angle:' + minute*6 + 'deg"></span><span class="pin" aria-hidden="true"></span>';
+}
+
+function showClock(q) {
+  const digital = q.minute % 5 !== 0;
+  const face = $('face');
+  const display = $('digital');
+  face.classList.remove('clock-win');
+  display.classList.remove('clock-win');
+  face.hidden = digital;
+  display.hidden = !digital;
+  $('clockKind').textContent = digital ? 'นาฬิกาดิจิตอล' : 'นาฬิกาเข็ม';
+  if (digital) display.textContent = q.time;
+  else drawClock(face, q.hour, q.minute);
+}
+
+function showQuestionStrip(container, activeIndex) {
+  container.replaceChildren(...questions.map((_, i) => {
+    const chip = document.createElement('span');
+    const result = history[i];
+    const awaitingCorrection = i === activeIndex && (attempt === 2 || phase === 'retry');
+    const status = result?.status || (awaitingCorrection ? 'retry' : 'pending');
+    const [symbol, label] = statuses[status];
+    chip.className = 'question-chip';
+    chip.dataset.status = status;
+    chip.textContent = (i + 1) + (symbol ? ' ' + symbol : '');
+    chip.title = 'ข้อ ' + (i + 1) + ' ' + label;
+    chip.setAttribute('aria-label', chip.title);
+    if (i === activeIndex) chip.setAttribute('aria-current', 'true');
+    return chip;
+  }));
+}
+
+function updateScore() {
+  $('score').textContent = 'คะแนน ' + history.filter(item => item.correct).length;
+  showQuestionStrip($('questionStrip'), index);
+}
+
+function stopTimer() {
+  clearInterval(timer);
+  timer = null;
+  clockStage.classList.remove('urgent');
+}
+
+function updateTimer() {
+  const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const label = 'เหลือ ' + remaining + ' วิ';
+  if (timeLeft.textContent === label) return;
+  timeLeft.textContent = label;
+  timeLeft.classList.toggle('urgent', remaining <= warningSeconds);
+  clockStage.classList.toggle('urgent', remaining > 0 && remaining <= warningSeconds);
+  if (!remaining) {
+    feedback.replaceChildren();
+    tone(false);
+    addFeedback('⏳ หมดเวลา', 'wrong');
+    finishQuestion('expired');
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  timeLeft.hidden = !timed;
+  if (!timed) return;
+  timeLeft.textContent = '';
+  deadline = Date.now() + roundMs;
+  updateTimer();
+  timer = setInterval(updateTimer, 100);
+}
+
+function timeExpired() {
+  if (!timed || Date.now() < deadline) return false;
+  updateTimer();
+  return true;
+}
+
+function showQuestion() {
+  const q = questions[index];
+  attempt = 1;
+  phase = 'ready';
+  typed.readOnly = false;
+  typed.value = '';
+  feedback.replaceChildren();
+  check.hidden = false;
+  retry.hidden = next.hidden = true;
+  $('questionNumber').textContent = 'ข้อ ' + (index+1) + ' / ' + questions.length;
+  showClock(q);
+  updateScore();
+  startTimer();
+}
+
+function addFeedback(message, className) {
+  const line = document.createElement('p');
+  line.textContent = message;
+  if (className) line.className = className;
+  feedback.append(line);
+  return line;
+}
+
+function showDifferences(words, comparison) {
+  const line = addFeedback('');
+  line.lang = 'en';
+  words.forEach((word,i) => {
+    const token = document.createElement('span');
+    token.textContent = word;
+    if (!comparison.matched.has(i)) token.className = 'wrong-word';
+    line.append(token, ' ');
+  });
+  if (comparison.missing) addFeedback('ยังมีคำที่ต้องเติมหรือแก้ในประโยคค่ะ', 'muted');
+}
+
+function submitAnswer() {
+  if (phase !== 'ready' || timeExpired()) return;
+  feedback.replaceChildren();
+  const words = normalize(typed.value);
+  if (!words.length) {
+    addFeedback('พิมพ์คำตอบก่อนกดตรวจนะคะ', 'muted');
+    typed.focus();
+    return;
+  }
+
+  const q = questions[index];
+  const comparisons = q.variants.map(expected => compareWords(words, expected));
+  const best = comparisons.reduce((a,b) => a.distance <= b.distance ? a : b);
+  const correct = best.distance === 0;
+  tone(correct);
+  typed.readOnly = true;
+  check.hidden = true;
+
+  if (!correct) {
+    addFeedback(attempt === 1 ? 'ลองแก้คำที่ขีดเส้นแดง แล้วตรวจอีกครั้งค่ะ' : 'มาดูคำตอบของข้อนี้กันค่ะ', 'wrong');
+    showDifferences(words, best);
+  }
+  if (!correct && attempt === 1) {
+    phase = 'retry';
+    retry.hidden = false;
+    updateScore();
+    retry.focus();
+    return;
+  }
+
+  finishQuestion(correct ? (attempt === 1 ? 'correct' : 'corrected') : 'wrong');
+}
+
+function finishQuestion(status) {
+  const q = questions[index];
+  const correct = status === 'correct' || status === 'corrected';
+  stopTimer();
+  phase = 'next';
+  typed.readOnly = true;
+  check.hidden = retry.hidden = true;
+  history.push({q, correct, attempt, status, number:index + 1});
+  if (correct) {
+    const clock = $('face').hidden ? $('digital') : $('face');
+    clock.classList.add('clock-win');
+    addFeedback(praise[(history.filter(item => item.correct).length - 1) % praise.length], 'praise').lang = 'en';
+    if (attempt === 2) addFeedback('✓ แก้ได้ถูกต้อง!', 'right');
+  }
+  addFeedback(q.example, 'answer').lang = 'en';
+  updateScore();
+  next.textContent = index === questions.length - 1 ? 'ดูคะแนน →' : 'ข้อต่อไป →';
+  next.hidden = false;
+  next.focus();
+}
+
+function showSummary() {
+  const first = history.filter(item => item.correct && item.attempt === 1).length;
+  const second = history.filter(item => item.correct && item.attempt === 2).length;
+  const missed = history.filter(item => !item.correct);
+  $('summaryName').textContent = player;
+  $('scoreFinal').textContent = (first + second) + ' / ' + questions.length;
+  $('rounds').textContent = 'ถูกครั้งแรก ' + first + ' ข้อ · แก้ถูกครั้งที่สอง ' + second + ' ข้อ';
+  $('review').hidden = missed.length === 0;
+  $('review').open = false;
+  showQuestionStrip($('summaryStrip'), -1);
+  $('reviewList').replaceChildren(...missed.map(({q, number, status}) => {
+    const item = document.createElement('li');
+    item.textContent = 'ข้อ ' + number + ' · ' + q.time + ' — ' + q.example + ' (' + statuses[status][1] + ')';
+    return item;
+  }));
+  game.hidden = true;
+  summary.hidden = false;
+  $('summaryName').focus();
+}
+
+$('startForm').addEventListener('submit', event => {
+  event.preventDefault();
+  player = $('player').value.trim() || 'Guest';
+  timed = $('timeMode').value === 'timed';
+  cover.hidden = true;
+  game.hidden = false;
+  index = 0;
+  history = [];
+  showQuestion();
+  $('questionNumber').setAttribute('tabindex','-1');
+  $('questionNumber').focus();
+});
+$('answerForm').addEventListener('submit', event => {
+  event.preventDefault();
+  submitAnswer();
+});
+typed.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    submitAnswer();
+  }
+});
+retry.addEventListener('click', () => {
+  if (phase !== 'retry' || timeExpired()) return;
+  attempt = 2;
+  phase = 'ready';
+  typed.readOnly = false;
+  retry.hidden = true;
+  check.hidden = false;
+  typed.focus();
+});
+next.addEventListener('click', () => {
+  if (phase !== 'next') return;
+  index++;
+  if (index === questions.length) showSummary();
+  else {
+    showQuestion();
+    $('questionNumber').focus();
+  }
+});
+const fullscreen = $('fullscreen');
+const fullscreenStatus = $('fullscreenStatus');
+
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      await exit.call(document);
+    } else {
+      const main = document.querySelector('main');
+      const request = main.requestFullscreen || main.webkitRequestFullscreen;
+      await request.call(main);
+    }
+    fullscreenStatus.hidden = true;
+  } catch {
+    fullscreenStatus.textContent = 'เปิดเต็มจอจากปุ่มนี้ไม่ได้ ลองใช้คำสั่งเต็มจอของเบราว์เซอร์ค่ะ';
+    fullscreenStatus.hidden = false;
+  }
+});
+
+function syncFullscreen() {
+  const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreen.textContent = active ? 'ออกจากเต็มจอ' : '⛶ เต็มจอ';
+  fullscreen.setAttribute('aria-pressed', active);
+}
+
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenchange', syncFullscreen);
+$('replay').addEventListener('click', () => {
+  summary.hidden = true;
+  cover.hidden = false;
+  $('player').focus();
+});
+drawClock($('coverFace'), 8, 28);
+</script>
+</body>
+</html>
