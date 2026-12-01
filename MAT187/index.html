@@ -1,0 +1,282 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Nexus Lab | Kru Pai Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eff8ff;background:radial-gradient(ellipse at 80% 0%,#20355d,transparent 50%),#080f20;font:clamp(16px,2vw,21px)/1.55 system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid #557398;background:#182a46;border-radius:12px;padding:.55em .85em}button:hover:not(:disabled){border-color:#73f7e4;background:#23435e}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffc36e;outline-offset:3px}button:disabled{opacity:.45;cursor:default}main{width:min(1100px,94%);margin:0 auto;padding-bottom:3em}header,nav,.row{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;justify-content:space-between}header{padding:1em 0}header strong,.tag{color:#85f9e4;letter-spacing:.08em}.panel{border:1px solid #3e577b;background:#101d34;border-radius:24px;padding:clamp(18px,4vw,45px);box-shadow:0 18px 70px #0005}h1,h2,p{margin-top:0}h1{line-height:1.05;font-size:clamp(2.7rem,8vw,6rem);letter-spacing:-.045em;margin-bottom:.3em}h2{font-size:clamp(1.35rem,3.3vw,2.35rem);line-height:1.45}p{color:#c4d7ee}.accent,.accent:hover:not(:disabled){background:#78f5df;color:#071e22;border-color:#78f5df;font-weight:750}.cover{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(32px,8vw,100px);padding-bottom:clamp(32px,8vw,100px);background:linear-gradient(90deg,#101d34 15%,#101d34bf 57%,#19294a),repeating-linear-gradient(90deg,#5f95bd55 0 1px,transparent 1px 24px)}.cover p{max-width:31em}.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:.75em 0 1em}.dots button{padding:.27em .1em;font-size:.82em}.dots .done{color:#9fffe7;border-color:#58a198}.dots [aria-current=true]{box-shadow:inset 0 0 0 2px #ffc36e}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;margin-bottom:1.35em}.choices button{text-align:left;display:flex;align-items:baseline;gap:.6em}.choices b{color:#94fbe7}.choices [aria-pressed=true]{background:#214d54;border-color:#85f9e4;box-shadow:inset 0 0 0 1px #85f9e4}input{background:#080f20;border:1px solid #718baa;color:#fff;padding:.65em;border-radius:10px;max-width:100%;margin:.4em 0 1.25em}.muted{color:#bed0e9}.warn{color:#ffcc8d}details{padding:.65em 0;border-top:1px solid #405570}summary{cursor:pointer}details p{margin:.5em 0}.score{font-size:clamp(2rem,7vw,5rem);color:#85f9e4;font-weight:800;margin:.1em 0}.progress{height:5px;background:#263959;border-radius:6px;overflow:hidden}.progress span{display:block;height:100%;background:#83fbe4}dialog{width:min(470px,94vw);background:#14223a;color:#eff8ff;border:1px solid #819abd;border-radius:18px;padding:1.2em}dialog::backdrop{background:#020611bf}@media(max-width:620px){.dots{grid-template-columns:repeat(7,1fr)}.choices{grid-template-columns:1fr}header strong{font-size:.88em}}
+
+body{background:radial-gradient(ellipse at 75% 0%,#28214a,transparent 65%),#0b1022}
+.panel{background:#161932;border-color:#594b85}.cover{min-height:480px;display:grid;align-items:center;grid-template-columns:1.1fr .9fr;gap:30px;background:radial-gradient(ellipse at 83% 45%,#433173,transparent 59%),#151831}
+.cover h1 span{color:#c5acff}.cover .tag{color:#80fde0}.cover p{color:#dfd9f5}
+.formulaBoard{display:grid;place-items:center;align-content:center;gap:12px;min-height:290px;padding:18px 6px;border:1px solid #a18be6;border-radius:18px;background:repeating-linear-gradient(0deg,#bcabf21a 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#bcabf21a 0 1px,transparent 1px 24px),#141533;box-shadow:0 0 35px #aa85fd42,inset 0 0 44px #7a54c930;font:clamp(19px,3vw,38px)/1.3 Georgia,serif;color:#c5acff}
+.formulaBoard strong{font-size:clamp(36px,6vw,76px);color:#98ffe7;text-shadow:0 0 24px #4cfadfa0}.penTools{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.scratch[hidden]{display:none}.scratch{margin:0 0 1rem;background:#f8fbff;border:2px solid #b6a0f0;border-radius:14px;overflow:hidden;color:#18244b}.paperHead{padding:.5rem;background:#e6e1fa;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}.paperHead b{margin-right:.3rem}.paperHead button{font-size:.8em;color:#222e4e;background:#fff;padding:.3rem .55rem;border-color:#746a99}.paperHead .color{width:30px;height:30px;border-radius:50%;padding:0}.paperHead .active{outline:2px solid #7950bb;outline-offset:2px}
+.paper{height:clamp(190px,31vh,310px);position:relative;background:repeating-linear-gradient(0deg,transparent 0 27px,#d2dfed 27px 28px),#fcfeff}.paper,.paper canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.paper canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.scratch-open h2{font-size:clamp(1.2rem,3vw,1.85rem);margin-bottom:.65em}.scratch-open .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.scratch-open .choices button{font-size:.9em;padding:.4em}
+.scratch.full{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;margin:0;border:0;border-radius:0}.scratch.full .paper{height:auto;flex:1}.fullPrompt{display:none}.scratch.full .fullPrompt{display:block;margin:0;padding:.35rem .6rem;background:#f1effd;color:#24234b;font-size:.85em}
+@media(max-width:690px){.cover{grid-template-columns:1fr;gap:20px}.formulaBoard{min-height:135px;gap:4px}}
+.checkRow{display:flex;margin:0 0 .8rem}
+.feedback:empty{display:none}
+.feedback{border:1px solid #ffc48a;border-radius:14px;background:#372735;padding:.8em 1em;margin:0 0 1em;overflow-wrap:anywhere}
+.feedback.correct{border-color:#85f9e4;background:#173935}
+.feedback strong{display:block;margin-bottom:.25em}
+.feedback p{margin:0;color:#eff8ff}
+.choices button:disabled,.checkRow button:disabled{opacity:.8}
+</style>
+<main><header><strong>KRU PAI CLASSROOM</strong><button id="sound" aria-pressed="true">🔊 เปิดเสียง</button></header><div id="screen"></div></main>
+<dialog id="confirm"><h2>ส่งข้อสอบ</h2><p id="confirmText"></p><div class="row"><button id="cancel" autofocus>ทำต่อ</button><button id="submit" class="accent">ยืนยันส่ง</button></div></dialog>
+<template id="padTemplate"><section class="scratch" hidden aria-label="กระดาษทด"><div class="paperHead"><b id="paperLabel"></b><button type="button" data-pen>ปากกา</button><button class="color active" id="blackPen" aria-label="สีดำ" style="background:#263238"></button><button class="color" id="redPen" aria-label="สีแดง" style="background:#e53935"></button><button class="color" id="bluePen" aria-label="สีน้ำเงิน" style="background:#1565c0"></button><button type="button" data-erase>ยางลบ</button><button type="button" data-undo>ย้อนรอย</button><button type="button" data-clear>ล้าง</button><button type="button" data-full>เต็มจอ</button></div><p class="fullPrompt"></p><div class="paper"><canvas draggable="false" aria-label="พื้นที่เขียนรอยทด"></canvas></div></section></template>
+<script id="questions" type="application/json">
+[
+["เลือกข้อใดถูกต้อง",["0.35 = 3/5","5/8 = 0.625","7/20 = 0.7","0.125 = 1/4"],1,"หาร 5 ด้วย 8 ได้ 0.625 ส่วน 0.35 = 7/20, 7/20 = 0.35 และ 0.125 = 1/8"],
+["กล่องหนึ่งมีลูกแก้วสีฟ้าต่อสีม่วงเป็น 3 : 5 เมื่อเติมสีฟ้า 12 ลูก อัตราส่วนกลายเป็น 3 : 4 เดิมมีลูกแก้วทั้งหมดกี่ลูก?",null,128,"เมื่อให้สีม่วงเป็น 20 ส่วนเท่ากัน สีฟ้าเพิ่มจาก 12 เป็น 15 ส่วน ดังนั้น 3 ส่วน = 12 ลูก และเดิมมี 32 ส่วน = 128 ลูก"],
+["แถบพลังงานเต็ม 240 หน่วย ใช้ไป 15% เหลือกี่หน่วย?",["36","180","204","225"],2,"เหลือ 85% ของ 240 เท่ากับ 204 หน่วย"],
+["จำนวนเต็มบวกน้อยที่สุดที่หารด้วย 6 เหลือ 5 หารด้วย 8 เหลือ 7 และหารด้วย 5 ลงตัว คือจำนวนใด?",null,95,"บวก 1 แล้วต้องหารด้วย 6 และ 8 ลงตัว จึงลอง 24−1, 48−1, 72−1, 96−1 ตัวแรกที่หารด้วย 5 ลงตัวคือ 95"],
+["สี่เหลี่ยมผืนผ้ามีความยาวมากกว่าความกว้าง 6 ซม. ถ้าเพิ่มความกว้าง 2 ซม. และลดความยาว 2 ซม. พื้นที่เพิ่ม 8 ตร.ซม. ข้อใดถูกต้อง?",["ข้อมูลขัดกัน เพราะพื้นที่ต้องคงเดิม","ความกว้างเดิมต้องเป็น 4 ซม.","ความกว้างเดิมต้องเป็น 6 ซม.","มีหลายขนาดที่สอดคล้องกับข้อมูล"],3,"ถ้ากว้าง w และยาว w+6 พื้นที่ใหม่คือ (w+2)(w+4) = w(w+6)+8 สำหรับทุก w ที่เป็นบวก"],
+["ถังทรงสี่เหลี่ยมมุมฉากมีฐานด้านใน 30 × 20 ซม. น้ำสูง 12 ซม. เมื่อหย่อนวัตถุลงไปให้จมมิด น้ำสูงขึ้น 3 ซม. โดยไม่ล้น วัตถุแทนที่น้ำกี่ลูกบาศก์เซนติเมตร?",["1,800","2,400","7,200","9,000"],0,"พื้นที่ฐาน 600 ตร.ซม. คูณระดับน้ำที่เพิ่ม 3 ซม. ได้ 1,800 ลบ.ซม."],
+["ราคาชุดทดลองลด 20% แล้วลดอีก 10% จากราคาที่ลดแล้ว เหลือ 540 บาท ราคาเดิมกี่บาท?",null,750,"ราคาสุดท้ายเป็น 0.8 × 0.9 = 0.72 ของราคาเดิม ดังนั้น 540 ÷ 0.72 = 750"],
+["ค่าเฉลี่ยคะแนนของเด็ก 5 คนคือ 18 คะแนน เมื่อเพิ่มคนที่ 6 ค่าเฉลี่ยเป็น 19 คะแนน คนที่ 6 ได้กี่คะแนน?",["19","24","23","20"],1,"ผลรวมใหม่ 6 × 19 = 114 ผลรวมเดิม 5 × 18 = 90 ผลต่างคือ 24"],
+["สามเหลี่ยมมีมุมเล็ก กลาง ใหญ่ ตามลำดับ มุมกลางมากกว่ามุมเล็ก 15° และมุมใหญ่เป็นสองเท่าของมุมเล็ก มุมใหญ่กี่องศา?",null,82.5,"ถ้ามุมเล็ก x ผลรวมคือ x+(x+15)+2x=180 จึงได้ x=41.25 และมุมใหญ่ 82.5°"],
+["ข้อใดถูกต้องเสมอ เมื่อ a และ b เป็นจำนวนคี่บวก?",["a+b เป็นจำนวนคี่","a×b เป็นจำนวนคู่","a+b หารด้วย 4 ลงตัว","a²+b² หารด้วย 2 ลงตัว"],3,"กำลังสองของจำนวนคี่เป็นคี่ เมื่อนำคี่มาบวกคี่จึงเป็นคู่ ส่วน 1+1 แสดงว่าผลบวกไม่จำเป็นต้องหารด้วย 4 ลงตัว"],
+["เส้นทางจากสถานี A ไป B มี 4 เส้น และจาก B ไป C มี 3 เส้น หุ่นยนต์ไปจาก A ถึง C ผ่าน B แล้วกลับทาง B โดยขากลับห้ามใช้เส้นเดิมในแต่ละช่วง มีกี่วิธี?",null,72,"ขาไปเลือกได้ 4 × 3 ขากลับเหลือ 2 เส้นในช่วง C ไป B และ 3 เส้นในช่วง B ไป A รวม 72 วิธี"],
+["จำนวนใดอยู่กึ่งกลางระหว่าง 3/8 และ 5/8 บนเส้นจำนวน?",["1/2","1/4","5/16","1"],0,"ค่าเฉลี่ยของ 3/8 และ 5/8 คือ (8/8) ÷ 2 = 1/2"],
+["ท่อ A เติมถังเปล่าเต็มใน 6 นาที ท่อ B ดูดน้ำจากถังเต็มจนหมดใน 9 นาที ทั้งสองท่อทำงานด้วยอัตราคงที่ เปิด A อย่างเดียว 2 นาที แล้วเปิด B เพิ่ม โดย A ยังเปิดอยู่ อีกกี่นาทีถังจึงเต็ม?",null,12,"สองนาทีแรกเติมได้ 1/3 ถัง เหลือ 2/3 ถัง อัตราสุทธิ 1/6−1/9 = 1/18 ถังต่อนาที จึงใช้ 12 นาที"],
+["ซองมีการ์ดหมายเลข 1 ถึง 12 อย่างละใบ สุ่มหยิบหนึ่งใบโดยมีโอกาสเท่ากัน ข้อใดถูกต้อง?",["ได้จำนวนเฉพาะมีโอกาส 1/2","ได้พหุคูณของ 3 หรือของ 4 มีโอกาส 1/2","ได้จำนวนคู่ที่หารด้วย 3 ลงตัวมีโอกาส 1/3","ได้จำนวนที่มากกว่า 8 มีโอกาส 1/4"],1,"พหุคูณของ 3 หรือ 4 คือ 3, 4, 6, 8, 9, 12 รวม 6 ใบจาก 12 ใบ"],
+["ข้อมูล 6 จำนวนเรียงจากน้อยไปมากเป็น 4, 6, x, 10, 12, y มัธยฐานเท่ากับ 9 และค่าเฉลี่ยเท่ากับ 10 จงหา y",null,20,"(x+10)÷2 = 9 จึงได้ x=8 ผลรวมต้องเป็น 60 และห้าจำนวนแรกรวม 40 จึงได้ y=20"],
+["ขอบด้านในของวงแหวนเป็นวงกลมรัศมี 7 ซม. ขอบด้านนอกเป็นวงกลมรัศมี 14 ซม. พื้นที่วงแหวนเท่าไร? ใช้ π = 22/7",["154 ตร.ซม.","616 ตร.ซม.","462 ตร.ซม.","308 ตร.ซม."],2,"ลบพื้นที่วงกลมด้านในออกจากวงกลมด้านนอก ได้ (22/7)(196−49) = 462 ตร.ซม."],
+["นำลูกบาศก์เล็กขนาดเท่ากันมาประกอบเป็นลูกบาศก์ใหญ่ 5 × 5 × 5 ลูก ทาสีครบทั้ง 6 ด้านด้านนอก แล้วแยกออก มีลูกเล็กที่ถูกทาสีพอดี 2 หน้ากี่ลูก?",null,36,"ลูกที่มีสีพอดี 2 หน้าอยู่ตามขอบโดยเว้นมุมทั้งสอง แต่ละขอบเหลือ 3 ลูก และมี 12 ขอบ จึงได้ 36 ลูก"],
+["แผนที่ใช้มาตราส่วน 1 : 25,000 ระยะ 6 ซม. บนแผนที่ตรงกับระยะจริงเท่าไร?",["0.15 กม.","15 กม.","150 กม.","1.5 กม."],3,"6 × 25,000 = 150,000 ซม. เท่ากับ 1,500 เมตร หรือ 1.5 กม."],
+["จำนวนเต็มตั้งแต่ 1 ถึง 150 มีกี่จำนวนที่หารลงตัวด้วยตัวใดตัวหนึ่งใน 4 กับ 6 เท่านั้น?",null,38,"พหุคูณของ 4 มี 37 จำนวน ของ 6 มี 25 จำนวน ส่วนพหุคูณร่วมของ 12 มี 12 จำนวน ต้องตัดออกจากทั้งสองกลุ่ม ได้ 37+25−24 = 38"],
+["วางกระเบื้องเริ่มจาก 4 แผ่นในแถวแรก และแต่ละแถวถัดไปมีมากกว่าแถวก่อน 3 แผ่น ใช้กระเบื้อง 10 แถวรวมกี่แผ่น?",["175","310","155","190"],0,"แถวที่ 10 มี 4+9×3 = 31 แผ่น จับคู่แถวหัวท้ายได้ 5 คู่ คู่ละ 35 แผ่น รวม 175"],
+["น้ำเกลือ 30% จำนวน 200 กรัม เติมน้ำเปล่าจนความเข้มข้นเหลือ 24% ต้องเติมน้ำกี่กรัม?",null,50,"เกลือคงเดิม 60 กรัม ซึ่งเป็น 24% ของมวลใหม่ จึงมีมวลใหม่ 60÷0.24=250 กรัม ต้องเติม 50 กรัม"],
+["ข้อใดถูกต้องเกี่ยวกับจำนวนเต็มบวกที่เป็นทั้งกำลังสองสมบูรณ์และพหุคูณของ 12?",["จำนวนที่น้อยที่สุดคือ 24","ทุกจำนวนแบบนี้หารด้วย 36 ลงตัว","ทุกจำนวนแบบนี้หารด้วย 48 ลงตัว","มีเพียงจำนวนเดียวที่น้อยกว่า 200"],1,"ถ้า n² หารด้วย 12 ลงตัว n ต้องเป็นพหุคูณของทั้ง 2 และ 3 จึงเป็นพหุคูณของ 6 และ n² หารด้วย 36 ลงตัว ตัวอย่างที่ต่ำกว่า 200 คือ 36 และ 144"],
+["รหัสเป็นจำนวนสามหลัก ใช้เลขจาก 0, 1, 2, 3, 4 โดยแต่ละหลักห้ามซ้ำกัน รหัสที่เป็นจำนวนคู่มีทั้งหมดกี่รหัส?",null,30,"ถ้าหลักหน่วยเป็น 0 มี 4×3 = 12 รหัส ถ้าเป็น 2 หรือ 4 หลักร้อยเลือกได้ 3 ตัวและหลักสิบเหลือ 3 ตัว รวมอีก 2×3×3 = 18 รหัส"],
+["หุ่นยนต์วิ่งไปตามทางตรงด้วยความเร็ว 60 ม./นาที และย้อนกลับมาจุดเดิมด้วยความเร็ว 40 ม./นาที ความเร็วเฉลี่ยคิดจากระยะทางรวมต่อเวลารวมเป็นเท่าไร?",["50 ม./นาที","52 ม./นาที","48 ม./นาที","45 ม./นาที"],2,"สมมติขาละ 120 ม. ใช้เวลา 2 และ 3 นาที ระยะรวม 240 ม. หารด้วยเวลา 5 นาที ได้ 48 ม./นาที"],
+["พื้นห้องแล็บรูปสี่เหลี่ยมผืนผ้าขนาด 18 × 12 เมตร มีทางเดินกว้างเท่ากันรอบด้านภายในขอบห้อง พื้นที่ตรงกลางที่ไม่รวมทางเดินเป็น 112 ตร.ม. ทางเดินกว้างกี่เมตร?",null,2,"พื้นที่ตรงกลางเป็น (18−2w)(12−2w) เมื่อ w=2 จะได้ 14×8 = 112 และความกว้างที่มากขึ้นจะทำให้พื้นที่ตรงกลางลดลงเสมอในช่วงที่ยังเหลือพื้นที่"]
+]
+</script><script>
+const questions=JSON.parse(document.querySelector('#questions').textContent);
+const screen=document.querySelector('#screen');
+const modal=document.querySelector('#confirm');
+const soundButton=document.querySelector('#sound');
+const letters='ABCD';
+const scratch=document.querySelector('#padTemplate').content.firstElementChild.cloneNode(true);
+const canvas=scratch.querySelector('canvas'), ctx=canvas.getContext('2d'), paperEl=scratch.querySelector('.paper');
+const $=id=>scratch.querySelector('#'+id);
+let strokes=[], padOpen=false;
+let penColor='#263238', modePen='pen', drawing=false, current=null, activePointer=null;
+let index=0, answers=[], checked=[], audio, sound=true, submitted=false;
+const answered=answer=>answer!==undefined&&String(answer).trim()!=='';
+const count=()=>answers.filter(answered).length;
+function beep(notes){
+  if(!sound)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    audio ||= new Audio();
+    audio.resume().catch(()=>{});
+    notes.forEach((frequency,i)=>{
+      const tone=audio.createOscillator(), volume=audio.createGain(), start=audio.currentTime+i*.10;
+      tone.frequency.value=frequency;
+      volume.gain.setValueAtTime(.045,start);
+      volume.gain.exponentialRampToValueAtTime(.001,start+.15);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(start);tone.stop(start+.16);
+    });
+  }catch{}
+}
+soundButton.onclick=()=>{
+  sound=!sound;
+  soundButton.textContent=sound?'🔊 เปิดเสียง':'🔇 ปิดเสียง';
+  soundButton.setAttribute('aria-pressed',sound);
+  beep([660]);
+};
+function setPen(){modePen='pen'}function setColor(c,id){penColor=c;modePen='pen';document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function resizeCanvas(){let r=paperEl.getBoundingClientRect();if(!r.width)return;let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
+function px(p){let r=canvas.getBoundingClientRect();return{x:p.x*r.width,y:p.y*r.height}}
+function strokeStyle(s){ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=s.color||'#263238';ctx.fillStyle=s.color||'#263238';ctx.lineWidth=s.erase?18:2.7;ctx.lineCap='round';ctx.lineJoin='round'}
+function drawSegment(a,b,s){strokeStyle(s);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalCompositeOperation='source-over'}
+function drawDot(p,s){strokeStyle(s);ctx.beginPath();ctx.arc(p.x,p.y,(s.erase?18:2.7)/2,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}
+function addPoint(p){if(!current)return;let prev=current.pts.length?px(current.pts[current.pts.length-1]):null;if(prev){let dx=p.x-prev.x,dy=p.y-prev.y;if(dx*dx+dy*dy<.08)return;drawSegment(prev,p,current)}else drawDot(p,current);let r=canvas.getBoundingClientRect();current.pts.push({x:p.x/r.width,y:p.y/r.height})}
+function feed(e){let es=(typeof e.getCoalescedEvents==='function'&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];let r=canvas.getBoundingClientRect();for(let ev of es)addPoint({x:ev.clientX-r.left,y:ev.clientY-r.top})}
+function finishStroke(){if(current&&current.pts.length===0)strokes[index].pop();drawing=false;current=null;activePointer=null;}
+function penDown(e){if(activePointer!==null||e.button!==0)return;if(e.cancelable)e.preventDefault();drawing=true;activePointer=e.pointerId;current={erase:modePen==='eraser',color:penColor,pts:[]};strokes[index].push(current);canvas.setPointerCapture?.(e.pointerId);feed(e)}
+function penMove(e){if(!drawing||!current||e.pointerId!==activePointer)return;if(e.cancelable)e.preventDefault();feed(e)}
+function penUp(e){if(!current||e.pointerId!==activePointer)return;if(e.cancelable)e.preventDefault();feed(e);finishStroke()}
+function penCancel(e){if(activePointer===null||e.pointerId===activePointer)finishStroke()}
+function redraw(){let r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);for(let s of strokes[index]||[]){if(!s.pts.length)continue;let pts=s.pts.map(px);if(pts.length===1){drawDot(pts[0],s);continue}strokeStyle(s);ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k].x,pts[k].y);ctx.stroke();ctx.globalCompositeOperation='source-over'}}
+function undo(){strokes[index].pop();redraw()}function clearPaper(){if(!confirm('ล้างรอยทดของข้อนี้?'))return;strokes[index]=[];redraw()}
+/* Pen Engine V5 — iPad Gesture Lock. Keep this block intact. */
+const blockGesture=e=>{if(paperEl.contains(e.target)){if(e.cancelable)e.preventDefault();e.stopPropagation()}};
+['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend'].forEach(type=>paperEl.addEventListener(type,blockGesture,{capture:true,passive:false}));
+document.addEventListener('selectionchange',()=>{const sel=window.getSelection&&window.getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed){const a=sel.anchorNode,f=sel.focusNode;const inside=n=>n&&paperEl.contains(n.nodeType===1?n:n.parentNode);if(inside(a)||inside(f))sel.removeAllRanges()}});
+['touchstart','touchmove','touchend'].forEach(type=>paperEl.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{capture:true,passive:false}));
+canvas.addEventListener('pointerdown',penDown,{passive:false});window.addEventListener('pointermove',penMove,{passive:false});window.addEventListener('pointerup',penUp,{passive:false});window.addEventListener('pointercancel',penCancel,{passive:false});
+window.addEventListener('resize',()=>{if(!scratch.hidden && scratch.isConnected){resizeCanvas();redraw()}});
+
+function refreshPaper(){
+  if(scratch.hidden||!scratch.isConnected)return;
+  resizeCanvas();
+  redraw();
+}
+function setFull(full){
+  if(full)setPad(true);
+  finishStroke();
+  scratch.classList.toggle('full',full);
+  scratch.querySelector('[data-full]').textContent=full?'กลับไปตอบ':'เต็มจอ';
+  document.body.style.overflow=full?'hidden':'';
+  refreshPaper();
+}
+function setPad(open){
+  finishStroke();
+  padOpen=open;
+  scratch.hidden=!open;
+  screen.querySelector('.questionPanel').classList.toggle('scratch-open',open);
+  const toggle=screen.querySelector('#padToggle');
+  toggle.textContent=open?'พับกระดาษทด':'เปิดกระดาษทด';
+  toggle.setAttribute('aria-expanded',open);
+  refreshPaper();
+}
+scratch.querySelector('[data-pen]').onclick=setPen;
+scratch.querySelector('[data-erase]').onclick=()=>{modePen='eraser';};
+scratch.querySelector('[data-undo]').onclick=undo;
+scratch.querySelector('[data-clear]').onclick=clearPaper;
+scratch.querySelector('[data-full]').onclick=()=>setFull(!scratch.classList.contains('full'));
+scratch.querySelector('#blackPen').onclick=()=>setColor('#263238','blackPen');
+scratch.querySelector('#redPen').onclick=()=>setColor('#e53935','redPen');
+scratch.querySelector('#bluePen').onclick=()=>setColor('#1565c0','bluePen');
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&scratch.classList.contains('full')){
+    setFull(false);
+    scratch.querySelector('[data-full]').focus();
+  }
+});
+function focusTitle(){screen.querySelector('[tabindex="-1"]')?.focus();}
+function home(){
+  screen.innerHTML='<section class="panel cover"><div><div class="tag">ห้องปฏิบัติการคณิตศาสตร์</div><h1 tabindex="-1">Math Nexus<br><span>Lab</span></h1><p>ข้อสอบคณิตเข้า ม.1 ห้องพิเศษ · 25 ข้อ<br>เลือกตอบและเติมตัวเลข · ไม่จับเวลา<br>กดตรวจคำตอบเพื่อดูเฉลยทันที</p><button class="accent" id="start">เริ่มทำข้อสอบ</button></div><div class="formulaBoard" aria-hidden="true"><span>a² + b² = c²</span><strong>√ · π · ∑</strong><span>A = πr²</span></div></section>';
+  document.querySelector('#start').onclick=()=>{
+    index=0;answers=[];checked=[];strokes=questions.map(()=>[]);padOpen=false;setColor('#263238','blackPen');submitted=false;beep([392,523,659]);showQuestion();
+  };
+}
+function go(next){if(scratch.classList.contains('full'))setFull(false);finishStroke();index=next;beep([440]);showQuestion();}
+function updateStatus(){
+  const number=count();
+  document.querySelector('#status').textContent='ตอบแล้ว '+number+' / '+questions.length+' ข้อ';
+  document.querySelector('#bar').style.width=100*number/questions.length+'%';
+  screen.querySelectorAll('[data-jump]').forEach((button,i)=>{
+    const done=answered(answers[i]);
+    button.classList.toggle('done',done);
+    button.setAttribute('aria-label','ข้อ '+(i+1)+(done?' ตอบแล้ว':' ยังไม่ตอบ'));
+  });
+}
+function showFeedback(){
+  const feedback=document.querySelector('#feedback');
+  const check=document.querySelector('#check');
+  const field=document.querySelector('#number');
+  const [,options,key,explanation]=questions[index];
+  const answer=answers[index];
+  if(!checked[index]){
+    check.disabled=!answered(answer);
+    feedback.replaceChildren();
+    return;
+  }
+
+  const correct=options?answer===key:readNumber(answer)===key;
+  const heading=document.createElement('strong');
+  heading.textContent=correct?'🎉 ถูกต้อง!':'🐣 ข้อนี้ยังไม่ถูก';
+  const solution=document.createElement('p');
+  solution.textContent='คำตอบที่ถูกคือ '+(options?letters[key]+' — '+options[key]:key);
+  const method=document.createElement('p');
+  method.textContent=explanation;
+  feedback.classList.toggle('correct',correct);
+  feedback.replaceChildren(heading,solution,method);
+  check.disabled=true;
+  check.textContent='ตรวจแล้ว ✓';
+  screen.querySelectorAll('[data-choice]').forEach(button=>button.disabled=true);
+  if(field)field.readOnly=true;
+}
+function showQuestion(){
+  const [question,options]=questions[index];
+  screen.innerHTML='<div class="muted" id="status"></div><div class="progress" aria-hidden="true"><span id="bar"></span></div>'+
+    '<nav class="dots" aria-label="เลือกเลขข้อ">'+questions.map((_,i)=>'<button data-jump="'+i+'" aria-current="'+(i===index)+'">'+(i+1)+'</button>').join('')+'</nav>'+
+    '<section class="panel questionPanel"><div class="tag">ข้อ '+(index+1)+' / '+questions.length+' · '+(options?'เลือกคำตอบเดียว':'เติมตัวเลข')+'</div>'+
+    '<h2 tabindex="-1">'+question+'</h2><div class="penTools"><button id="padToggle"></button><button id="fullToggle">เขียนเต็มจอ</button></div><div id="padAnchor"></div>'+
+    (options?'<div class="choices">'+options.map((option,i)=>'<button data-choice="'+i+'" aria-pressed="'+(answers[index]===i)+'"><b>'+letters[i]+'</b>'+option+'</button>').join('')+'</div>':'<label for="number">คำตอบ (ตัวเลขเท่านั้น)</label><br><input id="number" inputmode="decimal" autocomplete="off" placeholder="พิมพ์คำตอบ">')+
+    '<div class="checkRow"><button class="accent" id="check">ตรวจคำตอบ</button></div><div class="feedback" id="feedback" role="status" aria-atomic="true"></div>'+
+    '<div class="row"><button id="prev" '+(index===0?'disabled':'')+'>← ข้อก่อนหน้า</button><button id="finish">ส่งข้อสอบ</button><button class="accent" id="next" '+(index===questions.length-1?'disabled':'')+'>ข้อถัดไป →</button></div></section>';
+  screen.querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>go(Number(button.dataset.jump)));
+  const choices=screen.querySelectorAll('[data-choice]');
+  choices.forEach(button=>button.onclick=()=>{
+    answers[index]=Number(button.dataset.choice);
+    choices.forEach(choice=>choice.setAttribute('aria-pressed',choice===button));
+    beep([570]);updateStatus();showFeedback();
+  });
+  const field=document.querySelector('#number');
+  if(field){
+    field.value=answers[index]??'';
+    field.oninput=()=>{answers[index]=field.value;updateStatus();showFeedback();};
+    field.onkeydown=event=>{
+      if(event.key==='Enter'&&!event.isComposing)document.querySelector('#check').click();
+    };
+  }
+  document.querySelector('#check').onclick=()=>{
+    if(checked[index]||!answered(answers[index]))return;
+    const [,options,key]=questions[index];
+    if(!options&&Number.isNaN(readNumber(answers[index]))){
+      document.querySelector('#feedback').textContent='✏️ พิมพ์คำตอบเป็นตัวเลขก่อนกดตรวจนะ';
+      field.focus();
+      return;
+    }
+    const correct=options?answers[index]===key:readNumber(answers[index])===key;
+    checked[index]=true;
+    showFeedback();
+    beep(correct?[523,659,784]:[392,294]);
+  };
+  document.querySelector('#prev').onclick=()=>go(index-1);
+  document.querySelector('#next').onclick=()=>go(index+1);
+  document.querySelector('#finish').onclick=()=>{
+    const remaining=questions.length-count();
+    document.querySelector('#confirmText').textContent=remaining?
+      'ยังไม่ได้ตอบ '+remaining+' ข้อ ข้อที่เว้นไว้จะได้ 0 คะแนน':
+      'ตอบครบทุกข้อแล้ว เมื่อยืนยันจะเห็นคะแนนและเฉลย';
+    modal.showModal();
+  };
+  document.querySelector('#padAnchor').append(scratch);
+  $('paperLabel').textContent='กระดาษทด ข้อ '+(index+1);
+  scratch.querySelector('.fullPrompt').textContent=question;
+  document.querySelector('#padToggle').onclick=()=>{beep([620]);setPad(!padOpen);};
+  document.querySelector('#fullToggle').onclick=()=>{beep([680]);setFull(true);scratch.querySelector('[data-full]').focus();};
+  setPad(padOpen);
+  updateStatus();showFeedback();focusTitle();
+}
+document.querySelector('#cancel').onclick=()=>modal.close();
+document.querySelector('#submit').onclick=()=>{
+  if(submitted)return;
+  if(scratch.classList.contains('full'))setFull(false);
+  submitted=true;modal.close();beep([392,523,659,784]);showResults();
+};
+function readNumber(value){
+  const normalized=String(value??'').trim().replace(/[๐-๙]/g,digit=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(digit)));
+  return /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(normalized)?Number(normalized.replace(/,/g,'')):NaN;
+}
+function showResults(){
+  const results=questions.map(([,options,key],i)=>options?answers[i]===key:readNumber(answers[i])===key);
+  const score=results.filter(Boolean).length;
+  screen.innerHTML='<section class="panel"><div class="tag">สรุปผลการสอบ</div><h2 class="score" tabindex="-1">'+score+' / '+questions.length+'</h2><p>'+score*4+'% · ตอบ '+count()+' ข้อ</p><h2>เฉลยทีละข้อ</h2><div id="review"></div><button class="accent" id="retry">กลับหน้าปก</button></section>';
+  const review=document.querySelector('#review');
+  questions.forEach(([question,options,key,explanation],i)=>{
+    const detail=document.createElement('details');
+    const title=document.createElement('summary');
+    title.textContent='ข้อ '+(i+1)+' · '+(results[i]?'✓ ถูก':answered(answers[i])?'✕ ผิด':'เว้นคำตอบ');
+    if(!results[i])title.className='warn';
+    detail.append(title);
+    const chosen=answered(answers[i])?(options?letters[answers[i]]+' — '+options[answers[i]]:answers[i]):'เว้นคำตอบ';
+    const correct=options?letters[key]+' — '+options[key]:key;
+    [question,'คำตอบของคุณ '+chosen,'เฉลย '+correct,explanation].forEach(line=>{
+      const paragraph=document.createElement('p');
+      paragraph.textContent=line;detail.append(paragraph);
+    });
+    review.append(detail);
+  });
+  document.querySelector('#retry').onclick=()=>{home();focusTitle();};
+  focusTitle();
+}
+home();
+</script></html>
