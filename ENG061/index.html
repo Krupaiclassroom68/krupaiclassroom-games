@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparison Summit · English Entrance Exam</title>
+<style>
+:root{color-scheme:dark;--ink:#182642;--muted:#aebcda;--mint:#a0f0dc;--line:#354666;--gold:#ffdb85}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;color:#f4f7ff;background:radial-gradient(ellipse at 85% 10%,#20464c,transparent 45%),radial-gradient(ellipse at 10% 90%,#27264e,transparent 52%),#090e25}
+main{width:min(1320px,100%);min-height:100dvh;margin:auto;padding:clamp(12px,3vw,40px)}
+main:fullscreen{width:100%;max-width:none;overflow:auto;background:#090e25}
+[hidden]{display:none!important}
+header,.bar,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{margin:0 0 15px;color:var(--mint);font-weight:800;font-size:.85rem;letter-spacing:.09em}
+button,input{font:inherit}
+button{border:1px solid transparent;background:var(--mint);color:#0b2230;border-radius:10px;padding:.65em 1em;min-height:44px;font-weight:800;cursor:pointer}
+button.secondary{background:#1a2947;color:#f4f7ff;border-color:#526481}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #efab28;outline-offset:3px}
+.cover,.dashboard,.review{border:1px solid var(--line);border-radius:24px;background:#111a35;padding:clamp(17px,4vw,46px)}
+.cover{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px;background:radial-gradient(ellipse at 80% 45%,#164b50,transparent 53%),#111a35}
+.eyebrow{font-weight:850;letter-spacing:.12em;color:var(--mint);font-size:.8rem}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(3rem,8.4vw,8rem);line-height:.9;letter-spacing:-.075em}
+h1 span{display:block;color:var(--mint)}
+h2{font-size:clamp(1.5rem,3.3vw,2.8rem);line-height:1.16}
+.sub{color:var(--muted)}
+.cover label{display:block;margin:24px 0 5px}
+input{color:inherit;background:#080f24;border:1px solid #657898;border-radius:9px;padding:.65em .8em;width:min(100%,340px)}
+.actions{margin-top:15px}
+h1{font-size:clamp(2rem,5.4vw,6rem)}
+.cover{background:radial-gradient(ellipse at 82% 48%,#38256b,transparent 54%),#111a35}
+.book-scene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(235px,36vw,490px);margin:0;perspective:900px;background:radial-gradient(circle at 19px 13px,#c9bbff99 1px,transparent 2px) 0 0/57px 63px}
+.book-scene::before,.book-scene::after{content:"";position:absolute;z-index:-1;inset:31% 1%;border:1px solid #ae98ff88;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 22px #a68bfa48}
+.book-scene::after{transform:rotate(33deg);border-color:#9ef6e088}
+.book{position:relative;width:clamp(150px,63%,280px);aspect-ratio:.72;transform:rotateY(-15deg) rotateZ(-6deg);filter:drop-shadow(0 20px 20px #020616a0)}
+.pages{position:absolute;inset:4% -7% 2% 5%;border:2px solid #69799a;border-radius:8px;background:repeating-linear-gradient(90deg,#f2e6cf 0 2px,#c3b899 2px 3px);box-shadow:5px 5px 0 #1b2947}
+.binding{position:absolute;inset:0;overflow:hidden;display:grid;place-content:center;text-align:center;border:2px solid #ad9afd;border-radius:9px;background:radial-gradient(ellipse at 82% 0%,#584096,transparent 63%),linear-gradient(145deg,#242d58,#0a142e);box-shadow:inset 9px 0 #35385d,0 0 24px #a593f049}
+.binding::before{content:"";position:absolute;inset:6% 9% 6% 12%;border:1px solid #ffdb8582;border-radius:5px}
+.binding strong{padding-inline:12px;color:var(--mint);font-size:clamp(1rem,2.3vw,2rem);line-height:1.12;text-shadow:0 0 13px #9ef6e065}
+.binding strong span{display:block;color:var(--gold);font-size:.73em;margin-bottom:6px}
+.binding p{color:#fff;margin:12px 0 0;font-weight:750}.binding small{color:var(--gold);margin-top:12px;letter-spacing:.12em}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.lesson{background:#f7f9ff;color:var(--ink);padding:clamp(14px,2.5vw,25px);border-radius:14px;border-top:4px solid #70cfb6}
+.lesson h3{color:#175b54}.lesson p:last-child{margin:0}
+.bar{margin:0 0 10px;font-weight:800}
+.strip{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 19px}
+.chip{display:grid;place-items:center;min-width:34px;min-height:32px;padding:2px 6px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-weight:800}
+.chip[aria-current=true]{outline:2px solid var(--mint);outline-offset:1px;color:#fff}
+.chip.good{background:#173d37;color:var(--mint)}.chip.bad{background:#472039;color:#ffb5c7}
+.paper{overflow:hidden;border-radius:18px;background:#f7f9ff;color:var(--ink);box-shadow:0 18px 45px #02061970}
+.instruction{background:#1a2d51;color:#fff;padding:clamp(14px,2.5vw,25px) clamp(17px,4vw,46px);border-left:6px solid #8ce4cd}
+.instruction strong{display:block;font-size:clamp(1.08rem,2.15vw,1.75rem)}
+.instruction small{display:block;color:#c6d4ef;margin-top:4px}
+.question-body{padding:clamp(20px,4vw,46px)}
+.question-label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#37577c;font-weight:850;font-size:.9rem;letter-spacing:.055em}
+#position{margin:0;font-size:inherit}
+.stem{margin:clamp(17px,3vw,32px) 0;color:#182642;font-size:clamp(1.45rem,4vw,3.15rem);line-height:1.26;font-weight:750}
+mark{background:#fff0bc;color:#563800;border-radius:5px;padding:.04em .15em}
+.blank{display:inline-block;width:2.5em;border-bottom:.09em solid #416589;vertical-align:baseline}
+#words{min-height:38px;padding:.4em .75em;color:#1b5357;background:#e4f3f2;border-color:#9bcac6;font-size:.93rem}
+#wordBox{margin:9px 0 0;padding:10px 14px;border-left:4px solid #6cbfb1;background:#eaf5f3}
+#wordBox ul{margin:0;padding-left:20px}
+.response{padding:clamp(15px,3vw,32px) clamp(17px,4vw,46px);background:#ecf1fa;border-top:1px solid #c9d6e9}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;min-height:57px;color:var(--ink);background:#fff;border-color:#aabbd4;font-size:clamp(1.125rem,2.6vw,2rem);line-height:1.22;padding:.38em .65em}
+.choice:hover:not(:disabled){background:#e3f5f2;border-color:#439281}
+.choice{overflow-wrap:anywhere}
+.choice b{display:grid;place-items:center;flex:0 0 1.75em;height:1.75em;border-radius:6px;background:#edf1f9;color:#284e76;font-size:.85em}
+.choice.good{border-color:#3c947a;background:#def5ea}.choice.bad{border-color:#bf5870;background:#ffe9ee}
+#repair{margin-top:15px}
+#repair label{display:block;color:#223b60;font-weight:850;margin-bottom:4px}
+#repair input{background:#fff;color:#182642}
+#repair p{font-size:.9rem;margin-bottom:7px}
+#feedback:not(:empty){margin-top:14px;padding:12px 15px;background:#fff;border:1px solid #becde0;border-radius:10px}
+#feedback p:last-child{margin:0}.correct{color:#14634f;font-weight:850}.incorrect{color:#9d2d47;font-weight:850}
+.score{font-size:clamp(3rem,10vw,6rem);font-weight:950;color:var(--gold)}
+summary{cursor:pointer;color:var(--mint);font-weight:850}
+li{margin:.3em 0}
+@media(min-width:900px){main:fullscreen .choice{font-size:clamp(1.65rem,2.6vw,2.35rem)}}
+@media(max-width:430px){#choices{grid-template-columns:1fr}}
+@media(max-width:680px){.cover,.review-grid{grid-template-columns:1fr}.book-scene{min-height:250px}.book{width:150px}.chip{min-width:29px;font-size:.87rem}.choice{gap:7px}.instruction small{font-size:.8rem}}
+
+@property --answer-sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+.choice{position:relative}
+.choice.good,#feedback.repair-success{position:relative;outline:2px solid #198465;outline-offset:1px}
+.choice.good::after,#feedback.repair-success::after{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:4px;pointer-events:none;background:conic-gradient(from -90deg,#087857 0deg,#40bd85 var(--answer-sweep),transparent 0deg);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:answer-sweep .8s ease-out both}
+@keyframes answer-sweep{from{--answer-sweep:0deg}to{--answer-sweep:360deg}}
+.choice.bad{padding-inline-end:2em}
+.choice.bad::after{content:"✕";position:absolute;inset-inline-end:.35em;top:50%;transform:translateY(-50%);color:#b11f48;font-size:1.4em;font-weight:950;line-height:1;animation:wrong-stamp .26s ease-out both}
+@keyframes wrong-stamp{from{opacity:0;transform:translateY(-50%) scale(1.45)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.choice.good::after,#feedback.repair-success::after,.choice.bad::after{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><span>KRU PAI CLASSROOM</span><button id="full" class="secondary" type="button">⛶ เต็มจอ</button></header>
+<p id="fullNotice" hidden role="status"></p>
+<section id="cover" class="cover">
+  <div>
+    <p class="eyebrow">ENGLISH ENTRANCE EXAM · DEGREES OF COMPARISON</p>
+    <h1>COMPARISON <span>SUMMIT</span></h1>
+    <p class="sub">เตรียมสอบเข้า ม.1 · 25 ข้อ · ขั้นธรรมดา · ขั้นกว่า · ขั้นสุด</p>
+    <label for="player">ชื่อนักเรียน</label>
+    <input id="player" maxlength="60" placeholder="พิมพ์ชื่อของหนู">
+    <div class="actions"><button id="reviewStart">ทบทวนก่อนสอบ →</button><button id="quickStart" class="secondary">เริ่มสอบเลย</button></div>
+  </div>
+  <figure class="book-scene" role="img" aria-label="หนังสือปกแข็ง English Degrees of Comparison">
+    <div class="book" aria-hidden="true"><div class="pages"></div><div class="binding">
+      <strong lang="en"><span>ENGLISH</span>DEGREES OF<br>COMPARISON</strong><p>tall · taller · tallest</p>
+    </div></div>
+  </figure>
+</section>
+
+<section id="review" class="review" hidden>
+  <p class="eyebrow">BEFORE THE EXAM</p>
+  <h2 id="reviewTitle" tabindex="-1">ทบทวนการเปรียบเทียบ 3 ขั้น</h2>
+  <div class="review-grid">
+    <article class="lesson"><h3>POSITIVE · ขั้นธรรมดา</h3><p>บอกลักษณะ ใช้คำเดิม เช่น <b>The bag is light.</b> ถ้าบอกว่าเท่ากัน ใช้ <b>as + adjective + as</b> เช่น <b>Mia is as tall as Ben.</b></p><p><b>not as tall as</b> แปลว่า “ไม่สูงเท่า” คำที่อยู่ระหว่าง as ยังใช้รูปเดิม</p></article>
+    <article class="lesson"><h3>COMPARATIVE · ขั้นกว่า</h3><p>เปรียบเทียบสองสิ่ง ใช้ <b>-er</b> หรือ <b>more + adjective</b> และมักมี <b>than</b> เช่น <b>faster than</b> และ <b>more expensive than</b></p><p><b>less expensive than</b> หมายถึง “แพงน้อยกว่า”</p></article>
+    <article class="lesson"><h3>SUPERLATIVE · ขั้นสุด</h3><p>เลือกสิ่งที่เด่นที่สุดในกลุ่ม ใช้ <b>the + -est</b> หรือ <b>the most + adjective</b> เช่น <b>the tallest in the class</b> และ <b>the most interesting of the three stories</b></p></article>
+    <article class="lesson"><h3>การสะกดและคำเปลี่ยนรูป</h3><p><b>large → larger → largest</b> คำลงท้าย e เติม r หรือ st<br><b>big → bigger → biggest</b> คำสั้นแบบนี้เพิ่มพยัญชนะท้าย<br><b>happy → happier → happiest</b> พยัญชนะตามด้วย y ให้เปลี่ยน y เป็น i</p><p><b>good → better → best</b><br><b>bad → worse → worst</b></p></article>
+  </div>
+  <article class="lesson"><h3>จุดที่มักออกสอบ</h3><p><b>as heavy as</b> ใช้ heavy รูปเดิม · <b>heavier than</b> ใช้ขั้นกว่า · <b>the heaviest of the three</b> ใช้ขั้นสุด</p><p>เลือก <b>more useful</b> หรือ <b>faster</b> ให้ตรงกับคำ หลีกเลี่ยงรูปซ้อนอย่าง <b>more faster</b> และ <b>most fastest</b></p></article>
+  <div class="actions"><button id="examStart">เริ่มข้อสอบ 25 ข้อ →</button><button id="back" class="secondary">กลับหน้าปก</button></div>
+</section>
+
+<section id="exam" hidden>
+  <div class="bar"><span>COMPARISON SUMMIT</span><span id="scoreNow"></span></div>
+  <div id="strip" class="strip" aria-label="ผลรายข้อ"></div>
+  <div class="paper">
+    <div class="instruction">
+      <strong id="direction" lang="en"></strong>
+      <small id="thaiDirection"></small>
+    </div>
+    <div class="question-body">
+      <div class="question-label"><h2 id="position" tabindex="-1"></h2><span id="kind" lang="en"></span></div>
+      <p class="stem" lang="en" id="stem"></p>
+      <button id="words" type="button" aria-controls="wordBox" aria-expanded="false">📖 ตัวช่วยคำศัพท์</button>
+      <div id="wordBox" hidden><ul id="wordList"></ul></div>
+    </div>
+    <div class="response">
+      <div id="choices"></div>
+      <form id="repair" hidden>
+        <label for="fix"><span lang="en">Write the correct form.</span> · พิมพ์รูปที่ถูก</label>
+        <p>พิมพ์เฉพาะคำหรือวลีแทนส่วนที่ไฮไลต์</p>
+        <input id="fix" lang="en" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit">ตรวจคำที่เติม ✓</button>
+      </form>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <div id="nextRow" class="actions" hidden><button id="next">ข้อต่อไป →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="dashboard" hidden>
+  <p class="eyebrow">EXAM COMPLETE</p>
+  <h2 id="resultName" tabindex="-1"></h2>
+  <p class="score" id="finalScore"></p>
+  <p class="sub" id="breakdown"></p>
+  <div class="strip" id="finalStrip" aria-label="ผลคะแนนรายข้อ"></div>
+  <p class="sub">✓ ได้คะแนน · ↻ แก้จนผ่าน · ✕ ตอบผิด</p>
+  <details id="answers"><summary>ดูเฉลยและเหตุผลครบ 25 ข้อ</summary><ol id="answerList"></ol></details>
+  <div class="actions"><button id="again">กลับหน้าปก ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const data = [
+  ["Both girls are 150 cm tall. Jane is as {x} as May.", "tall", "as + adjective รูปเดิม + as ใช้เมื่อสูงเท่ากัน", "both|ทั้งสอง;tall|สูง;as … as|เท่ากัน", 1, ["taller", "tallest", "more tall"]],
+  ["This bag is {x} than that one.", "heavier", "heavy เปลี่ยน y เป็น i แล้วเติม -er", "heavy|หนัก;bag|กระเป๋า;than|กว่า", "more heavy"],
+  ["Of the three tests, the maths test was the {x}.", "hardest", "of the three ระบุกลุ่มสามข้อสอบ จึงเลือกขั้นสุด", "test|ข้อสอบ;maths|คณิตศาสตร์;hard|ยาก", 3, ["hard", "harder", "more hard"]],
+  ["The blue box is {x} than the red box.", "bigger", "big เพิ่ม g แล้วเติม -er เมื่อเปรียบเทียบด้วย than", "blue|สีน้ำเงิน;box|กล่อง;big|ใหญ่", 0, ["big", "biger", "biggest"]],
+  ["Leo is as {x} as his brother.", "strong", "หลัง as ในโครงสร้างนี้ใช้ strong รูปเดิม", "strong|แข็งแรง;brother|พี่ชายหรือน้องชาย;as … as|เท่ากัน", "strong"],
+  ["This chair is {x} than the wooden one.", "more comfortable", "comfortable ใช้ more ในขั้นกว่า", "chair|เก้าอี้;comfortable|นั่งสบาย;wooden|ทำจากไม้", 2, ["comfortable", "comfortabler", "most comfortable"]],
+  ["That was the {x} day of our holiday.", "happiest", "ใช้ขั้นสุด เปลี่ยน happy เป็น happiest", "holiday|วันหยุด;happy|มีความสุข;day|วัน", "most happiest"],
+  ["The road is {x} today than it was yesterday.", "worse", "bad เปลี่ยนเป็น worse ในขั้นกว่า", "road|ถนน;yesterday|เมื่อวาน;bad|แย่", 1, ["bad", "worst", "badder"]],
+  ["Both rooms are the same size. My room is as {x} as yours.", "large", "as large as ใช้ large รูปเดิมเพื่อบอกขนาดเท่ากัน", "room|ห้อง;size|ขนาด;yours|ของเธอ", 3, ["larger", "largest", "more large"]],
+  ["Sam is {x} than his cousin.", "younger", "young เติม -er เมื่อเปรียบเทียบอายุ", "young|อายุน้อย;cousin|ลูกพี่ลูกน้อง;than|กว่า", "younger"],
+  ["Which is the {x} painting in the museum?", "most valuable", "valuable ใช้ most ในขั้นสุด โดยมี the อยู่หน้าแล้ว", "valuable|มีมูลค่าสูง;painting|ภาพวาด;museum|พิพิธภัณฑ์", 0, ["more valuable", "valuable", "valuablest"]],
+  ["Nina is as {x} as her friend.", "careful", "as … as ใช้ careful รูปเดิม", "careful|ระมัดระวัง;friend|เพื่อน;as … as|เท่ากัน", "more careful"],
+  ["The kitchen is {x} than the bathroom.", "cleaner", "clean เติม -er ก่อน than", "kitchen|ห้องครัว;bathroom|ห้องน้ำ;clean|สะอาด", 2, ["clean", "cleanest", "more cleaner"]],
+  ["Of all the players, she is the {x}.", "best", "good เปลี่ยนเป็น best ในขั้นสุด", "players|ผู้เล่น;of all|ในบรรดาทั้งหมด;good|ดี", 1, ["good", "better", "goodest"]],
+  ["This puzzle is {x} than the last one.", "easier", "easy เปลี่ยน y เป็น i แล้วเติม -er", "puzzle|ปริศนา;easy|ง่าย;last one|อันก่อนหน้า", "easier"],
+  ["Our old laptop is not as {x} as the new one.", "fast", "not as … as ใช้ fast รูปเดิม", "laptop|คอมพิวเตอร์พกพา;old|เก่า;fast|เร็ว", 3, ["faster", "fastest", "more fast"]],
+  ["This ruler is {x} than that ruler.", "shorter", "short เติม -er สำหรับขั้นกว่า", "ruler|ไม้บรรทัด;short|สั้น;than|กว่า", "more shorter"],
+  ["The green jacket costs 500 baht. The blue one costs 900 baht. The green jacket is {x} than the blue one.", "less expensive", "ราคาต่ำกว่าใช้ less expensive", "jacket|เสื้อแจ็กเก็ต;costs|ราคา;expensive|แพง", 2, ["more expensive", "as expensive", "the most expensive"]],
+  ["The market is the {x} place in town on Sundays.", "busiest", "busy เปลี่ยน y เป็น i แล้วเติม -est", "market|ตลาด;busy|คึกคัก;town|เมือง", "busiest"],
+  ["Of the four routes, this one is the {x}.", "safest", "safe ลงท้าย e จึงเติม -st ในขั้นสุด", "route|เส้นทาง;safe|ปลอดภัย;of the four|ในบรรดาสี่อย่าง", 0, ["safe", "safer", "most safest"]],
+  ["The second story is {x} than the first.", "more interesting", "interesting ใช้ more ในขั้นกว่า", "second|ที่สอง;story|เรื่อง;interesting|น่าสนใจ", 1, ["interesting", "interestinger", "most interesting"]],
+  ["This is the {x} mistake in the whole report.", "worst", "bad เปลี่ยนเป็น worst ในขั้นสุด", "mistake|ข้อผิดพลาด;whole|ทั้งหมด;report|รายงาน", "worse"],
+  ["The two ropes are both five metres long. The red rope is as {x} as the white one.", "long", "as long as ใช้ long รูปเดิม เมื่อยาวเท่ากัน", "rope|เชือก;both|ทั้งสอง;metre|เมตร", 2, ["longer", "longest", "more longer"]],
+  ["My new shoes are {x} than my old ones.", "more comfortable", "comfortable ใช้ more ในขั้นกว่า", "shoes|รองเท้า;comfortable|ใส่สบาย;old ones|คู่เก่า", "more comfortable"],
+  ["Of the five lessons, Unit 5 is the {x}.", "most difficult", "difficult ใช้ most ในขั้นสุด", "lesson|บทเรียน;unit|หน่วย;difficult|ยาก", 0, ["difficult", "more difficult", "difficultest"]]
+];
+const $ = id => document.getElementById(id);
+const feedback = $('feedback');
+let index=0, phase='answer', player='', results=[], correctJudgment=false, repairErrors=0;
+const current = () => data[index];
+let audioContext;
+const sounds = {
+  click: [410],
+  correct: [523.25,659.25,783.99]
+};
+
+function playSound(kind) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audioContext ||= new Audio();
+    if (audioContext.state === 'suspended' || audioContext.state === 'interrupted') {
+      audioContext.resume().catch(() => {});
+    }
+    const success = kind === 'correct';
+    const duration = success ? .17 : .045;
+    const start = audioContext.currentTime + (success ? .065 : 0);
+    sounds[kind].forEach((frequency,i) => {
+      const at = start + i * .085;
+      const note = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      note.type = success ? 'sine' : 'triangle';
+      note.frequency.value = frequency;
+      gain.gain.setValueAtTime(.001,at);
+      gain.gain.exponentialRampToValueAtTime(success ? .11 : .065,at+.009);
+      gain.gain.exponentialRampToValueAtTime(.001,at+duration);
+      note.connect(gain);
+      gain.connect(audioContext.destination);
+      note.start(at);
+      note.stop(at+duration+.01);
+    });
+  } catch {
+    // Keep the quiz playable if the browser cannot start audio.
+  }
+}
+
+document.addEventListener('click',event => {
+  if (event.target.closest('button:not(:disabled)')) playSound('click');
+},true);
+
+function screen(id) {
+  for(const name of ['cover','review','exam','result']) $(name).hidden=name!==id;
+  $('app').scrollTop=0;
+  window.scrollTo(0,0);
+}
+function cleanSentence(template,answer) {
+  const text=template.replace('{x}',(_, offset) => {
+    if(answer==='Ø') return '';
+    return !offset || /[.!?]\s*$/.test(template.slice(0,offset)) ? answer[0].toUpperCase()+answer.slice(1) : answer;
+  }).replace(/\s+/g,' ').trim();
+  return text[0].toUpperCase()+text.slice(1);
+}
+function drawStem(template,shown) {
+  const [before,after]=template.split('{x}');
+  const target=document.createElement(shown===undefined?'span':'mark');
+  if(shown===undefined){
+    target.className='blank';
+    target.setAttribute('aria-label','blank');
+  }else{
+    target.textContent=!before && shown!=='Ø' ? shown[0].toUpperCase()+shown.slice(1) : shown;
+  }
+  $('stem').replaceChildren(before,target,after);
+}
+function strip(id,active) {
+  $(id).replaceChildren(...data.map((_,i)=>{
+    const chip=document.createElement('span');
+    const r=results[i];
+    chip.className='chip'+(r?(r.point?' good':' bad'):'');
+    chip.textContent=(i+1)+(r?(r.point?' ✓':r.repaired?' ↻':' ✕'):'');
+    chip.title='ข้อ '+(i+1)+(r?(r.point?' ได้คะแนน':r.repaired?' แก้จนผ่าน':' ตอบผิด'):' ยังไม่จบ');
+    if(i===active) chip.setAttribute('aria-current','true');
+    return chip;
+  }));
+}
+const score = () => results.filter(r=>r.point).length;
+function progress() {
+  $('scoreNow').textContent='คะแนน '+score()+' / '+data.length;
+  strip('strip',index);
+}
+function line(text,style='',english=false) {
+  const p=document.createElement('p');
+  p.textContent=text;
+  p.className=style;
+  if(english)p.lang='en';
+  feedback.append(p);
+}
+function render() {
+  const [template,answer,,vocabulary,detail,distractors]=current();
+  const mc=typeof detail==='number';
+  phase='answer';correctJudgment=false;repairErrors=0;
+  $('position').textContent='QUESTION '+String(index+1).padStart(2,'0')+' / '+data.length;
+  $('kind').textContent=mc?'MULTIPLE CHOICE':'TRUE / FALSE';
+  $('direction').textContent=mc?'Choose the correct form to complete the sentence.':'Decide if the highlighted form is correct.';
+  $('thaiDirection').textContent=mc?'เลือกรูปคำที่เติมในช่องว่าง':'ถ้าส่วนที่ไฮไลต์ผิด ให้พิมพ์รูปคำที่ถูก';
+  drawStem(template,mc?undefined:detail);
+  $('wordBox').hidden=true;
+  $('words').setAttribute('aria-expanded','false');
+  $('wordList').replaceChildren(...vocabulary.split(';').map(pair=>{
+    const [word,meaning]=pair.split('|');
+    const li=document.createElement('li');
+    const term=document.createElement('b');
+    term.lang='en';term.textContent=word;
+    li.append(term,' — ',meaning);
+    return li;
+  }));
+  $('repair').hidden=true;
+  $('fix').value='';
+  feedback.replaceChildren();
+  feedback.classList.remove('repair-success');
+  $('nextRow').hidden=true;
+  const options=mc?[...distractors]:[true,false];
+  if(mc)options.splice(detail,0,answer);
+  $('choices').replaceChildren(...options.map((choice,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';btn.type='button';
+    const badge=document.createElement('b');
+    badge.textContent=mc?'ABCD'[i]:choice?'✓':'✕';
+    btn.append(badge,mc?choice:choice?'True · ถูก':'False · ผิด');
+    btn.addEventListener('click',()=>choose(choice,btn));
+    return btn;
+  }));
+  progress();
+  $('position').focus({preventScroll:true});
+}
+function choose(choice,btn) {
+  if(phase!=='answer')return;
+  const [,answer,,,detail]=current();
+  const mc=typeof detail==='number';
+  const right=mc?choice===answer:choice===(detail===answer);
+  for(const option of $('choices').children)option.disabled=true;
+  btn.classList.add(right?'good':'bad');
+  if(right)playSound('correct');
+  if(!mc && detail!==answer){
+    phase='repair';correctJudgment=right;
+    line(right?'จับจุดผิดได้แล้ว เติมคำที่ถูกเพื่อจบข้อนี้':'ประโยคนี้มีจุดที่ต้องแก้ ลองเติมคำที่ถูกค่ะ',right?'correct':'incorrect');
+    $('repair').hidden=false;
+    $('fix').focus();
+  } else finish(right,false);
+}
+function finish(point,repaired) {
+  const [template,answer,reason]=current();
+  phase='done';results.push({point,repaired});
+  $('repair').hidden=true;
+  feedback.replaceChildren();
+  line(point?'✓ SO GOOD!':repaired?'↻ แก้ถูกแล้ว!':'✕ ดูประโยคที่ถูกค่ะ',point||repaired?'correct':'incorrect');
+  line(cleanSentence(template,answer),'correct',true);
+  line(reason);
+  progress();
+  $('next').textContent=index+1===data.length?'ดูผลสอบ →':'ข้อต่อไป →';
+  $('nextRow').hidden=false;
+  $('next').focus();
+}
+function start() {
+  player=$('player').value.trim()||'นักเรียน';
+  index=0;results=[];
+  screen('exam');render();
+}
+function complete() {
+  const mc=results.filter((r,i)=>r.point&&typeof data[i][4]==='number').length;
+  $('resultName').textContent=player;
+  $('finalScore').textContent=score()+' / '+data.length;
+  $('breakdown').textContent='เลือกตอบ '+mc+' / 15 · ถูก–ผิดและแก้คำ '+(score()-mc)+' / 10';
+  strip('finalStrip',-1);
+  $('answers').open=false;
+  $('answerList').replaceChildren(...data.map(([template,answer,reason])=>{
+    const li=document.createElement('li');
+    const en=document.createElement('b');
+    en.lang='en';en.textContent=cleanSentence(template,answer);
+    li.append(en,document.createElement('br'),reason);
+    return li;
+  }));
+  screen('result');$('resultName').focus();
+}
+$('repair').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(phase!=='repair')return;
+  const raw=$('fix').value.trim().toLowerCase().replace(/\s+/g,' ');
+  const answer=raw;
+  if(answer===current()[1]){
+    playSound('correct');
+    finish(correctJudgment&&repairErrors===0,true);
+    feedback.classList.add('repair-success');
+    return;
+  }
+  feedback.replaceChildren();
+  if(raw){repairErrors++;line('✕ ลองใหม่ค่ะ '+current()[2],'incorrect')}
+  else line('พิมพ์รูปคำที่ถูกก่อนค่ะ');
+  $('fix').focus();$('fix').select();
+});
+$('words').addEventListener('click',()=>{
+  const box=$('wordBox');box.hidden=!box.hidden;
+  $('words').setAttribute('aria-expanded',String(!box.hidden));
+});
+$('next').addEventListener('click',()=>{
+  if(phase!=='done')return;
+  index++;
+  if(index===data.length)complete();
+  else{screen('exam');render()}
+});
+$('reviewStart').addEventListener('click',()=>{screen('review');$('reviewTitle').focus()});
+$('quickStart').addEventListener('click',start);
+$('examStart').addEventListener('click',start);
+for(const id of ['back','again'])$(id).addEventListener('click',()=>{screen('cover');$('player').focus()});
+$('full').addEventListener('click',async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await $('app').requestFullscreen();
+    $('fullNotice').hidden=true;
+  }catch{
+    $('fullNotice').textContent='ลองเปิดเต็มจอจากเมนูของเบราว์เซอร์ค่ะ';
+    $('fullNotice').hidden=false;
+  }
+});
+document.addEventListener('fullscreenchange',()=>{
+  $('full').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'⛶ เต็มจอ';
+});
+</script>
+</body>
+</html>

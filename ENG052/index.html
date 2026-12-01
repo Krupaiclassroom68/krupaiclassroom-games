@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verb Signal Tower · กริยา 3 ช่อง ชุดที่ 3</title>
+<style>
+:root{color-scheme:dark;--amber:#ffdc86;--mint:#a5f4df;--ink:#1b2842;--muted:#cbd6ee}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 10%,#58345d,transparent 56%),#10172c;color:#f7f8ff;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:clamp(12px,3vw,38px);min-height:100dvh}main:fullscreen{max-width:none;overflow:auto;background:#10172c}
+[hidden]{display:none!important}
+header,.bar,.actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}header{margin-bottom:14px;color:var(--amber);font-weight:850}
+section{border:1px solid #536485;border-radius:22px;padding:clamp(16px,4vw,42px);background:#1a2541}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2.7rem,8vw,7rem);line-height:.92;letter-spacing:-.07em}h1 span{display:block;color:var(--amber)}h2{font-size:clamp(1.45rem,3.4vw,2.6rem)}.muted{color:var(--muted)}.kicker{color:var(--amber);font-weight:850;letter-spacing:.08em}
+.cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:22px;background:radial-gradient(ellipse at 82% 48%,#633a68,transparent 57%),#1a2541}
+.tower{padding:clamp(17px,4vw,34px);border:1px solid #fdda8299;border-radius:17px;background:repeating-linear-gradient(0deg,#ffdc8614 0 1px,transparent 1px 21px),#272142;box-shadow:0 0 30px #eaba6335;transform:rotate(-3deg)}
+.tower b{display:block;color:var(--amber);letter-spacing:.12em;margin-bottom:14px}.tower ol{margin:0;padding-left:25px}.tower li{font-size:clamp(1.2rem,3vw,2.15rem);font-weight:850}
+button,input{font:inherit}button{border:1px solid transparent;border-radius:10px;padding:.58em .9em;min-height:44px;background:var(--amber);color:#212638;font-weight:850;cursor:pointer}button.secondary{background:#253654;border-color:#65789b;color:#fff}button:disabled{cursor:default}:focus-visible{outline:3px solid #de940e;outline-offset:3px}
+label{display:block;font-weight:750}input{width:min(100%,330px);padding:9px 12px;margin:5px 0 10px;border:1px solid #6e81a6;border-radius:9px;background:#101a32;color:#fff;font-size:1.12rem}
+.actions{justify-content:flex-start;margin-top:12px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.lesson{padding:14px;border-radius:13px;background:#f8faff;color:var(--ink);border-top:4px solid #c69b55}.lesson h3{color:#705232}
+#exam{padding:0;border:0;background:none}.bar{font-weight:850;margin-bottom:10px}.strip{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 16px}.chip{min-width:32px;padding:3px 7px;text-align:center;border:1px solid #64749a;border-radius:7px}.chip[aria-current]{outline:2px solid var(--amber)}.chip.good{background:#214b3e;color:var(--mint)}.chip.bad{background:#59263e;color:#ffc0d0}
+.paper{border-radius:17px;overflow:hidden;background:#f8faff;color:var(--ink)}.directions{padding:clamp(12px,2.5vw,23px);background:#382b55;color:#fff;border-left:6px solid var(--amber)}.directions strong{display:block;font-size:clamp(1.08rem,2.4vw,1.7rem)}.directions small{color:#e1d7ef}.body{padding:clamp(15px,3.6vw,34px)}
+.stem{position:relative;margin:12px 0;padding:10px 12px;border:3px solid #ced9ed;border-radius:13px;background:#fff;font-size:clamp(1.45rem,4vw,3.1rem);line-height:1.3;font-weight:800;overflow-wrap:anywhere}.slot{display:inline-block;min-width:2em;padding-inline:4px;color:#155e69;border-bottom:3px solid #588ea7}.filled{animation:arrive .38s ease-out}
+.stem.good{border-color:#16856b;background:#e2fff0;box-shadow:0 0 18px #3cab8b70;animation:pulse .55s ease-out}.stem.bad{border-color:#b64163;background:#fff0f4}.stem.bad::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#ab1b47d9;text-shadow:0 0 8px #fff;font-size:clamp(3rem,8vw,6rem);pointer-events:none;animation:arrive .32s ease-out}
+@keyframes arrive{from{opacity:.25;transform:translateY(12px) scale(.72)}to{opacity:1;transform:none}}@keyframes pulse{0%,100%{transform:none}45%{transform:scale(1.035)}}
+#base{font-size:1.08rem;color:#66517b;font-weight:850}#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;color:var(--ink);border-color:#abbdd5;font-size:clamp(1.13rem,2.6vw,2.1rem)}.choice b{background:#ede9f6;color:#513f73;padding:2px 8px;border-radius:6px;font-size:.83em}.choice.good{border-color:#16856b;background:#def5e9}.choice.bad{border-color:#b64163;background:#ffe4ec}
+#typing{margin-top:12px}#typed{background:white;color:var(--ink)}#feedback:not(:empty){margin-top:12px;padding:11px 14px;background:#edf2fa;border-radius:10px}#feedback p{margin:0 0 4px}#feedback p:last-child{margin-bottom:0}.success{color:#14634f;font-weight:850}.error{color:#a2294b;font-weight:850}
+#words{margin-bottom:10px;background:#e9e4fa;color:#513d73}#wordList{margin:0 0 12px;padding-left:25px}.score{font-size:clamp(3rem,9vw,5.8rem);color:var(--amber);font-weight:950}summary{cursor:pointer;color:var(--mint);font-weight:850}li{margin:.4em 0}
+@media(max-width:670px){.cover,.review-grid{grid-template-columns:1fr}.tower{transform:none}.choice{padding:.5em}.chip{min-width:28px}}@media(prefers-reduced-motion:reduce){.filled,.stem.good,.stem.bad::after{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><span>KRU PAI CLASSROOM</span><button id="full" class="secondary" type="button">⛶ เต็มจอ</button></header>
+<p id="fullNotice" role="status" hidden></p>
+<section id="cover" class="cover">
+<div><p class="kicker">ENGLISH GRAMMAR · SET 03</p><h1>VERB SIGNAL <span>TOWER</span></h1>
+<p class="muted">กริยา 3 ช่อง · เลือกตอบ 12 ข้อ · พิมพ์เติม 8 ข้อ · ไม่จับเวลา</p>
+<label for="player">ชื่อนักเรียน</label><input id="player" maxlength="60" placeholder="พิมพ์ชื่อของหนู">
+<div class="actions"><button id="reviewButton">ทบทวนก่อนเล่น →</button><button id="quick" class="secondary">เริ่มเลย</button></div></div>
+<div class="tower" aria-label="ตัวอย่างกริยา 3 ช่อง"><b>VERB SIGNALS</b><ol lang="en"><li>V1 · speak</li><li>V2 · spoke</li><li>V3 · spoken</li></ol></div>
+</section>
+<section id="review" hidden>
+<h2 id="reviewTitle" tabindex="-1">ทบทวนกริยา 3 ช่อง</h2>
+<div class="review-grid">
+<article class="lesson"><h3>V1 · สังเกตคำช่วย</h3><p>หลัง <b>did / didn’t, can, may, will</b> ใช้กริยารูปพื้นฐาน เช่น <i>Did you speak?</i> และ <i>She can sing.</i> คำว่า <b>did</b> บอกอดีตให้แล้ว</p></article>
+<article class="lesson"><h3>V2 · เหตุการณ์ที่เกิดแล้ว</h3><p>ในประโยคบอกเล่า Past Simple ใช้ V2 เช่น <i>She spoke to me yesterday.</i> คำบอกเวลาอย่าง <b>last night</b> และ <b>two days ago</b> ช่วยบอกบริบท</p></article>
+<article class="lesson"><h3>V3 · Perfect และ Passive</h3><p><b>have / has / had + V3</b> เช่น <i>They have spoken.</i><br><b>be + V3</b> ในประโยคถูกกระทำ เช่น <i>The song was sung by the choir.</i></p></article>
+<article class="lesson"><h3>อ่านให้ครบก่อนเลือก</h3><p><b>sing → sang → sung</b><br><b>shake → shook → shaken</b><br><b>send → sent → sent</b><br><b>shut → shut → shut</b></p><p>บางคำสะกดเหมือนกันหลายช่อง ให้ดูหน้าที่ในประโยคประกอบ</p></article>
+</div>
+<div class="actions"><button id="start">เริ่มภารกิจ 20 ข้อ →</button><button id="back" class="secondary">กลับหน้าปก</button></div>
+</section>
+<section id="exam" hidden>
+<div class="bar"><span id="position" tabindex="-1"></span><span id="live"></span></div>
+<div id="strip" class="strip" aria-label="ผลรายข้อ"></div>
+<div class="paper">
+<div class="directions"><strong lang="en">Complete the sentence with the correct verb form.</strong><small id="instruction"></small></div>
+<div class="body">
+<p id="stem" class="stem" lang="en"></p><p id="base"></p>
+<button id="words" aria-expanded="false" aria-controls="wordList">📖 ตัวช่วยคำศัพท์</button><ul id="wordList" hidden></ul>
+<div id="choices"></div>
+<form id="typing" hidden><label for="typed">พิมพ์คำตอบภาษาอังกฤษ 1 คำ</label><input id="typed" lang="en" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"> <button type="submit">ตรวจคำตอบ ✓</button></form>
+<div id="feedback" role="status" aria-atomic="true"></div>
+<div class="actions"><button id="next" hidden>ข้อต่อไป →</button></div>
+</div></div>
+</section>
+<section id="result" hidden>
+<p class="kicker">MISSION COMPLETE</p><h2 id="resultName" tabindex="-1"></h2>
+<p id="finalScore" class="score"></p><p id="breakdown"></p>
+<div id="finalStrip" class="strip" aria-label="สรุปผลรายข้อ"></div>
+<details id="report"><summary>ดูเฉลยพร้อมเหตุผลทั้ง 20 ข้อ</summary><ol id="answers"></ol></details>
+<div class="actions"><button id="again">กลับหน้าปก ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+// Sentence, base form, key, explanation, glossary, options, correct position.
+const questions = [
+ ['The goalkeeper ___ the ball just before it reached the net.','catch','caught','reached บอกเหตุการณ์ในอดีต ใช้ V2 ของ catch คือ caught','goalkeeper|ผู้รักษาประตู;ball|ลูกบอล;net|ตาข่าย',['catch','catches','catching'],2],
+ ['I ___ a strange noise outside last night.','hear','heard','last night บอกอดีต ใช้ V2 คือ heard','strange|แปลก;noise|เสียง;outside|ข้างนอก'],
+ ['Have you ever ___ a song in front of an audience?','sing','sung','have + V3 ใช้ sung','ever|เคย;in front of|ต่อหน้า;audience|ผู้ชม',['sing','sang','singing'],0],
+ ['There was no scissors, so I ___ the paper in half yesterday.','tear','tore','yesterday บอกอดีต ใช้ V2 ของ tear คือ tore','scissors|กรรไกร;paper|กระดาษ;in half|เป็นสองส่วน'],
+ ['The last cookie was ___ by my little brother.','eat','eaten','was + V3 ในประโยคถูกกระทำ ใช้ eaten','last|สุดท้าย;cookie|คุกกี้;little brother|น้องชาย',['eat','ate','eating'],3],
+ ['We may ___ the answer after one more clue.','know','know','หลัง may ใช้ V1 คือ know','answer|คำตอบ;one more|อีกหนึ่ง;clue|คำใบ้',['knew','known','knows'],1],
+ ['Did you ___ the blue folder on my desk?','see','see','หลัง did ใช้ V1 คือ see','folder|แฟ้ม;blue|สีน้ำเงิน;desk|โต๊ะ'],
+ ['The ground ___ when the heavy truck drove past.','shake','shook','drove บอกอดีต ใช้ V2 ของ shake คือ shook','ground|พื้นดิน;heavy truck|รถบรรทุกหนัก;past|ผ่านไป',['shake','shaken','shakes'],2],
+ ['Mali has ___ three emails this morning.','send','sent','has + V3 ใช้ sent ซึ่งเหมือน V2','emails|อีเมล;three|สาม;this morning|เช้านี้'],
+ ['The villagers have ___ a new bridge over the stream.','build','built','have + V3 ใช้ built','villagers|ชาวบ้าน;bridge|สะพาน;stream|ลำธาร',['build','builds','building'],3],
+ ['We all ___ up early yesterday to watch the sunrise.','wake','woke','yesterday บอกอดีต ใช้ woke ในวลี woke up','early|แต่เช้า;watch|ดู;sunrise|พระอาทิตย์ขึ้น'],
+ ['My sister ___ her old bicycle to our neighbour last week.','sell','sold','last week บอกอดีต ใช้ V2 คือ sold','bicycle|จักรยาน;neighbour|เพื่อนบ้าน;last week|สัปดาห์ที่แล้ว',['sell','sells','selling'],0],
+ ['By the time we arrived, the guests had ___ home.','go','gone','had + V3 ใช้ gone บอกว่าแขกกลับไปก่อนเรามาถึง','guests|แขก;arrived|มาถึง;by the time|เมื่อถึงตอนที่'],
+ ['The class was ___ by a different teacher yesterday.','teach','taught','was + V3 ใช้ taught ในประโยคถูกกระทำ','class|ชั้นเรียน;different|คนละคน;teacher|ครู',['teach','teaches','teaching'],1],
+ ['At the aquarium yesterday, we ___ a large shark.','see','saw','yesterday บอกอดีต ใช้ V2 ของ see คือ saw','aquarium|พิพิธภัณฑ์สัตว์น้ำ;large|ใหญ่;shark|ฉลาม',['see','seen','sees'],3],
+ ['The window was ___ before the storm began.','shut','shut','was + V3 ในประโยคถูกกระทำ และ shut สะกดเหมือนกันทั้งสามช่อง','window|หน้าต่าง;storm|พายุ;began|เริ่ม'],
+ ['The swimmers didn’t ___ into the pool until the whistle blew.','dive','dive','หลัง didn’t ใช้ V1 คือ dive','swimmers|นักว่ายน้ำ;whistle|นกหวีด;blew|ดังขึ้น',['dives','diving','to dive'],0],
+ ['They ___ hands at the end of the meeting yesterday.','shake','shook','yesterday บอกอดีต ใช้ shook hands แปลว่าจับมือ','hands|มือ;end|ตอนจบ;meeting|การประชุม'],
+ ['The wind has ___ all the leaves off the steps.','blow','blown','has + V3 ของ blow คือ blown','wind|ลม;leaves|ใบไม้;steps|ขั้นบันได',['blow','blew','blows'],2],
+ ['When Dad was a child, he ___ this lake every summer.','swim across','swam across','when Dad was a child ระบุช่วงอดีต ใช้ V2 คือ swam','child|เด็ก;lake|ทะเลสาบ;every summer|ทุกฤดูร้อน',['swum across','swim across','swims across'],1]
+];
+questions[3][0] = 'I had no scissors, so I ___ the paper in half yesterday.';
+const $ = id => document.getElementById(id);
+let index = 0, player = '', results = [], audio;
+const score = () => results.filter(r => r.right).length;
+const current = () => questions[index];
+const solved = (stem,key) => stem.replace('___',key);
+
+function screen(id) {
+  for (const name of ['cover','review','exam','result']) $(name).hidden = name !== id;
+  $('app').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+function sound(right) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audio ||= new Audio();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    (right ? [523.25,659.25,783.99] : [260,196]).forEach((hz,i) => {
+      const at = audio.currentTime + i * .085;
+      const note = audio.createOscillator(), gain = audio.createGain();
+      note.frequency.value = hz;
+      note.type = right ? 'sine' : 'triangle';
+      gain.gain.setValueAtTime(.001,at);
+      gain.gain.exponentialRampToValueAtTime(right ? .1 : .045,at + .012);
+      gain.gain.exponentialRampToValueAtTime(.001,at + .15);
+      note.connect(gain);
+      gain.connect(audio.destination);
+      note.start(at);
+      note.stop(at + .16);
+    });
+  } catch {}
+}
+function strip(id,active) {
+  $(id).replaceChildren(...questions.map((_,i) => {
+    const chip = document.createElement('span');
+    const r = results[i];
+    chip.className = 'chip' + (r ? (r.right ? ' good' : ' bad') : '');
+    chip.textContent = (i + 1) + (r ? (r.right ? ' ✓' : ' ✕') : '');
+    if (i === active) chip.setAttribute('aria-current','true');
+    return chip;
+  }));
+}
+function progress() {
+  $('live').textContent = 'คะแนน ' + score() + ' / ' + questions.length;
+  strip('strip',index);
+}
+function line(text,style='',lang='th') {
+  const p = document.createElement('p');
+  p.textContent = text;
+  p.className = style;
+  p.lang = lang;
+  $('feedback').append(p);
+}
+function answer(value,button) {
+  if (results[index] || $('exam').hidden) return;
+  const [stem,,key,reason] = current();
+  const right = value === key;
+  results.push({value,right});
+  for (const choice of $('choices').children) choice.disabled = true;
+  button?.classList.add(right ? 'good' : 'bad');
+  $('typing').hidden = true;
+  $('slot').textContent = value;
+  $('slot').classList.add('filled');
+  $('stem').classList.add(right ? 'good' : 'bad');
+  $('feedback').replaceChildren();
+  sound(right);
+  line(right ? '✓ SO GOOD!' : '✕ คำตอบที่ถูกคือ ' + key,right ? 'success' : 'error');
+  if (!right) line(solved(stem,key),'','en');
+  line(reason);
+  $('next').hidden = false;
+  progress();
+  $('next').focus({preventScroll:true});
+}
+function render() {
+  const [stem,base,key,,glossary,distractors,placement] = current();
+  const typing = !distractors;
+  $('position').textContent = 'QUESTION ' + String(index+1).padStart(2,'0') + ' / ' + questions.length;
+  $('instruction').textContent = typing ? 'ดูคำตั้งต้น แล้วพิมพ์รูปกริยาที่ถูกลงในช่องว่าง' : 'เลือกคำที่ถูกต้องเติมในช่องว่าง';
+  const slot = document.createElement('span');
+  slot.id = 'slot';
+  slot.className = 'slot';
+  slot.textContent = '___';
+  $('stem').className = 'stem';
+  $('stem').replaceChildren(stem.split('___')[0],slot,stem.split('___')[1]);
+  $('base').hidden = !typing;
+  $('base').textContent = typing ? 'คำตั้งต้น · ' + base : '';
+  $('typing').hidden = !typing;
+  $('typed').value = '';
+  $('wordList').hidden = true;
+  $('words').setAttribute('aria-expanded','false');
+  $('wordList').replaceChildren(...glossary.split(';').map(pair => {
+    const li = document.createElement('li');
+    li.textContent = pair.replace('|',' — ');
+    return li;
+  }));
+  const options = distractors ? [...distractors] : [];
+  if (!typing) options.splice(placement,0,key);
+  $('choices').replaceChildren(...options.map((value,i) => {
+    const button = document.createElement('button'), label = document.createElement('b');
+    button.className = 'choice';
+    button.type = 'button';
+    button.lang = 'en';
+    label.textContent = 'ABCD'[i];
+    button.append(label,value);
+    button.addEventListener('click',() => answer(value,button));
+    return button;
+  }));
+  $('feedback').replaceChildren();
+  $('next').hidden = true;
+  $('next').textContent = index === questions.length - 1 ? 'ดูผลคะแนน →' : 'ข้อต่อไป →';
+  progress();
+  $('position').focus({preventScroll:true});
+}
+function start() {
+  player = $('player').value.trim() || 'นักเรียน';
+  index = 0;
+  results = [];
+  screen('exam');
+  render();
+}
+function finish() {
+  const choiceScore = results.filter((item,i) => item.right && questions[i][5]).length;
+  $('resultName').textContent = player;
+  $('finalScore').textContent = score() + ' / 20 · ' + score()*5 + '%';
+  $('breakdown').textContent = 'เลือกตอบ ' + choiceScore + ' / 12 · พิมพ์เติม ' + (score()-choiceScore) + ' / 8';
+  strip('finalStrip',-1);
+  $('report').open = false;
+  $('answers').replaceChildren(...questions.map(([stem,,key,why],i) => {
+    const li = document.createElement('li'), model = document.createElement('b');
+    model.lang = 'en';
+    model.textContent = solved(stem,key);
+    li.append(model,document.createElement('br'),(results[i].right ? '✓ ' : '✕ ') + 'ตอบ ' + results[i].value + ' · ' + why);
+    return li;
+  }));
+  screen('result');
+  $('resultName').focus();
+}
+$('typing').addEventListener('submit',event => {
+  event.preventDefault();
+  if (!$('typing').hidden) {
+    const word = $('typed').value.trim().toLowerCase();
+    if (word) answer(word);
+    else {
+      $('feedback').replaceChildren();
+      line('พิมพ์คำตอบก่อนกดตรวจค่ะ','error');
+    }
+  }
+});
+$('words').addEventListener('click',() => {
+  $('wordList').hidden = !$('wordList').hidden;
+  $('words').setAttribute('aria-expanded',String(!$('wordList').hidden));
+});
+$('next').addEventListener('click',() => {
+  if (!results[index] || $('exam').hidden) return;
+  index++;
+  if (index === questions.length) finish();
+  else {screen('exam');render()}
+});
+$('reviewButton').addEventListener('click',() => {screen('review');$('reviewTitle').focus()});
+for (const id of ['start','quick']) $(id).addEventListener('click',start);
+for (const id of ['back','again']) $(id).addEventListener('click',() => {screen('cover');$('player').focus()});
+$('full').addEventListener('click',async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await $('app').requestFullscreen();
+    $('fullNotice').hidden = true;
+  } catch {
+    $('fullNotice').textContent = 'ลองเปิดเต็มจอจากเมนูเบราว์เซอร์ค่ะ';
+    $('fullNotice').hidden = false;
+  }
+});
+document.addEventListener('fullscreenchange',() => {
+  $('full').textContent = document.fullscreenElement ? 'ออกจากเต็มจอ' : '⛶ เต็มจอ';
+});
+</script>
+</body>
+</html>

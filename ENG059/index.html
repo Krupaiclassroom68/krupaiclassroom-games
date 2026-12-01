@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantifier Switchback · English Grammar Set 02</title>
+<style>
+:root{color-scheme:dark;--mint:#a5f4df;--gold:#ffdc86;--ink:#1a2743;--muted:#c2cde4}
+*{box-sizing:border-box}
+body{margin:0;color:#f6f8ff;background:radial-gradient(ellipse at 84% 18%,#354477,transparent 56%),radial-gradient(ellipse at 12% 80%,#193f4a,transparent 50%),#090e25;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(1240px,100%);min-height:100dvh;margin:auto;padding:clamp(12px,3vw,38px)}
+main:fullscreen{width:100%;max-width:none;overflow:auto;background:#0b132c}
+[hidden]{display:none!important}
+header,.bar,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.bar{justify-content:space-between;font-weight:850}header{color:var(--mint);margin-bottom:15px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(2.4rem,7vw,6.5rem);line-height:.94;letter-spacing:-.07em}h1 span{display:block;color:var(--mint)}
+h2{font-size:clamp(1.45rem,3.6vw,2.7rem);line-height:1.2}
+button,input{font:inherit}button{min-height:44px;padding:.6em .9em;border:1px solid transparent;border-radius:11px;background:var(--mint);color:#11272e;font-weight:850;cursor:pointer}
+button.secondary{background:#1c2948;border-color:#637797;color:#fff}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #e6ad2b;outline-offset:3px}
+input{display:block;width:min(100%,340px);margin:5px 0 13px;padding:10px 12px;background:#090f25;color:#fff;border:1px solid #7185a7;border-radius:10px}
+.panel{padding:clamp(16px,4vw,42px);border:1px solid #506287;border-radius:23px;background:#111a35}
+.cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:16px;background:radial-gradient(ellipse at 82% 48%,#493b7c,transparent 57%),#111a35}
+.kicker{color:var(--gold);font-weight:900;letter-spacing:.075em;font-size:.87rem}.muted{color:var(--muted)}
+.book-stage{display:grid;place-items:center;min-height:clamp(220px,34vw,440px);perspective:850px;background:radial-gradient(circle at 14px 17px,#e3d7fa90 1px,transparent 2px) 0 0/51px 59px}
+.book{position:relative;display:grid;place-content:center;gap:10px;text-align:center;width:min(66%,260px);aspect-ratio:.73;transform:rotateY(-14deg) rotateZ(-6deg);border:2px solid #b9a9f4;border-radius:8px;background:radial-gradient(ellipse at 80% 0%,#635398,transparent 65%),#121e3c;box-shadow:inset 9px 0 #373655,0 0 24px #b5a5fa55,12px 8px 0 #e3daca,16px 11px 0 #2a3356}
+.book::before{content:"";position:absolute;inset:8%;border:1px solid #ffdc8380;border-radius:5px;pointer-events:none}.book strong{color:var(--mint);font-size:clamp(1rem,2.5vw,2rem)}.book small{color:var(--gold);font-weight:850;letter-spacing:.08em}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.lesson{background:#f8faff;color:var(--ink);border-radius:13px;border-top:4px solid #71c8b2;padding:clamp(13px,2.4vw,22px)}
+.lesson h3{color:#146359}.lesson p:last-child{margin:0}
+.bar{margin-bottom:10px}
+.strip{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.chip{display:grid;place-items:center;min-width:32px;min-height:31px;padding:2px 5px;border:1px solid #53678b;border-radius:7px;font-weight:800;color:var(--muted)}
+.chip[aria-current=true]{outline:2px solid var(--mint);outline-offset:1px}.chip.good{color:var(--mint);background:#1c4039}.chip.bad{color:#ffc3d2;background:#49233c}
+.paper{background:#f8faff;color:var(--ink);border-radius:17px;overflow:hidden}
+.direction{background:#20355a;border-left:6px solid var(--mint);color:#fff;padding:clamp(13px,2.5vw,24px)}
+.direction strong{display:block;font-size:clamp(1.06rem,2.4vw,1.7rem)}.direction small{color:#cedbf2}
+.body{padding:clamp(14px,3.6vw,35px)}
+.context{color:#405b78;font-size:clamp(1rem,2vw,1.38rem)}
+.sentence{position:relative;margin:12px 0 17px;padding:clamp(11px,2vw,21px);border:3px solid #c4d4ea;border-radius:13px;background:#fff;font-size:clamp(1.45rem,4vw,3.15rem);line-height:1.3;font-weight:820;overflow-wrap:anywhere}
+.slot{display:inline-block;min-width:2em;color:#185572;border-bottom:3px solid #61a1b7;padding-inline:4px}
+.slot.arrive{animation:arrive .38s cubic-bezier(.18,.86,.4,1.34) both}
+.sentence.correct{border-color:#098064;background:#e5fff2;box-shadow:0 0 0 3px #36bb9070,0 0 24px #42ca9b65;animation:bounce .62s ease-out}
+.sentence.wrong{border-color:#bd4766;background:#fff1f5}
+.sentence.wrong::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#ad174bd9;text-shadow:0 0 5px #fff,0 0 12px #fff;font-size:clamp(3rem,9vw,7rem);line-height:1;pointer-events:none;animation:stamp .28s ease-out both}
+@keyframes arrive{from{transform:translateY(16px) scale(.65);opacity:.25}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:scale(1)}42%{transform:scale(1.045)}}
+@keyframes stamp{from{transform:scale(1.5);opacity:0}to{transform:scale(1);opacity:1}}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{display:flex;align-items:center;gap:9px;text-align:left;min-height:57px;background:#fff;border-color:#aabbd4;color:var(--ink);font-size:clamp(1.13rem,2.6vw,2.16rem)}
+.choice b{display:grid;place-items:center;width:1.65em;height:1.65em;flex:none;border-radius:6px;background:#eaf0fb;color:#37577c;font-size:.82em}
+.choice.good{background:#dff8ea;border-color:#19886f}.choice.bad{background:#ffe6ed;border-color:#b33d5a}
+#feedback:not(:empty){margin-top:13px;padding:12px 14px;background:#eaf1fb;border-radius:10px}#feedback p{margin:0}#feedback p+p{margin-top:5px}
+.good-text{color:#11674d;font-weight:850}.bad-text{color:#a3264b;font-weight:850}
+.actions{margin-top:13px}.score{font-size:clamp(2.8rem,8vw,5.5rem);color:var(--gold);font-weight:950}
+summary{color:var(--mint);font-weight:850;cursor:pointer}li{margin:.45em 0}
+@media(max-width:680px){.cover,.review-grid{grid-template-columns:1fr}.book-stage{min-height:225px}.book{width:145px}.chip{min-width:28px}}
+@media(prefers-reduced-motion:reduce){.slot.arrive,.sentence.correct,.sentence.wrong::after{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><span>KRU PAI CLASSROOM</span><button id="full" class="secondary" type="button">⛶ เต็มจอ</button></header>
+<p id="fullNotice" role="status" hidden></p>
+
+<section id="cover" class="panel cover">
+  <div>
+    <p class="kicker">ENGLISH GRAMMAR · SET 02</p>
+    <h1>QUANTIFIER <span>SWITCHBACK</span></h1>
+    <p class="muted">ชุดแก้มือ · 20 ข้อใหม่ · ไม่จับเวลา</p>
+    <label for="player">ชื่อนักเรียน</label>
+    <input id="player" maxlength="60" placeholder="พิมพ์ชื่อของหนู">
+    <button id="reviewButton" type="button">ทบทวนก่อนเล่น →</button>
+  </div>
+  <div class="book-stage" aria-hidden="true"><div class="book"><small>ENGLISH</small><strong>QUANTIFIERS</strong><small>SET 02</small></div></div>
+</section>
+
+<section id="review" class="panel" hidden>
+  <h2 id="reviewTitle" tabindex="-1">ทบทวนก่อนแก้มือ</h2>
+  <div class="review-grid">
+    <article class="lesson">
+      <h3>1 · คำนามนับได้หรือไม่</h3>
+      <p><b>few / a few</b> ใช้กับคำนามนับได้พหูพจน์ เช่น <i>chairs, tickets, mistakes</i></p>
+      <p><b>little / a little</b> ใช้กับคำนามนับไม่ได้ เช่น <i>water, space, evidence</i></p>
+      <p><b>some / any</b> ใช้ได้ทั้งสองกลุ่ม เช่น <i>some bread</i> และ <i>any towels</i></p>
+    </article>
+    <article class="lesson">
+      <h3>2 · อ่านความหมายทั้งประโยค</h3>
+      <p><b>Few seats were available.</b> มีที่นั่งว่างน้อยมาก<br><b>A few seats were available.</b> ยังมีที่นั่งว่างอยู่สองสามที่</p>
+      <p><b>We have little space.</b> เรามีพื้นที่น้อยมาก<br><b>We have a little space.</b> เรายังมีพื้นที่อยู่บ้าง</p>
+      <p>คำที่มี <b>a</b> เน้นว่า “ยังมีอยู่บ้าง” จะพอหรือไม่ให้ดูบริบท</p>
+    </article>
+    <article class="lesson">
+      <h3>3 · some หรือ any</h3>
+      <p><b>some</b> มักใช้เมื่อบอกว่ามีอยู่บ้าง และใช้เมื่อเสนอหรือขอของ เช่น <i>Could I have some bread, please?</i></p>
+      <p><b>any</b> มักใช้ในคำถามทั่วไปหรือปฏิเสธ เช่น <i>Are there any clean towels?</i> หรือ <i>There aren’t any clean towels.</i></p>
+      <p><i>Choose any color.</i> หมายถึง “เลือกสีไหนก็ได้”</p>
+    </article>
+    <article class="lesson">
+      <h3>4 · คำใบ้ที่ช่วยตัดตัวเลือก</h3>
+      <p><b>very few / very little</b> เน้นว่าน้อยมาก<br><b>only a few / only a little</b> เน้นว่ามีเพียงเล็กน้อย</p>
+      <p><b>a few of the tickets</b> หมายถึงตั๋วสองสามใบจากกลุ่มที่ระบุ<br><b>a little of the juice</b> หมายถึงน้ำผลไม้ส่วนเล็ก ๆ จากปริมาณที่ระบุ</p>
+    </article>
+  </div>
+  <div class="actions"><button id="start" type="button">เริ่มชุดแก้มือ 20 ข้อ →</button><button id="back" class="secondary" type="button">กลับหน้าปก</button></div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="bar"><span id="position" tabindex="-1"></span><span id="liveScore"></span></div>
+  <div id="strip" class="strip" aria-label="ผลรายข้อ"></div>
+  <div class="paper">
+    <div class="direction"><strong lang="en">Choose the best word or phrase to complete the sentence.</strong><small>อ่านบริบท แล้วแตะคำที่เติมได้เหมาะที่สุด</small></div>
+    <div class="body">
+      <p id="context" class="context"></p>
+      <p id="sentence" class="sentence" lang="en"></p>
+      <div id="choices"></div>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <div class="actions"><button id="next" type="button" hidden>ข้อต่อไป →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="panel" hidden>
+  <p class="kicker">MISSION COMPLETE</p>
+  <h2 id="resultName" tabindex="-1"></h2>
+  <p id="finalScore" class="score"></p>
+  <div id="resultStrip" class="strip" aria-label="สรุปผลรายข้อ"></div>
+  <details id="report"><summary>ดูเฉลยและเหตุผลครบ 20 ข้อ</summary><ol id="answerList"></ol></details>
+  <div class="actions"><button id="again" type="button">กลับหน้าปก ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+
+// Sentence, context, answer, distractors, answer position, explanation.
+const items = [
+  ['It’s cold outside. Would you like ___ hot chocolate?', 'เจ้าบ้านเสนอเครื่องดื่มอุ่น ๆ ให้แขก', 'some', ['any','few','a few'], 2, 'คำถามเสนอของแบบนี้นิยมใช้ some และ hot chocolate ในที่นี้หมายถึงเครื่องดื่ม'],
+  ['We have only ___ batteries left, but two will be enough.', 'ถ่านเหลือแค่ไม่กี่ก้อน แต่ใช้สองก้อนก็พอ', 'a few', ['little','few','a little'], 0, 'batteries นับได้พหูพจน์ จึงใช้ only a few'],
+  ['There is very ___ evidence to support that idea.', 'แทบไม่มีหลักฐานมาสนับสนุนแนวคิดนี้', 'little', ['a little','few','a few'], 3, 'evidence เป็นคำนามนับไม่ได้ และ very little เน้นว่ามีน้อยมาก'],
+  ['Are there ___ clean towels in the guest room?', 'ถามว่ามีผ้าขนหนูสะอาดอยู่หรือเปล่า โดยยังไม่รู้คำตอบ', 'any', ['little','a little','much'], 1, 'คำถามทั่วไปใช้ any กับ towels ซึ่งเป็นคำนามนับได้พหูพจน์'],
+  ['Only ___ of the paint is left, but it will cover this corner.', 'สีเหลือนิดเดียว แต่ยังพอทามุมนี้', 'a little', ['a few','little','few'], 2, 'paint นับไม่ได้ จึงใช้ only a little of the paint'],
+  ['Very ___ buses run after midnight.', 'หลังเที่ยงคืนมีรถเมล์วิ่งน้อยมาก', 'few', ['little','a few','a little'], 0, 'buses นับได้พหูพจน์ ใช้ very few'],
+  ['I packed ___ snacks for everyone to share.', 'บอกว่าเตรียมของกินเล่นมาแบ่งกันโดยไม่ระบุจำนวน', 'some', ['any','little','a little'], 3, 'ใช้ some ในประโยคบอกเล่าเพื่อบอกว่ามีของกินเล่นอยู่จำนวนหนึ่ง'],
+  ['We couldn’t find ___ empty lockers near the gym.', 'หาตู้ล็อกเกอร์ว่างแถวโรงยิมไม่ได้สักตู้', 'any', ['little','some','a little'], 1, 'couldn’t find any สื่อว่าหาไม่เจอเลย'],
+  ['We still have ___ cash, so we can buy one drink.', 'ยังมีเงินสดอยู่เล็กน้อย พอซื้อน้ำได้หนึ่งแก้ว', 'a little', ['little','few','a few'], 0, 'cash นับไม่ได้ และ still have กับผลที่ตามมาเน้นว่ายังมีเหลืออยู่บ้าง'],
+  ['___ of the seedlings survived the frost. We lost almost all of them.', 'ต้นกล้ารอดน้อยมากจนเสียไปเกือบทั้งหมด', 'few', ['a few','little','a little'], 2, 'seedlings นับได้พหูพจน์ และประโยคหลังเน้นการสูญเสีย จึงเหมาะกับ few of'],
+  ['You can borrow ___ book on this shelf. Pick whichever one you like.', 'เลือกยืมหนังสือบนชั้นได้เล่มไหนก็ได้', 'any', ['some of','few','a little'], 1, 'any book ในที่นี้หมายถึงหนังสือเล่มใดก็ได้'],
+  ['Could I have ___ bread with my soup, please?', 'ลูกค้าขอขนมปังเพิ่มอย่างสุภาพ', 'some', ['few','many','a few'], 3, 'some นิยมใช้ในการขอของ และ bread เป็นคำนามนับไม่ได้'],
+  ['There is ___ space in the cupboard, so we can’t fit these plates inside.', 'พื้นที่ในตู้เหลือน้อยจนเก็บจานเพิ่มไม่ได้', 'little', ['a little','few','a few'], 2, 'space ในที่นี้นับไม่ได้ และผลที่ตามมาเน้นว่าพื้นที่ไม่พอ จึงเหมาะกับ little'],
+  ['I have ___ spare pens, so I can lend you one.', 'ยังมีปากกาสำรองอยู่ไม่กี่ด้าม พอให้เพื่อนยืมหนึ่งด้าม', 'a few', ['few','little','a little'], 0, 'pens นับได้พหูพจน์ และบริบทเน้นว่ามีอยู่บ้างจึงแบ่งให้ได้'],
+  ['The bottle is nearly empty. There’s only ___ juice left.', 'ขวดเกือบว่าง เหลือน้ำผลไม้นิดเดียว', 'a little', ['few','a few','little'], 3, 'juice นับไม่ได้ ใช้ only a little'],
+  ['Very ___ of the volunteers could stay until the end.', 'อาสาสมัครที่อยู่ได้จนจบมีน้อยมาก', 'few', ['a few','little','a little'], 1, 'volunteers นับได้พหูพจน์ ใช้ very few of the volunteers'],
+  ['The instructions didn’t include ___ examples at all.', 'คำแนะนำไม่มีตัวอย่างเลยแม้แต่ตัวอย่างเดียว', 'any', ['some','a few','a little'], 2, 'any ใช้กับประโยคปฏิเสธ และ at all ย้ำว่าไม่มีเลย'],
+  ['The museum shop sells ___ postcards showing the old town.', 'เล่าว่าร้านพิพิธภัณฑ์ขายโปสการ์ดรูปเมืองเก่าโดยไม่ได้ระบุจำนวน', 'some', ['any','little','a little'], 0, 'postcards นับได้พหูพจน์ ใช้ some เพื่อบอกว่ามีโปสการ์ดแบบนี้ขายอยู่'],
+  ['The trail has very ___ shade, so bring a hat.', 'ทางเดินแทบไม่มีร่มเงา จึงควรเอาหมวกไป', 'little', ['few','a few','a little'], 1, 'shade ในความหมายว่าร่มเงาโดยรวมนับไม่ได้ ใช้ very little'],
+  ['Only ___ of the fifteen questions were difficult for me.', 'จากทั้งหมด 15 ข้อ มีเพียงสองสามข้อที่รู้สึกว่ายาก', 'a few', ['few','little','a little'], 3, 'questions นับได้พหูพจน์ ใช้ only a few of เพื่อบอกว่ามีเพียงไม่กี่ข้อ']
+];
+
+const $ = id => document.getElementById(id);
+const screens = ['cover','review','quiz','result'];
+let index = 0;
+let player = '';
+let results = [];
+let audio;
+
+function openScreen(id) {
+  for (const name of screens) $(name).hidden = name !== id;
+  $('app').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+function playSound(correct) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audio ||= new Audio();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    (correct ? [523.25,659.25,783.99] : [260,196]).forEach((frequency,i) => {
+      const t = audio.currentTime + i*.088;
+      const note = audio.createOscillator();
+      const gain = audio.createGain();
+      note.frequency.value = frequency;
+      note.type = correct ? 'sine' : 'triangle';
+      gain.gain.setValueAtTime(.001,t);
+      gain.gain.exponentialRampToValueAtTime(correct ? .11 : .045,t+.012);
+      gain.gain.exponentialRampToValueAtTime(.001,t+.16);
+      note.connect(gain);
+      gain.connect(audio.destination);
+      note.start(t);
+      note.stop(t+.17);
+    });
+  } catch {}
+}
+
+const score = () => results.filter(result => result.correct).length;
+const capitalize = word => word.charAt(0).toUpperCase() + word.slice(1);
+const solved = (stem,answer) => stem.replace('___',stem.startsWith('___') ? capitalize(answer) : answer);
+
+function drawStrip(id,active) {
+  $(id).replaceChildren(...items.map((_,i) => {
+    const marker = document.createElement('span');
+    const result = results[i];
+    marker.className = 'chip' + (result ? (result.correct ? ' good' : ' bad') : '');
+    marker.textContent = (i+1) + (result ? (result.correct ? ' ✓' : ' ✕') : '');
+    marker.title = 'ข้อ ' + (i+1) + (result ? (result.correct ? ' ถูก' : ' ผิด') : ' ยังไม่ตอบ');
+    if (i === active) marker.setAttribute('aria-current','true');
+    return marker;
+  }));
+}
+
+function refreshProgress() {
+  $('liveScore').textContent = 'คะแนน ' + score() + ' / ' + items.length;
+  drawStrip('strip',index);
+}
+
+function line(text,style='',language='th') {
+  const p = document.createElement('p');
+  p.textContent = text;
+  p.className = style;
+  p.lang = language;
+  $('feedback').append(p);
+}
+
+function choose(value,button,slot) {
+  if (results[index]) return;
+  const [stem,,answer,,,reason] = items[index];
+  const correct = value === answer;
+  results.push({value,correct});
+  for (const choice of $('choices').children) choice.disabled = true;
+  slot.textContent = stem.startsWith('___') ? capitalize(value) : value;
+  slot.classList.add('arrive');
+  button.classList.add(correct ? 'good' : 'bad');
+  $('sentence').classList.add(correct ? 'correct' : 'wrong');
+  playSound(correct);
+  line(correct ? '✓ SO GOOD!' : '✕ คำตอบที่เหมาะที่สุดคือ ' + answer,correct ? 'good-text' : 'bad-text');
+  if (!correct) line(solved(stem,answer),'','en');
+  line(reason);
+  $('next').hidden = false;
+  $('next').focus({preventScroll:true});
+  refreshProgress();
+}
+
+function showQuestion() {
+  const [stem,context,answer,distractors,position] = items[index];
+  $('position').textContent = 'QUESTION ' + String(index+1).padStart(2,'0') + ' / ' + items.length;
+  $('context').textContent = context;
+  const [before,after] = stem.split('___');
+  const slot = document.createElement('span');
+  slot.className = 'slot';
+  slot.textContent = '___';
+  $('sentence').className = 'sentence';
+  $('sentence').replaceChildren(before,slot,after);
+  $('feedback').replaceChildren();
+  $('next').textContent = index === items.length-1 ? 'ดูผลคะแนน →' : 'ข้อต่อไป →';
+  $('next').hidden = true;
+  const options = [...distractors];
+  options.splice(position,0,answer);
+  $('choices').replaceChildren(...options.map((value,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice';
+    button.lang = 'en';
+    const letter = document.createElement('b');
+    letter.textContent = 'ABCD'[i];
+    button.append(letter,value);
+    button.addEventListener('click',() => choose(value,button,slot));
+    return button;
+  }));
+  refreshProgress();
+  $('position').focus({preventScroll:true});
+}
+
+function finish() {
+  $('resultName').textContent = player;
+  $('finalScore').textContent = score() + ' / ' + items.length + ' · ' + (score()/items.length*100) + '%';
+  drawStrip('resultStrip',-1);
+  $('report').open = false;
+  $('answerList').replaceChildren(...items.map(([stem,,answer,,,reason],i) => {
+    const li = document.createElement('li');
+    const model = document.createElement('b');
+    model.lang = 'en';
+    model.textContent = solved(stem,answer);
+    const {value,correct} = results[i];
+    li.append(model,document.createElement('br'),'เลือก ' + value + (correct ? ' ✓' : ' ✕') + ' · ' + reason);
+    return li;
+  }));
+  openScreen('result');
+  $('resultName').focus();
+}
+
+$('reviewButton').addEventListener('click',() => {openScreen('review');$('reviewTitle').focus()});
+$('start').addEventListener('click',() => {
+  player = $('player').value.trim() || 'นักเรียน';
+  results = [];
+  index = 0;
+  openScreen('quiz');
+  showQuestion();
+});
+$('next').addEventListener('click',() => {
+  if (!results[index] || $('quiz').hidden) return;
+  index++;
+  if (index === items.length) finish();
+  else {openScreen('quiz');showQuestion()}
+});
+for (const id of ['back','again']) $(id).addEventListener('click',() => {openScreen('cover');$('player').focus()});
+
+$('full').addEventListener('click',async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await $('app').requestFullscreen();
+    $('fullNotice').hidden = true;
+  } catch {
+    $('fullNotice').textContent = 'ลองเปิดเต็มจอจากเมนูเบราว์เซอร์ค่ะ';
+    $('fullNotice').hidden = false;
+  }
+});
+document.addEventListener('fullscreenchange',() => {
+  $('full').textContent = document.fullscreenElement ? 'ออกจากเต็มจอ' : '⛶ เต็มจอ';
+});
+</script>
+</body>
+</html>

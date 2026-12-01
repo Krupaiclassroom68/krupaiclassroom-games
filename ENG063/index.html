@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Orbit · English Entrance Exam 01</title>
+<style>
+:root{color-scheme:dark;--mint:#a0f0dc;--gold:#ffdb85;--navy:#101a35;--line:#415475;--ink:#182642;--muted:#c0cce4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 10%,#20484d,transparent 48%),radial-gradient(ellipse at 10% 90%,#27264e,transparent 55%),#090e25;color:#f4f7ff;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(1320px,100%);min-height:100dvh;margin:auto;padding:clamp(12px,3vw,40px)}
+main:fullscreen{width:100%;max-width:none;overflow:auto;background:#090e25}
+[hidden]{display:none!important}
+header,.bar,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar{justify-content:space-between}
+header{margin-bottom:15px;color:var(--mint);font-weight:850;letter-spacing:.08em}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(3.1rem,8vw,7.8rem);line-height:.9;letter-spacing:-.07em}
+h1 span{display:block;color:var(--mint)}
+h2{font-size:clamp(1.5rem,3.8vw,2.8rem);line-height:1.2}
+button,input{font:inherit}
+button{min-height:44px;border:1px solid transparent;border-radius:10px;padding:.58em .9em;background:var(--mint);color:#102431;font-weight:850;cursor:pointer}
+button.secondary{background:#1a2947;color:#f4f7ff;border-color:#647797}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #e6a72d;outline-offset:3px}
+input{border:1px solid #7184a5;border-radius:9px;padding:.65em .8em;background:#080f24;color:#fff;width:min(100%,340px)}
+.actions{margin-top:15px}
+.panel{background:var(--navy);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,46px)}
+.eyebrow{color:var(--mint);font-weight:850;letter-spacing:.1em;font-size:.81rem}
+.sub{color:var(--muted)}
+.cover{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:20px;background:radial-gradient(ellipse at 82% 50%,#18444c,transparent 52%),var(--navy)}
+.cover label{display:block;margin:23px 0 5px}
+.book-scene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(280px,39vw,525px);margin:0;perspective:950px;background:radial-gradient(circle at 18px 17px,#baf6e586 1px,transparent 2px) 0 0/59px 64px}
+.book-scene::before,.book-scene::after{content:"";position:absolute;z-index:-1;inset:32% 2%;border:1px solid #a0f0dc87;border-radius:50%;transform:rotate(-27deg);box-shadow:0 0 22px #8df4de43}
+.book-scene::after{transform:rotate(32deg);border-color:#b5a0ee87}
+.book{position:relative;width:clamp(155px,63%,300px);aspect-ratio:.72;transform:rotateY(-13deg) rotateZ(-6deg);filter:drop-shadow(0 22px 20px #020616a0)}
+.pages{position:absolute;inset:4% -7% 2% 5%;border:2px solid #526584;border-radius:5px 9px 9px 5px;background:repeating-linear-gradient(90deg,#f2e6cf 0 2px,#c3b899 2px 3px);box-shadow:5px 5px 0 #213049}
+.binding{position:absolute;inset:0;overflow:hidden;border-radius:8px 11px 11px 8px;border:2px solid #82dfcd;background:radial-gradient(ellipse at 80% 7%,#414676,transparent 53%),linear-gradient(144deg,#19344c,#0a142e 72%);box-shadow:inset 8px 0 #213f59,inset 12px 0 #081b345c,0 0 24px #87eac738;display:grid;align-content:center;justify-items:center;padding:8%}
+.binding::before{content:"";position:absolute;inset:7% 9% 7% 12%;border:1px solid #ffdb8582;border-radius:5px;pointer-events:none}
+.binding strong{position:relative;display:block;text-align:center;font-size:clamp(1.15rem,3.1vw,2.7rem);line-height:1.15;letter-spacing:.045em;color:var(--mint);text-shadow:0 0 13px #9ef6e065}
+.binding strong span{display:block;color:var(--gold);font-size:.77em;margin-bottom:5px}
+.book-rules{position:relative;margin:12px 0 0;color:#effff9;font-size:clamp(.78rem,1.6vw,1.2rem);font-weight:750}
+.book-set{position:relative;margin-top:12px;color:var(--gold);font-size:.75rem;letter-spacing:.15em}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.lesson{background:#f7f9ff;color:var(--ink);border-radius:13px;border-top:4px solid #70cfb6;padding:clamp(13px,2.5vw,23px)}
+.lesson h3{color:#175b54}.lesson p:last-child{margin:0}
+.bar{margin-bottom:10px;font-weight:800}
+.strip{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 17px}
+.chip{display:grid;place-items:center;min-width:33px;min-height:32px;padding:2px 6px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-weight:800}
+.chip[aria-current=true]{outline:2px solid var(--mint);outline-offset:1px;color:#fff}
+.chip.good{background:#173d37;color:var(--mint)}.chip.bad{background:#472039;color:#ffb5c7}
+.paper{overflow:hidden;border-radius:18px;background:#f7f9ff;color:var(--ink);box-shadow:0 18px 45px #02061970}
+.instruction{background:#1a2d51;color:#fff;padding:clamp(14px,2.5vw,25px) clamp(17px,4vw,46px);border-left:6px solid #8ce4cd}
+.instruction strong{display:block;font-size:clamp(1.08rem,2.15vw,1.75rem)}
+.instruction small{display:block;color:#c6d4ef;margin-top:4px}
+.question-body{padding:clamp(20px,4vw,46px)}
+.question-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#37577c;font-weight:850;font-size:.9rem;letter-spacing:.05em}
+#position{font-size:inherit;margin:0}
+.stem{margin:clamp(17px,3vw,32px) 0;font-size:clamp(1.45rem,4vw,3.15rem);line-height:1.26;font-weight:750;overflow-wrap:anywhere}
+mark{background:#fff0bc;color:#563800;border-radius:5px;padding:.04em .15em}
+.blank{display:inline-block;width:2.5em;border-bottom:.09em solid #416589}
+#words{min-height:38px;color:#1b5357;background:#e4f3f2;border-color:#9bcac6;font-size:.93rem}
+#wordBox{margin:9px 0 0;padding:10px 14px;border-left:4px solid #6cbfb1;background:#eaf5f3}
+#wordBox ul{margin:0;padding-left:20px}
+.response{padding:clamp(15px,3vw,32px) clamp(17px,4vw,46px);background:#ecf1fa;border-top:1px solid #c9d6e9}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;color:var(--ink);background:#fff;border-color:#aabbd4;font-size:clamp(1rem,2vw,1.45rem)}
+.choice:hover:not(:disabled){background:#e3f5f2;border-color:#439281}
+.choice b{display:grid;place-items:center;flex:0 0 1.75em;height:1.75em;border-radius:6px;background:#edf1f9;color:#284e76}
+.choice.good{border-color:#3c947a;background:#def5ea}.choice.bad{border-color:#bf5870;background:#ffe9ee}
+#repair{margin-top:15px}#repair label{display:block;font-weight:850}#repair p{margin:4px 0 8px}#repair input{background:#fff;color:var(--ink)}
+#feedback:not(:empty){margin-top:14px;padding:12px 15px;background:#fff;border:1px solid #becde0;border-radius:10px}
+#feedback p:last-child{margin:0}
+.correct{color:#14634f;font-weight:850}.incorrect{color:#9d2d47;font-weight:850}
+.score{font-size:clamp(3rem,10vw,6rem);font-weight:950;color:var(--gold)}
+summary{cursor:pointer;color:var(--mint);font-weight:850}li{margin:.3em 0}
+@media(max-width:680px){.cover,.review-grid{grid-template-columns:1fr}.book-scene{min-height:250px}.book{width:145px}.chip{min-width:28px;font-size:.87rem}.choice{gap:6px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><span>KRU PAI CLASSROOM</span><button id="full" class="secondary" type="button">⛶ เต็มจอ</button></header>
+<p id="fullNotice" role="status" hidden></p>
+
+<section id="cover" class="panel cover">
+  <div>
+    <p class="eyebrow">ENGLISH ENTRANCE EXAM · SET 01</p>
+    <h1>ARTICLE <span>ORBIT</span></h1>
+    <p class="sub">เตรียมสอบเข้า ม.1 · 25 ข้อ · a, an, the และไม่ใส่ article</p>
+    <label for="player">ชื่อนักเรียน</label>
+    <input id="player" maxlength="60" placeholder="พิมพ์ชื่อของหนู">
+    <div class="actions"><button id="reviewStart">ทบทวนก่อนสอบ →</button><button id="quickStart" class="secondary">เริ่มสอบเลย</button></div>
+  </div>
+  <figure class="book-scene" role="img" aria-label="หนังสือปกแข็ง English Articles ชุดที่ 1 สีกรมท่าขอบทอง">
+    <div class="book" aria-hidden="true">
+      <div class="pages"></div>
+      <div class="binding"><strong lang="en"><span>ENGLISH</span>ARTICLES</strong><p class="book-rules">a · an · the</p><span class="book-set">SET 01</span></div>
+    </div>
+  </figure>
+</section>
+
+<section id="review" class="panel" hidden>
+  <p class="eyebrow">BEFORE THE EXAM</p>
+  <h2 id="reviewTitle" tabindex="-1">ทบทวน Articles</h2>
+  <div class="review-grid">
+    <article class="lesson"><h3>A / AN · หนึ่งคนหรือหนึ่งสิ่ง</h3><p>ใช้กับคำนามนับได้เอกพจน์เมื่อยังไม่ชี้เฉพาะ เช่น <b>a pencil</b>, <b>an egg</b> และใช้บอกอาชีพ เช่น <b>She is a nurse.</b></p><p>ถ้ามีคำคุณศัพท์ ให้ฟังเสียงคำถัดจาก article เช่น <b>an old bag</b>, <b>a small umbrella</b></p></article>
+    <article class="lesson"><h3>เสียงแรกตัดสิน A หรือ AN</h3><p><b>a</b> หน้าเสียงพยัญชนะ เช่น <b>a book</b>, <b>a uniform</b> ซึ่งเริ่มด้วยเสียง “ยู”</p><p><b>an</b> หน้าเสียงสระ เช่น <b>an apple</b>, <b>an hour</b> ซึ่งไม่ออกเสียง h</p></article>
+    <article class="lesson"><h3>THE · ระบุว่าหมายถึงอะไร</h3><p>กล่าวถึงอีกครั้ง เช่น <b>I saw a dog. The dog was wet.</b> มีคำชี้เฉพาะ เช่น <b>the keys on your desk</b> หรือรู้ร่วมกัน เช่น <b>the sun</b></p><p>ใช้บ่อยกับลำดับและขั้นสูงสุด เช่น <b>the first day</b>, <b>the tallest tree</b></p></article>
+    <article class="lesson"><h3>Ø · ไม่ใส่ ARTICLE</h3><p>ใช้กับคำนามพหูพจน์หรือคำนามนับไม่ได้ที่พูดถึงทั่วไป เช่น <b>Birds have feathers.</b>, <b>Water is important.</b></p><p>ใช้กับวิชา กีฬา มื้ออาหารทั่วไป เช่น <b>study English</b>, <b>play football</b>, <b>eat breakfast</b> และใช้ <b>my bag</b> ได้เลยเพราะมีคำบอกเจ้าของแล้ว</p></article>
+  </div>
+  <article class="lesson"><h3>เทียบก่อนตอบ</h3><p><b>I like apples.</b> พูดถึงแอปเปิลทั่วไป<br><b>The apples in this basket are red.</b> ระบุแอปเปิลในตะกร้าใบนี้</p><p><b>วิธีเช็ก</b> ดูว่าระบุชัดหรือยัง → ดูว่าคำนามนับได้หรือไม่ → ถ้าต้องใช้ a หรือ an ให้ฟังเสียงคำถัดไป</p></article>
+  <div class="actions"><button id="examStart">เริ่มข้อสอบ 25 ข้อ →</button><button id="back" class="secondary">กลับหน้าปก</button></div>
+</section>
+
+<section id="exam" hidden>
+  <div class="bar"><span>ARTICLE ORBIT · SET 01</span><span id="scoreNow"></span></div>
+  <div id="strip" class="strip" aria-label="ผลรายข้อ"></div>
+  <div class="paper">
+    <div class="instruction"><strong id="direction" lang="en"></strong><small id="thaiDirection"></small></div>
+    <div class="question-body">
+      <div class="question-label"><h2 id="position" tabindex="-1"></h2><span id="kind" lang="en"></span></div>
+      <p class="stem" lang="en" id="stem"></p>
+      <button id="words" type="button" aria-controls="wordBox" aria-expanded="false">📖 ตัวช่วยคำศัพท์</button>
+      <div id="wordBox" hidden><ul id="wordList"></ul></div>
+    </div>
+    <div class="response">
+      <div id="choices"></div>
+      <form id="repair" hidden>
+        <label for="fix"><span lang="en">Write the correct article.</span> · เติม article ที่ถูก</label>
+        <p>พิมพ์ a, an, the หรือ 0 ถ้าไม่ต้องใส่ article</p>
+        <input id="fix" lang="en" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit">ตรวจคำที่เติม ✓</button>
+      </form>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <div id="nextRow" class="actions" hidden><button id="next">ข้อต่อไป →</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="panel" hidden>
+  <p class="eyebrow">EXAM COMPLETE</p><h2 id="resultName" tabindex="-1"></h2>
+  <p class="score" id="finalScore"></p><p class="sub" id="breakdown"></p>
+  <div id="finalStrip" class="strip" aria-label="ผลคะแนนรายข้อ"></div>
+  <p class="sub">✓ ได้คะแนน · ↻ แก้จนผ่าน · ✕ ตอบผิด</p>
+  <details id="answers"><summary>ดูเฉลยและเหตุผลครบ 25 ข้อ</summary><ol id="answerList"></ol></details>
+  <div class="actions"><button id="again">กลับหน้าปก ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const data = [
+ ['Nina found {x} pencil under her desk.','a','pencil เป็นคำนามนับได้หนึ่งแท่งที่เพิ่งกล่าวถึง และเริ่มด้วยเสียงพยัญชนะ','found|พบ;pencil|ดินสอ;under|ใต้',0],
+ ['Ben ate {x} egg for breakfast.','an','egg ขึ้นต้นด้วยเสียงสระ จึงใช้ an','ate|กินแล้ว;egg|ไข่;breakfast|อาหารเช้า','a'],
+ ['Maya has {x} orange in her lunchbox.','an','orange ขึ้นต้นด้วยเสียงสระ จึงใช้ an','orange|ส้ม;lunchbox|กล่องอาหารกลางวัน;has|มี',1],
+ ['I saw a dog near the gate. {x} dog was wet.','the','ประโยคหลังพูดถึงสุนัขตัวเดิม','near|ใกล้;gate|ประตูรั้ว;wet|เปียก',2],
+ ['My aunt is {x} nurse at a hospital.','a','nurse เป็นอาชีพและขึ้นต้นด้วยเสียงพยัญชนะ','aunt|ป้าหรือน้า;nurse|พยาบาล;hospital|โรงพยาบาล','a'],
+ ['After school, our team plays {x} football.','Ø','ชื่อกีฬาหลัง play ไม่ใส่ article','after school|หลังเลิกเรียน;team|ทีม;football|ฟุตบอล',3],
+ ['{x} sun gives us light and heat.','the','หมายถึงดวงอาทิตย์ที่เรารู้จักร่วมกัน','sun|ดวงอาทิตย์;light|แสง;heat|ความร้อน','a'],
+ ['Leo carries {x} umbrella on rainy days.','an','umbrella ขึ้นต้นด้วยเสียงสระ','carries|พก;umbrella|ร่ม;rainy|ที่มีฝน',0],
+ ['Please close {x} door next to your seat.','the','next to your seat ระบุประตูบานที่หมายถึง','close|ปิด;next to|อยู่ถัดจาก;seat|ที่นั่ง',1],
+ ['In general, {x} birds have feathers.','Ø','birds เป็นพหูพจน์ที่กล่าวถึงนกโดยทั่วไป','in general|โดยทั่วไป;birds|นกหลายตัว;feathers|ขนนก','the'],
+ ['He wants to be {x} pilot when he grows up.','a','pilot เป็นอาชีพและขึ้นต้นด้วยเสียงพยัญชนะ','pilot|นักบิน;wants|ต้องการ;grows up|โตขึ้น',2],
+ ['She is wearing {x} old jacket today.','an','old อยู่หลัง article ทันที และเริ่มด้วยเสียงสระ','wearing|กำลังสวม;old|เก่า;jacket|เสื้อแจ็กเก็ต','an'],
+ ['At school, we study {x} English every Monday.','Ø','English เป็นชื่อวิชาในประโยคนี้','study|เรียน;English|ภาษาอังกฤษ;every Monday|ทุกวันจันทร์',0],
+ ['I waited for {x} hour at the station.','an','hour ไม่ออกเสียง h และเริ่มด้วยเสียงสระ','waited|รอ;hour|ชั่วโมง;station|สถานี','a'],
+ ['This is {x} tallest tree in our garden.','the','tallest ระบุต้นที่สูงที่สุดในสวน','tallest|สูงที่สุด;tree|ต้นไม้;garden|สวน',3],
+ ['Students here wear {x} uniform every day.','a','uniform เริ่มด้วยเสียง “ยู” ซึ่งเป็นเสียงพยัญชนะ','students|นักเรียน;wear|สวม;uniform|เครื่องแบบ',1],
+ ['For me, {x} rice is a good source of energy.','Ø','rice เป็นคำนามนับไม่ได้ที่พูดถึงโดยทั่วไป','rice|ข้าว;source|แหล่ง;energy|พลังงาน','Ø'],
+ ['It was {x} first day of the school year.','the','first ระบุวันแรกของปีการศึกษา','first|แรก;day|วัน;school year|ปีการศึกษา',2],
+ ['Tim bought {x} small umbrella yesterday.','a','คำที่ตาม article ทันทีคือ small ซึ่งเริ่มด้วยเสียง s','bought|ซื้อแล้ว;small|เล็ก;yesterday|เมื่อวาน',3],
+ ['Can you pass me {x} keys on the blue tray?','the','on the blue tray ระบุว่าหมายถึงกุญแจชุดไหน','pass|ส่งให้;keys|กุญแจ;tray|ถาด','Ø'],
+ ['There is {x} owl in that tree!','an','owl เป็นนกหนึ่งตัวที่เพิ่งกล่าวถึงและเริ่มด้วยเสียงสระ','owl|นกฮูก;that|นั้น;tree|ต้นไม้',0],
+ ['On school days, we eat {x} breakfast at seven.','Ø','breakfast เป็นชื่อมื้ออาหารในกิจวัตรทั่วไป','school days|วันไปโรงเรียน;breakfast|มื้อเช้า;at seven|ตอนเจ็ดโมง','Ø'],
+ ['Dad made soup. {x} soup he made smells great.','the','ประโยคหลังกล่าวถึงซุปที่พ่อทำและพูดถึงแล้ว','made|ทำแล้ว;soup|ซุป;smells great|กลิ่นหอมมาก',1],
+ ['I packed {x} my lunch before school.','Ø','my บอกเจ้าของอยู่แล้ว จึงใช้ my lunch ได้เลย','packed|จัดใส่กระเป๋า;lunch|อาหารกลางวัน;before school|ก่อนเข้าเรียน','the'],
+ ['Ava has {x} idea for our class project.','an','idea ขึ้นต้นด้วยเสียงสระ และเป็นไอเดียหนึ่งอย่างที่เพิ่งกล่าวถึง','idea|ความคิด;class|ชั้นเรียน;project|โครงงาน',2]
+];
+const $ = id => document.getElementById(id);
+const feedback = $('feedback');
+let index=0, phase='answer', player='', results=[], correctJudgment=false, repairErrors=0;
+const current = () => data[index];
+const score = () => results.filter(result=>result.point).length;
+
+function screen(id) {
+  for (const name of ['cover','review','exam','result']) $(name).hidden = name !== id;
+  $('app').scrollTop=0;
+  window.scrollTo(0,0);
+}
+function cleanSentence(template,answer) {
+  const text=template.replace('{x}',(_,offset)=>{
+    if(answer==='Ø')return '';
+    return !offset||/[.!?]\s*$/.test(template.slice(0,offset))
+      ? answer[0].toUpperCase()+answer.slice(1) : answer;
+  }).replace(/\s+/g,' ').trim();
+  return text[0].toUpperCase()+text.slice(1);
+}
+function drawStem(template,shown) {
+  const [before,after]=template.split('{x}');
+  const target=document.createElement(shown===undefined?'span':'mark');
+  if(shown===undefined){
+    target.className='blank';
+    target.setAttribute('aria-label','blank');
+  }else{
+    target.textContent=!before&&shown!=='Ø'?shown[0].toUpperCase()+shown.slice(1):shown;
+  }
+  $('stem').replaceChildren(before,target,after);
+}
+function strip(id,active) {
+  $(id).replaceChildren(...data.map((_,i)=>{
+    const chip=document.createElement('span');
+    const r=results[i];
+    chip.className='chip'+(r?(r.point?' good':' bad'):'');
+    chip.textContent=(i+1)+(r?(r.point?' ✓':r.repaired?' ↻':' ✕'):'');
+    chip.title='ข้อ '+(i+1)+(r?(r.point?' ได้คะแนน':r.repaired?' แก้จนผ่าน':' ตอบผิด'):' ยังไม่จบ');
+    if(i===active)chip.setAttribute('aria-current','true');
+    return chip;
+  }));
+}
+function progress() {
+  $('scoreNow').textContent='คะแนน '+score()+' / '+data.length;
+  strip('strip',index);
+}
+function line(text,style='',english=false) {
+  const p=document.createElement('p');
+  p.textContent=text;
+  p.className=style;
+  if(english)p.lang='en';
+  feedback.append(p);
+}
+function render() {
+  const [template,answer,,vocabulary,detail]=current();
+  const mc=typeof detail==='number';
+  phase='answer';correctJudgment=false;repairErrors=0;
+  $('position').textContent='QUESTION '+String(index+1).padStart(2,'0')+' / '+data.length;
+  $('kind').textContent=mc?'MULTIPLE CHOICE':'TRUE / FALSE';
+  $('direction').textContent=mc?'Choose the correct article to complete the sentence.':'Decide if the highlighted article is correct.';
+  $('thaiDirection').textContent=mc?'เลือกคำเติมในช่องว่าง · Ø หมายถึงไม่ใส่ article':'ถ้าประโยคผิด ให้พิมพ์ article ที่ถูก · Ø หมายถึงไม่ใส่ article';
+  drawStem(template,mc?undefined:detail);
+  $('wordBox').hidden=true;
+  $('words').setAttribute('aria-expanded','false');
+  $('wordList').replaceChildren(...vocabulary.split(';').map(pair=>{
+    const [word,meaning]=pair.split('|');
+    const li=document.createElement('li');
+    const term=document.createElement('b');
+    term.lang='en';term.textContent=word;
+    li.append(term,' — ',meaning);
+    return li;
+  }));
+  $('repair').hidden=true;
+  $('fix').value='';
+  feedback.replaceChildren();
+  $('nextRow').hidden=true;
+  const options=mc?['a','an','the','Ø'].filter(x=>x!==answer):[true,false];
+  if(mc)options.splice(detail,0,answer);
+  $('choices').replaceChildren(...options.map((choice,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';btn.type='button';
+    const badge=document.createElement('b');
+    badge.textContent=mc?'ABCD'[i]:choice?'✓':'✕';
+    btn.append(badge,mc?(choice==='Ø'?'Ø · No article':choice):choice?'True · ถูก':'False · ผิด');
+    btn.addEventListener('click',()=>choose(choice,btn));
+    return btn;
+  }));
+  progress();
+  $('position').focus({preventScroll:true});
+}
+function choose(choice,btn) {
+  if(phase!=='answer')return;
+  const [,answer,,,detail]=current();
+  const mc=typeof detail==='number';
+  const right=mc?choice===answer:choice===(detail===answer);
+  for(const option of $('choices').children)option.disabled=true;
+  btn.classList.add(right?'good':'bad');
+  if(!mc&&detail!==answer){
+    phase='repair';correctJudgment=right;
+    line(right?'จับจุดผิดได้แล้ว เติมคำที่ถูกเพื่อจบข้อนี้':'ประโยคนี้มีจุดที่ต้องแก้ ลองเติมคำที่ถูกค่ะ',right?'correct':'incorrect');
+    $('repair').hidden=false;
+    $('fix').focus();
+  }else finish(right,false);
+}
+function finish(point,repaired) {
+  const [template,answer,reason]=current();
+  phase='done';results.push({point,repaired});
+  $('repair').hidden=true;
+  feedback.replaceChildren();
+  line(point?'✓ SO GOOD!':repaired?'↻ แก้ถูกแล้ว!':'✕ ดูประโยคที่ถูกค่ะ',point||repaired?'correct':'incorrect');
+  line(cleanSentence(template,answer),'correct',true);
+  line(reason);
+  progress();
+  $('next').textContent=index+1===data.length?'ดูผลสอบ →':'ข้อต่อไป →';
+  $('nextRow').hidden=false;
+  $('next').focus();
+}
+function start() {
+  player=$('player').value.trim()||'นักเรียน';
+  index=0;results=[];
+  screen('exam');render();
+}
+function complete() {
+  const mc=results.filter((r,i)=>r.point&&typeof data[i][4]==='number').length;
+  $('resultName').textContent=player;
+  $('finalScore').textContent=score()+' / '+data.length;
+  $('breakdown').textContent='เลือกตอบ '+mc+' / 15 · ถูก–ผิดและแก้คำ '+(score()-mc)+' / 10';
+  strip('finalStrip',-1);
+  $('answers').open=false;
+  $('answerList').replaceChildren(...data.map(([template,answer,reason])=>{
+    const li=document.createElement('li');
+    const en=document.createElement('b');
+    en.lang='en';en.textContent=cleanSentence(template,answer);
+    li.append(en,document.createElement('br'),reason);
+    return li;
+  }));
+  screen('result');$('resultName').focus();
+}
+$('repair').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(phase!=='repair')return;
+  const raw=$('fix').value.trim().toLowerCase();
+  const answer=['0','ø','-','no article','ไม่ใส่'].includes(raw)?'Ø':raw;
+  if(answer===current()[1]){finish(correctJudgment&&repairErrors===0,true);return}
+  feedback.replaceChildren();
+  if(raw){repairErrors++;line('ลองใหม่ค่ะ '+current()[2],'incorrect')}
+  else line('พิมพ์คำตอบก่อนค่ะ ถ้าไม่ใส่ article ให้พิมพ์ 0');
+  $('fix').focus();$('fix').select();
+});
+$('words').addEventListener('click',()=>{
+  const box=$('wordBox');
+  box.hidden=!box.hidden;
+  $('words').setAttribute('aria-expanded',String(!box.hidden));
+});
+$('next').addEventListener('click',()=>{
+  if(phase!=='done')return;
+  index++;
+  if(index===data.length)complete();
+  else{screen('exam');render()}
+});
+$('reviewStart').addEventListener('click',()=>{screen('review');$('reviewTitle').focus()});
+$('quickStart').addEventListener('click',start);
+$('examStart').addEventListener('click',start);
+for(const id of ['back','again'])$(id).addEventListener('click',()=>{screen('cover');$('player').focus()});
+$('full').addEventListener('click',async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await $('app').requestFullscreen();
+    $('fullNotice').hidden=true;
+  }catch{
+    $('fullNotice').textContent='ลองเปิดเต็มจอจากเมนูของเบราว์เซอร์ค่ะ';
+    $('fullNotice').hidden=false;
+  }
+});
+document.addEventListener('fullscreenchange',()=>{
+  $('full').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'⛶ เต็มจอ';
+});
+</script>
+</body>
+</html>
