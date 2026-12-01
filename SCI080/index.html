@@ -1,0 +1,598 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Science Nexus Lab | Kru Pai Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eff8ff;background:radial-gradient(ellipse at 80% 0%,#20355d,transparent 50%),#080f20;font:clamp(16px,2vw,21px)/1.55 system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid #557398;background:#182a46;border-radius:12px;padding:.55em .85em}button:hover:not(:disabled){border-color:#73f7e4;background:#23435e}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffc36e;outline-offset:3px}button:disabled{opacity:.45;cursor:default}main{width:min(1100px,94%);margin:0 auto;padding-bottom:3em}header,nav,.row{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;justify-content:space-between}header{padding:1em 0}header strong,.tag{color:#85f9e4;letter-spacing:.08em}.panel{border:1px solid #3e577b;background:#101d34;border-radius:24px;padding:clamp(18px,4vw,45px);box-shadow:0 18px 70px #0005}h1,h2,p{margin-top:0}h1{line-height:1.05;font-size:clamp(2.7rem,8vw,6rem);letter-spacing:-.045em;margin-bottom:.3em}h2{font-size:clamp(1.35rem,3.3vw,2.35rem);line-height:1.45}p{color:#c4d7ee}.accent,.accent:hover:not(:disabled){background:#78f5df;color:#071e22;border-color:#78f5df;font-weight:750}.cover{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(32px,8vw,100px);padding-bottom:clamp(32px,8vw,100px);background:linear-gradient(90deg,#101d34 15%,#101d34bf 57%,#19294a),repeating-linear-gradient(90deg,#5f95bd55 0 1px,transparent 1px 24px)}.cover p{max-width:31em}.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:.75em 0 1em}.dots button{padding:.27em .1em;font-size:.82em}.dots .done{color:#9fffe7;border-color:#58a198}.dots [aria-current=true]{box-shadow:inset 0 0 0 2px #ffc36e}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;margin-bottom:1.35em}.choices button{text-align:left;display:flex;align-items:baseline;gap:.6em}.choices b{color:#94fbe7}.choices [aria-pressed=true]{background:#214d54;border-color:#85f9e4;box-shadow:inset 0 0 0 1px #85f9e4}input{background:#080f20;border:1px solid #718baa;color:#fff;padding:.65em;border-radius:10px;max-width:100%;margin:.4em 0 1.25em}.muted{color:#bed0e9}.warn{color:#ffcc8d}details{padding:.65em 0;border-top:1px solid #405570}summary{cursor:pointer}details p{margin:.5em 0}.score{font-size:clamp(2rem,7vw,5rem);color:#85f9e4;font-weight:800;margin:.1em 0}.progress{height:5px;background:#263959;border-radius:6px;overflow:hidden}.progress span{display:block;height:100%;background:#83fbe4}dialog{width:min(470px,94vw);background:#14223a;color:#eff8ff;border:1px solid #819abd;border-radius:18px;padding:1.2em}dialog::backdrop{background:#020611bf}@media(max-width:620px){.dots{grid-template-columns:repeat(7,1fr)}.choices{grid-template-columns:1fr}header strong{font-size:.88em}}
+
+body{background:radial-gradient(ellipse at 75% 0%,#28214a,transparent 65%),#0b1022}
+.panel{background:#161932;border-color:#594b85}.cover{min-height:480px;display:grid;align-items:center;grid-template-columns:1.1fr .9fr;gap:30px;background:radial-gradient(ellipse at 83% 45%,#433173,transparent 59%),#151831}
+.cover h1 span{color:#c5acff}.cover .tag{color:#80fde0}.cover p{color:#dfd9f5}
+.formulaBoard{display:grid;place-items:center;align-content:center;gap:12px;min-height:290px;padding:18px 6px;border:1px solid #a18be6;border-radius:18px;background:repeating-linear-gradient(0deg,#bcabf21a 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#bcabf21a 0 1px,transparent 1px 24px),#141533;box-shadow:0 0 35px #aa85fd42,inset 0 0 44px #7a54c930;font:clamp(19px,3vw,38px)/1.3 Georgia,serif;color:#c5acff}
+.formulaBoard strong{font-size:clamp(36px,6vw,76px);color:#98ffe7;text-shadow:0 0 24px #4cfadfa0}.penTools{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.scratch[hidden]{display:none}.scratch{margin:0 0 1rem;background:#f8fbff;border:2px solid #b6a0f0;border-radius:14px;overflow:hidden;color:#18244b}.paperHead{padding:.5rem;background:#e6e1fa;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}.paperHead b{margin-right:.3rem}.paperHead button{font-size:.8em;color:#222e4e;background:#fff;padding:.3rem .55rem;border-color:#746a99}.paperHead .color{width:30px;height:30px;border-radius:50%;padding:0}.paperHead .active{outline:2px solid #7950bb;outline-offset:2px}
+.paper{height:clamp(190px,31vh,310px);position:relative;background:repeating-linear-gradient(0deg,transparent 0 27px,#d2dfed 27px 28px),#fcfeff}.paper,.paper canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.paper canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.scratch-open h2{font-size:clamp(1.2rem,3vw,1.85rem);margin-bottom:.65em}.scratch-open .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.scratch-open .choices button{font-size:.9em;padding:.4em}
+.scratch.full{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;margin:0;border:0;border-radius:0}.scratch.full .paper{height:auto;flex:1}.fullPrompt{display:none}.scratch.full .fullPrompt{display:block;margin:0;padding:.35rem .6rem;background:#f1effd;color:#24234b;font-size:.85em}
+@media(max-width:690px){.cover{grid-template-columns:1fr;gap:20px}.formulaBoard{min-height:135px;gap:4px}}
+[hidden]{display:none!important}
+#feedback{margin:1rem 0;padding:.8em 1em;border-radius:14px;background:#38283f;border:1px solid #ffc48a}
+#feedback.correct{background:#173935;border-color:#85f9e4}
+#feedback p{margin:.4em 0 0;color:#eff8ff}
+.choices button:disabled{opacity:.85}
+.displayControls{display:flex;align-items:center;flex-wrap:wrap;gap:.45em}
+#tvMode[aria-pressed=true]{background:#78f5df;color:#071e22;border-color:#78f5df}
+#check{margin-bottom:.7rem}
+.tv-mode main{width:96%;max-width:none;padding-bottom:1.5rem}
+.tv-mode .panel{padding:clamp(16px,2.2vw,46px)}
+.tv-mode header{padding:.5rem 0;font-size:clamp(16px,1.5vw,26px)}
+.tv-mode .cover{min-height:76vh}
+.tv-mode .questionPanel h2{font-size:clamp(24px,3.05vw,58px);line-height:1.32;margin-bottom:.5em}
+.tv-mode .choices button{font-size:clamp(20px,2.45vw,46px);line-height:1.33;padding:.4em .65em;min-width:0;overflow-wrap:anywhere}
+.tv-mode .choices{gap:.45em;margin-bottom:.65em}
+.tv-mode #feedback,.tv-mode #review,.tv-mode dialog{font-size:clamp(19px,2.1vw,40px);line-height:1.45}
+.tv-mode .row,.tv-mode #check,.tv-mode .penTools{font-size:clamp(16px,1.55vw,28px)}
+.tv-mode .dots{grid-template-columns:repeat(15,minmax(0,1fr));margin:.45em 0 .65em}
+.tv-mode .dots button{font-size:clamp(14px,1.18vw,22px)}
+.tv-mode .scratch.full .fullPrompt{font-size:clamp(20px,2.2vw,42px);line-height:1.35}
+.tv-mode .scratch-open .paper{height:clamp(150px,26vh,290px)}
+.tv-mode .scratch.full .paper{height:auto}
+@media(min-width:1120px){.tv-mode .dots{grid-template-columns:repeat(30,minmax(0,1fr))}}
+@media(max-width:620px){
+  .tv-mode .dots{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .tv-mode .scratch-open .choices{grid-template-columns:1fr}
+}
+</style>
+<main><header><strong>KRU PAI CLASSROOM</strong><div class="displayControls"><button id="tvMode" type="button" aria-pressed="false">📺 โหมดทีวี</button><button id="tvFullscreen" type="button" hidden>⛶ เต็มจอทีวี</button><button id="sound" aria-pressed="true">🔊 เปิดเสียง</button></div></header><div id="screen"></div></main>
+<dialog id="confirm"><h2>ส่งข้อสอบ</h2><p id="confirmText"></p><div class="row"><button id="cancel" autofocus>ทำต่อ</button><button id="submit" class="accent">ยืนยันส่ง</button></div></dialog>
+<template id="padTemplate"><section class="scratch" hidden aria-label="กระดาษทด"><div class="paperHead"><b id="paperLabel"></b><button type="button" data-pen>ปากกา</button><button class="color active" id="blackPen" aria-label="สีดำ" style="background:#263238"></button><button class="color" id="redPen" aria-label="สีแดง" style="background:#e53935"></button><button class="color" id="bluePen" aria-label="สีน้ำเงิน" style="background:#1565c0"></button><button type="button" data-erase>ยางลบ</button><button type="button" data-undo>ย้อนรอย</button><button type="button" data-clear>ล้าง</button><button type="button" data-full>เต็มจอ</button></div><p class="fullPrompt"></p><div class="paper"><canvas draggable="false" aria-label="พื้นที่เขียนรอยทด"></canvas></div></section></template>
+<script id="questions" type="application/json">
+[
+  [
+    "บอลลูนตรวจอากาศวัดความดันที่ 0, 1 และ 2 กม. ได้ 1010, 900 และ 800 hPa ตามลำดับ ข้อใดสอดคล้องกับข้อมูล?",
+    [
+      "ความดันลดลงเท่ากันทุกช่วง",
+      "ความดันลดลง 110 hPa ในช่วงแรก และ 100 hPa ในช่วงถัดไป",
+      "ความดันลดลง 100 hPa ในช่วงแรก และ 110 hPa ในช่วงถัดไป",
+      "ที่ 3 กม. ต้องมีความดัน 700 hPa พอดี"
+    ],
+    1,
+    "ลบค่าที่วัดต่อกัน ได้ 1010 − 900 = 110 และ 900 − 800 = 100 hPa ข้อมูลสามจุดยังใช้ระบุค่าที่ 3 กม. แบบแน่นอนไม่ได้"
+  ],
+  [
+    "สถานี A อยู่ชายฝั่งวัดความดันได้ 1009 hPa สถานี B บนภูเขาวัดได้ 840 hPa ถ้าต้องการเปรียบเทียบระบบความกดอากาศของทั้งสองพื้นที่ ควรทำอย่างไร?",
+    [
+      "เปรียบเทียบค่าที่สถานีโดยตรง",
+      "ใช้เฉพาะข้อมูลสถานีชายฝั่ง",
+      "เฉลี่ยสองค่าแล้วใช้แทนทั้งสองพื้นที่",
+      "ปรับความดันทั้งสองสถานีให้อ้างอิงระดับน้ำทะเลก่อนเปรียบเทียบ"
+    ],
+    3,
+    "ความดันที่สถานี B ต่ำได้จากระดับความสูง การปรับเป็นค่าที่อ้างอิงระดับเดียวกันช่วยให้เทียบระบบความกดอากาศได้"
+  ],
+  [
+    "ถุงขนมปิดสนิทจากชายฝั่งพองขึ้นเมื่อขึ้นภูเขา สมมติอุณหภูมิเท่าเดิมและถุงไม่รั่ว ข้อใดอธิบายได้?",
+    [
+      "แรงดันอากาศภายนอกลดลง แก๊สในถุงจึงขยายตัว",
+      "อากาศภายนอกซึมเข้าไปเพิ่มมวลในถุง",
+      "มวลของแก๊สเพิ่มขึ้นเองเมื่ออยู่สูง",
+      "แรงดันภายนอกเพิ่มขึ้นจนแก๊สขยายตัว"
+    ],
+    0,
+    "เมื่อแรงดันด้านนอกลดลง แก๊สในถุงดันผนังออกจนเข้าสู่สมดุลใหม่ มวลแก๊สยังเท่าเดิม"
+  ],
+  [
+    "ในแบบจำลองอย่างง่าย ความดันลดลง 12 hPa ทุกครั้งที่สูงขึ้น 100 เมตร หากฐานเขาวัดได้ 1008 hPa และจุดชมวิววัดได้ 948 hPa จุดชมวิวสูงกว่าฐานเขาเท่าไร?",
+    [
+      "300 เมตร",
+      "400 เมตร",
+      "500 เมตร",
+      "600 เมตร"
+    ],
+    2,
+    "ความดันต่างกัน 60 hPa มี 5 ช่วงที่ลดลงช่วงละ 12 hPa จึงสูงต่างกัน 5 × 100 = 500 เมตร ตามแบบจำลองนี้"
+  ],
+  [
+    "สถานี A และ B วัดที่ระดับเดียวกันและเวลาเดียวกัน ได้ 1018 และ 1006 hPa ตามลำดับ ถ้าพิจารณาเฉพาะแรงจากความแตกต่างของความดัน แรงผลักอากาศชี้ไปทิศใด?",
+    [
+      "จาก B ไป A",
+      "จาก A ไป B",
+      "ตั้งฉากกับแนว A–B เสมอ",
+      "ไม่มีแรงเพราะสถานีอยู่ระดับเดียวกัน"
+    ],
+    1,
+    "แรงเนื่องจากความแตกต่างของความดันชี้จากบริเวณความดันสูงไปต่ำ ส่วนทิศลมจริงอาจได้รับอิทธิพลจากแรงอื่นด้วย"
+  ],
+  [
+    "บอลลูนพาเครื่องวัดขึ้นสูง พบว่าช่วงหนึ่งอุณหภูมิกลับเพิ่มขึ้น แต่ความดันยังลดลง คำอธิบายใดเหมาะสมที่สุด?",
+    [
+      "เครื่องวัดความดันต้องเสีย เพราะความดันต้องเพิ่มตามอุณหภูมิ",
+      "อากาศที่อยู่เหนือเครื่องวัดมีมากขึ้น",
+      "ความดันลดเพราะเครื่องหยุดวัดอุณหภูมิ",
+      "เมื่อสูงขึ้น น้ำหนักของอากาศเหนือจุดวัดลดลงได้ แม้อุณหภูมิจะเพิ่มขึ้น"
+    ],
+    3,
+    "ความดันอากาศในแนวดิ่งสัมพันธ์กับน้ำหนักของอากาศด้านบน ส่วนแนวโน้มอุณหภูมิอาจเพิ่มหรือลดตามชั้นบรรยากาศ"
+  ],
+  [
+    "ที่ 30°C อากาศ 1 ม³ มีไอน้ำจริง 18 กรัม และไอน้ำอิ่มตัว 30 กรัม/ม³ ความชื้นสัมพัทธ์เท่าไร?",
+    [
+      "60%",
+      "40%",
+      "67%",
+      "80%"
+    ],
+    0,
+    "ความชื้นสัมพัทธ์ = ไอน้ำจริง ÷ ปริมาณไอน้ำอิ่มตัวที่อุณหภูมิเดียวกัน × 100 ได้ 18 ÷ 30 × 100 = 60%"
+  ],
+  [
+    "ห้อง A มีไอน้ำจริง 12 กรัม/ม³ และอิ่มตัวที่ 20 กรัม/ม³ ห้อง B มีไอน้ำจริง 14 กรัม/ม³ และอิ่มตัวที่ 28 กรัม/ม³ ข้อใดถูกต้อง?",
+    [
+      "A มีไอน้ำจริงมากกว่าและความชื้นสัมพัทธ์สูงกว่า",
+      "B มีไอน้ำจริงมากกว่าและความชื้นสัมพัทธ์สูงกว่า",
+      "B มีไอน้ำจริงมากกว่า แต่ A มีความชื้นสัมพัทธ์สูงกว่า",
+      "ทั้งสองห้องมีความชื้นสัมพัทธ์เท่ากัน"
+    ],
+    2,
+    "A มีความชื้นสัมพัทธ์ 60% ส่วน B มี 50% แม้ B มีไอน้ำจริงต่อปริมาตรมากกว่า"
+  ],
+  [
+    "อากาศในกล่องปิดแข็งมีไอน้ำจริง 12 กรัม/ม³ เมื่อทำให้เย็นลง ความจุไอน้ำอิ่มตัวลดจาก 24 เป็น 16 กรัม/ม³ โดยยังไม่เกิดการควบแน่น ความชื้นสัมพัทธ์เปลี่ยนอย่างไร?",
+    [
+      "จาก 50% เป็น 60%",
+      "จาก 50% เป็น 75%",
+      "จาก 75% เป็น 50%",
+      "จาก 50% เป็น 100%"
+    ],
+    1,
+    "ไอน้ำจริงคงเดิม ที่อุณหภูมิแรกได้ 12 ÷ 24 = 50% เมื่อเย็นลงได้ 12 ÷ 16 = 75%"
+  ],
+  [
+    "กล่องแข็งปิดสนิทขนาด 2 ม³ มีไอน้ำ 36 กรัม เมื่อทำให้เย็นลงจนจุดสมดุลมีไอน้ำอิ่มตัว 12 กรัม/ม³ จะมีน้ำควบแน่นกี่กรัม?",
+    [
+      "6 กรัม",
+      "18 กรัม",
+      "24 กรัม",
+      "12 กรัม"
+    ],
+    3,
+    "ที่อุณหภูมิใหม่ ไอน้ำที่เหลือได้คือ 12 × 2 = 24 กรัม ส่วนที่เกินคือ 36 − 24 = 12 กรัม"
+  ],
+  [
+    "อุณหภูมิอากาศ 27°C และจุดน้ำค้าง 20°C วางแผ่นโลหะสองชิ้นไว้ที่ 18°C และ 22°C ตามลำดับ เมื่ออากาศสัมผัสแผ่นโลหะชั่วครู่ หยดน้ำมีแนวโน้มเกิดที่ใดก่อน?",
+    [
+      "แผ่น 18°C",
+      "แผ่น 22°C",
+      "ทั้งสองแผ่นเท่ากัน",
+      "ไม่มีแผ่นใด เพราะอากาศทั้งห้องอุ่นกว่า 20°C"
+    ],
+    0,
+    "อากาศใกล้แผ่น 18°C อาจเย็นลงต่ำกว่าจุดน้ำค้าง จึงเกิดการควบแน่นได้ง่ายกว่า"
+  ],
+  [
+    "ตากผ้าเปียกเหมือนกันสองผืนในห้องที่อุณหภูมิและความเร็วลมเท่ากัน ห้อง A มีความชื้นสัมพัทธ์ 45% ห้อง B มี 85% ข้อใดมีแนวโน้มถูกต้อง?",
+    [
+      "ผ้าใน B แห้งก่อนเพราะอากาศมีไอน้ำมากกว่า",
+      "ทั้งสองผืนแห้งพร้อมกันเพราะอุณหภูมิเท่ากัน",
+      "ผ้าใน A แห้งก่อนเพราะอากาศอยู่ห่างจากภาวะอิ่มตัวมากกว่า",
+      "ผ้าใน A แห้งช้ากว่าเพราะความชื้นต่ำทำให้น้ำหยุดระเหย"
+    ],
+    2,
+    "ที่อุณหภูมิเท่ากัน ห้อง A มีไอน้ำในอากาศน้อยกว่า จึงเอื้อต่อการระเหยสุทธิจากผ้ามากกว่าเมื่อปัจจัยอื่นเท่ากัน"
+  ],
+  [
+    "ช่วงบ่ายพื้นทราย 38°C ผิวน้ำทะเล 29°C และลมประจำถิ่นอื่นอ่อน ข้อใดมีแนวโน้มเกิดในวงจรลมชายฝั่ง?",
+    [
+      "อากาศยกตัวเหนือทะเลและลมผิวพื้นพัดออกจากฝั่ง",
+      "อากาศยกตัวเหนือบกและลมผิวพื้นพัดจากทะเลเข้าฝั่ง",
+      "อากาศยกตัวเหนือบกและลมผิวพื้นพัดออกจากฝั่ง",
+      "อากาศยกตัวพร้อมกันทุกจุดโดยไม่มีลมผิวพื้น"
+    ],
+    1,
+    "บกร้อนกว่า อากาศเหนือบกยกตัว ลมใกล้พื้นพัดจากทะเลเข้าหาฝั่ง เรียกว่าลมทะเล"
+  ],
+  [
+    "ก่อนรุ่งเช้า พื้นดินเย็นกว่าผิวน้ำทะเล และลมจากระบบอื่นอ่อน เรือใกล้ชายฝั่งบันทึกทิศลมผิวพื้นใดได้สอดคล้องที่สุด?",
+    [
+      "ลมเข้าฝั่งจากทะเล เพราะอากาศเหนือบกอุ่นกว่า",
+      "ลมเข้าฝั่งจากทะเล เพราะอากาศเหนือทะเลยกตัว",
+      "ลมไม่มีทิศแน่นอนเพราะไม่มีแสง",
+      "ลมออกจากฝั่งไปทะเล เพราะอากาศเหนือทะเลอุ่นกว่าและมีแนวโน้มยกตัว"
+    ],
+    3,
+    "กลางคืนบกมักเย็นเร็วกว่าน้ำ ลมผิวพื้นจึงมีแนวโน้มพัดจากบกไปทะเล เกิดเป็นลมบก"
+  ],
+  [
+    "ในแบบจำลองวงจรลมทะเลแบบง่าย ๆ ถ้าลมใกล้พื้นพัดจากทะเลสู่บก ลมไหลกลับด้านบนมีทิศหลักอย่างไร?",
+    [
+      "จากบกออกไปเหนือทะเล",
+      "จากทะเลเข้าสู่บกเช่นเดียวกับลมใกล้พื้น",
+      "ตั้งฉากกับแนวชายฝั่งทุกแห่งในโลกเสมอ",
+      "ลงตรงจุดที่อากาศเหนือบกกำลังยกตัว"
+    ],
+    0,
+    "อากาศเข้าเหนือบกใกล้พื้น ยกตัว แล้วไหลกลับออกไปเหนือทะเลในระดับสูง ทำให้เกิดการหมุนเวียน"
+  ],
+  [
+    "แทนชายฝั่งด้วยถาดทรายและถาดน้ำที่เริ่มอุณหภูมิเท่ากัน ต้องการทดสอบว่าทรายอุ่นเร็วกว่าน้ำภายใต้แสงเดียวกัน ควรเลือกข้อมูลใด?",
+    [
+      "อุณหภูมิทรายตอนท้ายเทียบกับอุณหภูมิน้ำตอนเริ่ม",
+      "มวลถาดก่อนและหลังฉายแสงเท่านั้น",
+      "การเปลี่ยนอุณหภูมิของแต่ละถาดตามเวลา โดยควบคุมขนาดถาด ระดับผิว และการรับแสง",
+      "เวลาที่ถาดทั้งสองแห้งหมด"
+    ],
+    2,
+    "การวัดอุณหภูมิเป็นระยะช่วยเปรียบเทียบอัตราการอุ่น ส่วนการควบคุมถาดและการรับแสงช่วยลดตัวแปรแทรกซ้อน"
+  ],
+  [
+    "บันทึกชายฝั่งแห่งหนึ่งพบว่าลมผิวพื้นเปลี่ยนทิศตามกลางวันและกลางคืน ส่วนแผนที่ภูมิภาคพบว่าลมเด่นเปลี่ยนทิศระหว่างสองฤดู ข้อใดอธิบายได้เหมาะสม?",
+    [
+      "ทั้งสองอย่างเป็นมรสุม เพราะลมเปลี่ยนทิศ",
+      "แบบแรกเป็นมรสุม และแบบหลังเป็นลมทะเล",
+      "ทั้งสองแบบเกิดในช่วงเวลาเท่ากันและครอบคลุมพื้นที่เท่ากัน",
+      "แบบแรกสอดคล้องกับลมบก–ลมทะเล ส่วนแบบหลังสอดคล้องกับมรสุม"
+    ],
+    3,
+    "ลมบก–ลมทะเลเป็นการหมุนเวียนเฉพาะถิ่นที่มักเปลี่ยนตามเวลาในวัน มรสุมเป็นการเปลี่ยนลมเด่นในระดับภูมิภาคตามฤดูกาล"
+  ],
+  [
+    "แผนที่สมมติแสดงว่าช่วงหนึ่งพื้นทวีปร้อนกว่ามหาสมุทรมาก และมีความกดอากาศที่ผิวพื้นต่ำกว่าทะเล ในแบบจำลองมรสุมอย่างง่าย ข้อใดมีแนวโน้มเกิดขึ้น?",
+    [
+      "ลมผิวพื้นพัดจากบกไปทะเลและไม่พาไอน้ำเข้าฝั่ง",
+      "ลมผิวพื้นพัดจากทะเลเข้าสู่ทวีปและพาความชื้นเข้ามา",
+      "ลมผิวพื้นหยุดทั้งหมดเพราะทวีปร้อนกว่า",
+      "อากาศใกล้พื้นพัดจากความกดต่ำไปความกดสูงเสมอ"
+    ],
+    1,
+    "ความต่างความกดอากาศเอื้อต่อการไหลจากทะเลสู่ทวีป อากาศที่ผ่านทะเลสามารถพาไอน้ำเข้าสู่แผ่นดินได้"
+  ],
+  [
+    "ลมมรสุมทิศตะวันออกเฉียงเหนือพัดจากแผ่นดิน ผ่านทะเล แล้วขึ้นฝั่งด้านรับลม ข้อมูลใดอธิบายได้ว่าชายฝั่งนี้ยังมีฝนมากแม้ลมเริ่มต้นจากแผ่นดิน?",
+    [
+      "ลมรับไอน้ำเหนือทะเล แล้วอากาศชื้นถูกยกตัวและเย็นลงเมื่อเข้าฝั่ง",
+      "ไอน้ำเกิดขึ้นได้เฉพาะในอากาศเหนือแผ่นดิน",
+      "ลมที่เริ่มจากแผ่นดินจะมีความชื้นเท่าเดิมตลอดทาง",
+      "ทะเลทำให้อากาศแห้งขึ้นเสมอ"
+    ],
+    0,
+    "อากาศสามารถรับไอน้ำเพิ่มระหว่างพัดผ่านทะเล เมื่อถูกยกตัวและเย็นลงจนถึงภาวะอิ่มตัว จึงมีโอกาสเกิดเมฆและฝน"
+  ],
+  [
+    "เมือง P และ Q อยู่คนละด้านของภูเขาในฤดูที่ลมชื้นพัดจากทะเล โดย P อยู่ด้านรับลม และ Q อยู่หลังเขา เหตุใด P จึงมีแนวโน้มฝนมากกว่า?",
+    [
+      "อากาศที่ไหลขึ้นด้าน P อุ่นขึ้นเสมอ",
+      "อากาศที่ไหลลงด้าน Q เย็นลงจนควบแน่นง่ายกว่า",
+      "อากาศด้าน P ถูกยกขึ้นและเย็นลง ส่วนอากาศที่ไหลลงด้าน Q อุ่นขึ้น",
+      "ทั้งสองเมืองต้องมีฝนเท่ากันเพราะเป็นมรสุมเดียวกัน"
+    ],
+    2,
+    "การยกตัวด้านรับลมเอื้อต่อการควบแน่น ส่วนอากาศขาลงด้านหลังเขาอุ่นขึ้นและความชื้นสัมพัทธ์มักลดลง"
+  ],
+  [
+    "นักเรียนเห็นเมฆก้อนสูงก่อตัวในแนวดิ่ง ยอดแผ่ออกคล้ายทั่ง และได้ยินฟ้าร้อง เมฆชนิดใดสอดคล้องกับข้อมูลมากที่สุด?",
+    [
+      "ซีร์รัส",
+      "สเตรตัส",
+      "อัลโตสเตรตัส",
+      "คิวมูโลนิมบัส"
+    ],
+    3,
+    "คิวมูโลนิมบัสเป็นเมฆก่อตัวแนวตั้งขนาดใหญ่ ยอดอาจแผ่ออกเป็นรูปทั่งและสัมพันธ์กับพายุฝนฟ้าคะนอง"
+  ],
+  [
+    "เมฆสูงบางเป็นริ้วคล้ายขนนก มองเห็นท้องฟ้าระหว่างริ้วได้ ข้อใดจับคู่ชื่อและองค์ประกอบเด่นได้เหมาะสม?",
+    [
+      "คิวมูลัส — หยดน้ำขนาดใหญ่ทั้งหมด",
+      "ซีร์รัส — ผลึกน้ำแข็ง",
+      "สเตรตัส — ไอน้ำที่มองเห็นได้",
+      "นิมโบสเตรตัส — ฝุ่นแห้งล้วน"
+    ],
+    1,
+    "ซีร์รัสเกิดในระดับสูงที่อุณหภูมิต่ำและประกอบด้วยผลึกน้ำแข็งเป็นหลัก ส่วนไอน้ำในสถานะแก๊สมองไม่เห็นด้วยตาเปล่า"
+  ],
+  [
+    "อากาศชื้นเหนือพื้นถูกยกขึ้นจนพบเมฆที่ระดับหนึ่ง ลำดับใดอธิบายการเกิดเมฆได้?",
+    [
+      "ความดันภายนอกลด → อากาศขยายและเย็นลง → ไอน้ำควบแน่นเป็นหยดเล็ก",
+      "ความดันภายนอกเพิ่ม → อากาศขยายและร้อนขึ้น → ไอน้ำควบแน่น",
+      "อากาศเย็นลง → ไอน้ำหายไปทั้งหมด → เกิดเมฆจากแก๊สแห้ง",
+      "อากาศขยายและอุ่นขึ้น → ความชื้นสัมพัทธ์เพิ่มเสมอ → เกิดเมฆ"
+    ],
+    0,
+    "อากาศที่ยกตัวเจอความดันภายนอกต่ำลง จึงขยายตัวและเย็นลง เมื่อถึงภาวะอิ่มตัว ไอน้ำอาจควบแน่นบนอนุภาคเล็กในอากาศ"
+  ],
+  [
+    "สองบริเวณมีอุณหภูมิพื้นและอัตราเย็นลงของก้อนอากาศขณะยกตัวเท่ากัน แต่บริเวณ X มีจุดน้ำค้างใกล้อุณหภูมิพื้นมากกว่า Y ฐานเมฆที่เกิดจากการยกตัวมีแนวโน้มเป็นอย่างไร?",
+    [
+      "ฐานเมฆ X สูงกว่าเพราะมีไอน้ำมากกว่า",
+      "ฐานเมฆทั้งสองสูงเท่ากันเสมอ",
+      "ฐานเมฆ X ต่ำกว่า เพราะก้อนอากาศเย็นลงเพียงเล็กน้อยก็ใกล้อิ่มตัว",
+      "บริเวณ X ไม่มีโอกาสเกิดเมฆ"
+    ],
+    2,
+    "เมื่ออุณหภูมิเริ่มต้นใกล้จุดน้ำค้างกว่า อากาศต้องยกตัวและเย็นลงน้อยกว่าจึงจะถึงภาวะอิ่มตัว ภายใต้เงื่อนไขที่กำหนด"
+  ],
+  [
+    "วันหนึ่งเมฆหนาสีเทาปกคลุมกว้าง มีฝนตกต่อเนื่องหลายชั่วโมงและไม่มีฟ้าร้อง ลักษณะนี้ตรงกับเมฆใดมากที่สุด?",
+    [
+      "ซีร์รัส",
+      "คิวมูลัสอากาศดี",
+      "คิวมูโลนิมบัสแบบพายุช่วงสั้น",
+      "นิมโบสเตรตัส"
+    ],
+    3,
+    "นิมโบสเตรตัสเป็นชั้นเมฆหนาที่มักให้ฝนหรือหิมะตกต่อเนื่องเป็นบริเวณกว้าง"
+  ],
+  [
+    "เครื่องมือวัดพบว่าอุณหภูมิลดลงจากพื้นถึง 11 กม. และเพิ่มขึ้นในช่วงสูงถัดไปที่มีโอโซนสะสมมาก การจับคู่ชั้นใดถูกต้อง?",
+    [
+      "ช่วงล่างโทรโพสเฟียร์ ช่วงถัดไปสตราโตสเฟียร์",
+      "ช่วงล่างสตราโตสเฟียร์ ช่วงถัดไปมีโซสเฟียร์",
+      "ช่วงล่างมีโซสเฟียร์ ช่วงถัดไปเทอร์โมสเฟียร์",
+      "ช่วงล่างเทอร์โมสเฟียร์ ช่วงถัดไปเอกโซสเฟียร์"
+    ],
+    0,
+    "โทรโพสเฟียร์โดยทั่วไปเย็นลงเมื่อสูงขึ้น ส่วนในสตราโตสเฟียร์โอโซนดูดกลืนรังสีอัลตราไวโอเลตและทำให้อุณหภูมิมีแนวโน้มเพิ่มตามความสูง"
+  ],
+  [
+    "นักเรียนเรียงชั้นบรรยากาศตามความสูงจากพื้นขึ้นไป ข้อใดเรียงถูกต้อง?",
+    [
+      "โทรโพสเฟียร์ → มีโซสเฟียร์ → สตราโตสเฟียร์ → เทอร์โมสเฟียร์ → เอกโซสเฟียร์",
+      "สตราโตสเฟียร์ → โทรโพสเฟียร์ → มีโซสเฟียร์ → เอกโซสเฟียร์ → เทอร์โมสเฟียร์",
+      "โทรโพสเฟียร์ → สตราโตสเฟียร์ → มีโซสเฟียร์ → เทอร์โมสเฟียร์ → เอกโซสเฟียร์",
+      "โทรโพสเฟียร์ → สตราโตสเฟียร์ → เทอร์โมสเฟียร์ → มีโซสเฟียร์ → เอกโซสเฟียร์"
+    ],
+    2,
+    "ชั้นที่ติดพื้นคือโทรโพสเฟียร์ ตามด้วยสตราโตสเฟียร์ มีโซสเฟียร์ เทอร์โมสเฟียร์ และเอกโซสเฟียร์ตามลำดับ"
+  ],
+  [
+    "พบแสงจากดาวตกทั่วไปที่ความสูงประมาณ 80 กม. และพบแสงออโรราจากการเปล่งแสงของแก๊สที่ความสูงราว 120 กม. ข้อใดจับคู่ชั้นได้เหมาะสม?",
+    [
+      "ดาวตกอยู่ในโทรโพสเฟียร์ ออโรราอยู่ในสตราโตสเฟียร์",
+      "ดาวตกอยู่ในมีโซสเฟียร์ ออโรราที่ความสูงนี้อยู่ในเทอร์โมสเฟียร์",
+      "ดาวตกและออโรราทั้งคู่อยู่ในเอกโซสเฟียร์",
+      "ดาวตกอยู่ในเทอร์โมสเฟียร์ ออโรราอยู่ในโทรโพสเฟียร์"
+    ],
+    1,
+    "ระดับประมาณ 80 กม. อยู่ใกล้ส่วนบนของมีโซสเฟียร์ ส่วน 120 กม. อยู่ในเทอร์โมสเฟียร์ ขอบเขตชั้นบรรยากาศมีค่าโดยประมาณ"
+  ],
+  [
+    "ในเทอร์โมสเฟียร์ อนุภาคแก๊สมีอุณหภูมิสูง แต่อากาศเบาบาง เหตุใดจึงถ่ายเทพลังงานความร้อนให้วัตถุด้วยการชนได้จำกัด?",
+    [
+      "อนุภาคหยุดเคลื่อนที่เพราะความดันต่ำ",
+      "ความหนาแน่นสูงจนอนุภาคชนวัตถุไม่ได้",
+      "อุณหภูมิสูงหมายถึงไม่มีพลังงานอยู่ในแก๊ส",
+      "อนุภาคมีพลังงานเฉลี่ยสูง แต่มีอนุภาคต่อปริมาตรน้อยและชนวัตถุไม่บ่อย"
+    ],
+    3,
+    "อุณหภูมิสะท้อนพลังงานจลน์เฉลี่ยของอนุภาค การถ่ายเทพลังงานจากการชนยังขึ้นกับจำนวนครั้งที่อนุภาคชนผิววัตถุด้วย"
+  ],
+  [
+    "เหตุใดเมฆฝนและการหมุนเวียนอากาศที่กำหนดสภาพอากาศประจำวันส่วนใหญ่จึงอยู่ในโทรโพสเฟียร์?",
+    [
+      "มีไอน้ำส่วนใหญ่และได้รับอิทธิพลจากความร้อนที่ผิวโลก ส่งเสริมการยกตัวของอากาศ",
+      "เป็นชั้นที่มีโอโซนสะสมมากที่สุดและโอโซนกลายเป็นฝน",
+      "เป็นชั้นที่ความดันต่ำที่สุด จึงมีไอน้ำมากที่สุด",
+      "เป็นชั้นเดียวที่มีออกซิเจนและไนโตรเจน"
+    ],
+    0,
+    "ไอน้ำส่วนใหญ่กระจุกในชั้นล่างใกล้แหล่งระเหยที่ผิวโลก ความร้อนจากพื้นยังช่วยขับการยกตัวและการเกิดเมฆ"
+  ]
+]
+</script><script>
+const questions=JSON.parse(document.querySelector('#questions').textContent);
+const screen=document.querySelector('#screen');
+const modal=document.querySelector('#confirm');
+const soundButton=document.querySelector('#sound');
+const tvMode=document.querySelector('#tvMode');
+const tvFullscreen=document.querySelector('#tvFullscreen');
+const canFullscreen=Boolean(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
+tvMode.onclick=()=>{
+  const enabled=document.body.classList.toggle('tv-mode');
+  tvMode.setAttribute('aria-pressed',String(enabled));
+  tvFullscreen.hidden=!enabled||!canFullscreen;
+  if(!enabled&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+};
+tvFullscreen.onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{
+    tvFullscreen.hidden=true;
+  }
+};
+document.addEventListener('fullscreenchange',()=>{
+  tvFullscreen.textContent=document.fullscreenElement?'ย่อหน้าต่างทีวี':'⛶ เต็มจอทีวี';
+});
+const letters='ABCD';
+const scratch=document.querySelector('#padTemplate').content.firstElementChild.cloneNode(true);
+const canvas=scratch.querySelector('canvas'), ctx=canvas.getContext('2d'), paperEl=scratch.querySelector('.paper');
+const $=id=>scratch.querySelector('#'+id);
+let strokes=[], padOpen=false;
+let penColor='#263238', modePen='pen', drawing=false, current=null, activePointer=null;
+let index=0, answers=[], checked=[], audio, sound=true, submitted=false;
+const answered=answer=>answer!==undefined&&String(answer).trim()!=='';
+const count=()=>answers.filter(answered).length;
+function beep(notes){
+  if(!sound)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    audio ||= new Audio();
+    audio.resume().catch(()=>{});
+    notes.forEach((frequency,i)=>{
+      const tone=audio.createOscillator(), volume=audio.createGain(), start=audio.currentTime+i*.10;
+      tone.frequency.value=frequency;
+      volume.gain.setValueAtTime(.045,start);
+      volume.gain.exponentialRampToValueAtTime(.001,start+.15);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(start);tone.stop(start+.16);
+    });
+  }catch{}
+}
+soundButton.onclick=()=>{
+  sound=!sound;
+  soundButton.textContent=sound?'🔊 เปิดเสียง':'🔇 ปิดเสียง';
+  soundButton.setAttribute('aria-pressed',sound);
+  beep([660]);
+};
+function setPen(){modePen='pen'}function setColor(c,id){penColor=c;modePen='pen';document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function resizeCanvas(){let r=paperEl.getBoundingClientRect();if(!r.width)return;let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
+function px(p){let r=canvas.getBoundingClientRect();return{x:p.x*r.width,y:p.y*r.height}}
+function strokeStyle(s){ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=s.color||'#263238';ctx.fillStyle=s.color||'#263238';ctx.lineWidth=s.erase?18:2.7;ctx.lineCap='round';ctx.lineJoin='round'}
+function drawSegment(a,b,s){strokeStyle(s);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalCompositeOperation='source-over'}
+function drawDot(p,s){strokeStyle(s);ctx.beginPath();ctx.arc(p.x,p.y,(s.erase?18:2.7)/2,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}
+function addPoint(p){if(!current)return;let prev=current.pts.length?px(current.pts[current.pts.length-1]):null;if(prev){let dx=p.x-prev.x,dy=p.y-prev.y;if(dx*dx+dy*dy<.08)return;drawSegment(prev,p,current)}else drawDot(p,current);let r=canvas.getBoundingClientRect();current.pts.push({x:p.x/r.width,y:p.y/r.height})}
+function feed(e){let es=(typeof e.getCoalescedEvents==='function'&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];let r=canvas.getBoundingClientRect();for(let ev of es)addPoint({x:ev.clientX-r.left,y:ev.clientY-r.top})}
+function finishStroke(){if(current&&current.pts.length===0)strokes[index].pop();drawing=false;current=null;activePointer=null;}
+function penDown(e){if(activePointer!==null||e.button!==0)return;if(e.cancelable)e.preventDefault();drawing=true;activePointer=e.pointerId;current={erase:modePen==='eraser',color:penColor,pts:[]};strokes[index].push(current);canvas.setPointerCapture?.(e.pointerId);feed(e)}
+function penMove(e){if(!drawing||!current||e.pointerId!==activePointer)return;if(e.cancelable)e.preventDefault();feed(e)}
+function penUp(e){if(!current||e.pointerId!==activePointer)return;if(e.cancelable)e.preventDefault();feed(e);finishStroke()}
+function penCancel(e){if(activePointer===null||e.pointerId===activePointer)finishStroke()}
+function redraw(){let r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);for(let s of strokes[index]||[]){if(!s.pts.length)continue;let pts=s.pts.map(px);if(pts.length===1){drawDot(pts[0],s);continue}strokeStyle(s);ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let k=1;k<pts.length;k++)ctx.lineTo(pts[k].x,pts[k].y);ctx.stroke();ctx.globalCompositeOperation='source-over'}}
+function undo(){strokes[index].pop();redraw()}function clearPaper(){if(!confirm('ล้างรอยทดของข้อนี้?'))return;strokes[index]=[];redraw()}
+/* Pen Engine V5 — iPad Gesture Lock. Keep this block intact. */
+const blockGesture=e=>{if(paperEl.contains(e.target)){if(e.cancelable)e.preventDefault();e.stopPropagation()}};
+['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend'].forEach(type=>paperEl.addEventListener(type,blockGesture,{capture:true,passive:false}));
+document.addEventListener('selectionchange',()=>{const sel=window.getSelection&&window.getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed){const a=sel.anchorNode,f=sel.focusNode;const inside=n=>n&&paperEl.contains(n.nodeType===1?n:n.parentNode);if(inside(a)||inside(f))sel.removeAllRanges()}});
+['touchstart','touchmove','touchend'].forEach(type=>paperEl.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{capture:true,passive:false}));
+canvas.addEventListener('pointerdown',penDown,{passive:false});window.addEventListener('pointermove',penMove,{passive:false});window.addEventListener('pointerup',penUp,{passive:false});window.addEventListener('pointercancel',penCancel,{passive:false});
+window.addEventListener('resize',()=>{if(!scratch.hidden && scratch.isConnected){resizeCanvas();redraw()}});
+
+function refreshPaper(){
+  if(scratch.hidden||!scratch.isConnected)return;
+  resizeCanvas();
+  redraw();
+}
+function setFull(full){
+  if(full)setPad(true);
+  finishStroke();
+  scratch.classList.toggle('full',full);
+  scratch.querySelector('[data-full]').textContent=full?'กลับไปตอบ':'เต็มจอ';
+  document.body.style.overflow=full?'hidden':'';
+  refreshPaper();
+}
+function setPad(open){
+  finishStroke();
+  padOpen=open;
+  scratch.hidden=!open;
+  screen.querySelector('.questionPanel').classList.toggle('scratch-open',open);
+  const toggle=screen.querySelector('#padToggle');
+  toggle.textContent=open?'พับกระดาษทด':'เปิดกระดาษทด';
+  toggle.setAttribute('aria-expanded',open);
+  refreshPaper();
+}
+scratch.querySelector('[data-pen]').onclick=setPen;
+scratch.querySelector('[data-erase]').onclick=()=>{modePen='eraser';};
+scratch.querySelector('[data-undo]').onclick=undo;
+scratch.querySelector('[data-clear]').onclick=clearPaper;
+scratch.querySelector('[data-full]').onclick=()=>setFull(!scratch.classList.contains('full'));
+scratch.querySelector('#blackPen').onclick=()=>setColor('#263238','blackPen');
+scratch.querySelector('#redPen').onclick=()=>setColor('#e53935','redPen');
+scratch.querySelector('#bluePen').onclick=()=>setColor('#1565c0','bluePen');
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&scratch.classList.contains('full')){
+    setFull(false);
+    scratch.querySelector('[data-full]').focus();
+  }
+});
+function focusTitle(){screen.querySelector('[tabindex="-1"]')?.focus();}
+function home(){
+  screen.innerHTML='<section class="panel cover"><div><div class="tag">สภาพอากาศและบรรยากาศ</div><h1 tabindex="-1">Science Nexus<br><span>Lab</span></h1><p>ข้อสอบวิทยาศาสตร์เข้า ม.1 ระดับยาก · ชุดที่ 2 · 30 ข้อ<br>ไม่จับเวลา · กดตรวจเพื่อดูเฉลยทันที</p><button class="accent" id="start">เริ่มทำข้อสอบ</button></div><div class="formulaBoard" aria-hidden="true"><span>ความดัน · ความชื้น · ลม</span><strong>🌦️</strong><span>มรสุม · เมฆ · บรรยากาศ</span></div></section>';
+  document.querySelector('#start').onclick=()=>{
+    index=0;answers=[];checked=[];strokes=questions.map(()=>[]);padOpen=false;setColor('#263238','blackPen');submitted=false;beep([392,523,659]);showQuestion();
+  };
+}
+function go(next){if(scratch.classList.contains('full'))setFull(false);finishStroke();index=next;beep([440]);showQuestion();}
+function updateStatus(){
+  const number=count();
+  document.querySelector('#status').textContent='ตอบแล้ว '+number+' / '+questions.length+' ข้อ';
+  document.querySelector('#bar').style.width=100*number/questions.length+'%';
+  screen.querySelectorAll('[data-jump]').forEach((button,i)=>{
+    const done=answered(answers[i]);
+    button.classList.toggle('done',done);
+    button.setAttribute('aria-label','ข้อ '+(i+1)+(done?' ตอบแล้ว':' ยังไม่ตอบ'));
+  });
+}
+function updateFeedback(){
+  const feedback=document.querySelector('#feedback');
+  const check=document.querySelector('#check');
+  check.disabled=checked[index]||!answered(answers[index]);
+  if(!checked[index])return;
+
+  const [,options,key,explanation]=questions[index];
+  const correct=answers[index]===key;
+  document.querySelector('#verdict').textContent=correct?'🎉 ถูกต้อง!':'🐣 ข้อนี้ยังไม่ถูก';
+  document.querySelector('#solution').textContent='คำตอบที่ถูกคือ '+letters[key]+' — '+options[key];
+  document.querySelector('#explanation').textContent=explanation;
+  feedback.classList.toggle('correct',correct);
+  feedback.hidden=false;
+  check.textContent='ตรวจแล้ว ✓';
+  screen.querySelectorAll('[data-choice]').forEach(button=>button.disabled=true);
+}
+function showQuestion(){
+  const [question,options]=questions[index];
+  screen.innerHTML='<div class="muted" id="status"></div><div class="progress" aria-hidden="true"><span id="bar"></span></div>'+
+    '<nav class="dots" aria-label="เลือกเลขข้อ">'+questions.map((_,i)=>'<button data-jump="'+i+'" aria-current="'+(i===index)+'">'+(i+1)+'</button>').join('')+'</nav>'+
+    '<section class="panel questionPanel"><div class="tag">ข้อ '+(index+1)+' / '+questions.length+' · '+'เลือกคำตอบเดียว'+'</div>'+
+    '<h2 tabindex="-1">'+question+'</h2><div class="penTools"><button id="padToggle"></button><button id="fullToggle">เขียนเต็มจอ</button></div><div id="padAnchor"></div>'+
+    '<div class="choices">'+options.map((option,i)=>'<button data-choice="'+i+'" aria-pressed="'+(answers[index]===i)+'"><b>'+letters[i]+'</b>'+option+'</button>').join('')+'</div>'+
+    '<button class="accent" id="check">ตรวจคำตอบ</button><div role="status" aria-atomic="true"><div id="feedback" hidden><strong id="verdict"></strong><p id="solution"></p><p id="explanation"></p></div></div>'+
+    '<div class="row"><button id="prev" '+(index===0?'disabled':'')+'>← ข้อก่อนหน้า</button><button id="finish">ส่งข้อสอบ</button><button class="accent" id="next" '+(index===questions.length-1?'disabled':'')+'>ข้อถัดไป →</button></div></section>';
+  screen.querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>go(Number(button.dataset.jump)));
+  const choices=screen.querySelectorAll('[data-choice]');
+  choices.forEach(button=>button.onclick=()=>{
+    answers[index]=Number(button.dataset.choice);
+    choices.forEach(choice=>choice.setAttribute('aria-pressed',choice===button));
+    beep([570]);updateStatus();updateFeedback();
+  });
+  document.querySelector('#check').onclick=()=>{
+    if(checked[index]||!answered(answers[index]))return;
+    checked[index]=true;
+    updateFeedback();
+    beep(answers[index]===questions[index][2]?[523,659,784]:[392,294]);
+  };
+  document.querySelector('#prev').onclick=()=>go(index-1);
+  document.querySelector('#next').onclick=()=>go(index+1);
+  document.querySelector('#finish').onclick=()=>{
+    const remaining=questions.length-count();
+    document.querySelector('#confirmText').textContent=remaining?
+      'ยังไม่ได้ตอบ '+remaining+' ข้อ ข้อที่เว้นไว้จะได้ 0 คะแนน':
+      'ตอบครบทุกข้อแล้ว เมื่อยืนยันจะเห็นคะแนนและเฉลย';
+    modal.showModal();
+  };
+  document.querySelector('#padAnchor').append(scratch);
+  $('paperLabel').textContent='กระดาษทด ข้อ '+(index+1);
+  scratch.querySelector('.fullPrompt').textContent=question;
+  document.querySelector('#padToggle').onclick=()=>{beep([620]);setPad(!padOpen);};
+  document.querySelector('#fullToggle').onclick=()=>{beep([680]);setFull(true);scratch.querySelector('[data-full]').focus();};
+  setPad(padOpen);
+  updateStatus();updateFeedback();focusTitle();
+}
+document.querySelector('#cancel').onclick=()=>modal.close();
+document.querySelector('#submit').onclick=()=>{
+  if(submitted)return;
+  if(scratch.classList.contains('full'))setFull(false);
+  submitted=true;modal.close();beep([392,523,659,784]);showResults();
+};
+function showResults(){
+  const results=questions.map(([,,key],i)=>answers[i]===key);
+  const score=results.filter(Boolean).length;
+  screen.innerHTML='<section class="panel"><div class="tag">สรุปผลการสอบ</div><h2 class="score" tabindex="-1">'+score+' / '+questions.length+'</h2><p>'+Math.round(100*score/questions.length)+'% · ตอบ '+count()+' ข้อ</p><h2>เฉลยทีละข้อ</h2><div id="review"></div><button class="accent" id="retry">กลับหน้าปก</button></section>';
+  const review=document.querySelector('#review');
+  questions.forEach(([question,options,key,explanation],i)=>{
+    const detail=document.createElement('details');
+    const title=document.createElement('summary');
+    title.textContent='ข้อ '+(i+1)+' · '+(results[i]?'✓ ถูก':answered(answers[i])?'✕ ผิด':'เว้นคำตอบ');
+    if(!results[i])title.className='warn';
+    detail.append(title);
+    const chosen=answered(answers[i])?(options?letters[answers[i]]+' — '+options[answers[i]]:answers[i]):'เว้นคำตอบ';
+    const correct=options?letters[key]+' — '+options[key]:key;
+    [question,'คำตอบของคุณ '+chosen,'เฉลย '+correct,explanation].forEach(line=>{
+      const paragraph=document.createElement('p');
+      paragraph.textContent=line;detail.append(paragraph);
+    });
+    review.append(detail);
+  });
+  document.querySelector('#retry').onclick=()=>{home();focusTitle();};
+  focusTitle();
+}
+home();
+</script></html>
