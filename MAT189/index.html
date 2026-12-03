@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Construction Lab | Kru Pai Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10152a;color:#f2f4ff;font:17px/1.55 system-ui,sans-serif}main{width:min(1120px,96vw);margin:auto;padding:18px 0 32px}header,.row,.tools,.numbers{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header,.spread{justify-content:space-between}header{margin-bottom:10px;color:#a8f8dd;font-weight:800}.panel{padding:clamp(12px,2vw,24px);background:#1b2140;border:1px solid #454d78;border-radius:20px}h1,h2,p{margin:0 0 .5em}h1{font-size:clamp(25px,5vw,46px);line-height:1.15}h2{font-size:clamp(18px,3vw,28px)}.intro{color:#cdd6f7}.numbers{margin:14px 0;justify-content:flex-start}.numbers button{min-width:42px}.numbers .passed{border-color:#61c5a1;color:#a8f8dd}.numbers .current{outline:2px solid #ffcf7a;outline-offset:1px}button{cursor:pointer;font:inherit;font-weight:660;border:1px solid #6575a8;color:#f0f4ff;background:#30395f;border-radius:10px;padding:7px 12px}button:hover:not(:disabled){background:#44517c}button:disabled{opacity:.48;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffcf7a;outline-offset:2px}button[aria-pressed=true],.primary{color:#102b2a;background:#a2f5d6;border-color:#a2f5d6}button[aria-pressed=true]:hover,.primary:hover:not(:disabled){background:#c1ffe9}.tools{padding:9px 0}.rotate{display:flex;align-items:center;gap:8px;padding:0 0 9px;flex-wrap:wrap}.rotate[hidden]{display:none}.rotate input{accent-color:#79e0b9;max-width:min(200px,42vw)}.boardWrap{position:relative;overflow:hidden;background:#eef5ff;border:2px solid #757db6;border-radius:14px}svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}svg text{font-family:system-ui,sans-serif;pointer-events:none}.status{min-height:1.6em;color:#dce3ff;margin:.35em 0}.feedback{margin:.6em 0;padding:.6em .8em;background:#34304b;border-radius:10px}.feedback:empty{display:none}.feedback.good{background:#173f36}.feedback.bad{background:#4a2e39}.actions{margin-top:8px}.label{font-weight:800;color:#a8f8dd}details{margin:.6em 0;color:#e0e8fe}summary{cursor:pointer}details ol{margin:.35em 0;padding-left:1.6em}.result{padding:20px;text-align:center}.result strong{font-size:2em;color:#a8f8dd}@media(max-width:640px){button{font-size:15px}.boardWrap{border-radius:9px}}
+#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#board{cursor:crosshair}</style>
+</head>
+<body>
+<main>
+<header><span>KRU PAI CLASSROOM</span><span id="progress"></span></header>
+<section class="panel">
+<h1>Triangle Construction Lab</h1>
+<p class="intro">วัด ทำจุด และขีดเส้นด้วยปากกาเหมือนทำในสมุด</p>
+<nav id="numbers" class="numbers" aria-label="เลือกข้อ"></nav>
+<h2 id="prompt" tabindex="-1"></h2>
+<details id="guide">
+<summary>วิธีใช้เครื่องมือ</summary>
+<ol>
+<li>เปิดไม้บรรทัด ลากเลข 0 ไปทับจุด A แล้วใช้ปากกาจุด B ตามความยาวที่โจทย์กำหนด</li>
+<li>เปิดไม้โปรแทรกเตอร์ ลากกึ่งกลางไปทับจุดยอด หมุนเส้น 0° ให้ทาบฐาน แล้วใช้ปากกาทำจุดตามมุมที่ต้องการ</li>
+<li>วางขอบไม้บรรทัดตามแนวที่จะขีด เลือกปากกา แล้วลากตามขอบไม้เพื่อเชื่อมสามด้าน</li>
+<li>กดตรวจรูป แล้วแตะตำแหน่ง B และ C ที่วาดไว้ เกมจะวัดจากจุด A และสองจุดที่แตะ</li>
+</ol>
+</details>
+<div class="tools" aria-label="เครื่องมือ">
+  <button data-mode="pen">✍️ ปากกา</button>
+  <button data-mode="eraser">ยางลบ</button>
+  <button id="color" aria-label="สีปากกา">สีน้ำเงิน</button>
+  <button data-mode="ruler">ไม้บรรทัด</button>
+  <button data-mode="protractor">ไม้โปรแทรกเตอร์</button>
+  <button id="undo">ย้อนหนึ่งขั้น</button>
+</div>
+<div class="rotate" id="rotate" hidden>
+  <button id="left" aria-label="ลดองศาการหมุน">−1°</button>
+  <label for="rotation">หมุน</label><input id="rotation" type="range" min="-180" max="180" step="1" value="0">
+  <output id="rotationValue" for="rotation">0°</output>
+  <button id="right" aria-label="เพิ่มองศาการหมุน">+1°</button>
+  <button id="alignA">ทาบฐานที่ A</button><button id="hideTool">เก็บไม้</button>
+</div>
+<p id="status" class="status"></p>
+<div class="boardWrap">
+<svg id="board" viewBox="0 0 860 565" aria-label="กระดานสร้างสามเหลี่ยม"></svg><canvas id="ink" aria-hidden="true"></canvas>
+</div>
+<p id="feedback" class="feedback" role="status"></p>
+<div class="row spread actions">
+  <div class="row"><button id="prev">← ก่อนหน้า</button><button id="next">ข้อถัดไป →</button></div>
+  <div class="row"><button id="clear">เริ่มข้อนี้ใหม่</button><button id="check" class="primary">✓ ตรวจรูป</button></div>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const tasks=[
+  {AB:5,A:60,AC:4},
+  {AB:6,A:45,AC:5},
+  {AB:5,A:90,AC:4},
+  {AB:6,A:110,AC:3},
+  {AB:6,A:50,B:60},
+  {AB:5,A:40,B:80},
+  {AB:6,A:35,B:55},
+  {AB:6,AC:5,BC:4},
+  {AB:6,AC:5,BC:5},
+  {AB:5,AC:5,BC:5}
+];
+const SCALE=54;
+const A={x:318,y:435};
+const labels={AB:'ด้าน AB',AC:'ด้าน AC',BC:'ด้าน BC',A:'มุม A',B:'มุม B'};
+const modes={
+  pen:'แตะเพื่อจุด หรือกดค้างลากเพื่อขีดเส้นตามขอบไม้',
+  eraser:'ลากยางลบทับรอยที่ต้องการลบ',
+  check:'แตะจุด B แล้วแตะจุด C ที่สร้างไว้',
+  ruler:'ลากไม้บรรทัดไปวัดด้าน ขีดยาวแต่ละช่องเท่ากับ 1 ซม.',
+  protractor:'ลากกึ่งกลางไปทับจุดยอด แล้วหมุนให้เส้น 0° ทาบแขนมุม'
+};
+const $=id=>document.getElementById(id);
+const board=$('board');
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const radians=degrees=>degrees*Math.PI/180;
+const degrees=angle=>angle*180/Math.PI;
+const point=(x,y)=>({x,y});
+const normalize=angle=>((angle+180)%360+360)%360-180;
+const fresh=()=>({strokes:[],passed:false});
+const work=tasks.map(fresh);
+const tools={
+  ruler:{x:190,y:490,angle:0},
+  protractor:{x:630,y:285,angle:0}
+};
+let index=0, mode='pen', instrument=null, gesture=null, inkColor='#30448f', marks=[];
+const state=()=>work[index];
+function angle(p,v,q){
+  const ux=p.x-v.x,uy=p.y-v.y,vx=q.x-v.x,vy=q.y-v.y;
+  const length=Math.hypot(ux,uy)*Math.hypot(vx,vy);
+  return length?degrees(Math.acos(clamp((ux*vx+uy*vy)/length,-1,1))):NaN;
+}
+function measure({A,B,C}){
+  return {AB:distance(A,B)/SCALE,AC:distance(A,C)/SCALE,BC:distance(B,C)/SCALE,A:angle(B,A,C),B:angle(A,B,C)};
+}
+function matches(key,actual,target){
+  return Math.abs(actual-target)<=(key.length===2?.18:3);
+}
+function description(task){
+  return Object.entries(task).map(([key,value])=>labels[key]+' = '+value+(key.length===2?' ซม.':'°')).join('  ·  ');
+}
+function svgLine(x,y,x2,y2,attrs=''){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+}
+function textAt(x,y,value,attrs=''){
+  return '<text x="'+x+'" y="'+y+'" '+attrs+'>'+value+'</text>';
+}
+function ruler(){
+  const width=8*SCALE;
+  let svg='<rect x="-14" y="-3" width="'+(width+28)+'" height="52" rx="8" fill="#ffc96d" fill-opacity=".76" stroke="#8b5609" stroke-width="2"/>';
+  for(let tenth=0;tenth<=80;tenth++){
+    const x=tenth*SCALE/10;
+    const long=tenth%10===0, half=tenth%5===0;
+    svg+=svgLine(x,0,x,long?21:half?15:9,'stroke="#4d3207" stroke-width="'+(long?1.8:1)+'"');
+    if(long)svg+=textAt(x,36,tenth/10,'fill="#422e08" text-anchor="middle" font-size="17" font-weight="700"');
+  }
+  return svg+textAt(width/2,46,'ซม.','fill="#422e08" text-anchor="middle" font-size="10"');
+}
+function polar(radius,d){
+  return point(radius*Math.cos(radians(d)),-radius*Math.sin(radians(d)));
+}
+function protractor(){
+  const r=151;
+  let svg='<path d="M -151 0 A 151 151 0 0 1 151 0 Z" fill="#8ee7e7" fill-opacity=".44" stroke="#17576e" stroke-width="2"/>';
+  for(let d=0;d<=180;d++){
+    const major=d%10===0, half=d%5===0;
+    const start=polar(r,d), end=polar(r-(major?13:half?9:4),d);
+    svg+=svgLine(start.x,start.y,end.x,end.y,'stroke="#235363" stroke-width="'+(major?1.6:half?1:.55)+'"');
+    if(!major)continue;
+    const outer=polar(126,d),inner=polar(103,d);
+    svg+=textAt(outer.x,outer.y-5,180-d,'fill="#633161" text-anchor="middle" font-size="12" font-weight="800"');
+    svg+=textAt(inner.x,inner.y-5,d,'fill="#103f63" text-anchor="middle" font-size="12" font-weight="800"');
+  }
+  svg+=svgLine(-r,0,r,0,'stroke="#1b566a" stroke-width="2"');
+  svg+=svgLine(0,-12,0,9,'stroke="#9f2360" stroke-width="2"');
+  return svg+'<circle cx="0" cy="0" r="4" fill="#fff" stroke="#9f2360" stroke-width="2"/>';
+}
+const instrumentMarkup={ruler:ruler(),protractor:protractor()};
+const canvas=$('ink');
+const ctx=canvas.getContext('2d');
+const boardWidth=860, boardHeight=565;
+function renderBoard(){
+  let svg='<rect width="860" height="565" fill="#eef5ff"/>';
+  for(let x=0;x<=860;x+=27)svg+=svgLine(x,0,x,565,'stroke="#dbe6f5"');
+  for(let y=0;y<=565;y+=27)svg+=svgLine(0,y,860,y,'stroke="#dbe6f5"');
+  svg+=svgLine(A.x,A.y,818,A.y,'stroke="#6d7f9d" stroke-width="2" stroke-dasharray="6 8"');
+  if(instrument&&mode!=='check'){
+    const t=tools[instrument];
+    svg+='<g data-instrument="true" transform="translate('+t.x+' '+t.y+') rotate('+(-t.angle)+')">'+instrumentMarkup[instrument]+'</g>';
+  }
+  for(const [name,p] of Object.entries({A,...Object.fromEntries(marks.map((p,i)=>[i===0?'B':'C',p]))})){
+    svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#9c255e"/>';
+    svg+=textAt(p.x+10,p.y+20,name,'fill="#732050" font-size="20" font-weight="800"');
+  }
+  board.innerHTML=svg;
+}
+function strokeStyle(s){
+  ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+  ctx.strokeStyle=ctx.fillStyle=s.color;
+  ctx.lineWidth=s.erase?18:2.7;
+  ctx.lineCap=ctx.lineJoin='round';
+}
+function drawDot(p,s){
+  strokeStyle(s);
+  ctx.beginPath();ctx.arc(p.x,p.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+}
+function drawSegment(from,to,s){
+  strokeStyle(s);
+  ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();
+}
+function redrawInk(){
+  ctx.clearRect(0,0,boardWidth,boardHeight);
+  for(const s of state().strokes){
+    drawDot(s.pts[0],s);
+    for(let i=1;i<s.pts.length;i++)drawSegment(s.pts[i-1],s.pts[i],s);
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+function resizeInk(){
+  const box=board.getBoundingClientRect();
+  if(!box.width||!box.height)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);
+  ctx.setTransform(canvas.width/boardWidth,0,0,canvas.height/boardHeight,0,0);
+  redrawInk();
+}
+function feedback(text='',kind=''){
+  $('feedback').textContent=text;
+  $('feedback').className='feedback '+kind;
+}
+function controls(){
+  $('prompt').textContent='ข้อ '+(index+1)+'  สร้างสามเหลี่ยม ABC โดยให้ '+description(tasks[index]);
+  $('progress').textContent='ผ่าน '+work.filter(s=>s.passed).length+' / '+tasks.length+' ข้อ';
+  $('numbers').innerHTML=work.map((s,i)=>'<button data-index="'+i+'" class="'+(s.passed?'passed ':'')+(i===index?'current':'')+'" aria-label="ข้อ '+(i+1)+(s.passed?' ผ่านแล้ว':'')+'" aria-current="'+(i===index)+'">'+(i+1)+(s.passed?' ✓':'')+'</button>').join('');
+  $('prev').disabled=index===0;
+  $('next').disabled=index===tasks.length-1;
+  $('undo').disabled=state().strokes.length===0;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('status').textContent=mode==='check'&&marks.length===1?'แตะจุด C ที่สร้างไว้':modes[mode];
+  $('rotate').hidden=!tools[mode];
+  if(tools[mode]){
+    $('rotation').value=tools[mode].angle;
+    $('rotationValue').textContent=tools[mode].angle+'°';
+  }
+}
+function update(){
+  controls();
+  renderBoard();
+  redrawInk();
+}
+function setMode(next){
+  if(gesture)return;
+  if(tools[next])instrument=next;
+  mode=next;marks=[];feedback();update();
+}
+function go(i){
+  if(gesture||i<0||i>=tasks.length)return;
+  index=i;instrument=null;setMode('pen');$('prompt').focus({preventScroll:true});
+}
+function boardPoint(event){
+  const p=board.createSVGPoint();
+  p.x=event.clientX;p.y=event.clientY;
+  return p.matrixTransform(board.getScreenCTM().inverse());
+}
+function feed(event){
+  const samples=event.getCoalescedEvents?.()||[];
+  const stroke=gesture.stroke;
+  for(const sample of samples.length?samples:[event]){
+    const p=boardPoint(sample), last=stroke.pts.at(-1);
+    if(!last)drawDot(p,stroke);
+    else if(distance(p,last)<.28)continue;
+    else drawSegment(last,p,stroke);
+    stroke.pts.push(point(p.x,p.y));
+  }
+}
+board.addEventListener('pointerdown',event=>{
+  if(gesture||event.button!==0)return;
+  const p=boardPoint(event);
+  if(tools[mode]&&!event.target.closest('[data-instrument]'))return;
+  event.preventDefault();
+  board.setPointerCapture(event.pointerId);
+  gesture={id:event.pointerId,start:p};
+  if(tools[mode]){
+    gesture.origin={...tools[mode]};
+  }else if(mode==='pen'||mode==='eraser'){
+    state().passed=false;marks=[];feedback();
+    gesture.stroke={erase:mode==='eraser',color:inkColor,pts:[]};
+    state().strokes.push(gesture.stroke);
+    feed(event);
+  }
+});
+board.addEventListener('pointermove',event=>{
+  if(gesture?.id!==event.pointerId)return;
+  if(gesture.stroke)return feed(event);
+  if(!tools[mode])return;
+  const p=boardPoint(event),t=tools[mode],origin=gesture.origin;
+  t.x=clamp(origin.x+p.x-gesture.start.x,18,842);
+  t.y=clamp(origin.y+p.y-gesture.start.y,18,535);
+  renderBoard();
+});
+board.addEventListener('pointerup',event=>{
+  if(gesture?.id!==event.pointerId)return;
+  if(gesture.stroke)feed(event);
+  const p=boardPoint(event), nearStart=distance(p,gesture.start)<12;
+  gesture=null;
+  if(mode==='check'&&nearStart){
+    marks.push(point(p.x,p.y));
+    if(marks.length===2)gradeMarks();
+  }
+  update();
+});
+function cancelGesture(event){
+  if(gesture?.id!==event.pointerId)return;
+  gesture=null;update();
+}
+board.addEventListener('pointercancel',cancelGesture);
+board.addEventListener('lostpointercapture',cancelGesture);
+['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend'].forEach(type=>{
+  board.addEventListener(type,event=>{if(event.cancelable)event.preventDefault();},{passive:false});
+});
+function rotate(value){
+  if(!tools[mode]||gesture)return;
+  tools[mode].angle=normalize(value);
+  controls();renderBoard();
+}
+$('alignA').onclick=()=>{
+  if(!tools[mode]||gesture)return;
+  Object.assign(tools[mode],A,{angle:0});
+  update();
+};
+$('hideTool').onclick=()=>{instrument=null;setMode('pen');};
+$('color').onclick=()=>{
+  inkColor=inkColor==='#30448f'?'#bc3052':'#30448f';
+  $('color').textContent=inkColor==='#30448f'?'สีน้ำเงิน':'สีแดง';
+  setMode('pen');
+};
+$('rotation').oninput=event=>rotate(Number(event.target.value));
+$('left').onclick=()=>rotate(tools[mode].angle-1);
+$('right').onclick=()=>rotate(tools[mode].angle+1);
+document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>setMode(button.dataset.mode));
+$('numbers').onclick=event=>{if(event.target.dataset.index!==undefined)go(Number(event.target.dataset.index));};
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('undo').onclick=()=>{
+  if(gesture)return;
+  state().strokes.pop();state().passed=false;marks=[];feedback();update();
+};
+$('clear').onclick=()=>{
+  if(gesture)return;
+  work[index]=fresh();instrument=null;setMode('pen');
+};
+$('check').onclick=()=>{
+  if(gesture)return;
+  if(!state().strokes.some(s=>!s.erase)){
+    feedback('📐 ใช้ปากกาสร้างรูปก่อน แล้วค่อยแตะจุดยอดเพื่อตรวจ','bad');
+    return;
+  }
+  setMode('check');
+};
+function gradeMarks(){
+  const s=state(),[B,C]=marks;
+  mode='pen';
+  if(B.x<=A.x||Math.abs(B.y-A.y)>10||C.y>=B.y-10){
+    s.passed=false;
+    feedback('แตะจุด B บนเส้นฐานทางขวาของ A แล้วแตะจุด C เหนือฐาน','bad');
+    return;
+  }
+  const values=measure({A,B,C});
+  const checks=Object.entries(tasks[index]).map(([key,target])=>({
+    key, actual:values[key], ok:matches(key,values[key],target)
+  }));
+  s.passed=checks.every(item=>item.ok);
+  const report=checks.map(({key,actual,ok})=>labels[key]+' '+actual.toFixed(key.length===2?2:1)+(key.length===2?' ซม.':'°')+(ok?' ✓':' ✕')).join(' · ');
+  const complete=s.passed&&work.every(item=>item.passed);
+  const message=complete?'🏆 สร้างผ่านครบทั้ง 10 ข้อ!':s.passed?'🎉 สร้างได้ตรงตามโจทย์!':'🐻 ลองปรับจุดให้ตรงกับโจทย์แล้วตรวจอีกครั้ง';
+  feedback(message+' — '+report,s.passed?'good':'bad');
+  controls();
+}
+update();
+resizeInk();
+window.addEventListener('resize',resizeInk);
+</script>
+</body>
+</html>
