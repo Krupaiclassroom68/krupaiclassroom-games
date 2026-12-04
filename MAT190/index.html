@@ -7,7 +7,9 @@ header,nav,.bar,.tools,.choices,.numbers{display:flex;align-items:center;gap:8px
 button,input{font:inherit}button{cursor:pointer;border:1px solid #58738d;border-radius:11px;padding:7px 13px;background:#253e5b;color:var(--ink);font-weight:750}button:hover{background:#335677}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary,button[aria-pressed=true]{background:var(--teal);color:#092e2d;border-color:var(--teal)}.primary:hover,button[aria-pressed=true]:hover{background:#c0ffef}
 .hero,.layout,.results{background:#182944;border:1px solid #53718d;border-radius:24px;padding:clamp(14px,2vw,34px);box-shadow:0 15px 50px #050b18aa}.hero{min-height:70vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(34px,6vw,94px);line-height:1.13}h2{font-size:clamp(27px,3.25vw,53px);line-height:1.2}.hero p,.hint{color:var(--muted)}.hero label{display:block;margin-top:25px}input{max-width:100%;padding:9px;border:1px solid #7893a7;border-radius:9px;background:#0f2038;color:white}.hero .bar{margin-top:15px}
 .layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);gap:22px;align-items:start}.lessonHead{color:var(--teal);font-weight:800}.prompt{font-size:clamp(20px,1.9vw,32px)}.note{margin-top:15px;padding:12px;background:#102239;border-radius:12px;border-left:4px solid var(--teal)}.feedback{border-color:var(--amber)}.good{color:#b7ffcd}.bad{color:#ffb7a6}.numbers{margin:12px 0}.numbers button{min-width:38px;padding:4px 8px}.tools{margin-bottom:9px;font-size:.76em}.tools button{padding:5px 8px}
-.board{background:#f5faff;border-radius:14px;overflow:hidden;border:1px solid #a1bbd4;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}.ink{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.ink[data-tool=pen]{cursor:crosshair}.ink[data-tool=erase]{cursor:cell}.legend{font-size:.78em;color:var(--muted);margin:8px 0}.legend b{color:#9ee3ff}.legend i{color:#ffd48d;font-style:normal}.legend strong{color:#a0fae1}.bar{margin-top:12px}.spacer{flex:1}.choices{margin:12px 0}.choices label{flex:1;min-width:105px}.choices input{width:100%}.progress{height:6px;background:#0c1a2e;border-radius:6px;overflow:hidden;margin-bottom:14px}.progress span{display:block;height:100%;background:var(--teal)}.results h1{color:var(--teal)}.results table{width:100%;border-collapse:collapse;margin:16px 0}.results th,.results td{text-align:left;border-bottom:1px solid #506680;padding:8px}.results td button{font-size:.83em}.heroArt{border:1px solid #65829d;border-radius:16px;overflow:hidden}.compact{font-size:.82em}
+.board{background:#f5faff;border-radius:14px;overflow:hidden;border:1px solid #a1bbd4;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}.ink{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}/* Keep Safari's selection and long-press gestures off the drawing surface. */
+.board,.board canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.ink[data-tool=pen]{cursor:crosshair}.ink[data-tool=erase]{cursor:cell}.legend{font-size:.78em;color:var(--muted);margin:8px 0}.legend b{color:#9ee3ff}.legend i{color:#ffd48d;font-style:normal}.legend strong{color:#a0fae1}.bar{margin-top:12px}.spacer{flex:1}.choices{margin:12px 0}.choices label{flex:1;min-width:105px}.choices input{width:100%}.progress{height:6px;background:#0c1a2e;border-radius:6px;overflow:hidden;margin-bottom:14px}.progress span{display:block;height:100%;background:var(--teal)}.results h1{color:var(--teal)}.results table{width:100%;border-collapse:collapse;margin:16px 0}.results th,.results td{text-align:left;border-bottom:1px solid #506680;padding:8px}.results td button{font-size:.83em}.heroArt{border:1px solid #65829d;border-radius:16px;overflow:hidden}.compact{font-size:.82em}
 @media(max-width:760px){.lessonCopy{display:contents}.lessonIntro{grid-row:1}.graphPane{grid-row:2}.lessonControls{grid-row:3}.hero,.layout{grid-template-columns:1fr;gap:12px}.hero{min-height:0}.heroArt{max-width:460px}.layout{padding:12px}.prompt{margin-bottom:8px}.lessonHead{font-size:.85em}.tools{gap:5px}.tools button{padding:5px 7px}.board{border-radius:9px}}
 </style></head>
 <body><main><header><strong>KRU PAI CLASSROOM · คณิตศาสตร์</strong><nav id="global"></nav></header><div id="app"></div></main>
@@ -199,7 +201,7 @@ function explain(d,a){
 function boardHtml(includePin){
  return '<div class="graphPane"><div class="tools" aria-label="เครื่องมือกราฟ">'+(includePin?'<button data-select="pin" onclick="setTool(\'pin\')">📍 ปักจุด</button>':'')+
  [['#b11966','ชมพู'],['#1848a8','น้ำเงิน'],['#202d41','เข้ม']].map(([c,s])=>'<button data-select="pen" data-color="'+c+'" onclick="setTool(\'pen\',\''+c+'\')">✎ '+s+'</button>').join('')+
- '<button data-select="erase" onclick="setTool(\'erase\')">ยางลบ</button><button onclick="undoInk()">↶ ย้อนรอยเขียน</button><button onclick="clearInk()">ล้างรอย</button></div><div class="board"><canvas id="graph" width="720" height="540" role="img" aria-label="กราฟพิกัดฉาก แกน x แนวนอน แกน y แนวตั้ง"></canvas><canvas id="ink" class="ink" width="720" height="540" aria-label="พื้นที่ปากกาและปักจุด"></canvas></div><div class="legend"><b>● จุดที่โจทย์กำหนด</b>　<strong>● จุดคู่ / เฉลย</strong>'+(includePin?'　<i>● จุดที่ปัก</i>':'')+'</div></div>';
+ '<button data-select="erase" onclick="setTool(\'erase\')">ยางลบ</button><button onclick="undoInk()">↶ ย้อนรอยเขียน</button><button onclick="clearInk()">ล้างรอย</button></div><div class="board" id="drawingBoard"><canvas draggable="false" id="graph" width="720" height="540" role="img" aria-label="กราฟพิกัดฉาก แกน x แนวนอน แกน y แนวตั้ง"></canvas><canvas draggable="false" id="ink" class="ink" width="720" height="540" aria-label="พื้นที่ปากกาและปักจุด"></canvas></div><div class="legend"><b>● จุดที่โจทย์กำหนด</b>　<strong>● จุดคู่ / เฉลย</strong>'+(includePin?'　<i>● จุดที่ปัก</i>':'')+'</div></div>';
 }
 function startQuiz(){if(screen==='home')state.q=0;go('quiz')}
 function resetQuiz(){if(!confirm('ล้างคำตอบและรอยเขียนของแบบฝึกหัด แล้วเริ่มใหม่?'))return;state.attempts=fresh().attempts;state.q=0;for(const k of Object.keys(state.ink))if(k.startsWith('Q'))delete state.ink[k];go('quiz')}
@@ -239,7 +241,6 @@ function render(){
  '</div><div class="numbers">'+numbers+'</div>'+(!teaching?'<div class="progress"><span style="width:'+answered()/TOTAL*100+'%"></span></div><p class="hint compact">ตอบแล้ว '+answered()+' / '+TOTAL+' ข้อ</p>':'')+'</div></div>'+boardHtml(!teaching&&!d.reverse&&!a.done)+'</section>';
  base=$('graph');overlay=$('ink');
  for(const [type,fn] of [['pointerdown',penDown],['pointermove',penMove],['pointerup',penEnd],['pointercancel',e=>penEnd(e,true)],['lostpointercapture',e=>penEnd(e,true)]])overlay.addEventListener(type,fn,{passive:false});
- for(const type of ['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend'])overlay.addEventListener(type,e=>e.preventDefault(),{passive:false});
  if(tool==='pin'&&(teaching||d.reverse||a.done))tool='pen';
  setTool(tool);refresh();
 }
@@ -331,6 +332,24 @@ async function exportPDF(){
  }catch(error){console.error(error);alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้งค่ะ')}
  finally{button.disabled=false}
 }
+// Limit the iPad gesture lock to the graph so name and answer fields remain editable.
+function isOnBoard(target){
+ const board=$('drawingBoard');
+ return Boolean(board&&target&&board.contains(target));
+}
+function preventGraphGesture(event){
+ if(!active&&!isOnBoard(event.target))return;
+ if(event.cancelable)event.preventDefault();
+}
+for(const type of ['touchstart','touchmove','touchend','contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend']){
+ document.addEventListener(type,preventGraphGesture,{capture:true,passive:false});
+}
+document.addEventListener('selectionchange',()=>{
+ const selection=window.getSelection?.();
+ if(selection&&!selection.isCollapsed&&(active||isOnBoard(selection.anchorNode)||isOnBoard(selection.focusNode))){
+   selection.removeAllRanges();
+ }
+});
 document.addEventListener('keydown',e=>{
  if(screen!=='lesson'||e.target.matches('button,input')||active)return;
  const next=state.slide+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
