@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="kru-pai-game-id" content="KPC_GEOMETRY_REFLECTION_LAB_20Q"><title>การสะท้อน | Kru Pai Classroom</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f9ff;--muted:#b5cadf;--navy:#101d33;--card:#182944;--teal:#a0fae1;--amber:#ffdb94}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#223f60,#0a1428 63%);color:var(--ink);font:clamp(16px,1.35vw,23px)/1.55 system-ui,sans-serif;min-height:100vh}main{width:min(96%,1480px);margin:auto;padding:18px 0 32px}
+header,nav,.bar,.tools,.choices,.numbers{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}header strong{color:var(--teal);font-size:.82em;letter-spacing:.08em}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #58738d;border-radius:11px;padding:7px 13px;background:#253e5b;color:var(--ink);font-weight:750}button:hover{background:#335677}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:default}.primary,button[aria-pressed=true]{background:var(--teal);color:#092e2d;border-color:var(--teal)}.primary:hover,button[aria-pressed=true]:hover{background:#c0ffef}
+.hero,.layout,.results{background:#182944;border:1px solid #53718d;border-radius:24px;padding:clamp(14px,2vw,34px);box-shadow:0 15px 50px #050b18aa}.hero{min-height:70vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(34px,6vw,94px);line-height:1.13}h2{font-size:clamp(27px,3.25vw,53px);line-height:1.2}.hero p,.hint{color:var(--muted)}.hero label{display:block;margin-top:25px}input{max-width:100%;padding:9px;border:1px solid #7893a7;border-radius:9px;background:#0f2038;color:white}.hero .bar{margin-top:15px}
+.layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);gap:22px;align-items:start}.lessonHead{color:var(--teal);font-weight:800}.prompt{font-size:clamp(20px,1.9vw,32px)}.note{margin-top:15px;padding:12px;background:#102239;border-radius:12px;border-left:4px solid var(--teal)}.feedback{border-color:var(--amber)}.good{color:#b7ffcd}.bad{color:#ffb7a6}.numbers{margin:12px 0}.numbers button{min-width:38px;padding:4px 8px}.tools{margin-bottom:9px;font-size:.76em}.tools button{padding:5px 8px}
+.board{background:#f5faff;border-radius:14px;overflow:hidden;border:1px solid #a1bbd4;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}.ink{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}/* Keep Safari's selection and long-press gestures off the drawing surface. */
+.board,.board canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.ink[data-tool=pen]{cursor:crosshair}.ink[data-tool=erase]{cursor:cell}.legend{font-size:.78em;color:var(--muted);margin:8px 0}.legend b{color:#9ee3ff}.legend i{color:#ffd48d;font-style:normal}.legend strong{color:#a0fae1}.bar{margin-top:12px}.spacer{flex:1}.choices{margin:12px 0}.choices label{flex:1;min-width:105px}.choices input{width:100%}.progress{height:6px;background:#0c1a2e;border-radius:6px;overflow:hidden;margin-bottom:14px}.progress span{display:block;height:100%;background:var(--teal)}.results h1{color:var(--teal)}.results table{width:100%;border-collapse:collapse;margin:16px 0}.results th,.results td{text-align:left;border-bottom:1px solid #506680;padding:8px}.results td button{font-size:.83em}.heroArt{border:1px solid #65829d;border-radius:16px;overflow:hidden}.compact{font-size:.82em}
+@media(max-width:760px){.lessonCopy{display:contents}.lessonIntro{grid-row:1}.graphPane{grid-row:2}.lessonControls{grid-row:3}.hero,.layout{grid-template-columns:1fr;gap:12px}.hero{min-height:0}.heroArt{max-width:460px}.layout{padding:12px}.prompt{margin-bottom:8px}.lessonHead{font-size:.85em}.tools{gap:5px}.tools button{padding:5px 7px}.board{border-radius:9px}}
+</style><style>
+:root{color-scheme:light;--ink:#352505;--muted:#6b510f;--teal:#ffd85b;--amber:#8d5804}
+body{background:radial-gradient(ellipse at top right,#ffd54c,#fff3bc 67%)}
+header strong,.lessonHead{color:#6f4300}button{color:#3e2b06;background:#fff4c3;border-color:#c19c3e}button:hover{background:#ffe48d}.primary,button[aria-pressed=true]{color:#392300;background:#ffd34d;border-color:#9b6f11}.primary:hover,button[aria-pressed=true]:hover{background:#ffe47b}
+.hero,.layout,.results{background:#fff9e3;border-color:#b7953e;box-shadow:0 15px 38px #7d4e0028}.hero{background:linear-gradient(140deg,#fffdf3,#ffe486)}input{background:#fffdf6;color:#392300;border-color:#a9812c}.note{background:#fff0b9;border-color:#bd870e}.progress{background:#f3dfa0}.progress span{background:#b97608}.good{color:#145d38}.bad{color:#9b2e25}.results h1{color:#754500}.results th,.results td{border-color:#cfb773}.legend b{color:#195aab}.legend i{color:#a74704}.legend strong{color:#006c50}
+</style></head>
+<body><main><header><strong>KRU PAI CLASSROOM · คณิตศาสตร์</strong><nav id="global"></nav></header><div id="app"></div></main>
+<script>
+const W=720,H=540,S=39,CX=360,CY=270;
+const $=id=>document.getElementById(id);
+const coord=([x,y])=>'('+x+', '+y+')';
+const labels=['A','B','C','D'];
+const axisName=([k,n])=>k==='d'?'y = x':k==='e'?'y = −x':n===0?'แกน '+(k==='x'?'y':'x'):k+' = '+n;
+function reflect([x,y],[k,n]){
+ switch(k){case 'x':return [2*n-x,y];case 'y':return [x,2*n-y];case 'd':return [y,x];case 'e':return [-y,-x]}
+}
+const imageOf=(p,d)=>d.axes.reduce(reflect,p);
+const answerLabel=(d,i)=>labels[i]+(d.inverse?'':'′');
+const lessons=[
+ {title:'กระจกบนแกน x',p:[[2,3]],axes:[['y',0]],steps:['ลากจาก A ลงมาตั้งฉากกับแกน x จะถึง (2, 0)','นับต่อไปอีก 3 ช่อง ได้ A′(2, −3) กฎคือ (x, y) → (x, −y)']},
+ {title:'กระจกบนแกน y',p:[[-4,-2],[-2,-2],[-3,1]],axes:[['x',0]],steps:['จาก A นับถึงแกน y ไปทางขวา 4 ช่อง แล้วนับต่อเท่ากัน จะได้ A′(4, −2)','สะท้อนจุดที่เหลือแล้วเชื่อมรูป กฎคือ (x, y) → (−x, y)']},
+ {title:'กระจกที่ไม่ผ่านจุดกำเนิด',p:[[-2,2],[1,-2]],axes:[['x',1]],steps:['A ห่างจากเส้น x = 1 อยู่ 3 ช่อง ภาพจึงอยู่ห่าง 3 ช่องอีกด้าน','A′ คือ (4, 2) ส่วน B อยู่บนเส้นสะท้อนพอดี จึงอยู่ที่เดิม']},
+ {title:'สะท้อนตามเส้นทแยง',p:[[4,1]],axes:[['d',0]],steps:['เส้นที่เชื่อม A กับ A′ ต้องตั้งฉากกับเส้น y = x และมีจุดกึ่งกลางอยู่บนเส้น','สะท้อนผ่าน y = x ให้สลับพิกัด (x, y) → (y, x) จึงได้ A′(1, 4)']},
+ {title:'สะท้อนสองครั้ง',p:[[-4,2],[-2,2],[-3,4]],axes:[['y',0],['x',0]],steps:['สะท้อนผ่านแกน x ได้รูปกลาง โดยเปลี่ยนเครื่องหมาย y','นำรูปกลางไปสะท้อนผ่านแกน y เปลี่ยนเครื่องหมาย x จึงได้ (x, y) → (−x, −y)']}
+];
+const exercises=[
+ {p:[[2,4]],axes:[['y',0]],title:'สะท้อนจุดผ่านแกน x'},
+ {p:[[-3,-2]],axes:[['x',0]],title:'สะท้อนจุดผ่านแกน y'},
+ {p:[[0,4]],axes:[['x',0]],title:'จุดบนเส้นสะท้อน'},
+ {p:[[-4,0]],axes:[['x',0]],title:'สะท้อนจุดบนแกน x'},
+ {p:[[-4,2],[-1,2],[-2,5]],axes:[['y',0]],title:'สะท้อนสามเหลี่ยม'},
+ {p:[[1,-3],[4,-3],[3,1]],axes:[['x',0]],title:'สามเหลี่ยมข้ามแกน y'},
+ {p:[[-2,1],[1,1],[1,4],[-2,4]],axes:[['y',0]],title:'รูปสี่เหลี่ยมข้ามแกน x'},
+ {p:[[-4,2],[-1,2],[0,4],[-3,4]],axes:[['x',0]],title:'รูปที่มีจุดอยู่บนเส้น'},
+ {p:[[-3,2]],axes:[['x',1]],title:'สะท้อนผ่านเส้น x = 1'},
+ {p:[[2,-4],[-2,-1],[4,-1]],axes:[['y',-1]],title:'สะท้อนผ่านเส้น y = −1'},
+ {p:[[3,1]],axes:[['d',0]],title:'สะท้อนผ่านเส้น y = x'},
+ {p:[[5,-2],[-1,3],[2,4]],axes:[['e',0]],title:'สะท้อนผ่านเส้น y = −x'},
+ {p:[[5,2]],axes:[['x',2]],inverse:true,title:'ย้อนหาจุดต้น'},
+ {p:[[1,-4],[4,-2],[2,0]],axes:[['d',0]],inverse:true,title:'ย้อนหารูปต้นแนวทแยง'},
+ {p:[[-4,3],[2,3]],axes:[['x',-1]],reverse:true,title:'หาเส้นสะท้อนแนวตั้ง'},
+ {p:[[3,-5],[3,1]],axes:[['y',-2]],reverse:true,title:'หาเส้นสะท้อนแนวนอน'},
+ {p:[[-2,4],[1,4],[2,1],[-2,1]],axes:[['x',0],['y',0]],title:'สะท้อนรูปผ่านสองแกน'},
+ {p:[[-2,4],[1,3],[-2,1]],axes:[['d',0],['x',0]],title:'สะท้อนต่อจากเส้นทแยง'},
+ {p:[[-4,1],[-2,1],[-3,4]],axes:[['x',-1],['x',1]],title:'สะท้อนผ่านเส้นคู่ขนาน'},
+ {p:[[3,-2],[4,1],[1,2]],axes:[['y',0],['d',0]],inverse:true,title:'ย้อนกลับสองครั้ง'}
+];
+const TOTAL=exercises.length;
+function exercisePrompt(d){
+ if(d.reverse)return 'A'+coord(d.p[0])+' สะท้อนไปเป็น A′'+coord(d.p[1])+' จงหาสมการเส้นสะท้อน '+d.axes[0][0]+' = ?';
+ const pts=d.p.map((p,i)=>labels[i]+(d.inverse?'′':'')+coord(p)).join(' · ');
+ const sequence=(d.inverse?[...d.axes].reverse():d.axes).map(axisName).join(' แล้วสะท้อนผ่าน ');
+ return d.inverse?'กำหนดรูปปลาย '+pts+' รูปต้นถูกสะท้อนผ่าน '+sequence+' จงปักจุดของรูปต้น':
+   pts+' สะท้อนผ่าน '+sequence+' แล้วปักจุดปลายตามลำดับ';
+}
+const KEY='KPC_GEOMETRY_REFLECTION_LAB_20Q:v1';
+const fresh=()=>({name:'',ink:{},steps:[0,0,0,0,0],attempts:exercises.map(()=>({points:[],done:false})),slide:0,q:0});
+let state=fresh();
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved?.attempts?.length===TOTAL)state=saved}catch{}
+let screen='home',tool='pen',color='#b11966',active=null,base=null,overlay=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const key=()=>screen==='lesson'?'L'+state.slide:'Q'+state.q;
+const score=()=>state.attempts.filter(a=>a.ok).length;
+const answered=()=>state.attempts.filter(a=>a.done).length;
+function go(next){if(screen==='home'&&$('name'))state.name=$('name').value.trim();active=null;screen=next;tool=next==='quiz'?'pin':'pen';save();render();window.scrollTo(0,0)}
+function jump(i){if(screen==='lesson')state.slide=i;else state.q=i;go(screen)}
+function px([x,y]){return [CX+x*S,CY-y*S]}
+function line(c,a,b,stroke,width=2,dash=[]){c.beginPath();c.setLineDash(dash);c.strokeStyle=stroke;c.lineWidth=width;c.moveTo(...a);c.lineTo(...b);c.stroke();c.setLineDash([])}
+function dot(c,p,caption,fill,dy=-12){
+ const [x,y]=px(p);c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();
+ c.font='bold 17px system-ui';c.textAlign='left';c.fillStyle=fill;c.fillText(caption,x+9,y+dy);
+}
+function arrow(c,a,b,fill){
+ const [x,y]=px(b),from=px(a);if(x===from[0]&&y===from[1])return;
+ line(c,from,[x,y],fill,2,[6,4]);
+ const angle=Math.atan2(y-from[1],x-from[0]);
+ for(const offset of [-.55,.55])line(c,[x,y],[x-12*Math.cos(angle+offset),y-12*Math.sin(angle+offset)],fill,2);
+}
+function shape(c,points,stroke,fill,dash=[]){
+ if(points.length<2)return;
+ c.beginPath();points.forEach((p,i)=>i?c.lineTo(...px(p)):c.moveTo(...px(p)));
+ if(points.length>2){c.closePath();c.fillStyle=fill;c.fill()}
+ c.setLineDash(dash);c.strokeStyle=stroke;c.lineWidth=3;c.stroke();c.setLineDash([]);
+}
+function graph(c,d,{step=0,user=[],solved=false,teaching=false}={}){
+ c.clearRect(0,0,W,H);c.fillStyle='#f5faff';c.fillRect(0,0,W,H);
+ const left=CX-8*S,right=CX+8*S,top=CY-6*S,bottom=CY+6*S;
+ for(let x=-8;x<=8;x++){const [u]=px([x,0]);line(c,[u,top],[u,bottom],x?'#cbdcec':'#304e70',x?1:2)}
+ for(let y=-6;y<=6;y++){const [,v]=px([0,y]);line(c,[left,v],[right,v],y?'#cbdcec':'#304e70',y?1:2)}
+ c.font='14px system-ui';c.fillStyle='#365472';c.textAlign='center';
+ for(let x=-8;x<=8;x++)if(x)c.fillText(x,px([x,0])[0],CY+18);
+ c.textAlign='right';
+ for(let y=-6;y<=6;y++)if(y)c.fillText(y,CX-8,px([0,y])[1]+5);
+ c.fillText('0',CX-8,CY+17);c.font='bold 17px system-ui';c.fillText('x',right+27,CY+5);c.fillText('y',CX+6,top-11);
+ const [leftX,rightX,bottomY,topY]=[-8,8,-6,6];
+ function drawMirror([k,n],i){
+   const ends=k==='x'?[[n,bottomY],[n,topY]]:k==='y'?[[leftX,n],[rightX,n]]:k==='d'?[[-6,-6],[6,6]]:[[-6,6],[6,-6]];
+   line(c,px(ends[0]),px(ends[1]),i?'#8c48a0':'#a46100',3,[9,5]);
+ }
+ if(!d.reverse||solved)d.axes.forEach(drawMirror);
+ const blue='#195aab',green='#006c50',orange='#a74704';
+ if(d.reverse){
+   d.p.forEach((p,i)=>dot(c,p,i?'A′':'A',i?green:blue));
+   if(solved)line(c,px(d.p[0]),px(d.p[1]),green,2,[5,5]);
+   return;
+ }
+ const showImage=solved||(teaching&&step>=2);
+ const begin=teaching&&step===1?d.p.slice(0,1):d.p;
+ if(showImage||(teaching&&step)){
+   begin.forEach((p,i)=>{
+     const mid=reflect(p,d.axes[0]);
+     const foot=p.map((v,j)=>(v+mid[j])/2);
+     if(teaching&&step===1&&d.axes.length===1){arrow(c,p,foot,green);dot(c,foot,'','#916206');return}
+     arrow(c,p,mid,green);
+     if(d.axes.length>1){
+       dot(c,mid,labels[i]+'₁','#754293',17);
+       if(showImage)arrow(c,mid,imageOf(p,d),green);
+     }
+   });
+ }
+ if(showImage){
+   const target=d.p.map(p=>imageOf(p,d));
+   shape(c,target,green,'#06a47a25',[8,4]);
+   target.forEach((p,i)=>dot(c,p,answerLabel(d,i),green,p.every((v,j)=>v===d.p[i][j])?21:-12));
+ }
+ shape(c,d.p,blue,'#417bc026');
+ d.p.forEach((p,i)=>dot(c,p,labels[i]+(d.inverse?'′':''),blue));
+ if(user.length===d.p.length)shape(c,user,orange,'#fca63c22',[4,4]);
+ user.forEach((p,i)=>{if(p)dot(c,p,answerLabel(d,i)+' ที่เลือก',orange,25)});
+}
+function paintStroke(c,s){
+ if(!s.pts.length)return;
+ c.save();c.globalCompositeOperation=s.erase?'destination-out':'source-over';
+ c.strokeStyle=c.fillStyle=s.color;c.lineWidth=s.erase?24:3.5;c.lineCap='round';c.lineJoin='round';
+ const pts=s.pts.map(p=>[p.x*W,p.y*H]);
+ c.beginPath();if(pts.length===1){c.arc(...pts[0],c.lineWidth/2,0,2*Math.PI);c.fill()}
+ else{pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}c.restore();
+}
+function paintInk(canvas,strokes){const c=canvas.getContext('2d');c.clearRect(0,0,W,H);strokes.forEach(s=>paintStroke(c,s))}
+function refresh(){
+ if(!base)return;
+ const teaching=screen==='lesson',d=teaching?lessons[state.slide]:exercises[state.q],a=state.attempts[state.q];
+ graph(base.getContext('2d'),d,{teaching,step:state.steps[state.slide],user:teaching?[]:a.points,solved:!teaching&&a.done});
+ paintInk(overlay,state.ink[key()]||[]);
+}
+function localPoint(e){const r=overlay.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+function penDown(e){
+ if(active||e.button!==0)return;
+ e.preventDefault();overlay.setPointerCapture?.(e.pointerId);
+ if(tool==='pin'){active={pointer:e.pointerId,pin:true,start:localPoint(e)};return}
+ const stroke={color,erase:tool==='erase',pts:[localPoint(e)]};
+ (state.ink[key()]??=[]).push(stroke);active={pointer:e.pointerId,stroke};paintInk(overlay,state.ink[key()]);
+}
+function penMove(e){
+ if(e.pointerId!==active?.pointer||!active.stroke)return;
+ e.preventDefault();
+ const events=e.getCoalescedEvents?.();
+ for(const sample of events?.length?events:[e])active.stroke.pts.push(localPoint(sample));
+ paintInk(overlay,state.ink[key()]);
+}
+function penEnd(e,cancelled=false){
+ if(e.pointerId!==active?.pointer)return;
+ const session=active;
+ if(!cancelled&&session.stroke)penMove(e);
+ active=null;save();
+ if(!cancelled&&session.pin){
+   const end=localPoint(e);
+   if(Math.hypot(end.x-session.start.x,end.y-session.start.y)>.04)return;
+   pinPoint([Math.round((end.x*W-CX)/S),Math.round((CY-end.y*H)/S)]);
+ }
+}
+function pinPoint(p){
+ const d=exercises[state.q],a=state.attempts[state.q];
+ if(screen!=='quiz'||d.reverse||a.done||a.points.length>=d.p.length||Math.abs(p[0])>8||Math.abs(p[1])>6)return;
+ a.points.push(p);save();render();
+}
+function undoPin(){const a=state.attempts[state.q];if(!a.done){a.points.pop();save();render()}}
+function setTool(t,c){if(active)return;tool=t;if(c)color=c;overlay.dataset.tool=t;document.querySelectorAll('[data-select]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.select===t&&(!b.dataset.color||b.dataset.color===color))))}
+function undoInk(){if(active)return;state.ink[key()]?.pop();save();refresh()}
+function clearInk(){if(active||!state.ink[key()]?.length)return;if(confirm('ล้างรอยเขียนของหน้านี้?')){delete state.ink[key()];save();refresh()}}
+function reveal(){if(state.steps[state.slide]<lessons[state.slide].steps.length)state.steps[state.slide]++;else state.steps[state.slide]=0;save();render()}
+function setAxis(value){const a=state.attempts[state.q];if(!a.done){a.raw=value;save()}}
+function check(){
+ const d=exercises[state.q],a=state.attempts[state.q];
+ if(a.done)return;
+ if(d.reverse){
+   const raw=String(a.raw??'').trim().replace('−','-');
+   if(!/^[+-]?\d+$/.test(raw)){$('message').textContent='กรอกค่าคงที่เป็นจำนวนเต็มก่อนค่ะ';return}
+   a.axis=Number(raw);
+   a.ok=a.axis===d.axes[0][1];
+ }else{
+   if(a.points.length!==d.p.length){$('message').textContent='ปักจุดให้ครบตามชื่อที่แสดงก่อนตรวจค่ะ';return}
+   a.ok=d.p.every((p,i)=>imageOf(p,d).every((v,j)=>v===a.points[i][j]));
+ }
+ a.done=true;save();render();$('feedback')?.focus();
+}
+function explain(d,a){
+ if(d.reverse){
+   const j=d.axes[0][0]==='x'?0:1;
+   return 'เส้นสะท้อนผ่านจุดกึ่งกลางของ AA′ จึงใช้ ('+d.p[0][j]+' + '+d.p[1][j]+') ÷ 2 = '+d.axes[0][1]+' ได้ '+axisName(d.axes[0]);
+ }
+ const dest=d.p.map(p=>imageOf(p,d));
+ const wrong=dest.findIndex((p,i)=>p.some((v,j)=>v!==a.points[i][j]));
+ const rule='สะท้อนผ่าน '+d.axes.map(axisName).join(' แล้วสะท้อนผ่าน ');
+ const middle=d.axes.length===2?' จาก '+coord(d.p[0])+' ผ่านจุดกลาง '+coord(reflect(d.p[0],d.axes[0])):'';
+ return (wrong===-1?'':answerLabel(d,wrong)+' ที่ปัก '+coord(a.points[wrong])+' ควรเป็น '+coord(dest[wrong])+' · ')+rule+middle+' · '+dest.map((p,i)=>answerLabel(d,i)+' '+coord(p)).join(' · ');
+}
+function boardHtml(includePin){
+ return '<div class="graphPane"><div class="tools" aria-label="เครื่องมือกราฟ">'+(includePin?'<button data-select="pin" onclick="setTool(\'pin\')">📍 ปักจุด</button>':'')+
+ [['#b11966','ชมพู'],['#1848a8','น้ำเงิน'],['#202d41','เข้ม']].map(([c,s])=>'<button data-select="pen" data-color="'+c+'" onclick="setTool(\'pen\',\''+c+'\')">✎ '+s+'</button>').join('')+
+ '<button data-select="erase" onclick="setTool(\'erase\')">ยางลบ</button><button onclick="undoInk()">↶ ย้อนรอยเขียน</button><button onclick="clearInk()">ล้างรอย</button></div><div class="board" id="drawingBoard"><canvas draggable="false" id="graph" width="720" height="540" role="img" aria-label="กราฟพิกัดฉาก แกน x แนวนอน แกน y แนวตั้ง"></canvas><canvas draggable="false" id="ink" class="ink" width="720" height="540" aria-label="พื้นที่ปากกาและปักจุด"></canvas></div><div class="legend"><b>● จุดที่โจทย์กำหนด</b>　<strong>● ภาพสะท้อน / เฉลย</strong>'+(includePin?'　<i>● จุดที่ปัก</i>':'')+'</div></div>';
+}
+function startQuiz(){if(screen==='home')state.q=0;go('quiz')}
+function resetQuiz(){if(!confirm('ล้างคำตอบและรอยเขียนของแบบฝึกหัด แล้วเริ่มใหม่?'))return;state.attempts=fresh().attempts;state.q=0;for(const k of Object.keys(state.ink))if(k.startsWith('Q'))delete state.ink[k];go('quiz')}
+function titleNav(){
+ $('global').innerHTML='<button onclick="go(\'home\')">หน้าปก</button><button onclick="go(\'lesson\')">สไลด์สอน</button><button onclick="go(\'quiz\')">แบบฝึกหัด</button><button onclick="go(\'result\')">สรุปผล</button><button onclick="fullscreen()">⛶ เต็มจอ</button>';
+}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('บนอุปกรณ์นี้ใช้การหมุนจอแนวนอนเพื่อขยายกราฟได้ค่ะ')}catch{alert('อุปกรณ์นี้เปิดโหมดเต็มจอจากปุ่มไม่ได้ค่ะ')}}
+function render(){
+ titleNav();base=null;overlay=null;
+ if(screen==='home'){
+   $('app').innerHTML='<section class="hero"><div><p class="lessonHead">การแปลงทางเรขาคณิต</p><h1>การสะท้อน</h1><p>อ่านพิกัด วาดเส้นตั้งฉาก และสร้างภาพสะท้อนบนกราฟ</p><label for="name">ชื่อผู้เรียน (ใช้ในรายงาน)</label><input id="name" maxlength="50" placeholder="พิมพ์ชื่อหรือชื่อเล่น" value="'+escapeHTML(state.name)+'"><div class="bar"><button class="primary" onclick="go(\'lesson\')">เริ่มบทเรียน</button><button onclick="startQuiz()">เข้าแบบฝึกหัด</button></div></div><div class="heroArt"><canvas id="heroGraph" width="720" height="540" aria-label="รูปสามเหลี่ยมก่อนและหลังสะท้อน"></canvas></div></section>';
+   graph($('heroGraph').getContext('2d'),lessons[1],{solved:true});return;
+ }
+ if(screen==='result'){
+   $('app').innerHTML='<section class="results"><h2>สรุปแบบฝึกหัด</h2><h1>'+score()+' / '+TOTAL+'</h1><p>'+escapeHTML(state.name||'ผู้เรียน')+' · ส่งคำตอบแล้ว '+answered()+' ข้อ · '+Math.round(score()/TOTAL*100)+'%</p><div class="bar"><button class="primary" id="pdfBtn" onclick="exportPDF()">แชร์ PDF ผ่าน LINE</button><button onclick="go(\'quiz\')">กลับไปทำต่อ</button><button onclick="resetQuiz()">เริ่มแบบฝึกใหม่</button></div><p class="legend">เลือก LINE จากเมนูแชร์ หรือแนบ PDF ที่ดาวน์โหลดในแชต</p><table><thead><tr><th>ข้อ</th><th>ทักษะ</th><th>ผล</th><th></th></tr></thead><tbody>'+exercises.map((d,i)=>{const a=state.attempts[i];return '<tr><td>'+(i+1)+'</td><td>'+d.title+'</td><td class="'+(a.done?(a.ok?'good':'bad'):'')+'">'+(a.done?(a.ok?'ถูก':'ผิด'):'ยังไม่ตอบ')+'</td><td><button onclick="state.q='+i+';go(\'quiz\')">ดูข้อ '+(i+1)+'</button></td></tr>'}).join('')+'</tbody></table></section>';return;
+ }
+ const teaching=screen==='lesson',index=teaching?state.slide:state.q,list=teaching?lessons:exercises,d=list[index],a=state.attempts[state.q];
+ let prompt=d.p.map((p,i)=>labels[i]+coord(p)).join(' · ')+' สะท้อนผ่าน '+d.axes.map(axisName).join(' แล้วสะท้อนผ่าน ')+' ภาพอยู่ที่ไหน?';
+ if(!teaching)prompt=exercisePrompt(d);
+ let interaction='';
+ if(teaching){
+   const step=state.steps[index];
+   interaction=(step?'<div class="note">'+d.steps.slice(0,step).map(t=>'<p>'+t+'</p>').join('')+'</div>':'<p class="hint">ลองคิดและวาดวิธีบนกราฟก่อนเปิดเฉลย</p>')+
+   '<div class="bar"><button class="primary" onclick="reveal()">'+(step===d.steps.length?'ซ่อนเฉลย':'เผยขั้นที่ '+(step+1))+'</button></div>';
+ }else if(d.reverse){
+   interaction='<div class="choices"><label>'+d.axes[0][0]+' = <input type="text" maxlength="5" autocomplete="off" value="'+escapeHTML(a.raw??'')+'" '+(a.done?'disabled':'')+' oninput="setAxis(this.value)"></label></div>';
+ }else{
+   interaction='<div class="note">'+(a.points.length?a.points.map((p,i)=>answerLabel(d,i)+' '+coord(p)).join(' · ')+'<br>':'')+(a.points.length<d.p.length?'จุดถัดไป: '+answerLabel(d,a.points.length):'ปักจุดครบแล้ว')+'</div><div class="bar"><button onclick="undoPin()" '+(!a.points.length||a.done?'disabled':'')+'>ย้อนจุดล่าสุด</button></div>';
+ }
+ if(!teaching){
+   interaction+=a.done?'<div class="note feedback" id="feedback" tabindex="-1"><b class="'+(a.ok?'good':'bad')+'">'+(a.ok?'✓ ถูกต้อง':'✕ ดูวิธีแก้')+'</b><div>'+explain(d,a)+'</div></div>':'<div class="bar"><button class="primary" onclick="check()">ตรวจคำตอบ</button></div><p id="message" class="bad" aria-live="polite"></p>';
+ }
+ const numbers=list.map((_,i)=>'<button aria-label="'+(teaching?'หน้า ':'ข้อ ')+(i+1)+'" aria-pressed="'+(i===index)+'" class="'+(!teaching&&state.attempts[i].done?(state.attempts[i].ok?'good':'bad'):'')+'" onclick="jump('+i+')">'+(i+1)+(!teaching&&state.attempts[i].done?(state.attempts[i].ok?'✓':'✕'):'')+'</button>').join('');
+ $('app').innerHTML='<section class="layout"><div class="lessonCopy"><div class="lessonIntro"><div class="lessonHead">'+(teaching?'สไลด์สอน · หน้า ':'แบบฝึกหัด · ข้อ ')+(index+1)+' / '+list.length+'</div><h2>'+d.title+'</h2><p class="prompt">'+prompt+'</p></div><div class="lessonControls">'+interaction+
+ '<div class="bar"><button onclick="jump('+(index-1)+')" '+(!index?'disabled':'')+'>← ก่อนหน้า</button>'+
+ (index===list.length-1?'<button onclick="'+(teaching?'go(\'quiz\')':'go(\'result\')')+'">'+(teaching?'เริ่มแบบฝึก →':'ดูสรุปผล →')+'</button>':'<button onclick="jump('+(index+1)+')">ถัดไป →</button>')+
+ '</div><div class="numbers">'+numbers+'</div>'+(!teaching?'<div class="progress"><span style="width:'+answered()/TOTAL*100+'%"></span></div><p class="hint compact">ตอบแล้ว '+answered()+' / '+TOTAL+' ข้อ</p>':'')+'</div></div>'+boardHtml(!teaching&&!d.reverse&&!a.done)+'</section>';
+ base=$('graph');overlay=$('ink');
+ for(const [type,fn] of [['pointerdown',penDown],['pointermove',penMove],['pointerup',penEnd],['pointercancel',e=>penEnd(e,true)],['lostpointercapture',e=>penEnd(e,true)]])overlay.addEventListener(type,fn,{passive:false});
+ if(tool==='pin'&&(teaching||d.reverse||a.done))tool='pen';
+ setTool(tool);refresh();
+}
+function reportPages(){
+ const pages=[],width=900,height=1273;
+ function page(){
+   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+   const c=canvas.getContext('2d');c.fillStyle='white';c.fillRect(0,0,width,height);
+   c.fillStyle='#ffda60';c.fillRect(0,0,width,139);c.fillStyle='#432e04';
+   c.font='bold 30px system-ui,sans-serif';c.fillText('KRU PAI CLASSROOM',48,58);
+   c.font='24px system-ui,sans-serif';c.fillText('การแปลงทางเรขาคณิต · การสะท้อน',48,104);
+   c.fillStyle='#14344e';return {canvas,c};
+ }
+ function add(canvas){pages.push({width,height,data:canvas.toDataURL('image/jpeg',.85)})}
+ let {canvas,c}=page();
+ c.font='bold 39px system-ui,sans-serif';c.fillText('สรุปแบบฝึกหัด',48,214);
+ c.font='27px system-ui,sans-serif';c.fillText('ผู้เรียน: '+(state.name||'ผู้เรียน'),48,276,800);
+ c.fillText(new Date().toLocaleString('th-TH'),48,319);
+ c.fillStyle='#e1f5ef';c.fillRect(48,353,804,132);c.fillStyle='#126353';
+ c.font='bold 60px system-ui,sans-serif';c.fillText(score()+' / '+TOTAL,70,440);
+ c.font='bold 26px system-ui,sans-serif';c.fillText('ตอบแล้ว '+answered()+' ข้อ',392,433);
+ exercises.forEach((d,i)=>{
+   const a=state.attempts[i],x=48+i%4*204,y=530+Math.floor(i/4)*119;
+   c.fillStyle=!a.done?'#eaf1f7':a.ok?'#d8f5e6':'#ffe6dc';c.fillRect(x,y,192,108);
+   c.fillStyle='#183954';c.font='bold 27px system-ui,sans-serif';c.fillText('ข้อ '+(i+1),x+14,y+38);
+   c.font='22px system-ui,sans-serif';c.fillText(d.title,x+14,y+68,165);
+   c.fillText(!a.done?'ยังไม่ตอบ':a.ok?'ถูก':'ผิด',x+14,y+95);
+ });
+ c.fillStyle='#294967';c.font='22px system-ui,sans-serif';c.fillText('กราฟและรอยเขียนแสดงในหน้าถัดไปตามข้อที่ส่งหรือมีรอยเขียน',48,1160);
+ add(canvas);
+ exercises.forEach((d,i)=>{
+   const a=state.attempts[i],strokes=state.ink['Q'+i]||[];
+   if(!a.done&&!strokes.length)return;
+   ({canvas,c}=page());
+   c.font='bold 34px system-ui,sans-serif';c.fillText('ข้อ '+(i+1)+' · '+d.title,48,213);
+   c.font='25px system-ui,sans-serif';
+   c.fillText(!a.done?'ยังไม่ส่งคำตอบ':a.ok?'ตอบถูก':'ตอบผิด',48,261);
+   const g=document.createElement('canvas');g.width=W;g.height=H;
+   graph(g.getContext('2d'),d,{user:a.points,solved:a.done});
+   c.drawImage(g,48,307,804,603);
+   paintInk(g,strokes);c.drawImage(g,48,307,804,603);
+   const chosen=d.reverse?(a.done?d.axes[0][0]+' = '+a.axis:'—'):a.points.map((p,j)=>answerLabel(d,j)+' '+coord(p)).join('   ')||'—';
+   c.fillText('คำตอบของผู้เรียน: '+chosen,48,981,804);
+   if(a.done)c.fillText('เฉลย: '+(d.reverse?axisName(d.axes[0]):d.p.map((p,j)=>answerLabel(d,j)+' '+coord(imageOf(p,d))).join('   ')),48,1037,804);
+   c.fillText('ทักษะ: '+d.title,48,1093,804);
+   add(canvas);
+ });
+ return pages;
+}
+function makePDF(pages){
+    const enc=new TextEncoder(),parts=[],offsets=[0];let position=0;
+    function add(bytes){parts.push(bytes);position+=bytes.length}
+    function ascii(s){return enc.encode(s)}
+    function obj(n,body){offsets[n]=position;add(ascii(n+' 0 obj\n'+body+'\nendobj\n'))}
+    add(ascii('%PDF-1.4\n'));
+    const n=2+pages.length*3;
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    const pageIds=pages.map((_,i)=>3+i*3);
+    obj(2,'<< /Type /Pages /Kids ['+pageIds.map(id=>id+' 0 R').join(' ')+'] /Count '+pages.length+' >>');
+    pages.forEach((canvas,i)=>{
+      const id=3+i*3,imgId=id+1,contentId=id+2;
+      obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.5 842.25] /Resources << /XObject << /Im0 '+imgId+' 0 R >> >> /Contents '+contentId+' 0 R >>');
+      const b64=canvas.data.split(',')[1],binary=atob(b64);
+      const bytes=new Uint8Array(binary.length);
+      for(let k=0;k<binary.length;k++)bytes[k]=binary.charCodeAt(k);
+      offsets[imgId]=position;
+      add(ascii(imgId+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n'));
+      add(bytes);add(ascii('\nendstream\nendobj\n'));
+      const cmd=ascii('q\n595.5 0 0 842.25 0 0 cm\n/Im0 Do\nQ\n');
+      offsets[contentId]=position;
+      add(ascii(contentId+' 0 obj\n<< /Length '+cmd.length+' >>\nstream\n'));
+      add(cmd);add(ascii('endstream\nendobj\n'));
+    });
+    const xref=position;
+    add(ascii('xref\n0 '+(n+1)+'\n0000000000 65535 f \n'));
+    for(let i=1;i<=n;i++)add(ascii(String(offsets[i]).padStart(10,'0')+' 00000 n \n'));
+    add(ascii('trailer\n<< /Size '+(n+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF'));
+ return new Blob(parts,{type:'application/pdf'});
+}
+async function exportPDF(){
+ const button=$('pdfBtn');button.disabled=true;
+ try{
+   const blob=makePDF(reportPages()),filename='KPC_Reflection_Lab_Report.pdf';
+   const file=typeof File==='function'?new File([blob],filename,{type:'application/pdf'}):null;
+   if(file&&navigator.canShare?.({files:[file]})&&navigator.share){
+     try{await navigator.share({files:[file],title:'รายงานการสะท้อน'});return}catch(error){if(error.name==='AbortError')return}
+   }
+   const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(error){console.error(error);alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้งค่ะ')}
+ finally{button.disabled=false}
+}
+// Limit the iPad gesture lock to the graph so name and answer fields remain editable.
+function isOnBoard(target){
+ const board=$('drawingBoard');
+ return Boolean(board&&target&&board.contains(target));
+}
+function preventGraphGesture(event){
+ if(!active&&!isOnBoard(event.target))return;
+ if(event.cancelable)event.preventDefault();
+}
+for(const type of ['touchstart','touchmove','touchend','contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend']){
+ document.addEventListener(type,preventGraphGesture,{capture:true,passive:false});
+}
+document.addEventListener('selectionchange',()=>{
+ const selection=window.getSelection?.();
+ if(selection&&!selection.isCollapsed&&(active||isOnBoard(selection.anchorNode)||isOnBoard(selection.focusNode))){
+   selection.removeAllRanges();
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(screen!=='lesson'||e.target.matches('button,input')||active)return;
+ const next=state.slide+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+ if(next!==state.slide&&next>=0&&next<lessons.length){e.preventDefault();jump(next)}
+});
+render();
+</script></body></html>
