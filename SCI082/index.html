@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องแล็บสารผสม | Kru Pai Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092029;color:#f4fffa;font:clamp(18px,2vw,27px)/1.55 system-ui,sans-serif}header,main,footer,nav{width:min(94%,1340px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 0} header strong{color:#82f4cc} progress{display:block;width:100%;height:.55rem;accent-color:#65ebbf}main{margin-top:1rem;min-height:65vh;padding:clamp(1rem,3vw,3rem);border:1px solid #387267;border-radius:30px;background:radial-gradient(ellipse at top right,#234b48,#102932 70%)}h1{margin:.1em 0 .45em;font-size:clamp(30px,5vw,68px);line-height:1.18}p{margin:.65em 0}button{font:inherit;color:inherit;background:#20434a;border:1px solid #558983;padding:.42em .75em;border-radius:.65em;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #82f4cc;outline-offset:2px}button:disabled{cursor:default;opacity:.55}button.primary{background:#80f4c9;color:#092922;font-weight:750}nav{display:flex;gap:.45rem;flex-wrap:wrap;padding-bottom:1rem}nav button{font-size:.63em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.card{padding:.7em;border-radius:18px;background:#173740;border:1px solid #38676c}.card strong{color:#fff}.jar{position:relative;overflow:hidden;height:105px;max-width:260px;margin:.5em auto;border:2px solid #7dcbd6;border-top:0;border-radius:0 0 24px 24px;background:linear-gradient(transparent 16%,#25676e 16%)}.jar i{position:absolute;border-radius:50%;background:#91ffe0}.jar.lamp:after{content:'';position:absolute;top:53%;left:0;width:100%;height:5px;background:#fffbb3;box-shadow:0 0 14px 5px #ffe675;transform:rotate(-8deg)}.jar.lamp:first-child{isolation:isolate}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.choices button{text-align:left}.choices .right{background:#1d654f;opacity:1}.choices .wrong{background:#7a343f;opacity:1}.feedback{min-height:2.2em;color:#d4fff2}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:590px}th,td{text-align:left;padding:.4em;border-bottom:1px solid #507778}th{color:#99ffdc}small{color:#bde2dd}#stage:focus{outline:none}@media(max-width:620px){.choices{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.jar{height:80px}header{flex-wrap:wrap}}
+
+body{background:radial-gradient(ellipse at 20% 0%,#174e56,transparent 48%),#071921}main{position:relative;background:radial-gradient(ellipse at 95% 0%,#20584f,transparent 63%),#102932}h1{color:#aaffdc}main p b{color:#ffe59e}main p{max-width:75ch}.cover{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4rem;align-items:center;min-height:55vh}.cover h1{font-size:clamp(32px,5vw,76px)}.cover .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover .card{padding:.45rem;font-size:clamp(12px,1.45vw,20px);text-align:center}.cover .jar{height:clamp(85px,13vw,185px);background:linear-gradient(transparent 16%,#236f89aa 16%);box-shadow:inset 5px 0 14px #afffff35}.cover .card:nth-child(2) .jar{background:linear-gradient(transparent 16%,#a18c62 16%)}.cover .card:nth-child(3) .jar{background:linear-gradient(transparent 16%,#a16e4e 16%)}.diagram{margin:.65em 0;display:flex;align-items:stretch;gap:.45rem;flex-wrap:wrap}.diagram span{flex:1 1 115px;text-align:center;background:#1d4b4d;border:1px solid #4c8b80;border-radius:14px;padding:.35rem .55rem;color:#dbfff2;font-size:.76em}.diagram b{display:block;font-size:1.65em}.tablewrap{border-radius:16px;background:#10242e;padding:0 .55em}tbody tr:nth-child(even){background:#1c3f46}.tools{width:min(94%,1340px);margin:.65rem auto;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.68em}.tools button[aria-pressed=true]{background:#80f4c9;color:#092922}.tools input{width:40px;height:35px;padding:2px;background:#193943;border:1px solid #558983;border-radius:6px}.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.ink.drawing,.board-paper{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}.drawing-surface{user-select:none;-webkit-user-select:none}dialog{width:min(96vw,1350px);max-width:none;max-height:95dvh;margin:auto;padding:1rem;border:1px solid #589586;border-radius:24px;background:#102b34;color:#f4fffa}dialog::backdrop{background:#00141cd9}dialog .tools{width:100%;margin:.4rem 0}dialog h2{margin:0;font-size:1.2em}.board-paper{width:100%;height:clamp(160px,63dvh,800px);display:block;border-radius:16px;background-color:#172e36;background-image:linear-gradient(#a3ddd21c 1px,transparent 1px),linear-gradient(90deg,#a3ddd21c 1px,transparent 1px);background-size:24px 24px}dialog:not(.grid-paper) .board-paper{background-image:none}@media(max-width:720px){.cover{grid-template-columns:1fr;min-height:auto}.diagram span{flex-basis:90px}dialog{padding:.55rem}}
+</style>
+<header><strong>Kru Pai Classroom</strong><button id="full" type="button">เต็มจอ</button></header>
+<nav id="menu" aria-label="สารบัญ"></nav>
+<div style="width:min(94%,1340px);margin:auto"><progress id="progress" aria-label="ความคืบหน้าของบทเรียน"></progress></div>
+
+<div class="tools" role="group" aria-label="เครื่องมือสอน">
+<button id="pen" aria-pressed="false">✎ เปิดปากกา</button>
+<label>สี <input id="inkColor" type="color" value="#ffdf76"></label>
+<button id="erase" aria-pressed="false">ยางลบ</button><button id="undo">ย้อนรอย</button><button id="clear">ล้างรอยหน้านี้</button>
+<button id="openBoard" class="primary">▦ เปิดกระดานสอน</button>
+</div>
+<main id="stage" tabindex="-1"></main>
+<dialog id="board" class="grid-paper" aria-labelledby="boardTitle">
+<h2 id="boardTitle">กระดานสอน</h2>
+<div class="tools" role="group" aria-label="เครื่องมือกระดาน">
+<label>สี <input id="boardColor" type="color" value="#ffdf76"></label>
+<button id="boardErase" aria-pressed="false">ยางลบ</button><button id="boardUndo">ย้อนรอย</button><button id="boardClear">ล้างกระดาน</button>
+<button id="gridToggle" aria-pressed="true">เส้นตาราง</button><button id="closeBoard" class="primary">กลับบทเรียน</button>
+</div>
+<canvas id="boardCanvas" class="board-paper" aria-label="พื้นที่วาดบนกระดานสอน"></canvas>
+</dialog>
+<footer><button id="prev">← ย้อนกลับ</button><small id="page"></small><button id="next" class="primary">ถัดไป →</button></footer>
+<script>
+const names=['สารละลาย','คอลลอยด์','สารแขวนลอย'];
+const examples=['น้ำเกลือ','น้ำนม','น้ำโคลน'];
+const slides=[
+{title:'สารละลาย คอลลอยด์ และสารแขวนลอย',body:'<p>น้ำเกลือ น้ำนม และน้ำโคลนล้วนเป็นสารผสม เราจะแยกได้อย่างไรว่าแต่ละแก้วเป็นสารผสมชนิดใด?</p>',jars:true},
+{title:'ภาพรวมของสารผสมทั้งสามชนิด',body:'<p>ลองเปรียบเทียบขนาดของสิ่งที่กระจายอยู่ในของเหลว จากเล็กที่สุดไปใหญ่ที่สุด</p>',jars:true,tail:'<small>ภาพจำลองแสดงความต่างของขนาดอนุภาคโดยประมาณ</small>'},
+{title:'สารละลาย',body:'<p><b>เป็นสารผสมเนื้อเดียว</b> ตัวละลายกระจายสม่ำเสมอในตัวทำละลาย เช่น เกลือในน้ำเกลือ</p><p>อนุภาคเล็กที่สุดในสามกลุ่ม เมื่อตั้งทิ้งไว้จะไม่ตกตะกอน ผ่านกระดาษกรองธรรมดา และโดยทั่วไปไม่เห็นแนวลำแสงในสาร</p><p><b>ตัวอย่าง</b> น้ำเกลือ น้ำเชื่อม และน้ำส้มสายชู</p>'},
+{"title": "ตัวละลายกับตัวทำละลาย", "body": "<p><b>ตัวทำละลาย</b> เป็นสารที่ตัวละลายกระจายอยู่ เช่น น้ำในน้ำเกลือ ส่วน <b>ตัวละลาย</b> คือสารที่ละลายและกระจายสม่ำเสมอ เช่น เกลือ</p><p>เมื่อส่วนประกอบเดิมต่างสถานะ ในตัวอย่างพื้นฐานให้ดูว่าสารใดมีสถานะเดียวกับสารละลายที่ได้ เช่น น้ำเชื่อมเป็นของเหลว น้ำจึงเป็นตัวทำละลาย</p><p>เมื่อส่วนประกอบเดิมมีสถานะเดียวกัน โดยทั่วไปใช้สารที่มีปริมาณมากกว่าเป็นตัวทำละลาย เช่น อากาศแห้งมีไนโตรเจนมากที่สุด</p>"},
+{"title": "สารละลายของเหลวใกล้ตัว", "body": "<p><div class=\"tablewrap\"><table><thead><tr><th>ตัวอย่าง</th><th>ตัวทำละลาย</th><th>ตัวละลายตัวอย่าง</th></tr></thead><tbody><tr><td>น้ำเกลือใส</td><td>น้ำ</td><td>เกลือแกง</td></tr><tr><td>น้ำเชื่อมใส</td><td>น้ำ</td><td>น้ำตาลซูโครส</td></tr><tr><td>น้ำส้มสายชู</td><td>น้ำ</td><td>กรดแอซีติก</td></tr><tr><td>น้ำอัดลมก่อนเปิด</td><td>น้ำ</td><td>คาร์บอนไดออกไซด์และสารอื่น ๆ เช่น น้ำตาลในสูตรที่มีน้ำตาล</td></tr></tbody></table></div></p><p><b>ชวนคิด</b> สารละลายหนึ่งชนิดมีตัวละลายหลายชนิดได้</p>"},
+{"title": "สารละลายมีได้หลายสถานะ", "body": "<p><div class=\"tablewrap\"><table><thead><tr><th>ตัวอย่าง</th><th>สถานะ</th><th>องค์ประกอบที่ควรรู้</th></tr></thead><tbody><tr><td>น้ำสีผสมอาหารที่ละลายหมด</td><td>ของเหลว</td><td>น้ำเป็นตัวทำละลาย สีที่ละลายน้ำเป็นตัวละลาย</td></tr><tr><td>น้ำแร่ใส</td><td>ของเหลว</td><td>น้ำและแร่ธาตุที่ละลายอยู่</td></tr><tr><td>อากาศแห้งสะอาด</td><td>แก๊ส</td><td>ไนโตรเจนเป็นส่วนหลัก มีออกซิเจน อาร์กอน และแก๊สอื่น ๆ</td></tr><tr><td>ทองเหลืองชนิดเนื้อเดียวที่มีทองแดงเป็นหลัก</td><td>ของแข็ง</td><td>ทองแดงเป็นส่วนหลักและมีสังกะสีผสมอยู่</td></tr></tbody></table></div></p><p><b>ชวนคิด</b> สารละลายอาจมีสีได้ และตัวทำละลายไม่จำเป็นต้องเป็นน้ำ</p>"},
+{"title": "มินิทดสอบ · หาองค์ประกอบ", "question": "ละลายน้ำตาล 10 กรัมและเกลือ 2 กรัมในน้ำ 100 กรัมจนหมด ข้อใดถูกต้อง?", "options": ["น้ำตาลเป็นตัวทำละลาย", "เกลือเป็นตัวทำละลาย", "น้ำเป็นตัวทำละลาย น้ำตาลและเกลือเป็นตัวละลาย", "มีตัวละลายได้เพียงชนิดเดียว"], "answer": 2, "why": "ทั้งน้ำตาลและเกลือกระจายอยู่ในน้ำ จึงเป็นตัวละลายทั้งสองชนิด"},
+{"title": "ข้น เจือจาง และอิ่มตัว", "body": "<p><b>เจือจาง–เข้มข้น</b> บอกปริมาณตัวละลายเมื่อเทียบกับสารละลาย เช่น น้ำเกลือ 100 กรัมที่มีเกลือ 8 กรัม เข้มข้นกว่าที่มีเกลือ 2 กรัม</p><p><b>อิ่มตัว</b> หมายถึงมีตัวละลายละลายได้ถึงขีดจำกัด ณ อุณหภูมิที่กำหนด ถ้าเติมตัวละลายชนิดเดิมเพิ่มแล้วปล่อยให้เข้าสู่สมดุล ส่วนเกินจะเหลืออยู่</p><p>เช่น หากมีผลึกน้ำตาลเหลือหลังคนและพักจนสมดุล ให้แยกพิจารณา <b>น้ำเชื่อมใสด้านบน</b> กับ <b>ผลึกส่วนเกินด้านล่าง</b></p>"},
+{"title": "ทดสอบสารละลายทีละขั้น", "body": "<p><b>1. สังเกต</b> ดูว่าสม่ำเสมอหรือไม่ แล้วพักไว้เพื่อดูตะกอน สีเพียงอย่างเดียวใช้ตัดสินไม่ได้</p><p><b>2. กรอง</b> ใช้กระดาษกรองธรรมดา ตัวละลาย เช่น เกลือหรือน้ำตาล ผ่านไปกับตัวทำละลาย</p><p><b>3. ส่องไฟฉาย</b> เปรียบเทียบกับน้ำใสในภาชนะชนิดเดียวกัน มองจากด้านข้าง สารละลายทั่วไปไม่เห็นแนวแสงชัดในเนื้อสาร</p><p><b>4. ตรวจว่ามีตัวละลายอยู่หรือไม่</b> สำหรับน้ำเกลือ ครูอาจเปรียบเทียบคราบผลึกหลังปล่อยให้น้ำจากตัวอย่างปริมาณเล็กน้อยระเหยกับน้ำกลั่น</p>"},
+{"title": "มินิทดสอบ · ผลจากการระเหย", "question": "น้ำใสตัวอย่างหนึ่งกรองแล้วไม่เหลืออะไรบนกระดาษกรอง เมื่อนำน้ำที่ผ่านกรองไปปล่อยให้ระเหยกลับมีผลึกเหลือ ข้อสรุปใดเหมาะที่สุด?", "options": ["ตัวอย่างมีสารที่ละลายอยู่และเหลือเป็นผลึกเมื่อน้ำระเหย", "กระดาษกรองดักผลึกไว้แล้ว", "ตัวอย่างต้องเป็นน้ำกลั่น", "ผลึกพิสูจน์ได้ทันทีว่าเป็นเกลือแกง"], "answer": 0, "why": "ผลึกสนับสนุนว่ามีตัวละลายที่ไม่ระเหยไปกับน้ำ แต่ต้องมีข้อมูลเพิ่มเพื่อระบุชนิดของผลึก"},
+{title:'น้ำเกลือหลังกรอง',question:'กรองน้ำเกลือใสด้วยกระดาษกรองธรรมดา เกลือที่ละลายอยู่จะไปอยู่ที่ไหน?',options:['ค้างบนกระดาษกรอง','อยู่ในน้ำที่ผ่านกระดาษกรอง','ตกอยู่ก้นภาชนะก่อนกรอง','ระเหยไประหว่างกรอง'],answer:1,why:'เกลืออยู่ในรูปไอออนที่กระจายในน้ำและผ่านกระดาษกรองธรรมดาไปพร้อมกับน้ำได้'},
+{title:'คอลลอยด์',body:'<p>อนุภาคที่กระจายอยู่มีขนาดใหญ่กว่าในสารละลาย ตัวอย่างเช่น หยดไขมันขนาดเล็กที่กระจายในน้ำนม</p><p>อาจดูเหมือนเนื้อเดียวด้วยตาเปล่า และโดยทั่วไปไม่ตกตะกอนง่ายเมื่อตั้งทิ้งไว้ อนุภาคคอลลอยด์ทั่วไปผ่านกระดาษกรองธรรมดาได้</p><p><b>ปรากฏการณ์ทินดอลล์</b> อนุภาคกระเจิงแสง ทำให้มองเห็นแนวลำแสงจากด้านข้างได้</p><p><b>ตัวอย่าง</b> น้ำนม และหมอกซึ่งมีหยดน้ำเล็ก ๆ กระจายในอากาศ</p>'},
+{"title": "สองส่วนของคอลลอยด์", "body": "<p><b>อนุภาคหรือเฟสที่กระจาย</b> คือส่วนที่กระจายเป็นหยดเล็ก ๆ ฟองเล็ก ๆ หรืออนุภาคเล็ก ๆ</p><p><b>ตัวกลางที่กระจายตัว</b> คือส่วนที่ต่อเนื่องและล้อมรอบอนุภาค เช่น ในหมอก หยดน้ำคือส่วนที่กระจาย ส่วนอากาศคือตัวกลาง</p><p>ในน้ำนม ตัวอย่างหนึ่งคือหยดไขมันกระจายในส่วนที่เป็นน้ำ และยังมีองค์ประกอบอื่น ๆ ร่วมด้วย</p>"},
+{"title": "คอลลอยด์ในอาหารและของใช้", "body": "<p><div class=\"tablewrap\"><table><thead><tr><th>ชนิด</th><th>ส่วนที่กระจาย → ตัวกลาง</th><th>ตัวอย่าง</th></tr></thead><tbody><tr><td>อิมัลชัน</td><td>ของเหลว → ของเหลว</td><td>น้ำนม มายองเนส</td></tr><tr><td>โฟม</td><td>แก๊ส → ของเหลว</td><td>ฟองสบู่ วิปครีม</td></tr><tr><td>เจล</td><td>ของเหลวถูกกักในโครงข่าย</td><td>วุ้น เจลาติน</td></tr><tr><td>ซอล</td><td>ของแข็ง → ของเหลว</td><td>หมึกอินเดียที่มีอนุภาคคาร์บอนกระจายอยู่</td></tr></tbody></table></div></p><p><b>ชวนคิด</b> ในฟองสบู่ ส่วนที่กระจายคือแก๊ส ส่วนฟิล์มของเหลวอยู่รอบฟอง</p>"},
+{"title": "คอลลอยด์ในอากาศและของแข็ง", "body": "<p><div class=\"tablewrap\"><table><thead><tr><th>ชนิด</th><th>ส่วนที่กระจาย → ตัวกลาง</th><th>ตัวอย่าง</th></tr></thead><tbody><tr><td>แอโรซอลของเหลว</td><td>หยดของเหลว → แก๊ส</td><td>หมอก เมฆชนิดหยดน้ำ</td></tr><tr><td>แอโรซอลของแข็ง</td><td>อนุภาคของแข็ง → แก๊ส</td><td>อนุภาคเขม่าในควัน</td></tr><tr><td>โฟมของแข็ง</td><td>ฟองแก๊ส → ของแข็ง</td><td>โฟมบรรจุภัณฑ์</td></tr></tbody></table></div></p><p><b>ชวนคิด</b> หมอกเป็นหยดน้ำเล็ก ๆ ที่กระจายในอากาศ ส่วนไอน้ำเป็นน้ำในสถานะแก๊ส</p>"},
+{"title": "มินิทดสอบ · แยกสองส่วนของหมอก", "question": "ในหมอก คู่ใดเรียงตามลำดับ ส่วนที่กระจาย → ตัวกลาง?", "options": ["อากาศ → หยดน้ำ", "ไอน้ำ → หยดน้ำ", "อากาศ → อากาศ", "หยดน้ำ → อากาศ"], "answer": 3, "why": "หมอกเกิดจากหยดน้ำเล็ก ๆ กระจายในอากาศ จึงเป็นแอโรซอลชนิดของเหลวกระจายในแก๊ส"},
+{"title": "ทดสอบคอลลอยด์ด้วยหลักฐานร่วมกัน", "body": "<p><b>ส่องแสง</b> วางน้ำใสเทียบกับน้ำนมเจือจางในแก้วใส ใช้ไฟฉายส่องจากด้านหนึ่งแล้วมองจากด้านข้าง อนุภาคกระเจิงแสงออกมาทางตา จึงเห็นแนวลำแสงได้ง่ายขึ้น</p><p><b>ตั้งทิ้งไว้</b> คอลลอยด์ที่เสถียรไม่ตกตะกอนง่าย ต่างจากตัวอย่างน้ำผสมทรายละเอียดที่มักค่อย ๆ แยกชั้น</p><p><b>กรอง</b> กระดาษกรองทั่วไปมักปล่อยให้อนุภาคคอลลอยด์ขนาดเล็กผ่าน การกรองอย่างเดียวจึงมักแยกคอลลอยด์ออกจากสารละลายไม่ได้</p>"},
+{"title": "ทำไมต้องดูมากกว่าการส่องแสง?", "body": "<p>น้ำโคลนขุ่นก็กระเจิงหรือบังแสงได้ ให้ดูว่ามีตะกอนหรือมีอนุภาคค้างบนกระดาษกรองร่วมด้วย</p><p>เงาสะท้อนที่ขอบแก้วไม่ใช่แนวลำแสงภายในตัวอย่าง ให้มองกลางเนื้อสารและเปรียบเทียบกับน้ำใสในแก้วแบบเดียวกัน</p><p>ตัวอย่างจริงอาจมีหลายส่วน เช่น น้ำส้มมีน้ำตาลที่ละลายอยู่และอาจมีเนื้อส้มแขวนลอยอยู่ด้วย</p>"},
+{"title": "มินิทดสอบ · เลือกการทดสอบเพิ่ม", "question": "สาร X ขุ่นและมองเห็นแนวลำแสง ถ้าต้องแยกว่ามีลักษณะเด่นแบบคอลลอยด์หรือสารแขวนลอย ควรทำอะไรต่อ?", "options": ["ดูเพียงสีของสาร", "ดูการตกตะกอนและลองกรองด้วยกระดาษกรองธรรมดา", "ใช้แก้วสีเข้มขึ้น", "ส่องไฟให้สว่างขึ้นอย่างเดียว"], "answer": 1, "why": "การตกตะกอนและสิ่งที่ค้างบนกระดาษกรองช่วยตรวจว่ามีอนุภาคขนาดใหญ่แบบสารแขวนลอยหรือไม่"},
+{title:'เห็นแนวแสงแล้วสรุปได้ไหม?',question:'ตัวอย่างหนึ่งมองเห็นแนวลำแสงจากด้านข้าง และตั้งทิ้งไว้แล้วไม่ตกตะกอนง่าย ข้อมูลเข้ากับสารชนิดใดมากที่สุด?',options:['สารละลาย','สารบริสุทธิ์ทุกชนิด','คอลลอยด์','สารแขวนลอยที่ตกตะกอนเร็ว'],answer:2,why:'หลักฐานทั้งสองอย่างร่วมกันเข้ากับคอลลอยด์ สารแขวนลอยก็กระเจิงแสงได้ จึงควรดูการตกตะกอนประกอบ'},
+{title:'สารแขวนลอย',body:'<p><b>เป็นสารผสมเนื้อผสม</b> มีอนุภาคขนาดค่อนข้างใหญ่กระจายอยู่ เช่น ผงดินในน้ำโคลน</p><p>เมื่อเขย่า อนุภาคจะกระจาย เมื่อพักไว้จะตกตะกอนได้ และกระดาษกรองธรรมดามักกักอนุภาคขนาดใหญ่ไว้ได้</p><p><b>ตัวอย่าง</b> น้ำโคลน น้ำผสมผงชอล์ก และน้ำส้มที่มีเนื้อส้ม</p>'},
+{"title": "สารแขวนลอย · อ่านผลการทดลอง", "body": "<p><b>ก่อนพัก</b> เขย่าน้ำผสมทรายแล้วทรายกระจายทั่วแก้ว <b>หลังพัก</b> ทรายส่วนใหญ่รวมที่ก้นแก้ว น้ำส่วนบนอาจใสขึ้น</p><p><b>เมื่อกรอง</b> เม็ดทรายขนาดใหญ่ค้างบนกระดาษกรอง น้ำไหลผ่าน ถ้าน้ำนั้นมีเกลือละลายอยู่ด้วย เกลือยังอยู่ในน้ำที่ผ่านกรอง</p><p>การตกตะกอนและการกรองจึงช่วยแยกอนุภาคแขวนลอย ส่วนตัวละลายต้องใช้วิธีตามสมบัติของสาร เช่น ระเหยน้ำออกจากน้ำเกลือ</p>"},
+{"title": "มินิทดสอบ · สารสองแบบในแก้วเดียว", "question": "แก้วหนึ่งใส่น้ำ เกลือที่ละลายหมด และทราย เมื่อนำไปกรอง ข้อใดถูกต้อง?", "options": ["ทั้งเกลือและทรายค้างบนกระดาษกรอง", "ทรายผ่าน เกลือค้าง", "ทั้งเกลือและทรายผ่าน", "ทรายค้าง แต่น้ำเกลือผ่าน"], "answer": 3, "why": "กระดาษกรองกักเม็ดทรายไว้ ส่วนเกลือที่ละลายอยู่ผ่านไปกับน้ำ"},
+{title:'เขย่าแล้วพักไว้',question:'น้ำผสมผงชอล์กขุ่นหลังเขย่า หลังพักไว้มีชั้นตะกอนที่ก้นแก้ว จัดเป็นสารชนิดใด?',options:['สารละลาย','คอลลอยด์','สารบริสุทธิ์','สารแขวนลอย'],answer:3,why:'ผงชอล์กกระจายขณะเขย่า แล้วตกลงก้นแก้วเมื่อพักไว้ เป็นพฤติกรรมของสารแขวนลอย'},
+{title:'ลองสังเกตตัวอย่างทั้งสาม',body:'<p>กดปุ่มแล้วเปรียบเทียบสิ่งที่เกิดขึ้นในแต่ละแก้ว</p>',jars:true,lab:true},
+{title:'สรุปวิธีแยกสารทั้งสามชนิด',body:'<div class="tablewrap"><table><thead><tr><th>เกณฑ์</th><th>สารละลาย</th><th>คอลลอยด์</th><th>สารแขวนลอย</th></tr></thead><tbody><tr><th>ขนาดอนุภาค</th><td>เล็กที่สุด</td><td>ปานกลาง</td><td>ใหญ่ที่สุด</td></tr><tr><th>เมื่อพักไว้</th><td>ไม่ตกตะกอน</td><td>ไม่ตกตะกอนง่าย</td><td>ตกตะกอนได้</td></tr><tr><th>กระดาษกรองธรรมดา</th><td>อนุภาคผ่าน</td><td>อนุภาคทั่วไปผ่าน</td><td>มักกักอนุภาคได้</td></tr><tr><th>เมื่อส่องแสง</th><td>โดยทั่วไปไม่เห็นแนวแสง</td><td>มองเห็นแนวแสงได้</td><td>กระเจิงหรือบังแสงได้</td></tr></tbody></table></div><p><b>วิธีคิด</b> ดูการตกตะกอนก่อน แล้วใช้การส่องแสงและการกรองช่วยยืนยัน</p>'},
+{title:'ไขปริศนาสาร A',question:'สาร A ใสสม่ำเสมอ ไม่มีตะกอน และไม่เห็นแนวลำแสงจากด้านข้าง สาร A สอดคล้องกับสารผสมชนิดใดมากที่สุด?',options:['สารละลาย','คอลลอยด์','สารแขวนลอย','สารทั้งสามชนิดเท่ากัน'],answer:0,why:'ลักษณะพร้อมกันทั้งสามอย่างสอดคล้องกับสารละลาย เช่น น้ำเกลือใส'},
+{title:'หลักฐานไหนช่วยตัดสิน?',question:'สาร B และ C ขุ่นทั้งคู่ เมื่อพักไว้ B มีตะกอน ส่วน C ไม่ตกตะกอนง่ายและเห็นแนวแสง ข้อใดเป็นไปได้มากที่สุด?',options:['B และ C เป็นสารละลาย','B เป็นสารแขวนลอย ส่วน C เป็นคอลลอยด์','B เป็นคอลลอยด์ ส่วน C เป็นสารแขวนลอย','B และ C เป็นสารแขวนลอยเพราะขุ่น'],answer:1,why:'ตะกอนของ B สนับสนุนว่าเป็นสารแขวนลอย ส่วนการเห็นแนวแสงร่วมกับการไม่ตกตะกอนง่ายของ C สนับสนุนว่าเป็นคอลลอยด์'},
+{title:'สรุปผลมินิทดสอบ',result:true},
+{"title": "แบบฝึกหัดท้ายบท", "body": "<p>ทบทวนสารละลาย คอลลอยด์ และสารแขวนลอย <b>25 ข้อ</b> ตั้งแต่อ่านตัวอย่างไปจนถึงวิเคราะห์ผลการทดลอง</p><p>เลือกคำตอบเพื่อดูเฉลยพร้อมเหตุผลทันที ทำตามจังหวะของตัวเองได้ แล้วดูคะแนนท้ายชุด</p>"},
+{"title": "แบบฝึกหัด 1 / 25", "question": "น้ำเชื่อมใสเป็นสารผสมชนิดใด?", "options": ["คอลลอยด์", "สารละลาย", "สารแขวนลอย", "สารบริสุทธิ์"], "answer": 1, "why": "น้ำตาลกระจายสม่ำเสมอในน้ำ", "practice": true},
+{"title": "แบบฝึกหัด 2 / 25", "question": "น้ำส้มสายชูที่มีน้ำเป็นส่วนใหญ่มีตัวทำละลายคืออะไร?", "options": ["กรดแอซีติก", "อากาศ", "น้ำ", "เกลือ"], "answer": 2, "why": "น้ำเป็นตัวกลางที่กรดแอซีติกละลายอยู่และมีปริมาณมากกว่า", "practice": true},
+{"title": "แบบฝึกหัด 3 / 25", "question": "ในน้ำอัดลม ส่วนใดเป็นตัวละลายที่เดิมอยู่ในสถานะแก๊ส?", "options": ["คาร์บอนไดออกไซด์", "น้ำ", "น้ำตาล", "สีผสมอาหาร"], "answer": 0, "why": "คาร์บอนไดออกไซด์ละลายในเครื่องดื่มก่อนเปิดฝา", "practice": true},
+{"title": "แบบฝึกหัด 4 / 25", "question": "สารใดมีปริมาณมากที่สุดในอากาศแห้ง?", "options": ["ออกซิเจน", "อาร์กอน", "คาร์บอนไดออกไซด์", "ไนโตรเจน"], "answer": 3, "why": "ไนโตรเจนเป็นส่วนประกอบหลักของอากาศแห้ง", "practice": true},
+{"title": "แบบฝึกหัด 5 / 25", "question": "ทองเหลืองเนื้อเดียวที่มีทองแดงเป็นหลักเป็นตัวอย่างของอะไร?", "options": ["คอลลอยด์แก๊ส", "สารละลายของแข็ง", "สารแขวนลอยในน้ำ", "ธาตุบริสุทธิ์"], "answer": 1, "why": "สังกะสีผสมกับทองแดงเป็นเนื้อเดียวในตัวอย่างนี้", "practice": true},
+{"title": "แบบฝึกหัด 6 / 25", "question": "สารละลาย 100 กรัมแต่ละแก้วมีเกลือตามที่ระบุ แก้วใดเข้มข้นที่สุด?", "options": ["เกลือ 8 กรัม", "เกลือ 5 กรัม", "เกลือ 3 กรัม", "เกลือ 1 กรัม"], "answer": 0, "why": "เมื่อมวลสารละลายเท่ากัน แก้วที่มีเกลือมากที่สุดย่อมเข้มข้นที่สุด", "practice": true},
+{"title": "แบบฝึกหัด 7 / 25", "question": "เมื่อเติมน้ำตาลลงในน้ำเชื่อมอิ่มตัวที่อุณหภูมิเดิมและปล่อยให้เข้าสู่สมดุล จะเกิดอะไรขึ้น?", "options": ["น้ำตาลที่เติมทั้งหมดละลายเสมอ", "น้ำเปลี่ยนเป็นตะกอน", "น้ำตาลที่เติมเกินขีดละลายยังเหลือเป็นของแข็ง", "น้ำตาลเดิมทั้งหมดระเหย"], "answer": 2, "why": "สารละลายอิ่มตัวมีตัวละลายถึงขีดจำกัดที่อุณหภูมินั้นแล้ว", "practice": true},
+{"title": "แบบฝึกหัด 8 / 25", "question": "ข้อใดถูกต้องเกี่ยวกับสารละลายที่มีสี?", "options": ["สารละลายต้องไม่มีสีเท่านั้น", "สารที่มีสีทุกชนิดเป็นคอลลอยด์", "สีไม่สามารถเป็นตัวละลาย", "สีที่ละลายหมดและกระจายทั่วน้ำให้สารละลายที่มีสีได้"], "answer": 3, "why": "สารละลายเป็นสารผสมเนื้อเดียวและอาจมีสีได้", "practice": true},
+{"title": "แบบฝึกหัด 9 / 25", "question": "ข้อใดเป็นตัวอย่างของสารแขวนลอย?", "options": ["น้ำผสมทรายหลังเขย่า", "น้ำเกลือใส", "น้ำเชื่อมใส", "อากาศแห้งสะอาด"], "answer": 0, "why": "ทรายกระจายเมื่อเขย่า แล้วค่อย ๆ ตกลงก้นภาชนะ", "practice": true},
+{"title": "แบบฝึกหัด 10 / 25", "question": "ในวิปครีม ส่วนใดกระจายเป็นฟองเล็ก ๆ?", "options": ["ผลึกเกลือ", "แก๊ส", "น้ำตาลแข็ง", "เกล็ดน้ำแข็ง"], "answer": 1, "why": "วิปครีมเป็นตัวอย่างโฟมที่มีฟองแก๊สกระจายในเนื้อครีม", "practice": true},
+{"title": "แบบฝึกหัด 11 / 25", "question": "มายองเนสจัดเป็นคอลลอยด์ชนิดใดตามส่วนที่กระจาย?", "options": ["โฟมของแข็ง", "แอโรซอลของแข็ง", "สารละลายแก๊ส", "อิมัลชัน"], "answer": 3, "why": "มายองเนสมีหยดน้ำมันกระจายในส่วนที่เป็นน้ำ", "practice": true},
+{"title": "แบบฝึกหัด 12 / 25", "question": "อนุภาคเขม่าที่กระจายในอากาศเป็นคอลลอยด์ชนิดใด?", "options": ["อิมัลชัน", "เจล", "แอโรซอลของแข็ง", "โฟมของเหลว"], "answer": 2, "why": "เขม่าเป็นอนุภาคของแข็งและอากาศเป็นตัวกลาง", "practice": true},
+{"title": "แบบฝึกหัด 13 / 25", "question": "วุ้นเป็นตัวอย่างคอลลอยด์ชนิดใด?", "options": ["เจล", "แอโรซอล", "โฟม", "อิมัลชัน"], "answer": 0, "why": "วุ้นมีของเหลวถูกกักอยู่ในโครงข่าย", "practice": true},
+{"title": "แบบฝึกหัด 14 / 25", "question": "จัดลำดับขนาดอนุภาคจากเล็กไปใหญ่ได้อย่างไร?", "options": ["คอลลอยด์ → สารแขวนลอย → สารละลาย", "สารแขวนลอย → คอลลอยด์ → สารละลาย", "คอลลอยด์ → สารละลาย → สารแขวนลอย", "สารละลาย → คอลลอยด์ → สารแขวนลอย"], "answer": 3, "why": "สารละลายมีอนุภาคเล็กที่สุดในสามกลุ่ม ส่วนสารแขวนลอยมีอนุภาคใหญ่ที่สุดตามแบบจำลองพื้นฐาน", "practice": true},
+{"title": "แบบฝึกหัด 15 / 25", "question": "ปรากฏการณ์ทินดอลล์เกี่ยวข้องกับสิ่งใด?", "options": ["ตัวทำละลายระเหย", "อนุภาคกระเจิงแสงจนมองเห็นแนวลำแสงได้", "ตัวละลายตกผลึก", "กระดาษกรองกักอนุภาค"], "answer": 1, "why": "แสงบางส่วนกระเจิงจากอนุภาคมายังผู้สังเกตที่อยู่ด้านข้าง", "practice": true},
+{"title": "แบบฝึกหัด 16 / 25", "question": "ถ้าจะเปรียบเทียบแนวลำแสงในน้ำใสกับน้ำนมเจือจาง ควรจัดอย่างไร?", "options": ["ใช้แก้วทึบสำหรับน้ำใส", "ใช้แสงคนละความสว่าง", "ใช้แก้วแบบเดียวกันแล้วมองจากด้านข้าง", "มองเฉพาะแสงสะท้อนขอบแก้ว"], "answer": 2, "why": "การคุมภาชนะและวิธีส่องให้เหมือนกันช่วยเปรียบเทียบสารได้ตรงขึ้น", "practice": true},
+{"title": "แบบฝึกหัด 17 / 25", "question": "สาร ก ไม่มีตะกอนและไม่เห็นแนวแสงชัด ส่วน ข ไม่มีตะกอนง่ายและเห็นแนวแสง ข้อใดสอดคล้องที่สุด?", "options": ["ก เป็นสารละลาย ข เป็นคอลลอยด์", "ก เป็นคอลลอยด์ ข เป็นสารละลาย", "ทั้งสองเป็นสารแขวนลอย", "ทั้งสองเป็นสารบริสุทธิ์"], "answer": 0, "why": "การส่องแสงช่วยแยกสองตัวอย่างที่ไม่ตกตะกอนง่ายเมื่อพิจารณาร่วมกับข้อมูลอื่น", "practice": true},
+{"title": "แบบฝึกหัด 18 / 25", "question": "ตัวอย่างขุ่นและพักแล้วมีตะกอนชัด ควรจัดเป็นอะไร?", "options": ["สารละลาย", "สารแขวนลอย", "สารบริสุทธิ์", "แก๊สผสมเนื้อเดียว"], "answer": 1, "why": "ตะกอนบ่งชี้ว่ามีอนุภาคแขวนลอยขนาดใหญ่พอที่จะตกลงมา", "practice": true},
+{"title": "แบบฝึกหัด 19 / 25", "question": "กรองสารแล้วไม่พบสิ่งค้างบนกระดาษ ข้อใดสรุปได้เหมาะที่สุด?", "options": ["พิสูจน์ว่าเป็นน้ำกลั่น", "พิสูจน์ว่าเป็นสารละลายทันที", "ต้องใช้หลักฐานอื่นร่วมเพื่อแยกสารละลายจากคอลลอยด์", "พิสูจน์ว่าเป็นคอลลอยด์ทันที"], "answer": 2, "why": "อนุภาคของสารละลายและคอลลอยด์ทั่วไปอาจผ่านกระดาษกรองธรรมดาได้", "practice": true},
+{"title": "แบบฝึกหัด 20 / 25", "question": "ต้องการแยกทรายออกจากน้ำผสมทราย วิธีใดเหมาะที่สุด?", "options": ["ส่องไฟฉาย", "เติมน้ำตาล", "เขย่าให้ทรายกระจาย", "กรองด้วยกระดาษกรองธรรมดา"], "answer": 3, "why": "กระดาษกรองกักเม็ดทรายขนาดใหญ่ไว้และปล่อยให้น้ำผ่าน", "practice": true},
+{"title": "แบบฝึกหัด 21 / 25", "question": "ถ้าต้องการเก็บตัวละลายที่ไม่ระเหยจากน้ำเกลือ ควรเลือกวิธีใด?", "options": ["กรองด้วยกระดาษกรองธรรมดา", "พักให้น้ำเกลือตกตะกอนเอง", "ปล่อยให้น้ำระเหยแล้วเก็บผลึก", "ส่องแสงแล้วตักเกลือ"], "answer": 2, "why": "น้ำระเหยได้ ส่วนเกลืออยู่เบื้องหลังและอาจเกิดผลึก", "practice": true},
+{"title": "แบบฝึกหัด 22 / 25", "question": "แก้วหนึ่งมีน้ำตาลละลายและมีเนื้อส้ม หลังกรองเนื้อส้มออก น้ำตาลอยู่ที่ไหน?", "options": ["ยังอยู่ในของเหลวที่ผ่านกรอง", "ค้างทั้งหมดกับเนื้อส้ม", "ระเหยระหว่างกรอง", "หายไปเพราะถูกกรอง"], "answer": 0, "why": "น้ำตาลที่ละลายผ่านกระดาษกรองไปกับน้ำได้", "practice": true},
+{"title": "แบบฝึกหัด 23 / 25", "question": "เมื่อเปิดขวดน้ำอัดลมแล้วเห็นฟอง สิ่งที่เห็นเกิดจากอะไร?", "options": ["น้ำตาลเปลี่ยนเป็นผลึกทันที", "น้ำเปลี่ยนเป็นของแข็ง", "แก๊สจากอากาศละลายทั้งหมดทันที", "คาร์บอนไดออกไซด์ที่ละลายอยู่บางส่วนออกมาเป็นฟอง"], "answer": 3, "why": "เมื่อเปิดขวด ความดันลดลง คาร์บอนไดออกไซด์บางส่วนจึงออกจากสารละลาย", "practice": true},
+{"title": "แบบฝึกหัด 24 / 25", "question": "สารหนึ่งเห็นแนวแสง แต่เมื่อพักไว้มีตะกอนและกรองแล้วมีของแข็งค้าง ข้อใดเหมาะที่สุด?", "options": ["ตัวอย่างเป็นคอลลอยด์แน่นอนเพราะเห็นแนวแสง", "ตัวอย่างมีอนุภาคแขวนลอย", "ตัวอย่างเป็นสารละลายเพราะแสงผ่านเข้ามา", "ตัวอย่างเป็นน้ำบริสุทธิ์"], "answer": 1, "why": "การตกตะกอนร่วมกับของแข็งที่กรองได้ให้หลักฐานว่ามีอนุภาคแขวนลอย", "practice": true},
+{"title": "แบบฝึกหัด 25 / 25", "question": "ถ้ามีตัวอย่างไม่ทราบชนิดสามแก้ว ควรใช้แนวทางใดเพื่อจำแนก?", "options": ["สังเกตการตกตะกอน การกรอง และแนวแสงร่วมกัน", "ตัดสินจากสีอย่างเดียว", "ตัดสินจากความขุ่นอย่างเดียว", "ตัดสินจากภาพถ่ายแก้วอย่างเดียว"], "answer": 0, "why": "สมบัติแต่ละอย่างอาจพบร่วมกันได้ การใช้หลายหลักฐานช่วยจำแนกได้แม่นขึ้น", "practice": true},
+{"title": "สรุปผลแบบฝึกหัดท้ายบท", "result": true, "practice": true}
+];
+const $=id=>document.getElementById(id);
+let index=0, responses={}, settled=false, lamp=false;
+function jars(lab, overview){
+ return '<div class="grid">'+names.map((name,k)=>{
+  const dots=Array.from({length:[48,34,23][k]},(_,i)=>{
+   const size=[2,5,9][k], left=5+(i*37%89), top=k===2&&settled&&lab?79+(i*13%14):24+(i*19%64);
+   return '<i style="width:'+size+'px;height:'+size+'px;left:'+left+'%;top:'+top+'%;opacity:'+(k===0?.55:.88)+'"></i>';
+  }).join('');
+  const notes=settled&&lab?['ยังสม่ำเสมอ','ไม่ตกตะกอนง่าย','เห็นตะกอนก้นแก้ว']:overview?['อนุภาคเล็ก','อนุภาคขนาดปานกลาง','อนุภาคขนาดใหญ่']:examples;
+  return '<div class="card"><strong>'+name+'</strong><div aria-hidden="true" class="jar '+(lamp&&lab&&(k===1||(k===2&&!settled))?'lamp':'')+'" >'+dots+'</div><small>'+notes[k]+'</small></div>';
+ }).join('')+'</div>';
+}
+function render(focus=true){
+ const s=slides[index];
+ let html=(s.question&&!s.practice?'<small>มินิทดสอบ</small>':'')+'<h1>'+s.title.replace('มินิทดสอบ · ','')+'</h1>';
+ if(index===0) html='<section class="cover"><div><small>ห้องแล็บสารผสม</small><h1>สารละลาย<br>คอลลอยด์<br>สารแขวนลอย</h1>'+s.body+'<button class="primary" data-jump="1">เริ่มบทเรียน →</button></div>'+jars(false,false)+'</section>';
+ const visual=visualFor(s.title);
+ if(visual) html+='<div class="diagram" aria-label="ภาพประกอบ">'+visual.map(([icon,label])=>'<span><b aria-hidden="true">'+icon+'</b>'+label+'</span>').join('')+'</div>';
+ if(index!==0)html+=s.body||'';
+ if(s.jars&&index!==0) html+=jars(s.lab,index===1)+(s.tail||'');
+ if(s.lab) html+='<p><button id="settle" aria-pressed="'+settled+'">'+(settled?'เขย่าอีกครั้ง':'จำลองการตั้งทิ้งไว้')+'</button> <button id="lamp" aria-pressed="'+lamp+'">'+(lamp?'ปิดแสง':'ส่องแสง')+'</button></p><small>ภาพจำลองเน้นการดูจากด้านข้าง คอลลอยด์เห็นแนวแสงได้ และน้ำโคลนขุ่นก็กระเจิงแสงได้</small>';
+ if(s.question){
+  const selected=responses[index];
+  html+='<p>'+s.question+'</p><div class="choices">'+s.options.map((option,i)=>'<button data-choice="'+i+'" '+(selected===undefined?'':' aria-disabled="true" class="'+(i===s.answer?'right':i===selected?'wrong':'')+'"')+'>'+String.fromCharCode(65+i)+'. '+option+'</button>').join('')+'</div><p class="feedback" id="feedback" role="status">'+(selected===undefined?'':(selected===s.answer?'✓ ถูกต้องค่ะ ':'เฉลย '+String.fromCharCode(65+s.answer)+'. ')+s.why)+'</p>';
+ }
+ if(s.result){
+  const quiz=slides.map((slide,i)=>({slide,i})).filter(({slide})=>slide.question&&Boolean(slide.practice)===Boolean(s.practice));
+  const score=quiz.filter(({slide,i})=>responses[i]===slide.answer).length;
+  html+='<p><b>'+score+' / '+quiz.length+' คะแนน</b> · ตอบแล้ว '+quiz.filter(({i})=>responses[i]!==undefined).length+' ข้อ</p><div class="tablewrap"><table><tr><th>หัวข้อ</th><th>ผล</th></tr>'+quiz.map(({slide,i})=>'<tr><td><button data-jump="'+i+'">'+slide.title+'</button></td><td>'+(responses[i]===undefined?'ยังไม่ได้ตอบ':responses[i]===slide.answer?'ตอบถูก':'ทบทวนเฉลย')+'</td></tr>').join('')+'</table></div><p><button id="restart">เริ่มบทเรียนใหม่</button></p>';
+ }
+ $('stage').innerHTML=html+'<canvas class="ink" id="slideCanvas" aria-label="พื้นที่ขีดเขียนบนสไลด์"></canvas>';
+ attachSlideInk();
+ $('progress').max=slides.length;$('progress').value=index+1;
+ $('page').textContent=(index+1)+' / '+slides.length;
+ $('prev').disabled=index===0;
+ $('next').hidden=index===slides.length-1;
+ $('next').textContent=s.result&&!s.practice?'ไปแบบฝึกหัดท้ายบท →':s.title==='แบบฝึกหัดท้ายบท'?'เริ่มทำแบบฝึกหัด →':'ถัดไป →';
+ if(focus){$('stage').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function go(i){if(i>=0&&i<slides.length){index=i;render();}}
+$('menu').innerHTML=[[0,'หน้าปก'],[1,'ภาพรวม'],['สารละลาย','สารละลาย'],['คอลลอยด์','คอลลอยด์'],['สารแขวนลอย','สารแขวนลอย'],['ลองสังเกตตัวอย่างทั้งสาม','ทดลอง'],['สรุปวิธีแยกสารทั้งสามชนิด','ตารางสรุป'],['สรุปผลมินิทดสอบ','คะแนนมินิทดสอบ'],['แบบฝึกหัดท้ายบท','แบบฝึกหัด 25 ข้อ'],['สรุปผลแบบฝึกหัดท้ายบท','คะแนนท้ายบท']].map(([key,label])=>[typeof key==='number'?key:slides.findIndex(s=>s.title===key),label]).map(([i,label])=>'<button data-jump="'+i+'">'+label+'</button>').join('');
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(!b)return;
+ if(b.dataset.jump!==undefined)go(Number(b.dataset.jump));
+ if(b.dataset.choice!==undefined&&responses[index]===undefined){
+  responses[index]=Number(b.dataset.choice);
+  render(false);
+  $('feedback').tabIndex=-1;$('feedback').focus();
+ }
+ if(b.id==='settle'){settled=!settled;render(false);$('settle').focus();}
+ if(b.id==='lamp'){lamp=!lamp;render(false);$('lamp').focus();}
+ if(b.id==='restart'){slideInk.clear();boardInk.length=0;responses={};settled=false;lamp=false;go(0);}
+});
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('full').textContent='อุปกรณ์นี้เปิดเต็มจอไม่ได้';}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ';});
+document.addEventListener('keydown',event=>{if($('board').open||event.target.matches?.('input')||event.altKey||event.ctrlKey||event.metaKey)return;if(event.key==='ArrowRight')go(index+1);if(event.key==='ArrowLeft')go(index-1);});
+
+const slideInk=new Map();
+const boardInk=[];
+let writing=false, erasing=false, boardErasing=false, slideSurface, boardSurface;
+function visualFor(title){
+ if(title==='สารละลาย'||title==='ตัวละลายกับตัวทำละลาย')return [['🧂','เกลือ · ตัวละลาย'],['💧','น้ำ · ตัวทำละลาย'],['🧪','น้ำเกลือ · สารละลาย']];
+ if(title.includes('ทดสอบสารละลาย'))return [['⏳','ตั้งทิ้งไว้'],['▽','กรอง'],['🔦','ส่องแสง'],['💎','สังเกตผลึก']];
+ if(title==='คอลลอยด์'||title==='สองส่วนของคอลลอยด์')return [['🥛','น้ำนม · หยดไขมันในส่วนที่เป็นน้ำ'],['🌫️','หมอก · หยดน้ำในอากาศ']];
+ if(title==='สารแขวนลอย'||title.includes('อ่านผลการทดลอง'))return [['🫙','เขย่า · อนุภาคกระจาย'],['⏳','พัก · อนุภาคตกลงก้นแก้ว'],['▽','กรอง · อนุภาคขนาดใหญ่ค้าง']];
+ if(title.includes('ทดสอบคอลลอยด์'))return [['🔦','ส่องไฟด้านหนึ่ง'],['👁️','มองแนวแสงจากด้านข้าง'],['⏳','ตรวจตะกอนร่วมด้วย']];
+ return null;
+}
+function makeSurface(canvas, strokes, color, eraser){
+ const ctx=canvas.getContext('2d');
+ let active=null, pointer=null;
+ function redraw(){
+  const box=canvas.getBoundingClientRect(), ratio=Math.min(devicePixelRatio||1,2);
+  if(!box.width||!box.height)return;
+  const w=Math.round(box.width*ratio),h=Math.round(box.height*ratio);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,box.width,box.height);
+  ctx.lineCap=ctx.lineJoin='round';
+  for(const stroke of strokes){
+   ctx.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
+   ctx.strokeStyle=stroke.color;ctx.lineWidth=stroke.erase?24:3.5;
+   ctx.beginPath();
+   stroke.points.forEach(([x,y],i)=>{
+    if(i===0){ctx.moveTo(x*box.width,y*box.height);ctx.lineTo(x*box.width+.1,y*box.height);}
+    else ctx.lineTo(x*box.width,y*box.height);
+   });
+   ctx.stroke();
+  }
+ }
+ function point(event){
+  const box=canvas.getBoundingClientRect();
+  return [(event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height];
+ }
+ canvas.addEventListener('pointerdown',event=>{
+  if(pointer!==null||event.button!==0)return;
+  event.preventDefault();pointer=event.pointerId;canvas.setPointerCapture(pointer);
+  active={color:color(),erase:eraser(),points:[point(event)]};
+  strokes.push(active);redraw();
+ });
+ canvas.addEventListener('pointermove',event=>{
+  if(pointer!==event.pointerId||!active)return;
+  const samples=event.getCoalescedEvents?.()||[];
+  for(const sample of samples.length?samples:[event])active.points.push(point(sample));
+  redraw();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  canvas.addEventListener(type,event=>{if(pointer===event.pointerId){pointer=null;active=null;}});
+ }
+ canvas.addEventListener('contextmenu',event=>event.preventDefault());
+ const observer=new ResizeObserver(redraw);observer.observe(canvas);
+ redraw();
+ return {redraw,dispose:()=>observer.disconnect()};
+}
+function updatePen(){
+ $('pen').setAttribute('aria-pressed',writing);
+ $('pen').textContent=writing?'✎ ปิดปากกา':'✎ เปิดปากกา';
+ $('erase').setAttribute('aria-pressed',erasing);
+ $('slideCanvas').classList.toggle('drawing',writing);
+ $('stage').classList.toggle('drawing-surface',writing);
+}
+function attachSlideInk(){
+ slideSurface?.dispose();
+ if(!slideInk.has(index))slideInk.set(index,[]);
+ slideSurface=makeSurface($('slideCanvas'),slideInk.get(index),()=>$('inkColor').value,()=>erasing);
+ updatePen();
+}
+$('pen').onclick=()=>{writing=!writing;if(writing)erasing=false;updatePen();};
+$('inkColor').oninput=()=>{writing=true;erasing=false;updatePen();};
+$('erase').onclick=()=>{erasing=!erasing;writing=true;updatePen();};
+$('undo').onclick=()=>{slideInk.get(index).pop();slideSurface.redraw();};
+$('clear').onclick=()=>{slideInk.get(index).length=0;slideSurface.redraw();};
+$('openBoard').onclick=()=>{$('board').showModal();boardSurface.redraw();};
+$('closeBoard').onclick=()=>$('board').close();
+$('gridToggle').onclick=()=>{$('gridToggle').setAttribute('aria-pressed',$('board').classList.toggle('grid-paper'));};
+$('boardErase').onclick=()=>{$('boardErase').setAttribute('aria-pressed',boardErasing=!boardErasing);};
+$('boardColor').oninput=()=>{boardErasing=false;$('boardErase').setAttribute('aria-pressed','false');};
+$('boardUndo').onclick=()=>{boardInk.pop();boardSurface.redraw();};
+$('boardClear').onclick=()=>{boardInk.length=0;boardSurface.redraw();};
+boardSurface=makeSurface($('boardCanvas'),boardInk,()=>$('boardColor').value,()=>boardErasing);
+
+render(false);
+</script>
+</html>

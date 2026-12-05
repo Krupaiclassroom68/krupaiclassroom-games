@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องแล็บสารบริสุทธิ์ | Kru Pai Classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092029;color:#f4fffa;font:clamp(18px,2vw,27px)/1.55 system-ui,sans-serif}header,main,footer,nav{width:min(94%,1340px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 0} header strong{color:#82f4cc} progress{display:block;width:100%;height:.55rem;accent-color:#65ebbf}main{margin-top:1rem;min-height:65vh;padding:clamp(1rem,3vw,3rem);border:1px solid #387267;border-radius:30px;background:radial-gradient(ellipse at top right,#234b48,#102932 70%)}h1{margin:.1em 0 .45em;font-size:clamp(30px,5vw,68px);line-height:1.18}p{margin:.65em 0}button{font:inherit;color:inherit;background:#20434a;border:1px solid #558983;padding:.42em .75em;border-radius:.65em;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #82f4cc;outline-offset:2px}button:disabled{cursor:default;opacity:.55}button.primary{background:#80f4c9;color:#092922;font-weight:750}nav{display:flex;gap:.45rem;flex-wrap:wrap;padding-bottom:1rem}nav button{font-size:.63em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.card{padding:.7em;border-radius:18px;background:#173740;border:1px solid #38676c}.card strong{color:#fff}.jar{position:relative;overflow:hidden;height:105px;max-width:260px;margin:.5em auto;border:2px solid #7dcbd6;border-top:0;border-radius:0 0 24px 24px;background:linear-gradient(transparent 16%,#25676e 16%)}.jar i{position:absolute;border-radius:50%;background:#91ffe0}.jar.lamp:after{content:'';position:absolute;top:53%;left:0;width:100%;height:5px;background:#fffbb3;box-shadow:0 0 14px 5px #ffe675;transform:rotate(-8deg)}.jar.lamp:first-child{isolation:isolate}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.choices button{text-align:left}.choices .right{background:#1d654f;opacity:1}.choices .wrong{background:#7a343f;opacity:1}.feedback{min-height:2.2em;color:#d4fff2}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:590px}th,td{text-align:left;padding:.4em;border-bottom:1px solid #507778}th{color:#99ffdc}small{color:#bde2dd}#stage:focus{outline:none}@media(max-width:620px){.choices{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.jar{height:80px}header{flex-wrap:wrap}}
+
+body{background:radial-gradient(ellipse at 20% 0%,#174e56,transparent 48%),#071921}main{position:relative;background:radial-gradient(ellipse at 95% 0%,#20584f,transparent 63%),#102932}h1{color:#aaffdc}main p b{color:#ffe59e}main p{max-width:75ch}.cover{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4rem;align-items:center;min-height:55vh}.cover h1{font-size:clamp(32px,5vw,76px)}.cover .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover .card{padding:.45rem;font-size:clamp(12px,1.45vw,20px);text-align:center}.cover .jar{height:clamp(85px,13vw,185px);background:linear-gradient(transparent 16%,#236f89aa 16%);box-shadow:inset 5px 0 14px #afffff35}.cover .card:nth-child(2) .jar{background:linear-gradient(transparent 16%,#a18c62 16%)}.cover .card:nth-child(3) .jar{background:linear-gradient(transparent 16%,#a16e4e 16%)}.diagram{margin:.65em 0;display:flex;align-items:stretch;gap:.45rem;flex-wrap:wrap}.diagram span{flex:1 1 115px;text-align:center;background:#1d4b4d;border:1px solid #4c8b80;border-radius:14px;padding:.35rem .55rem;color:#dbfff2;font-size:.76em}.diagram b{display:block;font-size:1.65em}.tablewrap{border-radius:16px;background:#10242e;padding:0 .55em}tbody tr:nth-child(even){background:#1c3f46}.tools{width:min(94%,1340px);margin:.65rem auto;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.68em}.tools button[aria-pressed=true]{background:#80f4c9;color:#092922}.tools input{width:40px;height:35px;padding:2px;background:#193943;border:1px solid #558983;border-radius:6px}.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.ink.drawing,.board-paper{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}.drawing-surface{user-select:none;-webkit-user-select:none}dialog{width:min(96vw,1350px);max-width:none;max-height:95dvh;margin:auto;padding:1rem;border:1px solid #589586;border-radius:24px;background:#102b34;color:#f4fffa}dialog::backdrop{background:#00141cd9}dialog .tools{width:100%;margin:.4rem 0}dialog h2{margin:0;font-size:1.2em}.board-paper{width:100%;height:clamp(160px,63dvh,800px);display:block;border-radius:16px;background-color:#172e36;background-image:linear-gradient(#a3ddd21c 1px,transparent 1px),linear-gradient(90deg,#a3ddd21c 1px,transparent 1px);background-size:24px 24px}dialog:not(.grid-paper) .board-paper{background-image:none}@media(max-width:720px){.cover{grid-template-columns:1fr;min-height:auto}.diagram span{flex-basis:90px}dialog{padding:.55rem}}
+body{background:radial-gradient(circle at 80% 0%,#cae8ff,transparent 45%),#eef7ff;color:#183451}header strong,h1{color:#173f83}main{background:linear-gradient(115deg,#fff 35%,#e6f4ff);border-color:#adcdeb;box-shadow:0 14px 45px #2862a416}main p b{color:#124784}small{color:#385779}button{background:#f4faff;color:#183451;border-color:#9cbce1}button.primary,.tools button[aria-pressed=true]{background:#1756ab;color:#fff;border-color:#1756ab}button:hover,button:focus-visible{outline-color:#2c71ce}.tools input{background:#fff;border-color:#9cbce1}.feedback{color:#164667}.choices .right{background:#d0f6e8;color:#125342}.choices .wrong{background:#ffe2e5;color:#80323c}.diagram span{background:#fff;color:#214978;border-color:#acceec}.tablewrap,tbody tr:nth-child(even){background:#eaf4ff}th{color:#204d88}th,td{border-color:#aac7e6}dialog{background:#f5faff;color:#183451;border-color:#9abfe5}.board-paper{background-color:#fff;background-image:linear-gradient(#91b6e055 1px,transparent 1px),linear-gradient(90deg,#91b6e055 1px,transparent 1px)}.cover-art{padding:clamp(14px,4vw,52px);border-radius:30px;background:linear-gradient(145deg,#c1e5ff,#eaf7ff);border:1px solid #a6cdef}.molecule{display:flex;justify-content:center;align-items:center;gap:.2em;color:#fff;font-size:clamp(28px,6vw,80px);font-weight:800;text-shadow:0 2px 4px #23599a;background:radial-gradient(ellipse,#367cd9,#8fcbff);min-height:2.2em;border-radius:50%;box-shadow:inset 0 8px 23px #fff7}.molecule b{border-radius:100%;padding:0 .33em;background:#245fb6;box-shadow:inset 0 5px 9px #fff5}.cover-art .diagram{margin-bottom:0}
+</style>
+<header><strong>Kru Pai Classroom</strong><button id="full" type="button">เต็มจอ</button></header>
+<nav id="menu" aria-label="สารบัญ"></nav>
+<div style="width:min(94%,1340px);margin:auto"><progress id="progress" aria-label="ความคืบหน้าของบทเรียน"></progress></div>
+
+<div class="tools" role="group" aria-label="เครื่องมือสอน">
+<button id="pen" aria-pressed="false">✎ เปิดปากกา</button>
+<label>สี <input id="inkColor" type="color" value="#1556b5"></label>
+<button id="erase" aria-pressed="false">ยางลบ</button><button id="undo">ย้อนรอย</button><button id="clear">ล้างรอยหน้านี้</button>
+<button id="openBoard" class="primary">▦ เปิดกระดานสอน</button>
+</div>
+<main id="stage" tabindex="-1"></main>
+<dialog id="board" class="grid-paper" aria-labelledby="boardTitle">
+<h2 id="boardTitle">กระดานสอน</h2>
+<div class="tools" role="group" aria-label="เครื่องมือกระดาน">
+<label>สี <input id="boardColor" type="color" value="#1556b5"></label>
+<button id="boardErase" aria-pressed="false">ยางลบ</button><button id="boardUndo">ย้อนรอย</button><button id="boardClear">ล้างกระดาน</button>
+<button id="gridToggle" aria-pressed="true">เส้นตาราง</button><button id="closeBoard" class="primary">กลับบทเรียน</button>
+</div>
+<canvas id="boardCanvas" class="board-paper" aria-label="พื้นที่วาดบนกระดานสอน"></canvas>
+</dialog>
+<footer><button id="prev">← ย้อนกลับ</button><small id="page"></small><button id="next" class="primary">ถัดไป →</button></footer>
+<script>
+const slides=[{"title": "สารบริสุทธิ์", "body": "<p>น้ำกลั่น ทองแดง และน้ำเกลือ ดูคล้ายหรือต่างกันตรงไหน? ลองใช้ข้อมูลเรื่ององค์ประกอบและสมบัติเพื่อตัดสิน</p>"}, {"title": "สารบริสุทธิ์คืออะไร?", "body": "<p>สารบริสุทธิ์มีองค์ประกอบทางเคมีแน่นอน แบ่งได้เป็นธาตุและสารประกอบ</p><p>สารผสมมีสารหลายชนิดอยู่ร่วมกันและปรับสัดส่วนได้ เช่น น้ำเกลือที่เติมเกลือมากหรือน้อยได้</p>"}, {"title": "ธาตุ", "body": "<p>ธาตุประกอบด้วยอะตอมชนิดเดียว เช่น ทองแดง (Cu) เหล็ก (Fe) และออกซิเจน (O₂)</p><p>ออกซิเจนหนึ่งโมเลกุลมีสองอะตอม แต่เป็นอะตอมชนิดเดียวกันทั้งคู่ จึงยังเป็นธาตุ</p>"}, {"title": "ตรวจความเข้าใจ · 3", "question": "O₂ เป็นสารชนิดใด?", "options": ["สารประกอบ", "สารละลาย", "สารแขวนลอย", "ธาตุ"], "answer": 3, "why": "โมเลกุล O₂ มีแต่อะตอมออกซิเจน", "practice": false}, {"title": "สารประกอบ", "body": "<p>ธาตุตั้งแต่สองชนิดขึ้นไปรวมกันทางเคมีในอัตราส่วนแน่นอน เช่น น้ำ (H₂O) คาร์บอนไดออกไซด์ (CO₂) และโซเดียมคลอไรด์ (NaCl)</p><p>ในน้ำ อะตอมไฮโดรเจนต่ออะตอมออกซิเจนเป็น 2 ต่อ 1 สมบัติของน้ำต่างจากสมบัติของธาตุที่เป็นองค์ประกอบ</p>"}, {"title": "มองสารผ่านแบบจำลองอนุภาค", "body": "<p>ในแบบจำลองของธาตุ อะตอมทุกตัวเป็นชนิดเดียวกัน แม้บางชนิดจะจับกันเป็นโมเลกุล</p><p>ในสารประกอบ อะตอมต่างชนิดรวมกันตามสูตรคงที่ ส่วนสารผสมอาจมีอนุภาคหลายชนิดอยู่ร่วมกันและเปลี่ยนสัดส่วนได้</p>"}, {"title": "สารบริสุทธิ์กับสารผสมใกล้ตัว", "body": "<p>น้ำบริสุทธิ์ (H₂O) เป็นสารประกอบ น้ำเกลือเป็นสารผสมของน้ำกับเกลือ และอากาศแห้งเป็นสารผสมของแก๊สหลายชนิด</p><p>ทองแดงบริสุทธิ์เป็นธาตุ ส่วนทองเหลืองทั่วไปเป็นโลหะผสมของทองแดงและสังกะสี แม้ทั้งสองตัวอย่างจะดูเป็นเนื้อเดียว</p>"}, {"title": "ตรวจความเข้าใจ · 6", "question": "ข้อใดมีองค์ประกอบปรับสัดส่วนได้?", "options": ["น้ำบริสุทธิ์", "ทองแดงบริสุทธิ์", "น้ำเกลือ", "โซเดียมคลอไรด์บริสุทธิ์"], "answer": 2, "why": "น้ำเกลือมีน้ำและเกลือที่ผสมกันได้หลายสัดส่วน", "practice": false}, {"title": "สมบัติทางกายภาพ", "body": "<p>สังเกตหรือวัดได้โดยไม่มีสารใหม่เกิดขึ้น เช่น ความหนาแน่น การนำไฟฟ้า จุดหลอมเหลว และจุดเดือด</p><p>ความหนาแน่นคือมวลต่อปริมาตร ควรเปรียบเทียบที่อุณหภูมิเดียวกัน ส่วนจุดเดือดต้องเทียบที่ความดันเดียวกัน</p>"}, {"title": "สมบัติทางเคมี", "body": "<p>ดูความสามารถในการเกิดปฏิกิริยา เช่น เหล็กเกิดสนิมเมื่อสัมผัสออกซิเจนและความชื้น จึงมีสารใหม่เกิดขึ้น</p><p>การหลอมเหลวของน้ำแข็งยังคงเป็น H₂O จึงเป็นการเปลี่ยนแปลงทางกายภาพ</p>"}, {"title": "ตรวจความเข้าใจ · 8", "question": "น้ำแข็งหลอมเหลวแสดงการเปลี่ยนแปลงชนิดใด?", "options": ["กายภาพ", "เคมี", "เกิดธาตุใหม่", "เกิดสารประกอบใหม่"], "answer": 0, "why": "น้ำเปลี่ยนสถานะแต่ยังเป็น H₂O", "practice": false}, {"title": "การทดสอบด้วยจุดหลอมเหลว", "body": "<p>บันทึกอุณหภูมิตอนเริ่มหลอมและตอนหลอมหมด สารบริสุทธิ์มักมีช่วงหลอมแคบเมื่อวัดภายใต้เงื่อนไขที่ควบคุม</p><p>เทียบค่าอ้างอิงและดูช่วงควบคู่กัน สิ่งเจือปนอาจทำให้จุดเริ่มหลอมต่ำลงและช่วงหลอมกว้างขึ้น</p>"}, {"title": "การทดสอบด้วยจุดเดือด", "body": "<p>ให้ครูสาธิตหรือใช้ข้อมูลจำลอง บันทึกอุณหภูมิตั้งแต่ก่อนเดือดจนเดือดต่อเนื่อง แล้วเทียบที่ความดันเดียวกัน</p><p>ที่ความดัน 1 บรรยากาศ น้ำบริสุทธิ์เดือดราว 100 °C และอุณหภูมิใกล้คงที่ขณะเดือด น้ำเกลืออาจเดือดสูงกว่าและอุณหภูมิเปลี่ยนได้เมื่อเข้มข้นขึ้น</p>"}, {"title": "อ่านข้อมูลจากการทดลอง", "body": "<p>ตัวอย่าง ก หลอมในช่วง 79–80 °C ส่วน ข หลอมในช่วง 74–80 °C ถ้าค่าอ้างอิงคือ 80 °C ข้อมูลของ ก สอดคล้องกับสารอ้างอิงที่บริสุทธิ์มากกว่า</p><p>ช่วงหลอมแคบเพียงอย่างเดียวระบุชนิดสารไม่ได้ ควรพิจารณาค่าอ้างอิง ความคลาดเคลื่อน และสมบัติอื่นร่วมกัน</p>"}, {"title": "ตรวจความเข้าใจ · 11", "question": "เมื่อต้องเปรียบเทียบจุดเดือดของน้ำสองตัวอย่าง ควรควบคุมอะไร?", "options": ["สีภาชนะเท่านั้น", "ชื่อเรียกตัวอย่าง", "เวลาเริ่มอ่านเท่านั้น", "ความดัน"], "answer": 3, "why": "จุดเดือดขึ้นกับความดัน จึงต้องเปรียบเทียบที่ความดันเดียวกัน", "practice": false}, {"title": "ทดสอบด้วยหลักฐานหลายอย่าง", "body": "<p>กรองน้ำเกลือด้วยกระดาษกรองธรรมดาแล้วอาจไม่เห็นสิ่งค้าง เพราะเกลือที่ละลายผ่านไปกับน้ำ</p><p>เมื่อน้ำจากตัวอย่างระเหย การพบผลึกช่วยบอกว่ามีสารที่ไม่ระเหยคงเหลือ การไม่พบคราบอย่างเดียวจึงยังยืนยันความบริสุทธิ์ไม่ได้</p>"}, {"title": "ธาตุกับสารประกอบแยกอย่างไร?", "body": "<p>ธาตุแยกให้เป็นสารที่ง่ายกว่าด้วยวิธีทางเคมีทั่วไปไม่ได้ สารประกอบบางชนิดสลายได้ด้วยกระบวนการทางเคมี</p><p>ตัวอย่างเชิงแนวคิดคือการแยกน้ำด้วยไฟฟ้าให้ไฮโดรเจนและออกซิเจน ส่วนการเดือดของน้ำได้ไอน้ำที่ยังเป็น H₂O</p>"}, {"title": "สรุปหลักจำแนก", "body": "<p>เริ่มจากถามว่าองค์ประกอบคงที่หรือปรับสัดส่วนได้ ถ้าคงที่ให้ดูต่อว่าเป็นอะตอมธาตุเดียวหรือหลายธาตุที่รวมกันทางเคมี</p><p>ถ้ามีแต่ผลทดลอง ให้เปรียบเทียบช่วงหลอม จุดเดือด หรือความหนาแน่นกับค่าอ้างอิงภายใต้เงื่อนไขเดียวกันก่อนสรุป</p>"}, {"title": "ตรวจความเข้าใจ · 14", "question": "สารใสกรองแล้วไม่พบสิ่งค้าง สรุปได้อย่างไร?", "options": ["เป็นธาตุแน่นอน", "เป็นน้ำบริสุทธิ์แน่นอน", "ยังต้องใช้หลักฐานอื่น", "ไม่มีตัวละลายแน่นอน"], "answer": 2, "why": "ตัวละลายที่กระจายอยู่สามารถผ่านกระดาษกรองธรรมดาได้", "practice": false}, {"title": "สรุปผลมินิทดสอบ", "result": true}, {"title": "แบบฝึกหัดท้ายบท", "body": "<p>ตอบคำถาม 20 ข้อ ตั้งแต่การจำแนกธาตุและสารประกอบจนถึงการวิเคราะห์ผลทดสอบ ตอบแล้วดูเหตุผลได้ทันที</p>"}, {"title": "แบบฝึกหัด 1 / 20", "question": "สารบริสุทธิ์แบ่งเป็นสองกลุ่มใด?", "options": ["ธาตุและสารประกอบ", "ของแข็งและแก๊ส", "คอลลอยด์และสารละลาย", "สารผสมเนื้อเดียวและเนื้อผสม"], "answer": 0, "why": "การจำแนกตามองค์ประกอบแบ่งสารบริสุทธิ์เป็นธาตุและสารประกอบ", "practice": true}, {"title": "แบบฝึกหัด 2 / 20", "question": "ข้อใดเป็นธาตุ?", "options": ["น้ำบริสุทธิ์", "โซเดียมคลอไรด์บริสุทธิ์", "เหล็กบริสุทธิ์", "คาร์บอนไดออกไซด์"], "answer": 2, "why": "เหล็กมีอะตอม Fe เพียงชนิดเดียว", "practice": true}, {"title": "แบบฝึกหัด 3 / 20", "question": "ข้อใดเป็นสารประกอบ?", "options": ["O₂", "CO₂", "Cu", "อากาศ"], "answer": 1, "why": "CO₂ มีคาร์บอนและออกซิเจนรวมกันในอัตราส่วนแน่นอน", "practice": true}, {"title": "แบบฝึกหัด 4 / 20", "question": "ทำไม N₂ เป็นธาตุ?", "options": ["มีสองธาตุ", "เป็นแก๊สเนื้อผสม", "มีสูตรจึงเป็นสารประกอบ", "มีอะตอมไนโตรเจนชนิดเดียว"], "answer": 3, "why": "เลข 2 บอกจำนวนอะตอมไนโตรเจนในหนึ่งโมเลกุล", "practice": true}, {"title": "แบบฝึกหัด 5 / 20", "question": "ใน H₂O อัตราส่วนจำนวนอะตอม H ต่อ O เป็นเท่าไร?", "options": ["1 ต่อ 2", "1 ต่อ 1", "2 ต่อ 1", "2 ต่อ 2"], "answer": 2, "why": "เลข 2 กำกับ H ส่วน O ที่ไม่มีเลขกำกับมีหนึ่งอะตอม", "practice": true}, {"title": "แบบฝึกหัด 6 / 20", "question": "ข้อใดเปลี่ยนสัดส่วนของส่วนประกอบได้?", "options": ["น้ำเกลือ", "น้ำบริสุทธิ์", "คาร์บอนไดออกไซด์บริสุทธิ์", "ทองแดงบริสุทธิ์"], "answer": 0, "why": "น้ำเกลือเป็นสารผสมที่มีเกลือมากหรือน้อยได้", "practice": true}, {"title": "แบบฝึกหัด 7 / 20", "question": "ตัวอย่างหนึ่งใสและสม่ำเสมอ จึงสรุปอะไรได้?", "options": ["ต้องเป็นธาตุ", "ต้องเป็นสารประกอบ", "ต้องเป็นน้ำกลั่น", "ต้องหาข้อมูลเพิ่มเพื่อจำแนก"], "answer": 3, "why": "ทั้งสารบริสุทธิ์และสารละลายอาจดูใสสม่ำเสมอ", "practice": true}, {"title": "แบบฝึกหัด 8 / 20", "question": "ข้อใดเป็นสมบัติทางกายภาพ?", "options": ["การเกิดสนิม", "ความหนาแน่น", "การติดไฟ", "การเกิดปฏิกิริยากับออกซิเจน"], "answer": 1, "why": "วัดความหนาแน่นได้โดยไม่ต้องทำให้เกิดสารใหม่", "practice": true}, {"title": "แบบฝึกหัด 9 / 20", "question": "ข้อใดแสดงสมบัติทางเคมี?", "options": ["น้ำเดือด", "น้ำแข็งหลอม", "เหล็กเกิดสนิมเมื่ออยู่ในที่ชื้น", "ทองแดงนำไฟฟ้า"], "answer": 2, "why": "การเกิดสนิมเกี่ยวข้องกับการเกิดสารใหม่", "practice": true}, {"title": "แบบฝึกหัด 10 / 20", "question": "เมื่อน้ำบริสุทธิ์เดือด สิ่งที่เกิดขึ้นคืออะไร?", "options": ["น้ำเปลี่ยนเป็นออกซิเจนอย่างเดียว", "น้ำเปลี่ยนเป็นไฮโดรเจนอย่างเดียว", "น้ำแยกเป็นธาตุทั้งสองทันที", "น้ำเปลี่ยนเป็นไอน้ำที่ยังเป็น H₂O"], "answer": 3, "why": "การเดือดเป็นการเปลี่ยนสถานะ", "practice": true}, {"title": "แบบฝึกหัด 11 / 20", "question": "ถ้าเปรียบเทียบจุดเดือดของน้ำบนภูเขากับที่ระดับทะเล ต้องพิจารณาปัจจัยใด?", "options": ["ความดันบรรยากาศ", "สีของน้ำ", "ชื่อภาชนะ", "รูปร่างของไอน้ำ"], "answer": 0, "why": "ความดันต่างกันทำให้จุดเดือดต่างกันได้", "practice": true}, {"title": "แบบฝึกหัด 12 / 20", "question": "ที่ 1 บรรยากาศ น้ำบริสุทธิ์กำลังเดือด อุณหภูมิใกล้เท่าไร?", "options": ["0 °C", "100 °C", "50 °C", "150 °C"], "answer": 1, "why": "ที่ความดันนี้ จุดเดือดของน้ำบริสุทธิ์อยู่ประมาณ 100 °C", "practice": true}, {"title": "แบบฝึกหัด 13 / 20", "question": "ค่าอ้างอิงจุดหลอมคือ 60 °C ผลใดสอดคล้องกับสารอ้างอิงที่บริสุทธิ์มากที่สุด?", "options": ["หลอมที่ 48–60 °C", "หลอมที่ 52–57 °C", "หลอมที่ 65–71 °C", "หลอมที่ 59.8–60.2 °C"], "answer": 3, "why": "ช่วงหลอมนี้แคบและใกล้ค่าอ้างอิงที่สุด", "practice": true}, {"title": "แบบฝึกหัด 14 / 20", "question": "ผลหลอมตัวอย่างเดียวกันสองครั้งได้ 74–80 °C ควรสรุปอย่างไร?", "options": ["เป็นสารบริสุทธิ์แน่นอน", "ช่วงค่อนข้างกว้าง ควรตรวจเงื่อนไขและสิ่งเจือปน", "เป็นธาตุแน่นอน", "ระบุสูตรได้ทันที"], "answer": 1, "why": "ช่วงหลอมกว้างอาจสัมพันธ์กับสิ่งเจือปนหรือความคลาดเคลื่อนจากวิธีวัด", "practice": true}, {"title": "แบบฝึกหัด 15 / 20", "question": "เมื่อน้ำใสระเหยแล้วมีผลึกเหลือ ข้อมูลสนับสนุนอะไร?", "options": ["มีสารที่ไม่ระเหยอยู่ในตัวอย่าง", "เป็นน้ำบริสุทธิ์แน่นอน", "ผลึกเป็นเกลือแกงแน่นอน", "ทั้งหมดเป็นแก๊ส"], "answer": 0, "why": "ผลึกบอกว่ามีสารคงเหลือ แต่ยังระบุชนิดไม่ได้", "practice": true}, {"title": "แบบฝึกหัด 16 / 20", "question": "ทำไมการกรองน้ำเกลือจึงใช้ยืนยันว่าเป็นน้ำบริสุทธิ์ไม่ได้?", "options": ["เกลือทั้งหมดติดกระดาษ", "น้ำทั้งหมดติดกระดาษ", "เกลือที่ละลายแล้วผ่านกระดาษกรองได้", "กระดาษทำให้เกลือกลายเป็นน้ำ"], "answer": 2, "why": "ตัวละลายผ่านกระดาษกรองธรรมดาพร้อมน้ำได้", "practice": true}, {"title": "แบบฝึกหัด 17 / 20", "question": "คู่ใดเรียงตาม ธาตุ → สารประกอบ → สารผสม?", "options": ["น้ำบริสุทธิ์ → ทองแดงบริสุทธิ์ → น้ำเกลือ", "ทองแดงบริสุทธิ์ → น้ำบริสุทธิ์ → น้ำเกลือ", "น้ำเกลือ → น้ำบริสุทธิ์ → ทองแดงบริสุทธิ์", "น้ำบริสุทธิ์ → น้ำเกลือ → ทองแดงบริสุทธิ์"], "answer": 1, "why": "ทองแดงมีอะตอมชนิดเดียว น้ำมีสองธาตุรวมกัน ส่วนเกลือในน้ำปรับสัดส่วนได้", "practice": true}, {"title": "แบบฝึกหัด 18 / 20", "question": "เหตุใดกระดาษกรองจึงแยกไฮโดรเจนและออกซิเจนออกจากน้ำไม่ได้?", "options": ["ทั้งสองเป็นเม็ดทราย", "กระดาษทำให้เกิดน้ำใหม่", "ทั้งสองตกตะกอนก่อนกรอง", "ธาตุทั้งสองรวมกันทางเคมีในโมเลกุลน้ำ"], "answer": 3, "why": "การแยกองค์ประกอบของน้ำต้องอาศัยการเปลี่ยนแปลงทางเคมี", "practice": true}, {"title": "แบบฝึกหัด 19 / 20", "question": "การวัดใดช่วยเปรียบเทียบความหนาแน่นได้เหมาะสม?", "options": ["วัดมวลและปริมาตรภายใต้อุณหภูมิเดียวกัน", "วัดสีในห้องมืด", "ชั่งมวลอย่างเดียวแม้ปริมาตรต่างกัน", "จับเวลาที่แสงสะท้อน"], "answer": 0, "why": "ความหนาแน่นคือมวลต่อปริมาตรและขึ้นกับอุณหภูมิ", "practice": true}, {"title": "แบบฝึกหัด 20 / 20", "question": "ตัวอย่าง X มีช่วงหลอมแคบใกล้ค่าอ้างอิง ถ้าต้องการเพิ่มความมั่นใจควรทำอะไร?", "options": ["สรุปสูตรทันที", "พิจารณาแค่สี", "ทำซ้ำและตรวจสมบัติอีกอย่างเทียบค่าอ้างอิง", "ข้ามการควบคุมเงื่อนไข"], "answer": 2, "why": "หลักฐานหลายอย่างและการวัดซ้ำช่วยลดความคลาดเคลื่อน", "practice": true}, {"title": "สรุปผลแบบฝึกหัดท้ายบท", "result": true, "practice": true}];
+const $=id=>document.getElementById(id);
+let index=0, responses={};
+function coverArt(){
+ return '<div class="cover-art"><div class="molecule">H <b>O</b> H</div><div class="diagram"><span><b>Cu</b>ธาตุ</span><span><b>H₂O</b>สารประกอบ</span></div></div>';
+}
+function render(focus=true){
+ const s=slides[index];
+ let html=(s.question&&!s.practice?'<small>มินิทดสอบ</small>':'')+'<h1>'+s.title.replace('มินิทดสอบ · ','')+'</h1>';
+ if(index===0) html='<section class="cover"><div><small>ห้องแล็บสารบริสุทธิ์</small><h1>สารบริสุทธิ์</h1>'+s.body+'<button class="primary" data-jump="1">เริ่มบทเรียน →</button></div>'+coverArt()+'</section>';
+ const visual=visualFor(s.title);
+ if(visual) html+='<div class="diagram" aria-label="ภาพประกอบ">'+visual.map(([icon,label])=>'<span><b aria-hidden="true">'+icon+'</b>'+label+'</span>').join('')+'</div>';
+ if(index!==0)html+=s.body||'';
+ if(s.question){
+  const selected=responses[index];
+  html+='<p>'+s.question+'</p><div class="choices">'+s.options.map((option,i)=>'<button data-choice="'+i+'" '+(selected===undefined?'':' aria-disabled="true" class="'+(i===s.answer?'right':i===selected?'wrong':'')+'"')+'>'+String.fromCharCode(65+i)+'. '+option+'</button>').join('')+'</div><p class="feedback" id="feedback" role="status">'+(selected===undefined?'':(selected===s.answer?'✓ ถูกต้องค่ะ ':'เฉลย '+String.fromCharCode(65+s.answer)+'. ')+s.why)+'</p>';
+ }
+ if(s.result){
+  const quiz=slides.map((slide,i)=>({slide,i})).filter(({slide})=>slide.question&&Boolean(slide.practice)===Boolean(s.practice));
+  const score=quiz.filter(({slide,i})=>responses[i]===slide.answer).length;
+  html+='<p><b>'+score+' / '+quiz.length+' คะแนน</b> · ตอบแล้ว '+quiz.filter(({i})=>responses[i]!==undefined).length+' ข้อ</p><div class="tablewrap"><table><tr><th>หัวข้อ</th><th>ผล</th></tr>'+quiz.map(({slide,i})=>'<tr><td><button data-jump="'+i+'">'+slide.title+'</button></td><td>'+(responses[i]===undefined?'ยังไม่ได้ตอบ':responses[i]===slide.answer?'ตอบถูก':'ทบทวนเฉลย')+'</td></tr>').join('')+'</table></div><p><button id="restart">เริ่มบทเรียนใหม่</button></p>';
+ }
+ $('stage').innerHTML=html+'<canvas class="ink" id="slideCanvas" aria-label="พื้นที่ขีดเขียนบนสไลด์"></canvas>';
+ attachSlideInk();
+ $('progress').max=slides.length;$('progress').value=index+1;
+ $('page').textContent=(index+1)+' / '+slides.length;
+ $('prev').disabled=index===0;
+ $('next').hidden=index===slides.length-1;
+ $('next').textContent=s.result&&!s.practice?'ไปแบบฝึกหัดท้ายบท →':s.title==='แบบฝึกหัดท้ายบท'?'เริ่มทำแบบฝึกหัด →':'ถัดไป →';
+ if(focus){$('stage').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function go(i){if(i>=0&&i<slides.length){index=i;render();}}
+$('menu').innerHTML=[[0,'หน้าปก'],[1,'ภาพรวม'],['ธาตุ','ธาตุ'],['สารประกอบ','สารประกอบ'],['สมบัติทางกายภาพ','สมบัติ'],['การทดสอบด้วยจุดหลอมเหลว','การทดสอบ'],['สรุปหลักจำแนก','สรุปบท'],['แบบฝึกหัดท้ายบท','แบบฝึกหัด 20 ข้อ'],['สรุปผลแบบฝึกหัดท้ายบท','คะแนนท้ายบท']].map(([key,label])=>[typeof key==='number'?key:slides.findIndex(s=>s.title===key),label]).map(([i,label])=>'<button data-jump="'+i+'">'+label+'</button>').join('');
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(!b)return;
+ if(b.dataset.jump!==undefined)go(Number(b.dataset.jump));
+ if(b.dataset.choice!==undefined&&responses[index]===undefined){
+  responses[index]=Number(b.dataset.choice);
+  render(false);
+  $('feedback').tabIndex=-1;$('feedback').focus();
+ }
+ if(b.id==='restart'){slideInk.clear();boardInk.length=0;responses={};go(0);}
+});
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('full').textContent='อุปกรณ์นี้เปิดเต็มจอไม่ได้';}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ';});
+document.addEventListener('keydown',event=>{if($('board').open||event.target.matches?.('input')||event.altKey||event.ctrlKey||event.metaKey)return;if(event.key==='ArrowRight')go(index+1);if(event.key==='ArrowLeft')go(index-1);});
+
+const slideInk=new Map();
+const boardInk=[];
+let writing=false, erasing=false, boardErasing=false, slideSurface, boardSurface;
+function visualFor(title){
+ const diagrams={
+ 'ธาตุ':[['Cu','ทองแดง'],['Fe','เหล็ก'],['O₂','ออกซิเจน']],
+ 'สารประกอบ':[['H₂O','น้ำ'],['CO₂','คาร์บอนไดออกไซด์'],['NaCl','โซเดียมคลอไรด์']],
+ 'มองสารผ่านแบบจำลองอนุภาค':[['🔵–🔵','ธาตุ O₂'],['⚪–🔵–⚪','สารประกอบ H₂O (แสดงชนิดอะตอม)'],['🔵–🔵  ⚪–🔵–⚪','สารผสม · มีหลายชนิดร่วมกัน']],
+ 'การทดสอบด้วยจุดหลอมเหลว':[['①','เริ่มหลอม'],['②','หลอมหมด'],['③','เทียบช่วงกับค่าอ้างอิง']],
+ 'การทดสอบด้วยจุดเดือด':[['🌡️','บันทึกอุณหภูมิ'],['💧','สังเกตขณะเดือด'],['↔','เทียบที่ความดันเดียวกัน']]
+ };
+ return diagrams[title]||null;
+}
+function makeSurface(canvas, strokes, color, eraser){
+ const ctx=canvas.getContext('2d');
+ let active=null, pointer=null;
+ function redraw(){
+  const box=canvas.getBoundingClientRect(), ratio=Math.min(devicePixelRatio||1,2);
+  if(!box.width||!box.height)return;
+  const w=Math.round(box.width*ratio),h=Math.round(box.height*ratio);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,box.width,box.height);
+  ctx.lineCap=ctx.lineJoin='round';
+  for(const stroke of strokes){
+   ctx.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
+   ctx.strokeStyle=stroke.color;ctx.lineWidth=stroke.erase?24:3.5;
+   ctx.beginPath();
+   stroke.points.forEach(([x,y],i)=>{
+    if(i===0){ctx.moveTo(x*box.width,y*box.height);ctx.lineTo(x*box.width+.1,y*box.height);}
+    else ctx.lineTo(x*box.width,y*box.height);
+   });
+   ctx.stroke();
+  }
+ }
+ function point(event){
+  const box=canvas.getBoundingClientRect();
+  return [(event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height];
+ }
+ canvas.addEventListener('pointerdown',event=>{
+  if(pointer!==null||event.button!==0)return;
+  event.preventDefault();pointer=event.pointerId;canvas.setPointerCapture(pointer);
+  active={color:color(),erase:eraser(),points:[point(event)]};
+  strokes.push(active);redraw();
+ });
+ canvas.addEventListener('pointermove',event=>{
+  if(pointer!==event.pointerId||!active)return;
+  const samples=event.getCoalescedEvents?.()||[];
+  for(const sample of samples.length?samples:[event])active.points.push(point(sample));
+  redraw();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  canvas.addEventListener(type,event=>{if(pointer===event.pointerId){pointer=null;active=null;}});
+ }
+ canvas.addEventListener('contextmenu',event=>event.preventDefault());
+ const observer=new ResizeObserver(redraw);observer.observe(canvas);
+ redraw();
+ return {redraw,dispose:()=>observer.disconnect()};
+}
+function updatePen(){
+ $('pen').setAttribute('aria-pressed',writing);
+ $('pen').textContent=writing?'✎ ปิดปากกา':'✎ เปิดปากกา';
+ $('erase').setAttribute('aria-pressed',erasing);
+ $('slideCanvas').classList.toggle('drawing',writing);
+ $('stage').classList.toggle('drawing-surface',writing);
+}
+function attachSlideInk(){
+ slideSurface?.dispose();
+ if(!slideInk.has(index))slideInk.set(index,[]);
+ slideSurface=makeSurface($('slideCanvas'),slideInk.get(index),()=>$('inkColor').value,()=>erasing);
+ updatePen();
+}
+$('pen').onclick=()=>{writing=!writing;if(writing)erasing=false;updatePen();};
+$('inkColor').oninput=()=>{writing=true;erasing=false;updatePen();};
+$('erase').onclick=()=>{erasing=!erasing;writing=true;updatePen();};
+$('undo').onclick=()=>{slideInk.get(index).pop();slideSurface.redraw();};
+$('clear').onclick=()=>{slideInk.get(index).length=0;slideSurface.redraw();};
+$('openBoard').onclick=()=>{$('board').showModal();boardSurface.redraw();};
+$('closeBoard').onclick=()=>$('board').close();
+$('gridToggle').onclick=()=>{$('gridToggle').setAttribute('aria-pressed',$('board').classList.toggle('grid-paper'));};
+$('boardErase').onclick=()=>{$('boardErase').setAttribute('aria-pressed',boardErasing=!boardErasing);};
+$('boardColor').oninput=()=>{boardErasing=false;$('boardErase').setAttribute('aria-pressed','false');};
+$('boardUndo').onclick=()=>{boardInk.pop();boardSurface.redraw();};
+$('boardClear').onclick=()=>{boardInk.length=0;boardSurface.redraw();};
+boardSurface=makeSurface($('boardCanvas'),boardInk,()=>$('boardColor').value,()=>boardErasing);
+
+render(false);
+</script>
+</html>
