@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมการ หาค่า x · ป.5–ป.6 · Kru Pai Classroom</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Noto Sans Thai",sans-serif;background:#100c27;color:#faf6ff;--mint:#bafae3;--violet:#ae91ff;--line:#514372}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#4b2866,transparent 50%),radial-gradient(ellipse at 0% 60%,#25265b,transparent 55%),#100c27}
+main{width:min(1120px,100%);margin:auto;padding:clamp(12px,3vw,36px)}header{color:var(--mint);font-weight:800;letter-spacing:.07em;margin:10px 0 22px}
+.panel{background:#1d1634ed;border:1px solid var(--line);border-radius:25px;padding:clamp(16px,4vw,42px);box-shadow:0 20px 60px #09051760}
+.hero{position:relative;isolation:isolate;overflow:hidden}.hero::after{content:'%';position:absolute;right:5%;top:-20px;font-size:clamp(110px,25vw,350px);font-weight:950;line-height:1;color:#b69bff1b;z-index:-1;transform:rotate(-12deg)}
+h1{font-size:clamp(42px,8vw,100px);line-height:1.03;margin:10px 0;color:var(--mint);letter-spacing:-.04em}h2{font-size:clamp(24px,4vw,42px);margin:10px 0}p{line-height:1.6}.muted{color:#d2c6e3}.accent{color:var(--mint);font-weight:800}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;min-height:44px;color:inherit;border:1px solid var(--line);border-radius:13px;background:#30234d;padding:9px 15px;font-weight:750}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.primary{background:var(--mint);color:#13382e;border-color:var(--mint)}.secondary{background:#47336e}#scratch button[aria-pressed=true],#mark[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}
+input{background:#faf7ff;color:#271b40;padding:12px;border:2px solid var(--violet);border-radius:12px;max-width:100%;font-size:20px}label{display:block;margin:18px 0 7px;font-weight:750}
+.cards,.choices,.scoreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.card,.choice{text-align:left;padding:15px;background:#301f50;border:1px solid #705aa0}.card{min-height:104px;font-size:clamp(19px,3vw,27px)}.card span{display:block;font-size:16px;color:#e4d8fa;margin-top:5px}
+.card:nth-child(2){background:#45224f}.choice{font-size:clamp(19px,2.7vw,28px);min-height:64px;overflow-wrap:anywhere}.choice[aria-pressed=true]{background:#59428b;border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}.letter{color:var(--mint);margin-right:9px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.dot{min-width:40px;padding:5px;position:relative}.dot.done{background:#245249}.dot.current{outline:2px solid var(--mint);outline-offset:0}.dot.marked::after{content:'★';position:absolute;right:2px;top:0;color:#ffe295;font-size:10px}
+.part{color:var(--mint);font-weight:850;font-size:18px}.question{font-size:clamp(23px,3.4vw,40px);font-weight:760;line-height:1.45;margin:18px 0}.fraction{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.07;margin:0 .12em}.fraction span:first-child{border-bottom:2px solid currentColor;padding:0 .15em .09em}.fraction span+span{padding-top:.08em}.numeric{width:235px}.status{color:#ffd998;min-height:1.5em}
+#scratch{margin-top:15px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#30234d}#scratch .bar{padding:8px}canvas{display:block;width:100%;height:clamp(280px,55dvh,700px);background:repeating-linear-gradient(#fff 0 31px,#dfe6fa 32px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.score{font-size:clamp(45px,8vw,85px);font-weight:950;color:var(--mint);margin:4px 0}.scoreGrid>div,details.review{padding:14px;border-radius:14px;background:#30234d;border:1px solid var(--line)}details.review{margin:9px 0}summary{cursor:pointer;font-weight:750}.right{color:var(--mint)}.wrong{color:#ffb3cb}.answerKey{margin-bottom:0}dialog{background:#24193c;color:inherit;border:1px solid var(--violet);border-radius:20px;width:min(460px,92vw);padding:22px}dialog::backdrop{background:#070412bf}
+[hidden]{display:none!important}@media(max-width:550px){.cards,.choices{grid-template-columns:1fr}.dot{min-width:35px}.scoreGrid{gap:6px}}@media(min-width:1400px){main{width:min(1380px,100%)}}
+/* Electric game-show theme */
+:root{--mint:#faff36;--violet:#faff36;--line:#46483e;background:#0e100e;color:#fffef1}
+body{background:radial-gradient(ellipse at 75% -15%,#4e4c12,transparent 52%),radial-gradient(ellipse at 5% 90%,#292c0c,transparent 45%),#10120f;background-attachment:fixed}
+main{padding-top:14px}
+header{display:flex;align-items:center;gap:12px;color:#faff36;margin:12px 0 18px;letter-spacing:.16em;font-size:clamp(12px,1.7vw,17px)}
+header::before{content:'';width:27px;height:17px;background:repeating-linear-gradient(115deg,#faff36 0 5px,transparent 5px 9px);flex:none}
+.panel{background:#181b16;border-color:#46483e;border-radius:22px;box-shadow:0 16px 60px #0008}
+.hero{padding:0;overflow:hidden}
+.hero::after{content:none}
+.hero-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;min-height:340px;padding:clamp(22px,4.5vw,56px);color:#171a0c;background:radial-gradient(ellipse at 78% 43%,#ffffa4 0%,transparent 53%),linear-gradient(128deg,#f0ff23 10%,#faff36 60%,#e9f21c 100%);border-bottom:6px solid #79810d}
+.hero-stage::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.23;background-image:radial-gradient(#242900 1px,transparent 1px);background-size:11px 11px;mask-image:linear-gradient(110deg,transparent,#000)}
+.hero-copy{position:relative;z-index:2}
+.hero h1{margin:0;color:#141608;font-family:Impact,"Arial Black",system-ui,sans-serif;font-style:italic;font-weight:950;text-transform:uppercase;line-height:.88;letter-spacing:-.045em;font-size:clamp(49px,8.6vw,118px)}
+.hero h1 span{display:block;color:#faff36;-webkit-text-stroke:2px #171a0c;text-shadow:3px 4px 0 #171a0c;margin-top:7px}
+.hero h2{margin:20px 0 0;color:#171a0c;font-size:clamp(20px,3vw,38px);line-height:1.28}
+.percent-art{position:relative;display:grid;place-items:center;justify-self:center;width:min(100%,370px);aspect-ratio:1;isolation:isolate}
+.percent-art::before,.percent-art::after{content:'';position:absolute;aspect-ratio:1;border-radius:50%;z-index:-1}
+.percent-art::before{width:83%;border:2px dashed #333806;animation:orbit 35s linear infinite}
+.percent-art::after{width:69%;background:#191c0e;box-shadow:9px 9px 0 #9ca217,0 0 0 8px #f9ff4a,0 0 0 10px #262b0b}
+.percent-art strong{font-family:Impact,"Arial Black",system-ui,sans-serif;color:#faff36;font-size:clamp(86px,16.5vw,236px);line-height:1;transform:rotate(-12deg);text-shadow:5px 7px #737735}
+.spark{position:absolute;color:#1b200c;font-size:clamp(24px,5vw,67px);line-height:1}.spark.one{top:4%;right:7%}.spark.two{bottom:8%;left:0%;font-size:clamp(18px,3vw,45px)}
+.hero-controls{padding:clamp(16px,3.5vw,36px)}
+.hero-controls p{margin:0;color:#e9ebd7;font-weight:650}
+.hero-controls label{color:#faff36}
+.cards{margin-bottom:0;gap:14px}
+.card,.card:nth-child(2){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#faff36;color:#181b10;border:2px solid #faff36;box-shadow:0 4px 0 #81871a;line-height:1.24}
+.card:nth-child(2){background:#2b2c14;color:#ffffda;box-shadow:0 4px 0 #41441b}
+.card b{display:grid;place-items:center;border:1px solid currentColor;border-radius:10px;width:44px;height:44px;font-size:24px}
+.card span{color:inherit;font-size:clamp(13px,1.7vw,16px);line-height:1.35}.card .set-copy{font-size:inherit;margin:0}.card .arrow{font-size:24px;margin:0}
+.card:focus-visible,.card:hover{filter:brightness(1.14);transform:translateY(-2px)}
+button{background:#262a21;border-color:#505548}
+button.primary{background:#faff36;color:#181b10;border-color:#faff36;box-shadow:0 3px 0 #878c20}
+button.secondary{background:#30321a;border-color:#737629;color:#feff83}
+input{background:#ffffed;color:#1b1e13;border-color:#b6b84b}
+#exam,#result{border-top:5px solid #faff36}
+#setTitle{font-size:clamp(17px,2.25vw,26px)}#count{background:#faff36;color:#181b10;border-radius:6px;padding:5px 9px;font-variant-numeric:tabular-nums}
+#navigator{margin:14px 0}
+.question{max-width:42ch}
+.choice{background:#252920;border-color:#535a49;border-radius:10px}.choice:hover{border-color:#faff36}.choice[aria-pressed=true]{background:#faff36;color:#171a0c;border-color:#faff36}.choice[aria-pressed=true] .letter{background:#181b10;color:#faff36}
+.letter{display:inline-grid;place-items:center;background:#faff36;color:#181b10;border-radius:6px;width:1.55em;height:1.55em;font-weight:900}
+.dot.done{background:#dce448;color:#181b10}.dot.current{outline-offset:2px}.dot.marked::after{color:#ffab44;filter:drop-shadow(0 1px 1px #000)}
+#scratch{background:#24291e}
+canvas{background:repeating-linear-gradient(#fff 0 31px,#e6e8cf 32px)}
+.result-banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#faff36,#f0f88c);color:#181b10;border-radius:13px;padding:clamp(15px,3vw,32px)}
+.result-banner::after{content:'×';position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(110px,24vw,330px);font-weight:950;line-height:1;color:#262a112b;z-index:-1}
+.result-banner .part,.result-banner .score{color:#171a0c}.result-banner .part,.result-banner p:last-child{margin:0}.result-banner .score{line-height:1.03}
+.scoreGrid>div,details.review{background:#252920;border-color:#505548}.scoreGrid strong{font-size:clamp(24px,3.5vw,43px);color:#faff36}
+.right{color:#b4fab4}.wrong{color:#ffc0cb}dialog{background:#22261d}
+@keyframes orbit{to{transform:rotate(1turn)}}
+@media(max-width:700px){.hero-stage{min-height:242px;gap:4px;padding:18px}.hero h1{font-size:clamp(40px,9vw,70px)}.hero h1 span{-webkit-text-stroke:1.4px #171a0c;text-shadow:2px 3px #171a0c}.hero h2{font-size:clamp(18px,3.7vw,26px);margin-top:14px}.percent-art strong{font-size:clamp(68px,15vw,130px)}}
+@media(max-width:380px){.hero-stage{padding:15px;min-height:205px}.hero h1{font-size:clamp(33px,10vw,40px)}.percent-art strong{font-size:clamp(55px,17vw,68px)}}
+@media(prefers-reduced-motion:reduce){.percent-art::before{animation:none}}
+
+#questionStage{position:relative;background:#fffde9;color:#1a1d0e;border-left:6px solid #faff36;border-radius:12px;padding:clamp(13px,3vw,27px);margin:10px 0 14px}
+#questionStage .question{max-width:none;margin:0}#overlay{position:absolute;inset:0;width:100%;height:100%;background:transparent;pointer-events:none}
+#questionStage.inking #overlay{pointer-events:auto;cursor:crosshair}#questionStage.inking{outline:2px solid #faff36;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#inkTools{margin:8px 0}#inkTools button[aria-pressed=true],#inkToggle[aria-pressed=true]{border-color:#faff36;color:#faff36}
+#feedback:not(:empty){background:#262a21;border:1px solid #505548;border-radius:13px;margin-top:12px;padding:12px 16px;font-size:clamp(17px,2.45vw,24px)}
+#feedback ol,.review ol{padding-inline-start:1.4em}#feedback li,.review li{margin:.4em 0}.choice.is-right{border-color:#a3f3a3;background:#275438;color:#fff;opacity:1}
+.choice.is-wrong{border-color:#ff9ca0;background:#702e35;color:#fff;opacity:1}.dot.wrong-dot{background:#702e35;color:#fff}
+.hero h1{font-size:clamp(40px,7vw,96px)}@media(max-width:420px){.hero h1{font-size:clamp(27px,8vw,40px)}}
+
+/* Arena cover */
+.hero-stage{min-height:380px;background:radial-gradient(ellipse at 73% 42%,#ffffad,transparent 54%),linear-gradient(135deg,#f8ff29,#edf024 58%,#c8d319);border-bottom:0}
+.hero-stage::before{opacity:.27;background-image:linear-gradient(#33390065 1px,transparent 1px),linear-gradient(90deg,#33390065 1px,transparent 1px);background-size:23px 23px}
+.hero-stage::after{content:'';position:absolute;z-index:3;inset:auto 0 0;height:8px;background:repeating-linear-gradient(118deg,#15190f 0 13px,#faff36 13px 26px)}
+.hero-copy h1{text-shadow:3px 3px 0 #ffffac}.hero-copy h2{display:inline-block;padding:.27em .54em;background:#161810;color:#faff36;border-left:4px solid #fb8026;transform:rotate(-2deg)}
+.arena-art{width:min(100%,404px)}
+.arena-art::after{width:81%;background:repeating-conic-gradient(from 15deg,#262c0b 0 2deg,transparent 2deg 12deg);box-shadow:none;opacity:.23}
+.arena-art::before{width:91%;border:3px dashed #575f12}
+.arena-orbit{position:absolute;width:98%;height:50%;border:2px solid #494e14;border-radius:50%;transform:rotate(-31deg);z-index:-1}
+.arena-shield{display:grid;place-content:center;text-align:center;width:65%;height:73%;color:#faff36;background:linear-gradient(144deg,#31351a,#11150b 70%);clip-path:polygon(0 13%,50% 0,100% 13%,94% 72%,50% 100%,6% 72%);transform:rotate(-8deg)}
+.arena-shield span{font:900 clamp(22px,5vw,72px)/.85 system-ui;color:#faff36;text-shadow:0 0 15px #d7ed4d}
+.arena-shield strong{font:950 italic clamp(24px,6.1vw,90px)/1 system-ui;text-shadow:3px 3px #787b31;transform:none}
+.math-token{position:absolute;display:grid;place-items:center;min-width:1.65em;min-height:1.65em;padding:0 .17em;background:#ffffa1;border:2px solid #202610;border-radius:7px;color:#181e0a;box-shadow:3px 3px #30360d;font:900 clamp(13px,2.35vw,33px)/1 system-ui}
+.token-angle{left:2%;top:17%;transform:rotate(-17deg)}.token-pi{right:2%;top:28%;transform:rotate(12deg)}.token-equation{left:3%;bottom:15%;transform:rotate(-9deg)}.token-fraction{right:9%;bottom:9%;transform:rotate(13deg)}
+.arena-art .spark.one{right:14%;top:1%}.arena-art .spark.two{left:8%;bottom:3%}
+.hero-controls .card{min-height:69px;background:linear-gradient(110deg,#faff36,#e1ed25);width:min(100%,420px)}
+@media(min-width:701px){.hero-controls .cards{grid-template-columns:1fr}}
+@media(max-width:700px){.hero-stage{min-height:242px}.arena-art::before{border-width:2px}.math-token{border-width:1px;box-shadow:2px 2px #30360d}}
+@media(max-width:380px){.hero-stage{min-height:205px}.token-equation{left:0}}
+#formula h2{color:#faff36}
+.formulaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin:20px 0}
+.formulaGrid details{margin:0;padding:14px 16px;border:1px solid #565d4c;border-radius:14px;background:#252920;font-size:clamp(16px,2vw,22px)}
+.formulaGrid summary{color:#faff36;cursor:pointer;font-weight:800}
+.formulaGrid ul{padding-inline-start:1.1em;margin-bottom:0}
+.formulaGrid li{margin:.45em 0}
+
+:root{color-scheme:light;--mint:#5630a2;--violet:#a487df;--line:#dbd0f3;background:#f5f2ff;color:#251b43}
+body{background:radial-gradient(ellipse at 90% 0%,#ffdfb9,transparent 45%),radial-gradient(ellipse at 0% 35%,#c8f5ff,transparent 55%),#f5f2ff;background-attachment:fixed}
+header,.hero-controls label,#formula h2,.formulaGrid summary,.scoreGrid strong{color:#54309b}
+header::before{background:repeating-linear-gradient(115deg,#743cd8 0 5px,transparent 5px 9px)}
+.panel{background:#fff;border-color:#e1d7f7;box-shadow:0 18px 55px #5630a225}
+.hero-stage{color:#291744;background:radial-gradient(ellipse at 81% 38%,#fff5ad,transparent 47%),linear-gradient(120deg,#a5f5ff,#e5c6ff 49%,#ffb0ce 78%,#ffdc78)}
+.hero-stage::before{background-image:linear-gradient(#59339e44 1px,transparent 1px),linear-gradient(90deg,#59339e44 1px,transparent 1px)}
+.hero-stage::after{background:linear-gradient(90deg,#32cce7,#8554e4,#f462a7,#ffc95e)}
+.hero-copy h1{color:#2d1956;text-shadow:3px 3px #ffffffa8}
+.hero h1 span{color:#ffec8c;-webkit-text-stroke:1.4px #47237c;text-shadow:3px 4px #592ca2}
+.hero-copy h2{background:#5630a2;color:#fff;border-color:#ffec8c}
+.arena-shield{background:linear-gradient(145deg,#9161ec,#452080)}
+.arena-shield span,.arena-shield strong{color:#fff2ad;text-shadow:3px 3px #32166a}
+.arena-shield strong{font-size:clamp(46px,12vw,168px)}
+.arena-orbit,.arena-art::before{border-color:#723eb4}
+.arena-art::after{background:repeating-conic-gradient(from 15deg,#6c3699 0 2deg,transparent 2deg 12deg)}
+.math-token{background:#fff2ab;border-color:#542e8c;color:#2b174d;box-shadow:3px 3px #542e8c}
+.token-pi{background:#aaf2ff}.token-equation{background:#ffcae1}.token-fraction{background:#fff}
+.spark{color:#6733b2}
+.hero-controls p{color:#4c3d68}
+.hero-controls .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));max-width:730px}
+.hero-controls .card{display:flex;justify-content:center;color:#472285;background:#ede2ff;border-color:#d5c1f4;box-shadow:0 4px #c5afe6}
+.hero-controls .card.start-card,button.primary{background:#6537b7;color:#fff;border-color:#6537b7;box-shadow:0 3px #43207d}
+button,.choice,.formulaGrid details,details.review,.scoreGrid>div,#feedback:not(:empty),dialog{background:#f7f3ff;border-color:#dfd2f5}
+button.secondary{background:#e1f9ff;color:#12546b;border-color:#b5e6f1}
+input{background:#fff;color:#251b43;border-color:#bda7e6}
+#exam,#result{border-top-color:#9e66eb}
+#count,.letter{background:#e9dbff;color:#482686}
+#questionStage{background:#f3faff;color:#211843;border-color:#39bddc}
+#questionStage.inking{outline-color:#7844c8}
+#inkTools button[aria-pressed=true],#inkToggle[aria-pressed=true]{border-color:#6732b5;color:#5525a5}
+.choice:hover{border-color:#9469cb}.choice[aria-pressed=true]{background:#e8d8ff;color:#351664;border-color:#834fc6}.choice[aria-pressed=true] .letter{background:#6537b7;color:#fff}
+.choice.is-right,.dot.done{background:#d5f9e5;color:#125236;border-color:#79c49e}
+.choice.is-wrong,.dot.wrong-dot{background:#ffe1e8;color:#901a41;border-color:#e59ab1}
+.right{color:#176947}.wrong{color:#9d1648}
+.result-banner{background:linear-gradient(110deg,#c8f3ff,#e0ceff,#ffd2e8);color:#2f1a51}
+.result-banner::after{content:'✓';color:#6537b725}.result-banner .score,.result-banner .part{color:#492581}
+canvas{background:repeating-linear-gradient(#fff 0 31px,#d9e9f9 32px)}
+@media(max-width:420px){.hero h1{font-size:clamp(25px,7.7vw,32px)}}
+
+
+/* Equation game cover */
+body:has(#cover:not([hidden])) {
+  background:radial-gradient(ellipse at 90% 0%,#d9f7ff,transparent 50%),#f1f6ff;
+}
+main > header{color:#1046be}
+main > header::before{width:18px;height:18px;border-radius:5px;background:#1254f4;box-shadow:5px 5px #bdf44f}
+#cover{
+  color:#0d235b;border:1px solid #bad3fd;border-radius:32px;
+  box-shadow:0 24px 70px #17478d22;background:#fff;
+}
+.equation-cover{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.cover-copy{padding:clamp(24px,4.8vw,64px);align-self:center;min-width:0}
+.cover-grade{margin:0 0 12px;color:#1346bd;font-weight:800;font-size:clamp(15px,1.55vw,21px)}
+#cover h1{
+  margin:0;font:900 clamp(58px,8.6vw,116px)/1.14 system-ui,sans-serif;
+  letter-spacing:-.06em;color:#101f53;
+}
+#cover h2{margin:5px 0 0;color:#1646b6;font-size:clamp(21px,3vw,36px)}
+.cover-copy .muted{color:#46587a;margin:10px 0 0;font-size:clamp(14px,1.35vw,17px)}
+#cover label{color:#0d235b;font-size:15px;margin-top:22px}
+#cover input{width:100%;background:#f1f6ff;border-color:#c4d8fc;color:#0d235b;font-size:17px}
+.cover-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.cover-actions button{font-size:16px;padding:10px 14px;border-radius:10px}
+#cover .cover-start{background:#c8fb4c;color:#162d03;border-color:#b7ec34}
+#cover .cover-review{background:#eaf2ff;color:#1646b6;border-color:#cae0ff}
+#cover :focus-visible{outline-color:#1254f4}
+.cover-board{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  min-width:0;min-height:240px;padding:30px 20px;color:#fff;background:#1254f4;
+  background-image:linear-gradient(#ffffff24 1px,transparent 1px),linear-gradient(90deg,#ffffff24 1px,transparent 1px),radial-gradient(ellipse at 100% 0%,#59b9ff,#1254f4 57%);
+  background-size:35px 35px,35px 35px,100% 100%;
+}
+.cover-board::before,.cover-board::after{
+  content:'';position:absolute;z-index:-1;aspect-ratio:1;border:1px solid #a8e3ff;
+  border-radius:50%;width:73%;opacity:.7;
+}
+.cover-board::after{width:85%;opacity:.44}
+.cover-tiles{position:relative;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:clamp(5px,1vw,13px)}
+.cover-tile{
+  text-align:center;white-space:nowrap;background:#f9fcff;color:#1045c5;
+  border-radius:19px;padding:.37em .39em;font-weight:900;font-size:clamp(26px,4vw,58px);
+  box-shadow:0 9px 0 #0734a0;
+}
+.cover-tile.answer-tile{
+  min-width:1.55em;color:#1c3308;background:#c8fb4c;transform:rotate(7deg);
+}
+.cover-equals{font-size:clamp(26px,3.8vw,52px);font-weight:900}
+.cover-star{position:absolute;color:#c8fb4c;font-size:clamp(26px,5vw,65px);line-height:1;right:12%;top:16%}
+.cover-star-small{right:auto;top:auto;bottom:17%;left:12%;color:#b7edff;font-size:clamp(18px,3vw,40px)}
+.cover-board var{font-family:inherit}
+.equation-instruction{margin:0 0 8px;font-weight:750;color:#523284;font-size:clamp(16px,2vw,22px)}
+#questionStage .question{font-size:clamp(26px,5vw,54px);font-variant-numeric:tabular-nums;letter-spacing:.005em}
+#questionStage var,#feedback var,.review var,.formulaGrid var{font-family:Georgia,serif}
+@media(max-width:700px){
+  .equation-cover{grid-template-columns:1fr;min-height:0}
+  .cover-board{grid-row:1;min-height:155px;padding:24px 16px}
+  .cover-board::before{width:48%}.cover-board::after{width:57%}
+  .cover-copy{padding:22px 20px 25px}
+  #cover h1{font-size:clamp(50px,12vw,72px)}
+  .cover-tile{font-size:clamp(28px,7vw,45px)}
+}
+</style>
+<main>
+<header>KRU PAI CLASSROOM</header>
+<section id="cover" class="panel hero">
+<div class="equation-cover">
+<div class="cover-copy">
+<p class="cover-grade">คณิตศาสตร์ ป.5–ป.6</p>
+<h1>สมการ</h1>
+<h2>หาค่า <var>x</var> ใน 2–3 ขั้น</h2>
+<p class="muted">20 ข้อ · เฉลยทันที · ไม่จับเวลา</p>
+<label for="player">ชื่อนักเรียน</label>
+<input id="player" type="text" maxlength="65" placeholder="พิมพ์ชื่อหรือชื่อเล่น">
+<div class="cover-actions">
+<button class="cover-start" data-start="0">เริ่มทำข้อสอบ →</button>
+<button class="cover-review" id="formulaOpen">ทบทวนก่อนเล่น</button>
+</div>
+</div>
+<div class="cover-board" role="img" aria-label="ตัวอย่างสมการ 2x บวก 5 เท่ากับ 17">
+<span class="cover-star" aria-hidden="true">✦</span>
+<span class="cover-star cover-star-small" aria-hidden="true">✦</span>
+<div class="cover-tiles" aria-hidden="true">
+<div class="cover-tile">2<var>x</var> + 5</div>
+<div class="cover-equals">=</div>
+<div class="cover-tile answer-tile">17</div>
+</div>
+</div>
+</div>
+</section>
+<section id="formula" class="panel" hidden>
+<div class="bar spread"><button id="formulaBack">← กลับหน้าปก</button><button class="primary" data-start="0">เริ่มทำข้อสอบ →</button></div>
+<h2>ทบทวนวิธีแก้สมการ</h2>
+<p>เป้าหมายคือหาค่า x ที่ทำให้ทั้งสองข้างเท่ากัน</p>
+<div class="formulaGrid">
+<details open><summary>อ่านสัญลักษณ์สมการ</summary><ul><li>2<var>x</var> อ่านว่า “สองคูณเอ็กซ์”</li><li>3(<var>x</var> + 4) คือ 3 คูณทั้งกลุ่ม <var>x</var> + 4</li></ul></details>
+<details open><summary>ตัวอย่าง 2 ขั้น</summary><ul><li>3<var>x</var> + 4 = 25</li><li>ลบ 4 ทั้งสองข้าง ได้ 3<var>x</var> = 21</li><li>หารด้วย 3 ทั้งสองข้าง ได้ <var>x</var> = 7</li></ul></details>
+<details open><summary>ตัวอย่าง 3 ขั้น</summary><ul><li>2(<var>x</var> − 3) + 5 = 23</li><li>ลบ 5 ทั้งสองข้าง ได้ 2(<var>x</var> − 3) = 18</li><li>หารด้วย 2 ทั้งสองข้าง ได้ <var>x</var> − 3 = 9</li><li>บวก 3 ทั้งสองข้าง ได้ <var>x</var> = 12</li></ul></details>
+</div>
+<div class="bar"><button class="primary" data-start="0">เริ่มทำข้อสอบ →</button></div>
+</section>
+<section id="exam" class="panel" hidden>
+<div class="bar spread"><strong id="setTitle"></strong><span id="count" class="accent"></span></div>
+<details id="navigator" open><summary>เลือกข้อที่ต้องการทำ</summary><nav id="dots" aria-label="เลือกข้อสอบ"></nav></details>
+<div class="bar"><button id="prev">← ก่อนหน้า</button><button id="next">ถัดไป →</button><button id="mark" aria-pressed="false">☆ ทำเครื่องหมาย</button></div>
+<p class="part" id="part"></p>
+<div id="questionStage"><p class="equation-instruction">จงหาค่า <var>x</var></p><div id="question" class="question"></div><canvas id="overlay" aria-hidden="true"></canvas></div>
+<div class="bar inkActions"><button id="inkToggle" class="secondary" aria-pressed="false">✎ เขียนบนโจทย์</button>
+<button id="padToggle" class="secondary" aria-expanded="false" aria-controls="scratch">✎ เปิดกระดาษทด</button></div>
+<div id="inkTools" class="bar" hidden>
+<button data-ink="#24314e">ปากกาดำ</button><button data-ink="#1664d8">น้ำเงิน</button><button data-ink="#e53750">แดง</button><button data-ink="erase">ยางลบ</button><button id="undo">↶ ย้อนเส้น</button><button id="clearPad">ล้างรอยเขียน</button></div>
+<div id="scratch" hidden><canvas id="paper" aria-label="พื้นที่เขียนกระดาษทด"></canvas></div>
+<div id="responses"></div><div id="feedback" role="status" aria-live="polite"></div>
+<div class="bar spread" style="margin-top:18px"><button id="submit" class="primary">จบการทดสอบ</button><button id="exit">กลับหน้าปก</button></div>
+</section>
+<section id="result" class="panel" hidden>
+<div class="result-banner"><p class="part" id="resultName"></p><h2>สรุปผลการทดสอบ</h2><div class="score" id="score"></div><p id="percent"></p></div>
+<div class="scoreGrid" id="parts"></div>
+<div class="bar"><button class="primary" id="again">เล่นอีกครั้ง</button><button id="home">กลับหน้าปก</button></div>
+<h2>เฉลยและวิธีคิด</h2><div id="review"></div>
+</section>
+<dialog id="confirmBox"><h2 id="confirmTitle"></h2><p id="confirmMessage"></p><form method="dialog" class="bar"><button value="cancel" autofocus>ยกเลิก</button><button class="primary" value="yes" id="confirmAction"></button></form></dialog>
+</main>
+<script>
+const BANK = [[{"skill": "สมการ 2 ขั้น", "prompt": "2x + 5 = 19", "answer": "7", "options": ["5", "7", "8", "10"], "explanation": "2x = 19 − 5 = 14 • x = 14 ÷ 2 = 7"}, {"skill": "สมการ 2 ขั้น", "prompt": "5x − 9 = 21", "answer": "6", "options": ["5", "8", "10", "6"], "explanation": "5x = 21 + 9 = 30 • x = 30 ÷ 5 = 6"}, {"skill": "สมการ 2 ขั้น", "prompt": "6x + 7 = 55", "answer": "8", "options": ["8", "6", "9", "11"], "explanation": "6x = 55 − 7 = 48 • x = 48 ÷ 6 = 8"}, {"skill": "สมการ 2 ขั้น", "prompt": "7x − 13 = 50", "answer": "9", "options": ["8", "11", "9", "13"], "explanation": "7x = 50 + 13 = 63 • x = 63 ÷ 7 = 9"}, {"skill": "สมการวงเล็บ 2 ขั้น", "prompt": "3(x + 4) = 36", "answer": "8", "options": ["8", "6", "9", "11"], "explanation": "x + 4 = 36 ÷ 3 = 12 • x = 12 − 4 = 8"}, {"skill": "สมการวงเล็บ 2 ขั้น", "prompt": "4(x − 5) = 28", "answer": "12", "options": ["11", "14", "12", "16"], "explanation": "x − 5 = 28 ÷ 4 = 7 • x = 7 + 5 = 12"}, {"skill": "สมการวงเล็บ 2 ขั้น", "prompt": "5(x + 3) = 60", "answer": "9", "options": ["7", "10", "12", "9"], "explanation": "x + 3 = 60 ÷ 5 = 12 • x = 12 − 3 = 9"}, {"skill": "สมการวงเล็บ 2 ขั้น", "prompt": "6(x − 7) = 48", "answer": "15", "options": ["14", "15", "17", "19"], "explanation": "x − 7 = 48 ÷ 6 = 8 • x = 8 + 7 = 15"}, {"skill": "รวมพจน์แล้วหาร", "prompt": "3x + 5x = 56", "answer": "7", "options": ["5", "8", "7", "10"], "explanation": "รวมพจน์ x ได้ 8x = 56 • x = 56 ÷ 8 = 7"}, {"skill": "รวมพจน์แล้วหาร", "prompt": "4x + 7x = 99", "answer": "9", "options": ["9", "8", "11", "13"], "explanation": "รวมพจน์ x ได้ 11x = 99 • x = 99 ÷ 11 = 9"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "3(x + 4) + 6 = 42", "answer": "8", "options": ["6", "8", "9", "11"], "explanation": "3(x + 4) = 42 − 6 = 36 • x + 4 = 36 ÷ 3 = 12 • x = 12 − 4 = 8"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "5(x − 2) − 7 = 38", "answer": "11", "options": ["10", "13", "15", "11"], "explanation": "5(x − 2) = 38 + 7 = 45 • x − 2 = 45 ÷ 5 = 9 • x = 9 + 2 = 11"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "4(x + 3) + 9 = 61", "answer": "10", "options": ["8", "11", "13", "10"], "explanation": "4(x + 3) = 61 − 9 = 52 • x + 3 = 52 ÷ 4 = 13 • x = 13 − 3 = 10"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "6(x − 5) − 8 = 40", "answer": "13", "options": ["12", "13", "15", "17"], "explanation": "6(x − 5) = 40 + 8 = 48 • x − 5 = 48 ÷ 6 = 8 • x = 8 + 5 = 13"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "7(x + 2) + 5 = 82", "answer": "9", "options": ["7", "10", "9", "12"], "explanation": "7(x + 2) = 82 − 5 = 77 • x + 2 = 77 ÷ 7 = 11 • x = 11 − 2 = 9"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "3(x − 6) − 4 = 26", "answer": "16", "options": ["16", "15", "18", "20"], "explanation": "3(x − 6) = 26 + 4 = 30 • x − 6 = 30 ÷ 3 = 10 • x = 10 + 6 = 16"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "31 − 3(x + 2) = 4", "answer": "7", "options": ["5", "7", "8", "10"], "explanation": "3(x + 2) = 31 − 4 = 27 • x + 2 = 27 ÷ 3 = 9 • x = 9 − 2 = 7"}, {"skill": "สมการวงเล็บ 3 ขั้น", "prompt": "64 − 4(x + 3) = 8", "answer": "11", "options": ["10", "13", "11", "15"], "explanation": "4(x + 3) = 64 − 8 = 56 • x + 3 = 56 ÷ 4 = 14 • x = 14 − 3 = 11"}, {"skill": "รวมพจน์และแก้สมการ 3 ขั้น", "prompt": "2x + 5x + 9 = 65", "answer": "8", "options": ["8", "6", "9", "11"], "explanation": "รวมพจน์ x ได้ 7x + 9 = 65 • 7x = 65 − 9 = 56 • x = 56 ÷ 7 = 8"}, {"skill": "รวมพจน์และแก้สมการ 3 ขั้น", "prompt": "3x + 4x + 11 = 74", "answer": "9", "options": ["8", "11", "13", "9"], "explanation": "รวมพจน์ x ได้ 7x + 11 = 74 • 7x = 74 − 11 = 63 • x = 63 ÷ 7 = 9"}]];
+const names = ['สมการ หาค่า x · ป.5–ป.6'];
+const $ = id => document.getElementById(id);
+const paper = $('paper');
+const overlay = $('overlay');
+let writing = false;
+const storageKey = 'kpc-p56-equation-sunburst-arena-20-v2';
+let state, setIndex, questions, draftKey;
+let open = false, current = null, pointer = null, color = '#24314e';
+let confirmCallback;
+function restore() {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
+  catch { return {}; }
+}
+let drafts = restore();
+function save() {
+  drafts[draftKey] = state;
+  try { localStorage.setItem(storageKey, JSON.stringify(drafts)); }
+  catch { /* The session remains playable when storage is unavailable. */ }
+}
+function fresh() {
+  return {i:0, name:'', answers:Array(20).fill(''), picks:Array(20).fill(''), marks:Array(20).fill(false), ink:{}, overlay:{}, submitted:false};
+}
+function show(id) {
+  for (const section of ['cover','formula','exam','result']) $(section).hidden = section !== id;
+  window.scrollTo(0,0);
+}
+function start(index, restart = false) {
+  setIndex = index;
+  questions = BANK[index];
+  const name = $('player').value.trim();
+  draftKey = JSON.stringify([index, name]);
+  const draft = drafts[draftKey];
+  state = !restart && draft && !draft.submitted ? draft : fresh();
+  state.name = name;
+  if (state.name) $('player').value = state.name;
+  save();
+  $('navigator').open = window.innerWidth > 650;
+  show('exam');
+  renderQuestion();
+}
+function math(text) {
+  return text.replace(/x/g, '<var>x</var>').replace(/(\d+)\/(\d+)/g, '<span class="fraction" aria-label="$1 ส่วน $2"><span>$1</span><span>$2</span></span>');
+}
+function button(text, className, action) {
+  const el = document.createElement('button');
+  el.className = className;
+  el.textContent = text;
+  el.onclick = action;
+  return el;
+}
+function refreshDots() {
+  const answered = state.answers.filter(a => a !== '').length;
+  $('count').textContent = 'ตรวจแล้ว ' + answered + '/20';
+  [...$('dots').children].forEach((el, index) => {
+    el.classList.toggle('done', state.answers[index] === questions[index].answer);
+    el.classList.toggle('wrong-dot', Boolean(state.answers[index]) && state.answers[index] !== questions[index].answer);
+    el.classList.toggle('marked', state.marks[index]);
+    el.setAttribute('aria-label', 'ข้อ ' + (index + 1) + (state.answers[index] !== '' ? ' ตอบแล้ว' : '') + (state.marks[index] ? ' ทำเครื่องหมายแล้ว' : ''));
+  });
+}
+function go(index) {
+  if (index < 0 || index >= questions.length) return;
+  finishInk();
+  state.i = index;
+  save();
+  renderQuestion();
+}
+function renderQuestion() {
+  const i = state.i;
+  const q = questions[i];
+  $('setTitle').textContent = names[setIndex];
+  $('dots').replaceChildren(...questions.map((_, index) => {
+    const el = button(String(index + 1), 'dot' + (i === index ? ' current' : ''), () => go(index));
+    if (i === index) el.setAttribute('aria-current','step');
+    return el;
+  }));
+  refreshDots();
+  $('prev').disabled = i === 0;
+  $('next').disabled = i === questions.length - 1;
+  updateMark();
+  $('part').textContent = 'ข้อ ' + (i + 1) + '/20 · ' + q.skill;
+  $('question').innerHTML = math(q.prompt);
+  renderChoices();
+  resize();
+}
+function steps(q) {
+  return '<ol>' + q.explanation.split(' • ').map(step => '<li>' + math(step) + '</li>').join('') + '</ol>';
+}
+function renderChoices() {
+  const i = state.i;
+  const q = questions[i];
+  const checked = Boolean(state.answers[i]);
+  const choices = document.createElement('div');
+  choices.className = 'choices';
+  q.options.forEach((option, index) => {
+    const el = button('', 'choice', () => {
+      state.picks[i] = option;
+      save();
+      [...choices.children].forEach((item, j) => item.setAttribute('aria-pressed', String(j === index)));
+      verify.disabled = false;
+    });
+    const isPicked = option === state.picks[i];
+    el.innerHTML = '<span class="letter">' + 'ABCD'[index] + '</span>' + math(option);
+    el.setAttribute('aria-pressed', String(isPicked));
+    el.disabled = checked;
+    el.classList.toggle('is-right', checked && option === q.answer);
+    el.classList.toggle('is-wrong', checked && isPicked && option !== q.answer);
+    choices.append(el);
+  });
+  const verify = button('ยืนยันคำตอบ', 'primary', () => {
+    if (!state.picks[i] || state.answers[i]) return;
+    state.answers[i] = state.picks[i];
+    save();
+    refreshDots();
+    renderChoices();
+  });
+  verify.disabled = !state.picks[i];
+  $('responses').replaceChildren(choices);
+  if (!checked) $('responses').append(verify);
+  $('feedback').innerHTML = checked
+    ? '<strong class="' + (state.answers[i] === q.answer ? 'right">✓ ถูกต้อง' : 'wrong">✕ ยังไม่ถูก') +
+      '</strong><p>คำตอบ ' + 'ABCD'[q.options.indexOf(q.answer)] + ' · <var>x</var> = ' + math(q.answer) + '</p>' + steps(q)
+    : '';
+}
+function updateMark() {
+  const marked = state.marks[state.i];
+  $('mark').textContent = marked ? '★ ทำเครื่องหมายแล้ว' : '☆ ทำเครื่องหมาย';
+  $('mark').setAttribute('aria-pressed', String(marked));
+}
+function ask(title, message, action, callback) {
+  $('confirmTitle').textContent = title;
+  $('confirmMessage').textContent = message;
+  $('confirmAction').textContent = action;
+  confirmCallback = callback;
+  $('confirmBox').returnValue = 'cancel';
+  $('confirmBox').showModal();
+}
+$('confirmBox').onclose = () => {
+  if ($('confirmBox').returnValue === 'yes') confirmCallback();
+};
+function submit() {
+  const missing = state.answers.filter(a => a === '').length;
+  ask('จบการทดสอบหรือไม่?', missing ? 'ยังเว้นไว้ ' + missing + ' ข้อ ข้อที่เว้นจะได้ 0 คะแนน' : 'ตอบครบ 20 ข้อแล้ว', 'ส่งและดูคะแนน', () => {
+    togglePad(false);
+    toggleWriting(false);
+    state.submitted = true;
+    save();
+    renderResult();
+  });
+}
+function renderResult() {
+  const grades = questions.map((q, i) => state.answers[i] === q.answer);
+  const total = grades.filter(Boolean).length;
+  const checked = state.answers.filter(Boolean).length;
+  $('resultName').textContent = [state.name, names[setIndex]].filter(Boolean).join(' · ');
+  $('score').textContent = total + ' / 20';
+  $('percent').textContent = 'คิดเป็น ' + total * 5 + '%';
+  $('parts').innerHTML = '<div>ตอบผิด <strong>' + (checked - total) + '</strong></div><div>เว้นไว้ <strong>' + (20 - checked) + '</strong></div>';
+  $('review').replaceChildren(...questions.map((q, i) => {
+    const detail = document.createElement('details');
+    detail.className = 'review';
+    const summary = document.createElement('summary');
+    summary.className = grades[i] ? 'right' : 'wrong';
+    summary.textContent = (grades[i] ? '✓ ' : '✕ ') + 'ข้อ ' + (i + 1) + ' · ' + q.skill;
+    const prompt = document.createElement('p');
+    prompt.innerHTML = math(q.prompt);
+    const given = document.createElement('p');
+    given.textContent = 'คำตอบที่ส่ง ' + (state.answers[i] || '— เว้นว่าง');
+    const solution = document.createElement('p');
+    solution.className = 'answerKey accent';
+    solution.innerHTML = 'คำตอบ <var>x</var> = ' + math(q.answer) + (q.unit && q.unit !== 'ไม่มีหน่วย' ? (q.unit === '%' ? '%' : ' ' + q.unit) : '');
+    const explanation = document.createElement('div');
+    explanation.innerHTML = steps(q);
+    detail.append(summary, prompt, given, solution, explanation);
+    return detail;
+  }));
+  show('result');
+}
+function activeSurface() { return writing ? overlay : paper; }
+function inkList(surface = activeSurface()) {
+  const strokes = surface === overlay ? state.overlay : state.ink;
+  return strokes[state.i] ||= [];
+}
+function resize() {
+  resizeSurface(overlay);
+  if (open) resizeSurface(paper);
+}
+function resizeSurface(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(rect.width * ratio);
+  canvas.height = Math.round(rect.height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  redraw(canvas);
+}
+function redraw(canvas = activeSurface()) {
+  const ctx = canvas.getContext('2d');
+  const {width, height} = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, width, height);
+  for (const stroke of [...inkList(canvas), ...(current && canvas === activeSurface() ? [current] : [])]) {
+    ctx.globalCompositeOperation = stroke.color === 'erase' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = stroke.color === 'erase' ? '#000' : stroke.color;
+    ctx.lineWidth = stroke.color === 'erase' ? 24 : 3;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const [x, y] = stroke.points[0];
+    ctx.moveTo(x * width, y * height);
+    for (const [px, py] of stroke.points.slice(1)) ctx.lineTo(px * width, py * height);
+    if (stroke.points.length === 1) ctx.lineTo(x * width + .1, y * height + .1);
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+function point(event, rect) {
+  return [(event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height];
+}
+function finishInk() {
+  if (!current) return;
+  inkList().push(current);
+  current = null;
+  pointer = null;
+  save();
+  redraw();
+}
+function togglePad(value) {
+  finishInk();
+  if (value && writing) toggleWriting(false);
+  open = value;
+  $('scratch').hidden = !open;
+  $('responses').hidden = open;
+  $('padToggle').textContent = open ? '✓ พับกระดาษทด · กลับไปตอบ' : '✎ เปิดกระดาษทด';
+  $('padToggle').setAttribute('aria-expanded', String(open));
+  $('inkTools').hidden = !open && !writing;
+  if (open) requestAnimationFrame(resize);
+}
+function toggleWriting(value) {
+  finishInk();
+  if (value && open) togglePad(false);
+  writing = value;
+  $('questionStage').classList.toggle('inking', writing);
+  $('inkToggle').setAttribute('aria-pressed', String(writing));
+  $('inkToggle').textContent = writing ? '✓ หยุดเขียนบนโจทย์' : '✎ เขียนบนโจทย์';
+  $('inkTools').hidden = !writing && !open;
+}
+for (const canvas of [paper, overlay]) {
+canvas.addEventListener('pointerdown', event => {
+  if (!(canvas === overlay ? writing : open) || pointer !== null || event.button !== 0) return;
+  event.preventDefault();
+  pointer = event.pointerId;
+  try { canvas.setPointerCapture(pointer); } catch {}
+  current = {color, points:[point(event, canvas.getBoundingClientRect())]};
+  redraw();
+}, {passive:false});
+canvas.addEventListener('pointermove', event => {
+  if (event.pointerId !== pointer || !current) return;
+  event.preventDefault();
+  const samples = event.getCoalescedEvents?.();
+  // Coalesced samples carry coordinates but can have a null currentTarget.
+  const rect = canvas.getBoundingClientRect();
+  for (const sample of samples?.length ? samples : [event]) current.points.push(point(sample, rect));
+  redraw();
+}, {passive:false});
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  canvas.addEventListener(type, event => { if (event.pointerId === pointer) finishInk(); });
+}
+for (const type of ['touchstart','touchmove','touchend','touchcancel','contextmenu','selectstart','dragstart']) {
+  canvas.addEventListener(type, event => { if (event.cancelable) event.preventDefault(); }, {passive:false});
+}
+}
+window.addEventListener('resize', resize);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe($('questionStage'));
+for (const control of document.querySelectorAll('[data-ink]')) {
+  control.setAttribute('aria-pressed', String(control.dataset.ink === color));
+  control.onclick = () => {
+    color = control.dataset.ink;
+    document.querySelectorAll('[data-ink]').forEach(el => el.setAttribute('aria-pressed', String(el === control)));
+  };
+}
+$('undo').onclick = () => { finishInk(); inkList().pop(); save(); redraw(); };
+$('clearPad').onclick = () => {
+  if (inkList().length) ask('ล้างรอยเขียนข้อนี้?', 'รอยเขียนในข้อนี้จะถูกล้างทั้งหมด', 'ล้างรอยเขียน', () => {
+    inkList().length = 0;
+    save();
+    redraw();
+  });
+};
+$('inkToggle').onclick = () => toggleWriting(!writing);
+$('padToggle').onclick = () => togglePad(!open);
+document.querySelectorAll('[data-start]').forEach(el => el.onclick = () => start(Number(el.dataset.start)));
+$('formulaOpen').onclick = () => show('formula');
+$('formulaBack').onclick = () => show('cover');
+$('prev').onclick = () => go(state.i - 1);
+$('next').onclick = () => go(state.i + 1);
+$('mark').onclick = () => { state.marks[state.i] = !state.marks[state.i]; updateMark(); save(); refreshDots(); };
+$('submit').onclick = submit;
+$('exit').onclick = () => { togglePad(false); toggleWriting(false); save(); show('cover'); };
+$('home').onclick = () => show('cover');
+$('again').onclick = () => start(setIndex, true);
+</script>
+</html>
