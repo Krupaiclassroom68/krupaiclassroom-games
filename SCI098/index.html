@@ -1,0 +1,268 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • นักสืบพันธุกรรม ป.5–6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["chrom", "เซลล์ผิวหนังของคนที่มีนิวเคลียสเก็บโครโมโซมส่วนใหญ่ไว้ที่ใด", ["เยื่อหุ้มเซลล์", "นิวเคลียส", "ไซโทพลาซึม"], "ข", "นิวเคลียสเป็นส่วนของเซลล์ที่เก็บโครโมโซมทั้ง 23 คู่"], ["chrom", "โครโมโซมของคนประกอบด้วยสารใดเป็นหลัก", ["น้ำและไขมัน", "ดีเอ็นเอและโปรตีน", "แป้งและน้ำตาล"], "ข", "ดีเอ็นเอพันรอบโปรตีน ช่วยให้สายที่ยาวมากจัดเก็บในนิวเคลียสได้"], ["dna", "ข้อใดอธิบายความสัมพันธ์ระหว่างยีนกับดีเอ็นเอได้ถูกต้อง", ["ดีเอ็นเอเป็นส่วนหนึ่งของน้ำตาล", "ยีนหนึ่งยีนมีหลายเซลล์", "ยีนเป็นส่วนหนึ่งของดีเอ็นเอ"], "ค", "ยีนเป็นช่วงหนึ่งของสายดีเอ็นเอที่มีข้อมูลสำหรับสร้างผลิตภัณฑ์ เช่น โปรตีน"], ["ต้นแม่ × ต้นพ่อ", "ต้นถั่วที่เกิดจากการผสมระหว่างสองต้นได้รับยีนในนิวเคลียสจากใคร", ["ต้นแม่เท่านั้น", "ต้นพ่อเท่านั้น", "ทั้งต้นแม่และต้นพ่อ"], "ค", "เซลล์ไข่และเซลล์สืบพันธุ์เพศผู้ต่างนำข้อมูลพันธุกรรมมารวมกัน"], ["🌱", "ข้อใดเป็นลักษณะที่ต้นถั่วถ่ายทอดผ่านยีนไปยังรุ่นลูกได้", ["สีดอกตามพันธุ์", "รอยแมลงกัดใบ", "กิ่งที่หักเพราะลม"], "ก", "สีดอกขึ้นกับยีน ส่วนรอยกัดและกิ่งหักเกิดขึ้นภายหลัง"], ["แสงมาก   •   แสงน้อย", "ต้นถั่วที่มียีนเหมือนกันได้รับแสงต่างกันแล้วสูงไม่เท่ากัน ข้อมูลนี้บอกอะไร", ["แสงทำให้จำนวนโครโมโซมเพิ่มเสมอ", "สิ่งแวดล้อมมีผลต่อลักษณะที่ปรากฏ", "ความสูงขึ้นกับยีนเพียงอย่างเดียว"], "ข", "ความสูงของพืชขึ้นกับทั้งพันธุกรรมและสภาพแวดล้อม เช่น แสง น้ำ และธาตุอาหาร"], ["dna", "ดีเอ็นเอสองสายมีรูปร่างโดยรวมคล้ายสิ่งใด", ["บันไดเวียนเป็นเกลียวคู่", "ลูกบอลตัน", "แผ่นกระดาษเรียบ"], "ก", "สายทั้งสองบิดเป็นเกลียวคู่ โดยมีคู่เบสเป็นขั้นบันได"], ["หน่วยย่อย → สายยาว", "หน่วยย่อยที่ต่อกันเป็นสายดีเอ็นเอเรียกว่าอะไร", ["กรดอะมิโน", "กรดไขมัน", "นิวคลีโอไทด์"], "ค", "นิวคลีโอไทด์หลายหน่วยต่อกันเป็นสาย ส่วนกรดอะมิโนเป็นหน่วยย่อยของโปรตีน"], ["○ — ⬟ — ▰", "นิวคลีโอไทด์หนึ่งหน่วยของดีเอ็นเอมีส่วนประกอบใดบ้าง", ["น้ำตาลกลูโคส ไขมัน และเบส", "น้ำตาลดีออกซีไรโบส หมู่ฟอสเฟต และเบส", "หมู่ฟอสเฟต โปรตีน และแป้ง"], "ข", "แต่ละหน่วยมีน้ำตาลหนึ่งโมเลกุล หมู่ฟอสเฟต และเบสหนึ่งตัว"], ["A  •  T  •  G  •  ?", "เบสของดีเอ็นเอมี A, T, G และตัวใดอีกหนึ่งตัว", ["U", "C", "X"], "ข", "เบสทั้งสี่คือ อะดีนีน (A) ไทมีน (T) กวานีน (G) และไซโทซีน (C)"], ["A — ?     G — ?", "ในดีเอ็นเอสายคู่ A และ G จับคู่กับเบสใดตามลำดับ", ["C และ T", "G และ A", "T และ C"], "ค", "จำเป็นคู่ได้ว่า A คู่กับ T และ G คู่กับ C"], ["A T G C A", "ถ้าเบสสายบนเรียงตามภาพ สายล่างที่อยู่ตรงกันจะเรียงอย่างไรจากซ้ายไปขวา", ["T A C G T", "A T G C A", "T A G C T"], "ก", "จับคู่ทีละตำแหน่งจากซ้ายไปขวา ได้ A–T, T–A, G–C, C–G และ A–T"], ["23 คู่", "เซลล์ผิวหนังปกติของคนมีโครโมโซม 23 คู่ คิดเป็นกี่แท่ง", ["23 แท่ง", "92 แท่ง", "46 แท่ง"], "ค", "หนึ่งคู่มีสองแท่ง จึงได้ 23 × 2 เท่ากับ 46 แท่ง"], ["คู่ที่ 1 ถึง 22", "โครโมโซมคู่ที่ 1 ถึง 22 ของมนุษย์เรียกรวมกันว่าอะไร", ["โครโมโซมเพศ", "ออโตโซม หรือโครโมโซมร่างกาย", "เซลล์สืบพันธุ์"], "ข", "ออโตโซมมี 22 คู่ รวม 44 แท่ง ส่วนอีกหนึ่งคู่เป็นโครโมโซมเพศ"], ["XX     XY", "ในการจัดโครโมโซมของมนุษย์เป็น 23 คู่ คู่ใดคือโครโมโซมเพศ", ["คู่ที่ 23", "คู่ที่ 21", "คู่ที่ 1"], "ก", "แบบที่พบบ่อยคือ XX และ XY จัดไว้เป็นคู่สุดท้าย"], ["ไข่ + อสุจิ", "โดยปกติเซลล์ไข่ของคนมีโครโมโซมกี่แท่งก่อนปฏิสนธิ", ["46 แท่ง", "23 แท่ง", "22 แท่ง"], "ข", "เซลล์ไข่มีออโตโซม 22 แท่ง และโครโมโซม X อีก 1 แท่ง"], ["22 + ?", "อสุจิปกติของคนมีออโตโซม 22 แท่ง และมีโครโมโซมเพศแบบใด", ["X หรือ Y อย่างใดอย่างหนึ่ง", "X และ Y พร้อมกัน", "ไม่มีโครโมโซมเพศ"], "ก", "อสุจิแต่ละเซลล์มีโครโมโซมเพศหนึ่งแท่ง รวมเป็น 23 แท่ง"], ["X + Y", "ถ้าไข่ให้โครโมโซม X และอสุจิให้ Y เซลล์หลังปฏิสนธิจะมีโครโมโซมเพศแบบใด", ["XX", "YY", "XY"], "ค", "นำ X จากไข่และ Y จากอสุจิมาจับคู่กัน ได้ XY"], ["P    p", "ในถั่วสมมติ P กำหนดดอกม่วงและเด่นสมบูรณ์เหนือ p ที่กำหนดดอกขาว ต้น Pp มีดอกสีใด", ["สีขาว", "สีม่วง", "สีม่วงอ่อนเสมอ"], "ข", "เมื่อเด่นสมบูรณ์ มี P เพียงตัวเดียวก็แสดงสีม่วงได้"], ["PP   Pp   pp", "ถ้า P เด่นสมบูรณ์เหนือ p จีโนไทป์ใดแสดงลักษณะด้อย", ["Pp", "PP", "pp"], "ค", "ต้องได้รับ p จากทั้งสองฝ่ายจึงแสดงลักษณะด้อย"], ["Pp → ดอกม่วง", "จากภาพ ข้อใดคือจีโนไทป์ของต้นถั่ว", ["Pp", "ดอกสีม่วง", "ต้นถั่ว"], "ก", "จีโนไทป์คือชุดรูปแบบของยีนที่มีอยู่ ในตัวอย่างนี้เขียนด้วยตัวอักษร Pp"], ["Pp → ดอกม่วง", "ถ้าศึกษาสีดอก ข้อใดคือฟีโนไทป์ของต้นในภาพ", ["Pp", "ตัวอักษร P", "ดอกสีม่วง"], "ค", "ฟีโนไทป์คือลักษณะที่สังเกตหรือวัดได้ เช่น สีดอก"], ["PP   Pp   pp", "ถ้า P เด่นสมบูรณ์เหนือ p คู่ใดมีจีโนไทป์ต่างกันแต่แสดงลักษณะเหมือนกัน", ["PP กับ pp", "PP กับ Pp", "Pp กับ pp"], "ข", "ทั้ง PP และ Pp มี P จึงแสดงลักษณะเด่นเหมือนกัน"], ["Pp × Pp", "ถ้าพ่อและแม่ต่างส่งต่อ P หรือ p ได้เท่า ๆ กันอย่างอิสระ ลูกแต่ละต้นมีโอกาสเป็น pp เท่าใด", ["1 ใน 4", "2 ใน 4", "3 ใน 4"], "ก", "สี่แบบที่มีโอกาสเท่ากันคือ PP, Pp, pP และ pp มีเพียงแบบสุดท้ายที่เป็น pp"], ["Pp × pp", "ต้น Pp ส่งต่อ P หรือ p ได้เท่า ๆ กัน ผสมกับต้น pp ลูกมีโอกาสแสดงลักษณะเด่นเท่าใด เมื่อ P เด่นสมบูรณ์", ["50%", "25%", "100%"], "ก", "ต้น pp ส่งได้แต่ p จึงได้ลูก Pp หรือ pp อย่างละครึ่ง มีเพียง Pp ที่แสดงลักษณะเด่น"], ["21 • 3 แท่ง", "ถ้าโครโมโซมหมายเลข 21 มี 3 แท่ง ส่วนที่เหลือมีจำนวนปกติ เซลล์ร่างกายนี้มีโครโมโซมรวมกี่แท่ง", ["45 แท่ง", "48 แท่ง", "47 แท่ง"], "ค", "จากปกติ 46 แท่ง มีเพิ่มหนึ่งแท่ง จึงรวมเป็น 47 แท่ง"], ["21 • 3 แท่ง", "การมีโครโมโซมหมายเลข 21 สามแท่งสัมพันธ์กับกลุ่มอาการใด", ["เอ็ดเวิร์ดส์ซินโดรม", "ดาวน์ซินโดรม", "เทอร์เนอร์ซินโดรม"], "ข", "ไตรโซมี 21 เป็นสาเหตุที่พบบ่อยที่สุดของดาวน์ซินโดรม"], ["18 • 3 แท่ง", "เอ็ดเวิร์ดส์ซินโดรมแบบไตรโซมี 18 ตามภาพ เกิดการเปลี่ยนแปลงแบบใด", ["ออโตโซมเกิน 1 แท่ง", "โครโมโซมเพศเกิน 1 แท่ง", "ออโตโซมขาด 1 แท่ง"], "ก", "หมายเลข 18 เป็นออโตโซม ปกติมีสองแท่ง แต่ภาพแสดงสามแท่ง"], ["44 + X", "เซลล์มีออโตโซม 44 แท่ง และโครโมโซมเพศ X เพียงแท่งเดียว ข้อใดถูกต้อง", ["รวม 46 แท่ง มีจำนวนปกติ", "รวม 45 แท่ง ขาดโครโมโซมเพศ 1 แท่ง", "รวม 47 แท่ง มี X เกิน"], "ข", "44 บวก 1 ได้ 45 รูปแบบนี้เรียกว่า 45,X พบได้ในกลุ่มอาการเทอร์เนอร์"], ["A B C D → A B D", "ตัวอักษรแทนชิ้นส่วนบนโครโมโซมแท่งเดิม หากส่วน C หายไป แต่จำนวนแท่งเท่าเดิม เกิดการเปลี่ยนแปลงแบบใด", ["จำนวนแท่งเพิ่มขึ้น", "จำนวนแท่งลดลง", "โครงสร้างเปลี่ยนเพราะชิ้นส่วนขาดหาย"], "ค", "โครโมโซมยังอยู่ครบทุกแท่ง แต่แท่งหนึ่งสูญเสียชิ้นส่วนไป จึงเป็นความผิดปกติด้านโครงสร้าง"]],abc='กขค',parts=['รู้จักพันธุกรรม','ถอดรหัส DNA','ชนิดโครโมโซม','ยีนเด่นและยีนด้อย','วิเคราะห์พันธุกรรม'],icons=['🔬','🧬','🧩','🌱','🔎']
+const terms=['ยีน|ช่วงของดีเอ็นเอที่มีข้อมูลทางพันธุกรรม;โครโมโซม|โครงสร้างที่จัดเก็บดีเอ็นเอในเซลล์','เบส|ส่วนที่ใช้จับคู่ระหว่างสายดีเอ็นเอ;เกลียวคู่|สายสองสายที่บิดพันกัน','ออโตโซม|โครโมโซมที่ไม่ใช่โครโมโซมเพศ;ปฏิสนธิ|การรวมกันของเซลล์สืบพันธุ์','แอลลีล|รูปแบบของยีน เช่น P และ p;เด่นสมบูรณ์|เมื่อมีแอลลีลต่างกันแล้วแสดงเฉพาะลักษณะเด่น','ไตรโซมี|มีโครโมโซมชนิดหนึ่งสามแท่ง;โครงสร้าง|การจัดเรียงของส่วนต่าง ๆ บนโครโมโซม']
+function helix(){
+let t='',u='',v=''
+for(let i=0;i<=120;i++){
+let x=24+i*2.6,y=61*Math.sin(i*Math.PI/40+.3)
+if(i%5===0)t+='<path stroke="#ffbd51" stroke-width="6" d="M'+x+' '+(100-y)+'v'+2*y+'"/>'
+u+=x+','+(100-y)+' ';v+=x+','+(100+y)+' '}
+return t+'<g fill="none" stroke-width="11" stroke-linecap="round"><polyline stroke="#22c9bc" points="'+u+'"/><polyline stroke="#9271f5" points="'+v+'"/></g>'}
+data.forEach((r,j)=>{
+let v=r[0],t='',label=(a,y,z=29)=>'<text x="180" y="'+y+'" font-size="'+z+'" font-weight="bold" text-anchor="middle" fill="#163965">'+a+'</text>'
+function X(x,y,k){return '<path transform="translate('+x+' '+y+')" stroke="'+k+'" stroke-width="15" stroke-linecap="round" fill="none" d="M-14 -30 C-14 0 14 0 14 30 M14 -30 C14 0 -14 0 -14 30"/>'}
+if(v==='dna')t=helix()
+else if(v==='chrom')t='<ellipse cx="180" cy="100" rx="144" ry="87" fill="#b7f6eb" stroke="#24b2ac" stroke-width="4"/><circle cx="180" cy="100" r="69" fill="#e3dfff" stroke="#9083e9" stroke-width="3"/>'+X(155,90,'#7659d4')+X(205,110,'#ef6681')
+else if(j===23||j===24){t=label(v,34,23);for(let y=0;y<3;y++)for(let x=0;x<3;x++)t+='<rect x="'+(94+x*58)+'" y="'+(44+y*50)+'" width="55" height="47" rx="8" fill="'+(x*y?'#dce5ff':'#a5eddd')+'"/>'+label(x*y?'?':x+y===0?'':(x||y)===2||(!x&&y&&j===24)?'p':'P',76+y*50,23).replace('180',121+x*58)}
+else if(j>=25&&j<=27)t=X(122,83,'#7358ca')+X(180,83,'#7358ca')+X(238,83,'#ec6689')+label('หมายเลข '+v.slice(0,2),170)
+else if(j===29){for(let y=0;y<2;y++)[...(y?'ABD':'ABCD')].forEach((a,k)=>t+='<rect x="'+(60+k*61)+'" y="'+(26+y*92)+'" width="58" height="54" rx="10" fill="'+['#93eed8','#d7c9ff','#ffb7bd','#ffda72']['ABCD'.indexOf(a)]+'"/>'+label(a,63+y*92).replace('180',89+k*61))}
+else if(j===8)t='<g fill="#ffca63"><circle cx="70" cy="100" r="30"/><path fill="#38cbbb" d="M170 60L208 89L193 133H147L132 89Z"/><rect x="240" y="77" width="82" height="46" rx="10" fill="#a796ff"/><path stroke="#234676" stroke-width="5" d="M100 100H136M204 100H240"/></g>'
+else t='<rect x="15" y="56" width="330" height="88" rx="25" fill="#d9e5ff"/>'+label(v,112,v.length>13?24:34)
+r[0]='<svg viewBox="0 0 360 200">'+t+'</svg>'})
+const english=[["In a human skin cell with a nucleus, where are most chromosomes stored?", ["Cell membrane", "Nucleus", "Cytoplasm"], "The nucleus contains the 23 pairs of chromosomes."], ["What are human chromosomes mainly made of?", ["Water and fat", "DNA and protein", "Starch and sugar"], "DNA wraps around proteins, helping long DNA molecules fit inside the nucleus."], ["Which statement correctly describes the relationship between genes and DNA?", ["DNA is part of a sugar", "One gene contains many cells", "A gene is a segment of DNA"], "A gene is a segment of DNA that carries information used to make a product, such as a protein."], ["A pea plant produced by crossing two parent plants inherits nuclear genes from which parent?", ["Only the female parent", "Only the male parent", "Both parents"], "The egg and the male reproductive cell each contribute genetic information."], ["Which trait can a pea plant pass on to its offspring through its genes?", ["Inherited flower color", "Insect damage to a leaf", "A branch broken by wind"], "Flower color depends on genes. Insect damage and broken branches are acquired later."], ["Pea plants with the same genes grow to different heights when exposed to different amounts of light. What does this show?", ["Light always increases chromosome number", "The environment affects observable traits", "Height depends only on genes"], "Plant height depends on both heredity and environmental conditions such as light, water and nutrients."], ["What does the overall shape of double-stranded DNA resemble?", ["A twisted ladder (double helix)", "A solid ball", "A flat sheet"], "The two strands twist into a double helix, with base pairs forming the rungs of the ladder."], ["What are the building blocks that join together to form a DNA strand?", ["Amino acids", "Fatty acids", "Nucleotides"], "Nucleotides join to form DNA strands. Amino acids are the building blocks of proteins."], ["What are the three components of a DNA nucleotide?", ["Glucose, fat and a base", "Deoxyribose sugar, a phosphate group and a base", "A phosphate group, protein and starch"], "Each nucleotide contains one sugar, one phosphate group and one nitrogenous base."], ["DNA contains the bases A, T, G and which other base?", ["U", "C", "X"], "The four bases are adenine (A), thymine (T), guanine (G) and cytosine (C)."], ["In double-stranded DNA, which bases pair with A and G, respectively?", ["C and T", "G and A", "T and C"], "A pairs with T, and G pairs with C."], ["If the top DNA strand has the sequence shown, what is the corresponding sequence on the lower strand from left to right?", ["T A C G T", "A T G C A", "T A G C T"], "Pair the bases from left to right: A–T, T–A, G–C, C–G and A–T."], ["A typical human skin cell has 23 pairs of chromosomes. How many chromosomes is that?", ["23 chromosomes", "92 chromosomes", "46 chromosomes"], "Each pair has two chromosomes: 23 × 2 = 46."], ["What are human chromosome pairs 1 through 22 collectively called?", ["Sex chromosomes", "Autosomes", "Reproductive cells"], "There are 22 pairs of autosomes (44 chromosomes) and one pair of sex chromosomes."], ["In the human karyotype of 23 pairs, which pair contains the sex chromosomes?", ["Pair 23", "Pair 21", "Pair 1"], "Common sex chromosome patterns are XX and XY, placed in the final pair."], ["How many chromosomes does a typical human egg cell contain before fertilization?", ["46 chromosomes", "23 chromosomes", "22 chromosomes"], "An egg cell contains 22 autosomes and one X chromosome."], ["A typical human sperm cell contains 22 autosomes and which sex chromosome(s)?", ["Either X or Y", "Both X and Y", "No sex chromosome"], "Each sperm cell carries one sex chromosome, making 23 chromosomes in total."], ["If an egg contributes X and a sperm contributes Y, which sex chromosome pattern results after fertilization?", ["XX", "YY", "XY"], "The X from the egg and Y from the sperm combine to form XY."], ["In a model pea plant, P determines purple flowers and is completely dominant over p for white flowers. What color are Pp flowers?", ["White", "Purple", "Always light purple"], "Under complete dominance, one P allele is enough for purple flowers."], ["If P is completely dominant over p, which genotype expresses the recessive trait?", ["Pp", "PP", "pp"], "The recessive trait appears when both alleles are p."], ["Based on the diagram, which is the pea plant's genotype?", ["Pp", "Purple flowers", "Pea plant"], "A genotype is the combination of alleles, written as Pp in this example."], ["When studying flower color, which is the phenotype of the plant shown?", ["Pp", "The letter P", "Purple flowers"], "A phenotype is an observable or measurable trait, such as flower color."], ["If P is completely dominant over p, which pair of different genotypes produces the same phenotype?", ["PP and pp", "PP and Pp", "Pp and pp"], "Both PP and Pp contain P and therefore express the same dominant trait."], ["If both parents independently pass on P or p with equal probability, what is the chance that an offspring is pp?", ["1 in 4", "2 in 4", "3 in 4"], "The four equally likely outcomes are PP, Pp, pP and pp. Only pp has two recessive alleles."], ["A Pp plant passes on P or p with equal probability and is crossed with a pp plant. What is the chance of the dominant trait if P is completely dominant?", ["50%", "25%", "100%"], "The pp parent can only contribute p. Pp and pp offspring are equally likely, so half express the dominant trait."], ["If chromosome 21 has three copies and all other chromosomes are present in their usual numbers, how many chromosomes are in this body cell?", ["45 chromosomes", "48 chromosomes", "47 chromosomes"], "One additional chromosome is added to the usual 46, making 47."], ["Having three copies of chromosome 21 is associated with which condition?", ["Edwards syndrome", "Down syndrome", "Turner syndrome"], "Trisomy 21 is the most common cause of Down syndrome."], ["In Edwards syndrome caused by trisomy 18, as shown, what kind of chromosome change occurs?", ["One extra autosome", "One extra sex chromosome", "One missing autosome"], "Chromosome 18 is an autosome. There are three copies instead of the usual two."], ["A cell contains 44 autosomes and only one X chromosome. Which statement is correct?", ["46 chromosomes, the usual number", "45 chromosomes, one sex chromosome missing", "47 chromosomes, one extra X"], "44 + 1 = 45. This pattern, called 45,X, is seen in Turner syndrome."], ["The letters represent segments of the same chromosome. If segment C is lost but the total number of chromosomes stays the same, what kind of change has occurred?", ["An increase in chromosome number", "A decrease in chromosome number", "A structural change caused by deletion of a segment"], "The same number of chromosomes remains, but one chromosome has lost a segment. This is a structural change."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Genetics basics','Decode DNA','Chromosome types','Dominant and recessive alleles','Genetic analysis']
+const et=['Gene|A DNA segment carrying genetic information;Chromosome|A structure that packages DNA in a cell','Base|A component that pairs between DNA strands;Double helix|Two strands twisted around each other','Autosome|A chromosome other than a sex chromosome;Fertilization|The joining of reproductive cells','Allele|A version of a gene, such as P or p;Complete dominance|When two different alleles are present and only the dominant trait is expressed','Trisomy|Three copies of one chromosome;Structure|The arrangement of segments on a chromosome']
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+const diagMap={'ต้นแม่ × ต้นพ่อ':'Female × Male','แสงมาก   •   แสงน้อย':'More light • Less light','23 คู่':'23 pairs','คู่ที่ 1 ถึง 22':'Pairs 1–22','ไข่ + อสุจิ':'Egg + sperm','Pp → ดอกม่วง':'Pp → purple flowers','21 • 3 แท่ง':'21 • 3 copies','18 • 3 แท่ง':'18 • 3 copies','หมายเลข ':'Chromosome '}
+function diagram(j){
+ let th=data[j][0],en=th
+ for(const [a,b] of Object.entries(diagMap))en=en.replaceAll(a,b)
+ // Keep translated text comfortably within the drawing.
+ en=en.replace(/(<text[^>]*font-size=")\d+("[^>]*>)([^<]{17,})(<\/text>)/g,(_,a,b,c,d)=>a+'20'+b+c+d)
+ let caption=''
+ if(lang==='both'&&th!==en)caption='<div class="diagramlabel" lang="en">'+Object.entries(diagMap).filter(([a])=>th.includes(a)).map(([a,b])=>b==='Chromosome '?b+(j===27?'18':'21'):b).join(' · ')+'</div>'
+ return (lang==='en'?en:th)+caption
+}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><svg class=art viewBox="0 0 400 400"><circle cx="200" cy="200" r="182" fill="#ffffff12" stroke="#71e5d1" stroke-dasharray="3 10" stroke-width="4"/><g transform="rotate(-48 200 200) translate(2 90) scale(1.1)">${helix()}</g></svg><span>${dual('วิทยาศาสตร์ • ป.5–6','Science • Grades 5–6')}</span><h1>${dual('นักสืบ<br><span>พันธุกรรม</span>','Gene<br>Detective')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div>`}
+function start(){student=who.value.trim()||tr('นักสืบ','Detective');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+'<p>'+diagram(j)+'</p><b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["human","มนุษย์"],["skin cell","เซลล์ผิวหนัง"],["nucleus","นิวเคลียส"],["most","ส่วนใหญ่"],["chromosomes","โครโมโซม"],["stored","ถูกเก็บไว้"]],[["human chromosomes","โครโมโซมของมนุษย์"],["mainly","เป็นหลัก"],["made of","ประกอบด้วย"],["fat","ไขมัน"],["protein","โปรตีน"],["starch","แป้ง"]],[["statement","ข้อความ"],["correctly","อย่างถูกต้อง"],["describes","อธิบาย"],["relationship","ความสัมพันธ์"],["between","ระหว่าง"],["genes","ยีน"]],[["pea plant","ต้นถั่ว"],["produced","เกิดขึ้น"],["crossing","การผสมพันธุ์"],["parent plants","ต้นพ่อแม่"],["inherits","ได้รับถ่ายทอด"],["nuclear genes","ยีนในนิวเคลียส"]],[["trait","ลักษณะ"],["pass on","ถ่ายทอด"],["offspring","ลูกหลาน"],["through","ผ่านทาง"],["genes","ยีน"],["insect damage","ความเสียหายจากแมลง"]],[["same genes","ยีนเหมือนกัน"],["grow","เจริญเติบโต"],["different heights","ความสูงที่แตกต่างกัน"],["exposed to","ได้รับหรือสัมผัส"],["amounts of light","ปริมาณแสง"],["show","แสดงให้เห็น"]],[["overall shape","รูปร่างโดยรวม"],["double-stranded DNA","ดีเอ็นเอสายคู่"],["resemble","มีลักษณะคล้าย"],["twisted ladder","บันไดบิดเป็นเกลียว"],["solid ball","ลูกบอลตัน"],["flat sheet","แผ่นเรียบ"]],[["building blocks","หน่วยย่อยที่เป็นองค์ประกอบ"],["join together","เชื่อมต่อกัน"],["form","สร้างหรือก่อตัวเป็น"],["DNA strand","สายดีเอ็นเอ"],["amino acids","กรดอะมิโน"],["fatty acids","กรดไขมัน"]],[["three components","องค์ประกอบสามส่วน"],["DNA nucleotide","นิวคลีโอไทด์ของดีเอ็นเอ"],["glucose","กลูโคส"],["deoxyribose sugar","น้ำตาลดีออกซีไรโบส"],["phosphate group","หมู่ฟอสเฟต"],["base","เบส"]],[["DNA","ดีเอ็นเอ"],["contains","ประกอบด้วย"],["bases","เบส"],["A, T, G","สัญลักษณ์เบสเอ ที จี"],["which","ตัวใด"],["other base","เบสตัวอื่น"]],[["double-stranded","มีสองสาย"],["bases","เบส"],["which","ตัวใด"],["pair with","จับคู่กับ"],["respectively","ตามลำดับ"],["DNA","ดีเอ็นเอ"]],[["top DNA strand","สายดีเอ็นเอด้านบน"],["sequence","ลำดับ"],["shown","ที่แสดงไว้"],["corresponding","ที่สอดคล้องกัน"],["lower strand","สายด้านล่าง"],["from left to right","จากซ้ายไปขวา"]],[["typical","ตามปกติ"],["human","มนุษย์"],["skin cell","เซลล์ผิวหนัง"],["pairs","คู่"],["chromosomes","โครโมโซม"],["how many","จำนวนเท่าใด"]],[["human","มนุษย์"],["chromosome pairs","คู่โครโมโซม"],["through","ถึง"],["collectively called","เรียกรวมกันว่า"],["sex chromosomes","โครโมโซมเพศ"],["reproductive cells","เซลล์สืบพันธุ์"]],[["human","มนุษย์"],["karyotype","แผนภาพจัดเรียงโครโมโซม"],["pairs","คู่"],["which pair","คู่ใด"],["contains","มี"],["sex chromosomes","โครโมโซมเพศ"]],[["how many","จำนวนเท่าใด"],["chromosomes","โครโมโซม"],["typical","ตามปกติ"],["human egg cell","เซลล์ไข่ของมนุษย์"],["contain","มีหรือประกอบด้วย"],["before fertilization","ก่อนการปฏิสนธิ"]],[["typical","ตามปกติ"],["human sperm cell","เซลล์อสุจิของมนุษย์"],["contains","มี"],["autosomes","ออโตโซมหรือโครโมโซมร่างกาย"],["sex chromosome","โครโมโซมเพศ"],["either","อย่างใดอย่างหนึ่ง"]],[["egg","เซลล์ไข่"],["contributes","ส่งต่อหรือให้"],["sperm","เซลล์อสุจิ"],["sex chromosome pattern","รูปแบบโครโมโซมเพศ"],["results","เกิดขึ้นเป็นผล"],["after fertilization","หลังการปฏิสนธิ"]],[["model pea plant","ต้นถั่วในแบบจำลอง"],["determines","กำหนด"],["purple flowers","ดอกสีม่วง"],["completely dominant","เป็นลักษณะเด่นสมบูรณ์"],["white flowers","ดอกสีขาว"],["color","สี"]],[["completely dominant","เด่นสมบูรณ์"],["over","เหนือ"],["genotype","จีโนไทป์หรือรูปแบบแอลลีล"],["expresses","แสดงออก"],["recessive","ด้อย"],["trait","ลักษณะ"]],[["based on","อ้างอิงจาก"],["diagram","แผนภาพ"],["pea plant","ต้นถั่ว"],["genotype","จีโนไทป์หรือรูปแบบแอลลีล"],["purple","สีม่วง"],["flowers","ดอกไม้"]],[["studying","ศึกษา"],["flower color","สีดอก"],["phenotype","ฟีโนไทป์หรือลักษณะที่ปรากฏ"],["plant","พืช"],["shown","ที่แสดงไว้"],["letter","ตัวอักษร"]],[["completely dominant","เด่นสมบูรณ์"],["pair","คู่"],["different","แตกต่างกัน"],["genotypes","จีโนไทป์"],["produces","ทำให้เกิด"],["same phenotype","ฟีโนไทป์เหมือนกัน"]],[["both parents","พ่อและแม่ทั้งสองฝ่าย"],["independently","อย่างเป็นอิสระ"],["pass on","ถ่ายทอด"],["equal probability","ความน่าจะเป็นเท่ากัน"],["chance","โอกาส"],["offspring","ลูกหลาน"]],[["passes on","ถ่ายทอด"],["equal probability","ความน่าจะเป็นเท่ากัน"],["crossed with","ผสมพันธุ์กับ"],["chance","โอกาส"],["dominant trait","ลักษณะเด่น"],["completely dominant","เด่นสมบูรณ์"]],[["three copies","สามแท่งหรือสามสำเนา"],["all other chromosomes","โครโมโซมที่เหลือทั้งหมด"],["present","มีอยู่"],["usual numbers","จำนวนปกติ"],["how many","จำนวนเท่าใด"],["body cell","เซลล์ร่างกาย"]],[["having","การมี"],["three copies","สามแท่งหรือสามสำเนา"],["chromosome 21","โครโมโซมหมายเลข 21"],["associated with","สัมพันธ์กับ"],["condition","ภาวะ"],["syndrome","กลุ่มอาการ"]],[["Edwards syndrome","กลุ่มอาการเอ็ดเวิร์ดส์"],["caused by","เกิดจาก"],["trisomy 18","ภาวะโครโมโซมหมายเลข 18 เกินหนึ่งแท่ง"],["chromosome change","การเปลี่ยนแปลงของโครโมโซม"],["occurs","เกิดขึ้น"],["extra","เกินมา"]],[["contains","ประกอบด้วย"],["autosomes","ออโตโซมหรือโครโมโซมร่างกาย"],["only","เพียง"],["statement","ข้อความ"],["correct","ถูกต้อง"],["missing","ขาดหายไป"]],[["represent","แทน"],["segments","ส่วนย่อย"],["lost","สูญหาย"],["total number","จำนวนทั้งหมด"],["stays the same","ยังคงเท่าเดิม"],["kind of change","ชนิดของการเปลี่ยนแปลง"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board><section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section><section><small>${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('พันธุกรรม','Genetics')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>
