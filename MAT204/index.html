@@ -1,0 +1,163 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPC • Equation Rocket ป.5</title><style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.6 "Trebuchet MS",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 5% 12%,#fff1b4,transparent 23%),radial-gradient(circle at 100% 30%,#d1f9ec,transparent 32%),#edf0ff;color:#23345e}main{width:min(96%,1460px);margin:auto;padding:10px 0 24px}button,input{font:inherit}button{cursor:pointer;position:relative;color:#22345b;background:#fff;border:2px solid #d1d9f0;padding:9px 14px;border-radius:14px;font-weight:750;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #6146cf;outline-offset:2px}.go{color:#fff;background:linear-gradient(135deg,#6547d8,#4c36b0);border-color:#4c36b0;box-shadow:0 4px 0 #392589}.gold{background:#ffe185;border-color:#eecd62}.on{background:#246b8d;color:#fff;border-color:#246b8d}header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}header strong{color:#5032a2;font-size:15px;background:#fff;padding:7px 14px;border-radius:999px;border:2px solid #c8bcf6}.head-actions{display:flex;gap:6px}.head-actions button{font-size:14px;padding:6px 12px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;padding:clamp(24px,5vw,65px);border-radius:34px;background:linear-gradient(135deg,#302580,#5d3ab6 65%,#7550d4);color:#fff;box-shadow:0 8px 0 #b6a4e9;overflow:hidden;position:relative}.hero h1{font-size:clamp(43px,6.4vw,92px);line-height:1.05;margin:12px 0;color:#ffe981;font-weight:1000;letter-spacing:-2px}.hero h2{font-size:clamp(24px,3.5vw,43px);margin:10px 0;color:white}.hero p{color:#eee5ff}.hero input{padding:13px 16px;border:2px solid #cac0f1;border-radius:16px;max-width:100%;width:280px;color:#30265b}.hero .go{background:#ffdf70;color:#463085;border-color:#f0c348;box-shadow:0 4px 0 #d29d3b;margin-top:12px}.launch{font-size:clamp(95px,14vw,210px);text-align:center;filter:drop-shadow(0 12px 15px #1d1445a0);line-height:1.2}.orbit{background:#ffffff24;border:2px dashed #d8c7ff;border-radius:40%;padding:20px 8px;text-align:center}.orbit strong{display:block;font-size:clamp(23px,4vw,55px);color:#ffe981}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#ffffff22;padding:7px 13px;border-radius:999px;font-weight:bold}.stagecards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.card{background:#fff;padding:20px;border:2px solid #d9d6f3;border-radius:22px;box-shadow:0 5px 0 #d5cff0}.card h2{margin:3px 0;color:#4e3ca4;font-size:clamp(19px,2vw,27px)}.card p{margin:4px 0}.pill{background:#eae3ff;border-radius:30px;padding:6px 12px;font-size:14px;color:#5435a2;font-weight:bold}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.progress{height:12px;border-radius:999px;background:#dfd9f0;overflow:hidden;margin:10px 0}.progress i{display:block;background:linear-gradient(90deg,#8361eb,#24bb99);height:100%;border-radius:999px}#map{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:10px 0}#map button{padding:5px;min-width:0;font-size:15px;border-radius:10px}.here{outline:3px solid #6548cb;outline-offset:1px}.ok{background:#cef8de!important;color:#17643e!important;border-color:#73cc93!important}.bad{background:#ffe2e8!important;color:#a43a57!important;border-color:#eb9aaf!important}nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;padding:8px;background:#f6f4ffed;border:1px solid #e0d9f4;border-radius:16px;margin:8px 0;backdrop-filter:blur(8px)}nav button{font-size:15px;padding:7px 11px}nav button:disabled{opacity:.45}#eraser.on{background:#a04a79;border-color:#a04a79}#board{display:grid;grid-template-columns:1.05fr .95fr;position:relative;background:#fff;border:2px solid #d6d4ed;border-radius:24px;overflow:hidden;min-height:415px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#board section{min-width:0;padding:clamp(15px,2.4vw,35px)}.problem h2{font-size:clamp(30px,4.7vw,65px);line-height:1.25;margin:10px 0 20px;color:#312581;overflow-wrap:anywhere}.problem h2.word{font-size:clamp(23px,2.7vw,39px);line-height:1.6}.problem small{font-weight:800;color:#6c4abb}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.opt{font-size:clamp(22px,2.5vw,35px);display:flex;align-items:center;gap:10px;text-align:left;padding:13px}.opt span{font-size:16px;background:#ede7ff;color:#5f3bb5;border-radius:9px;padding:4px 10px}.entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.entry input{font-size:31px;font-weight:bold;width:min(185px,55%);padding:10px;border:2px solid #b7a6e9;border-radius:13px;color:#342473}.entry button{font-size:19px}.entry input:disabled{opacity:1;color:#342473}.scratch{border-left:2px dashed #d9d3ec;background:repeating-linear-gradient(to bottom,#fffefb 0px,#fffefb 35px,#dfe8f4 36px,#fffefb 37px);min-height:415px}.scratch-title{color:#8b77b8;background:#fffefb;padding:5px 12px;border-radius:12px;display:inline-block;font-weight:bold}.scratch p{font-size:14px;color:#8b77b8;background:#fffefb;width:fit-content;margin:4px 0;padding:2px 8px}#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;touch-action:none}#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.feedback{margin:14px 0;background:#fff;border:2px solid #ccc5ef;padding:18px 22px;border-radius:20px}.feedback h3{margin:0;font-size:25px}.feedback ol{margin:8px 0;padding-left:35px;font-size:clamp(18px,2vw,26px);color:#332b68}.feedback .finalanswer{font-size:25px;color:#5b3cab;font-weight:bold}.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}.big{font-size:clamp(48px,9vw,100px);line-height:1.1;color:#603bc5;font-weight:900}.result-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e1def1;padding:9px 0}.result-row button{flex:0 0 62px}.result-row p{flex:1;margin:0;font-size:16px}.result-row b{white-space:nowrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:22px}.orbit{display:none}.stagecards{gap:8px}.card{padding:14px}#map{grid-template-columns:repeat(10,1fr)}#board{grid-template-columns:1fr}.scratch{border-left:0;border-top:2px dashed #d9d3ec;min-height:270px}.problem h2{font-size:clamp(29px,6.4vw,47px)}.problem h2.word{font-size:clamp(22px,4.3vw,29px)}.opt{font-size:26px;padding:8px}.opts{gap:7px}nav button{font-size:13px;padding:6px 8px}}
+@media(max-width:480px){#map{grid-template-columns:repeat(6,1fr)}.stagecards{grid-template-columns:1fr}.hero h1{font-size:46px}.problem h2{margin:6px 0 15px}.entry input{font-size:25px}}
+@media print{header,nav,#map,.bottom,button{display:none!important}body{background:#fff}main{width:100%}.card,.feedback{box-shadow:none;break-inside:avoid}.result-row{break-inside:avoid}}
+
+/* Book-style stacked fractions, including grouped numerators. */
+.fraction{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;justify-content:center;text-align:center;line-height:1.15;font-size:.86em;white-space:nowrap;min-width:1.25em;margin:0 .1em;max-width:100%}
+.fraction .numerator{display:block;padding:0 .21em .12em;border-bottom:.065em solid currentColor}
+.fraction .denominator{display:block;padding:.12em .21em 0}
+.problem h2:has(.fraction){line-height:1.7}
+.feedback li{padding-block:3px}
+.result-row p:has(.fraction){padding-block:4px}
+</style></head><body><main id="app"></main><script>
+const data=[{"q": "3X + 17 = 71", "a": 18, "steps": ["3X = 71 − 17 = 54", "X = 54 ÷ 3 = 18"], "opts": [22, 18, 15, 16]}, {"q": "5X − 24 = 81", "a": 21, "steps": ["5X = 81 + 24 = 105", "X = 105 ÷ 5 = 21"], "opts": []}, {"q": "X ÷ 4 + 9 = 23", "a": 56, "steps": ["X ÷ 4 = 23 − 9 = 14", "X = 14 × 4 = 56"], "opts": [48, 60, 44, 56]}, {"q": "X ÷ 6 − 7 = 8", "a": 90, "steps": ["X ÷ 6 = 8 + 7 = 15", "X = 15 × 6 = 90"], "opts": []}, {"q": "4(X + 8) = 108", "a": 19, "steps": ["X + 8 = 108 ÷ 4 = 27", "X = 27 − 8 = 19"], "opts": [19, 17, 21, 23]}, {"q": "7(X − 5) = 56", "a": 13, "steps": ["X − 5 = 56 ÷ 7 = 8", "X = 8 + 5 = 13"], "opts": []}, {"q": "(X + 18) ÷ 3 = 16", "a": 30, "steps": ["X + 18 = 16 × 3 = 48", "X = 48 − 18 = 30"], "opts": [33, 32, 42, 30]}, {"q": "(X − 14) ÷ 5 = 11", "a": 69, "steps": ["X − 14 = 11 × 5 = 55", "X = 55 + 14 = 69"], "opts": []}, {"q": "96 − 4X = 28", "a": 17, "steps": ["4X = 96 − 28 = 68", "X = 68 ÷ 4 = 17"], "opts": [14, 17, 9, 13]}, {"q": "120 − X ÷ 3 = 102", "a": 54, "steps": ["X ÷ 3 = 120 − 102 = 18", "X = 18 × 3 = 54"], "opts": []}, {"q": "2X + 3X − 15 = 60", "a": 15, "steps": ["5X − 15 = 60", "5X = 75", "X = 75 ÷ 5 = 15"], "opts": [18, 12, 15, 13]}, {"q": "8X − 3X + 19 = 99", "a": 16, "steps": ["5X + 19 = 99", "5X = 80", "X = 80 ÷ 5 = 16"], "opts": []}, {"q": "3(X + 4) − 7 = 50", "a": 15, "steps": ["3(X + 4) = 57", "X + 4 = 19", "X = 19 − 4 = 15"], "opts": [7, 15, 11, 12]}, {"q": "2(X − 6) + 15 = 49", "a": 23, "steps": ["2(X − 6) = 34", "X − 6 = 17", "X = 17 + 6 = 23"], "opts": []}, {"q": "(2X + 8) ÷ 4 = 15", "a": 26, "steps": ["2X + 8 = 60", "2X = 52", "X = 52 ÷ 2 = 26"], "opts": [34, 29, 26, 14]}, {"q": "(3X − 9) ÷ 6 = 12", "a": 27, "steps": ["3X − 9 = 72", "3X = 81", "X = 81 ÷ 3 = 27"], "opts": []}, {"q": "X ÷ 5 + 12 − 4 = 30", "a": 110, "steps": ["X ÷ 5 + 8 = 30", "X ÷ 5 = 22", "X = 22 × 5 = 110"], "opts": [98, 106, 110, 112]}, {"q": "6X + 9 = 3X + 54", "a": 15, "steps": ["3X + 9 = 54", "3X = 45", "X = 45 ÷ 3 = 15"], "opts": []}, {"q": "5X − 11 = 2X + 40", "a": 17, "steps": ["3X − 11 = 40", "3X = 51", "X = 51 ÷ 3 = 17"], "opts": [17, 23, 9, 5]}, {"q": "4(X + 3) = 2X + 48", "a": 18, "steps": ["4X + 12 = 2X + 48", "2X = 48 − 12 = 36", "X = 36 ÷ 2 = 18"], "opts": []}, {"q": "สามเท่าของจำนวนหนึ่งบวกด้วย 12 ได้ 84 จงหาจำนวนนั้น", "a": 24, "steps": ["ให้จำนวนนั้นเป็น X: 3X + 12 = 84", "3X = 72", "X = 72 ÷ 3 = 24"], "opts": [24, 32, 20, 28]}, {"q": "เมื่อนำจำนวนหนึ่งลบด้วย 8 แล้วหารด้วย 4 ได้ 13 จำนวนนั้นคือเท่าใด", "a": 60, "steps": ["ให้จำนวนนั้นเป็น X: (X − 8) ÷ 4 = 13", "X − 8 = 52", "X = 52 + 8 = 60"], "opts": []}, {"q": "จำนวนสองจำนวนรวมกันได้ 86 จำนวนมากมากกว่าจำนวนน้อย 14 จงหาจำนวนน้อย", "a": 36, "steps": ["ให้จำนวนน้อยเป็น X จำนวนมากเป็น X + 14", "2X + 14 = 86", "2X = 72 จึงได้ X = 36"], "opts": [32, 38, 42, 36]}, {"q": "จำนวนมากเป็นสองเท่าของจำนวนน้อยแล้วบวกอีก 6 ทั้งสองจำนวนรวมกันได้ 90 จงหาจำนวนมาก", "a": 62, "steps": ["ให้จำนวนน้อยเป็น X จำนวนมากเป็น 2X + 6", "3X + 6 = 90 → 3X = 84 → X = 28", "จำนวนมาก = 2 × 28 + 6 = 62"], "opts": []}, {"q": "จำนวนเต็มบวก 3 จำนวนเรียงติดกันมีผลบวกเป็น 96 จงหาจำนวนน้อยที่สุด", "a": 31, "steps": ["ให้จำนวนน้อยที่สุดเป็น X อีกสองจำนวนคือ X + 1 และ X + 2", "3X + 3 = 96 → 3X = 93", "X = 93 ÷ 3 = 31"], "opts": [43, 31, 34, 29]}, {"q": "จำนวนคู่บวกสองจำนวนที่เรียงติดกันมีผลบวกเป็น 110 จงหาจำนวนมาก", "a": 56, "steps": ["ให้จำนวนน้อยเป็น X จำนวนถัดไปเป็น X + 2", "2X + 2 = 110 → 2X = 108 → X = 54", "จำนวนมาก = 54 + 2 = 56"], "opts": []}, {"q": "จำนวนหนึ่งคูณด้วย 4 แล้วลบด้วย 9 ได้ 63 จงหาจำนวนนั้น", "a": 18, "steps": ["ให้จำนวนนั้นเป็น X: 4X − 9 = 63", "4X = 72", "X = 72 ÷ 4 = 18"], "opts": [10, 30, 18, 20]}, {"q": "นำจำนวนหนึ่งคูณด้วย 2 บวกด้วย 10 แล้วหารด้วย 5 ได้ 16 จงหาจำนวนนั้น", "a": 35, "steps": ["ให้จำนวนนั้นเป็น X: (2X + 10) ÷ 5 = 16", "2X + 10 = 80 → 2X = 70", "X = 70 ÷ 2 = 35"], "opts": []}, {"q": "เมื่อนำสามเท่าของจำนวนหนึ่งไปลบออกจาก 125 จะเหลือ 35 จงหาจำนวนนั้น", "a": 30, "steps": ["ให้จำนวนนั้นเป็น X: 125 − 3X = 35", "3X = 125 − 35 = 90", "X = 90 ÷ 3 = 30"], "opts": [30, 28, 33, 36]}, {"q": "จำนวนคี่บวก 3 จำนวนเรียงติดกันมีผลบวกเท่ากับ 135 จงหาจำนวนมากที่สุด", "a": 47, "steps": ["ให้จำนวนน้อยที่สุดเป็น X อีกสองจำนวนคือ X + 2 และ X + 4", "3X + 6 = 135 → 3X = 129 → X = 43", "จำนวนมากที่สุด = 43 + 4 = 47"], "opts": []}];
+let i=0,mode=0,student='',ans=data.map(()=>null),ink=data.map(()=>[]),screen='home',audioOn=true,audioCtx=null;
+const app=document.getElementById('app');
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Fraction typography: keep original question/answer data, format only the display.
+function mathText(value){
+ return esc(value).replace(/(\([^()]+\)|[0-9]*X|[0-9]+)\s*÷\s*([0-9]+)/g,(_,numer,denom)=>{
+  if(numer.startsWith('(')&&numer.endsWith(')'))numer=numer.slice(1,-1);
+  return '<span class="fraction" role="math" aria-label="'+numer+' หารด้วย '+denom+'"><span class="numerator">'+numer+'</span><span class="denominator">'+denom+'</span></span>';
+ });
+}
+const score=(a=0,b=30)=>data.slice(a,b).filter((q,k)=>ans[a+k]===q.a).length;
+const count=()=>ans.filter(v=>v!==null).length;
+function head(){return '<header><strong>✦ KRU PAI CLASSROOM</strong><div class="head-actions"><button id="soundToggle" onclick="audioOn=!audioOn;this.textContent=audioOn?\'🔊 เสียง: เปิด\':\'🔇 เสียง: ปิด\'">'+(audioOn?'🔊 เสียง: เปิด':'🔇 เสียง: ปิด')+'</button><button onclick="fullscreen()">⛶ เต็มจอ</button></div></header>'}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}
+function sound(ok){if(!audioOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx ||=new AC();audioCtx.resume();[ok?523:220,ok?659:160,ok?784:130].forEach((f,j)=>{const t=audioCtx.currentTime+j*.095,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.15)})}catch{}}
+function home(){screen='home';app.innerHTML=head()+'<div class="hero"><div><div class="chips"><span>🚀 ภารกิจก่อนสอบ</span><span>ป.5</span><span>30 ข้อ</span></div><h1>EQUATION<br>ROCKET</h1><h2>ภารกิจปลดล็อกสมการ</h2><p>แก้สมการ 2–3 ขั้น • วิเคราะห์โจทย์เกี่ยวกับจำนวน • ฝึกหาค่า X</p><label for="who">ชื่อผู้เล่น</label><br><input id="who" maxlength="48" placeholder="พิมพ์ชื่อของนักเรียน"><br><button class="go" onclick="start()">เริ่มภารกิจ →</button></div><div class="orbit"><div class="launch">🚀</div><strong>3X + 8 = 35</strong></div></div><div class="stagecards"><article class="card"><span class="pill">ด่าน 1 • 20 ข้อ</span><h2>🔢 สมการตัวเลข</h2><p>วงเล็บ คูณ หาร และตัวแปรทั้งสองข้าง</p></article><article class="card"><span class="pill">ด่าน 2 • 10 ข้อ</span><h2>🧩 โจทย์ปัญหาเกี่ยวกับจำนวน</h2><p>ตั้งสมการจากข้อความและจำนวนเรียงกัน</p></article></div>'}
+function start(){student=byId('who').value.trim()||'นักสำรวจ';go(0)}
+function jump(){return '<div id="map">'+data.map((q,j)=>'<button class="'+(ans[j]===null?'':ans[j]===q.a?'ok':'bad')+(screen==='quiz'&&i===j?' here':'')+'" onclick="go('+j+')" aria-label="ข้อ '+(j+1)+'">'+(j+1)+(ans[j]===null?'':ans[j]===q.a?' ✓':' ×')+'</button>').join('')+'</div>'}
+function explain(j){return '<ol>'+data[j].steps.map(v=>'<li>'+mathText(v)+'</li>').join('')+'</ol><div class="finalanswer">คำตอบ: '+data[j].a+'</div>'}
+function go(j){if(!Number.isInteger(j)||j<0||j>=30)return;finishCurrent();screen='quiz';i=j;mode=0;const q=data[j],r=ans[j],checked=r!==null;
+ app.innerHTML=head()+'<div class="topline"><span class="pill">'+(j<20?'🔢 ด่าน 1 • สมการตัวเลข':'🧩 ด่าน 2 • โจทย์ปัญหา')+'</span><b>ทำแล้ว '+count()+'/30 • ⭐ '+score()+' คะแนน</b></div><div class="progress"><i style="width:'+count()/30*100+'%"></i></div>'+jump()+
+ '<nav><button id="play" onclick="tool(0)">เลือกตอบ</button><button id="pen" onclick="tool(1)">✎ ปากกา</button><button id="mark" onclick="tool(2)">ไฮไลต์</button><button id="eraser" onclick="tool(3)">▱ ยางลบ</button><button id="undo" onclick="undoInk()">↶ ย้อน</button><button id="clear" onclick="clearInk()">ล้างรอยเขียน</button></nav>'+
+ '<div id="board"><section class="problem"><small>ข้อ '+(j+1)+' / 30 • '+(q.opts.length?'เลือกคำตอบที่ถูกต้อง':'เติมคำตอบด้วยตัวเอง')+'</small><h2 class="'+(j<20?'':'word')+'">'+mathText(q.q)+'</h2>'+
+ (q.opts.length?'<div class="opts">'+q.opts.map((v,k)=>'<button class="opt '+(checked&&v===q.a?'ok':checked&&v===r?'bad':'')+'" '+(checked?'disabled':'')+' onclick="answer('+v+')"><span>'+'กขคง'[k]+'</span>'+v+'</button>').join('')+'</div>':'<form class="entry" onsubmit="submitAnswer(event)"><label for="entry">'+(j<20?'X =':'ตอบ')+'</label><input id="entry" inputmode="numeric" type="number" step="1" min="0" placeholder="?" value="'+(checked?r:'')+'" '+(checked?'disabled':'')+'><button class="go" '+(checked?'disabled':'')+' type="submit">ตรวจคำตอบ</button></form>')+
+ '</section><section class="scratch"><span class="scratch-title">✎ กระดาษทด</span><p>กดปากกา แล้วเขียนได้ทั้งโจทย์และพื้นที่นี้</p></section><canvas id="c" aria-label="พื้นที่เขียนด้วยปากกา"></canvas><canvas id="markerLayer" aria-hidden="true"></canvas></div>'+
+ (checked?'<article id="feedback" class="feedback '+(r===q.a?'ok':'bad')+'"><h3>'+(r===q.a?'✅ ถูกต้อง! เก็บดาวเพิ่มอีก 1 ดวง':'❌ คำตอบของเรา: '+r+' มาลองดูวิธีคิด')+'</h3>'+explain(j)+'</article>':'')+
+ '<div class="bottom">'+(i>0?'<button onclick="go(i-1)">← ข้อก่อนหน้า</button>':'<span></span>')+'<button onclick="report()">สรุปผล</button><button class="go" onclick="next()"> '+(i<29?'ข้อถัดไป →':count()<30?'ไปข้อที่ยังไม่ตอบ →':'สรุปคะแนน →')+'</button></div>';
+ tool(0);bind();scrollTo(0,0)}
+function submitAnswer(e){e.preventDefault();const v=byId('entry').value;if(v.trim()===''||!Number.isSafeInteger(Number(v))||Number(v)<0)return;answer(Number(v))}
+function answer(v){if(mode||ans[i]!==null)return;ans[i]=v;sound(v===data[i].a);go(i);byId('feedback')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function next(){if(i<29)go(i+1);else if(count()<30)go(ans.findIndex(v=>v===null));else report()}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+
+function report(){finishCurrent();obs?.disconnect();screen='report';app.innerHTML=head()+'<article class="card"><span class="pill">🏆 สรุปผลภารกิจ</span><h2>'+esc(student)+'</h2><div class="big">'+score()+' / 30</div><p>คะแนน '+Math.round(score()/30*100)+'% • ตอบ '+count()+' ข้อ • เว้นไว้ '+(30-count())+' ข้อ</p><div class="stagecards"><article class="card"><h2>สมการตัวเลข</h2><b>'+score(0,20)+' / 20</b></article><article class="card"><h2>โจทย์ปัญหาเกี่ยวกับจำนวน</h2><b>'+score(20,30)+' / 10</b></article></div><div class="bottom"><button class="go" onclick="go(i)">กลับไปดูข้อสอบ</button><button onclick="print()">พิมพ์ / PDF</button><button onclick="if(confirm(\'เริ่มฝึกใหม่และล้างคำตอบทั้งหมด?\'))location.reload()">เริ่มใหม่</button></div></article><article class="card"><h2>ทบทวนข้อสอบ</h2>'+data.map((q,j)=>'<div class="result-row"><button onclick="go('+j+')" class="'+(ans[j]===null?'':ans[j]===q.a?'ok':'bad')+'">ข้อ '+(j+1)+'</button><p>'+mathText(q.q)+'</p><b>'+(ans[j]===null?'ยังไม่ตอบ':ans[j]===q.a?'✓ '+ans[j]:'× '+ans[j])+'</b></div>').join('')+'</article>';scrollTo(0,0)}
+home();
+</script></body></html>
