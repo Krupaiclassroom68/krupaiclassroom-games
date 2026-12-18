@@ -1,0 +1,381 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • Excretory Explorer | ระบบขับถ่ายและไต</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+
+/* Cell Explorer – violet and turquoise edition */
+body{background:radial-gradient(#d9d3f5 1px,transparent 1px) 0 0/19px 19px,#f7f5ff;color:#292051}
+nav{background:#f7f5ff}small,b{color:#5545a7}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#654bc8;color:white;border-color:#654bc8}
+.hero{background:radial-gradient(circle at 80% 20%,#2ab5c1 0%,transparent 37%),linear-gradient(125deg,#25164e,#5946b5 68%,#315ba8);padding:5%}
+.hero h1{font-size:clamp(42px,6.0vw,92px);line-height:1.14;letter-spacing:-1px;max-width:68%;margin:20px 0}
+.hero span{color:#9fffee}.hero .details{max-width:70%}
+.cell-cover-art{display:flex;align-items:center;opacity:1;width:42%;right:2%;height:auto;top:22%;filter:drop-shadow(0 15px 25px #17164f88);transform:rotate(-5deg)}
+.cell-cover-art svg{width:100%;height:auto;border:3px solid #c4ffef88;border-radius:22px;background:#e9efff}
+.tiles article{border-bottom-color:#8c72db;background:linear-gradient(145deg,#fff,#f6f3ff)}
+#board{border:1px solid #e1d9f6}#board svg{background:#f3efff}
+.vocab-card{background:linear-gradient(145deg,#f4f0ff,#eafbf9);border-color:#d8cdf5}.vocab-card strong{color:#5945b7}
+@media(max-width:800px){.hero .cell-cover-art{display:none}.hero h1,.hero .details{max-width:100%}}
+
+/* Cell Division Lab — deep blue and amber */
+body{background:radial-gradient(#c8dcf1 1px,transparent 1px) 0 0/19px 19px,#eff6ff;color:#183351}
+nav{background:#eff6ff}small,b{color:#1e5da2}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#2266b3;color:white;border-color:#2266b3}
+.hero{background:radial-gradient(circle at 80% 22%,#28a9bd 0%,transparent 36%),linear-gradient(125deg,#102744,#174c85 66%,#1f7f9f)}
+.hero span{color:#ffd08a}.hero h1{font-size:clamp(39px,5.7vw,82px)}.hero h1 span{font-size:.73em}
+.tiles article{border-bottom-color:#eda359;background:linear-gradient(145deg,#fff,#eff7ff)}
+#board{border:1px solid #d8e7f4}#board svg{background:#e3f5ff}
+.vocab-card{background:linear-gradient(145deg,#f0f8ff,#fff9ed);border-color:#d2e4f3}.vocab-card strong{color:#215b9b}
+
+/* Blood & Circulation Lab — ruby, rose and navy */
+body{background:radial-gradient(#eed3dc 1px,transparent 1px) 0 0/19px 19px,#fff6f8;color:#40263e}
+nav{background:#fff6f8}small,b{color:#a13c63}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#b74670;color:white;border-color:#b74670}
+.hero{background:radial-gradient(circle at 80% 22%,#b94773 0%,transparent 36%),linear-gradient(125deg,#2b1f43,#733052 65%,#28456f)}
+.hero span{color:#ffc0cc}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.75em}
+.tiles article{border-bottom-color:#dd7497;background:linear-gradient(145deg,#fff,#fff1f5)}
+#board{border:1px solid #f0d9e2}#board svg{background:#fff1f5}
+.vocab-card{background:linear-gradient(145deg,#fff1f5,#edf7ff);border-color:#ebccd9}.vocab-card strong{color:#ad426d}
+
+/* Respiratory Explorer — aqua, mint and deep teal */
+body{background:radial-gradient(#bfdfdf 1px,transparent 1px) 0 0/19px 19px,#effbf9;color:#184b59}
+nav{background:#effbf9}small,b{color:#187e84}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#168d91;color:white;border-color:#168d91}
+.hero{background:radial-gradient(circle at 80% 22%,#46c9c2 0%,transparent 39%),linear-gradient(125deg,#153b53,#177f8b 66%,#237ca3)}
+.hero span{color:#d1ffdd}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.85em}
+.tiles article{border-bottom-color:#64c4b5;background:linear-gradient(145deg,#fff,#eafcf7)}
+#board{border:1px solid #d6efea}#board svg{background:#eefbf7}
+.vocab-card{background:linear-gradient(145deg,#eafbf7,#edf7ff);border-color:#cce8e2}.vocab-card strong{color:#187e84}
+
+/* Excretory Explorer — lavender and glacial blue */
+body{background:radial-gradient(#cbd3ee 1px,transparent 1px) 0 0/19px 19px,#f6f7ff;color:#29274f}
+nav{background:#f6f7ff}small,b{color:#575294}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#5e55a9;color:white;border-color:#5e55a9}
+.hero{background:radial-gradient(circle at 81% 20%,#639acc 0%,transparent 45%),linear-gradient(125deg,#29234f,#5a50a4 65%,#3688b9)}
+.hero span{color:#cef1ff}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.85em}
+.tiles article{border-bottom-color:#a49ce1;background:linear-gradient(145deg,#fff,#edf0ff)}
+#board{border:1px solid #d9d9f4}#board svg{background:#eff3ff}
+.vocab-card{background:linear-gradient(145deg,#f2ecff,#eaf7ff);border-color:#d4d2ef}.vocab-card strong{color:#5348a2}
+.gold{background:#ddd3ff;color:#3b316c}
+h3{text-decoration-color:#9abdf4}
+#board.no-art{grid-template-columns:minmax(0,1fr)}
+#board.no-art section:first-child{order:0;align-self:stretch;padding:clamp(16px,2.5vw,36px)}
+#board.no-art h3{max-width:100%;line-height:1.5}
+#board.no-art .opt{min-height:58px}
+#board.renal-board section:first-child svg{width:100%;max-height:330px;height:auto}
+@media(max-width:850px){#board.renal-board section:first-child svg{max-width:390px;height:auto;max-height:210px}}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["none", "เซลล์สร้างของเสียจากกระบวนการเมแทบอลิซึม ข้อใดเป็นตัวอย่างของการขับถ่ายของเสียออกจากร่างกาย ไม่ใช่เพียงการกำจัดอาหารที่ไม่ย่อย", ["การเคลื่อนอาหารจากกระเพาะสู่ลำไส้", "การขับกากอาหารที่ไม่ย่อยทางทวารหนัก", "การขับคาร์บอนไดออกไซด์จากเลือดออกทางปอด"], "ค", "การขับถ่าย (excretion) กำจัดของเสียที่เกิดจากเมแทบอลิซึม เช่น คาร์บอนไดออกไซด์ ส่วนการกำจัดกากอาหารที่ไม่ย่อยเรียกว่า egestion"], ["none", "เมื่อร่างกายสลายกรดอะมิโนส่วนเกิน กระบวนการใดช่วยเปลี่ยนของเสียที่มีไนโตรเจนให้อยู่ในรูปที่ขับออกได้ทางไต", ["ตับเปลี่ยนแอมโมเนียจากการสลายกรดอะมิโนเป็นยูเรีย", "ปอดเปลี่ยนแอมโมเนียเป็นคาร์บอนไดออกไซด์", "ไตเปลี่ยนยูเรียเป็นแอมโมเนียเพื่อส่งกลับเข้าสู่เลือด"], "ก", "ตับเปลี่ยนแอมโมเนียที่เกิดจากการสลายกรดอะมิโนเป็นยูเรีย จากนั้นยูเรียถูกลำเลียงทางเลือดไปยังไต"], ["none", "ผลวิเคราะห์เหงื่อจากต่อมเหงื่อชนิดเอคไครน์พบสารหลายชนิด ข้อใดสอดคล้องกับองค์ประกอบของเหงื่อโดยทั่วไปมากที่สุด", ["น้ำเป็นส่วนใหญ่ มีโปรตีนและเม็ดเลือดแดงจำนวนมาก", "ไขมันเป็นส่วนใหญ่ มีแป้งและเกลือแร่เล็กน้อย", "น้ำเป็นส่วนใหญ่ มีเกลือแร่และยูเรียปริมาณเล็กน้อย"], "ค", "เหงื่อจากต่อมเอคไครน์ประกอบด้วยน้ำเป็นหลัก มีเกลือแร่ เช่น โซเดียมคลอไรด์ และของเสียจากเมแทบอลิซึมปริมาณเล็กน้อย เช่น ยูเรีย"], ["none", "อากาศหายใจออกมีออกซิเจนและไนโตรเจนอยู่ด้วย แต่สารคู่ใดเป็นผลิตผลจากเมแทบอลิซึมที่ปอดช่วยขับออกทางลมหายใจ", ["คาร์บอนไดออกไซด์และไอน้ำ", "ไนโตรเจนและคาร์บอนมอนอกไซด์", "ออกซิเจนและก๊าซไนโตรเจน"], "ก", "คาร์บอนไดออกไซด์เกิดจากการหายใจระดับเซลล์ ส่วนหนึ่งของน้ำที่ร่างกายสร้างหรือได้รับจะออกทางลมหายใจในรูปไอน้ำ อากาศหายใจออกยังมีออกซิเจนและไนโตรเจน ไม่ได้มีเพียงของเสีย"], ["none", "นอกจากการขับของเสีย การหลั่งเหงื่อมีบทบาทสำคัญในการควบคุมอุณหภูมิอย่างไร", ["เหงื่อเพิ่มการสร้างความร้อนของเซลล์ผิวหนัง", "เหงื่อระเหยแล้วนำความร้อนออกจากผิวหนัง", "เหงื่อหยุดการถ่ายเทความร้อนจากผิวหนัง"], "ข", "การระเหยต้องใช้พลังงานความร้อน จึงช่วยระบายความร้อนจากผิวหนัง เหงื่อยังมีน้ำ เกลือแร่ และยูเรียปริมาณเล็กน้อย"], ["none", "ไตมีหน้าที่มากกว่าการสร้างปัสสาวะ ข้อใดจับคู่บทบาทของไตกับกระบวนการของร่างกายได้ถูกต้อง", ["สร้างน้ำดีเพื่อช่วยย่อยไขมันและสร้างฮอร์โมนควบคุมอุณหภูมิผิวหนัง", "สร้างฮอร์โมนกระตุ้นการสร้างเม็ดเลือดแดงและควบคุมความดันเลือด", "สร้างเอนไซม์เพปซินเพื่อย่อยโปรตีนและควบคุมการบีบตัวของกระเพาะอาหาร"], "ข", "ไตสร้างฮอร์โมนอีริโทรพอยอิติน (EPO) ที่ช่วยกระตุ้นไขกระดูกสร้างเม็ดเลือดแดง และมีบทบาทต่อการควบคุมความดันเลือด รวมทั้งสมดุลน้ำและเกลือแร่"], ["ureter", "จากภาพระบบทางเดินปัสสาวะ X ชี้ไปยังท่อที่ลำเลียงปัสสาวะจากไตสู่กระเพาะปัสสาวะ โครงสร้างนี้คืออะไร", ["หลอดเลือดดำไต", "ท่อปัสสาวะ", "ท่อไต"], "ค", "ท่อไต (ureter) เชื่อมกรวยไตกับกระเพาะปัสสาวะ ส่วน urethra นำปัสสาวะจากกระเพาะออกนอกร่างกาย"], ["pelvis", "ภาพตัดขวางไตแสดงตำแหน่ง X บริเวณโพรงที่รวบรวมปัสสาวะก่อนเข้าสู่ท่อไต โครงสร้างนี้เรียกว่าอะไร", ["เนื้อไตชั้นนอก", "กรวยไต", "เนื้อไตชั้นใน"], "ข", "กรวยไตรับปัสสาวะจากระบบถ้วยไตและส่งต่อเข้าท่อไต"], ["none", "ข้อใดเรียงเส้นทางปัสสาวะตั้งแต่กรวยไตจนออกจากร่างกายได้ถูกต้อง", ["กรวยไต → ท่อไต → กระเพาะปัสสาวะ → ท่อปัสสาวะ", "กรวยไต → ท่อปัสสาวะ → กระเพาะปัสสาวะ → ท่อไต", "กรวยไต → กระเพาะปัสสาวะ → ท่อไต → ท่อปัสสาวะ"], "ก", "ปัสสาวะไหลจากกรวยไตผ่านท่อไต เก็บในกระเพาะปัสสาวะ และออกทางท่อปัสสาวะ"], ["cortex", "จากภาพไต X ชี้ไปยังเนื้อไตชั้นนอก ซึ่งมีโกลเมอรูลัสอยู่จำนวนมาก ถ้าต้องระบุชื่อชั้นนี้จะเลือกข้อใด", ["โพรงรวบรวมปัสสาวะ (กรวยไต)", "เนื้อไตชั้นนอก (คอร์เทกซ์)", "เนื้อไตชั้นใน (เมดัลลา)"], "ข", "โกลเมอรูลัสและโบว์แมนส์แคปซูลอยู่ในคอร์เทกซ์ ส่วนห่วงเฮนเลและท่อรวมบางส่วนทอดลงสู่เมดัลลา"], ["renalFlow", "จากภาพ เลือดไหลเข้าไตทางหลอดเลือดแดงไต (A) และออกทางหลอดเลือดดำไต (B) ถ้าเปรียบเทียบเลือดสองตำแหน่งในภาวะปกติ ข้อใดคาดการณ์ได้เหมาะสม", ["เลือดขาออกมีกลูโคสเป็นศูนย์จากการขับทิ้ง", "เลือดขาออกมีเม็ดเลือดแดงลดลงอย่างมากจากการกรอง", "เลือดขาออกมียูเรียลดลงเมื่อเทียบกับขาเข้า"], "ค", "ยูเรียบางส่วนถูกขับลงปัสสาวะ แต่เม็ดเลือดแดงโดยปกติไม่ผ่านตัวกรอง และกลูโคสส่วนใหญ่ถูกดูดกลับสู่เลือด"], ["none", "ไตมนุษย์หนึ่งข้างมีหน่วยไต (nephron) ประมาณเท่าใด และหน่วยไตทำหน้าที่อะไร", ["ประมาณ 1 ล้านหน่วย กรองเลือดและปรับของเหลวในท่อ", "ประมาณ 1 แสนหน่วย ทำหน้าที่เก็บปัสสาวะก่อนขับออก", "ประมาณ 2 ล้านหน่วย ทำหน้าที่ลำเลียงปัสสาวะออกจากกระเพาะปัสสาวะ"], "ก", "โดยเฉลี่ยไตแต่ละข้างมีหน่วยไตราว 1 ล้านหน่วย (จำนวนจริงแตกต่างกันระหว่างบุคคล) หน่วยไตกรองเลือด ดูดกลับ และหลั่งสารเพื่อปรับองค์ประกอบของปัสสาวะ"], ["filter", "ในภาพหน่วยไต ลูกศรแสดงของเหลวเคลื่อนจากโกลเมอรูลัสเข้าสู่โบว์แมนส์แคปซูล กระบวนการนี้เรียกว่าอะไร", ["การกรองที่โกลเมอรูลัส", "การหลั่งสารเข้าสู่ท่อหน่วยไต", "การดูดกลับในท่อหน่วยไต"], "ก", "ความดันในหลอดเลือดฝอยของโกลเมอรูลัสช่วยดันน้ำและสารโมเลกุลเล็กผ่านตัวกรองเข้าสู่แคปซูล"], ["reabsorb", "ลูกศรในภาพแสดงกลูโคสเคลื่อนจากของเหลวในท่อหน่วยไตกลับเข้าสู่หลอดเลือดฝอย กระบวนการใดอธิบายการเคลื่อนที่นี้", ["การกรองเลือดที่บริเวณโกลเมอรูลัส", "การหลั่งสารผ่านผนังท่อหน่วยไต", "การดูดกลับจากท่อหน่วยไตเข้าสู่เลือด"], "ค", "การดูดกลับนำสารที่ร่างกายต้องการจากของเหลวในท่อกลับเข้าสู่เลือด เช่น กลูโคส น้ำ และไอออนบางชนิด"], ["secrete", "ลูกศรในภาพแสดงสารเคลื่อนจากหลอดเลือดฝอยเข้าสู่ท่อหน่วยไตหลังจากการกรองเกิดขึ้นแล้ว กระบวนการนี้คืออะไร", ["การหลั่งสารในท่อหน่วยไต", "การกรองที่โกลเมอรูลัส", "การดูดกลับสารจากท่อหน่วยไต"], "ก", "การหลั่งสารย้ายสารบางชนิดจากเลือดไปยังท่อหน่วยไต เพื่อช่วยกำจัดของเสียหรือควบคุมสมดุลไอออน"], ["none", "ในไตที่ทำงานตามปกติ สารคู่ใดสามารถผ่านตัวกรองโกลเมอรูลัสเข้าสู่โบว์แมนส์แคปซูลได้ง่ายกว่าคู่อื่น", ["เม็ดเลือดแดงและเกล็ดเลือด", "น้ำและกลูโคสที่ละลายอยู่ในพลาสมา", "แอลบูมินและเม็ดเลือดขาว"], "ข", "น้ำและกลูโคสมีขนาดเล็กและกรองผ่านได้ เม็ดเลือดและโปรตีนขนาดใหญ่ส่วนมากถูกกักไว้ในเลือด"], ["loop", "ในภาพหน่วยไต X ชี้ส่วนที่ทอดลงแล้วโค้งกลับขึ้นมา โครงสร้างนี้มีบทบาทสร้างความแตกต่างของความเข้มข้นในเนื้อไตชั้นใน คืออะไร", ["โบว์แมนส์แคปซูล", "ห่วงเฮนเล", "ท่อขดส่วนต้น"], "ข", "ห่วงเฮนเลมีแขนขาลงและขาขึ้นที่มีสมบัติการผ่านของน้ำและเกลือแตกต่างกัน ช่วยสร้างความชันความเข้มข้นในเมดัลลา"], ["none", "ผลวิเคราะห์ปัสสาวะของตัวอย่างจำลองที่สอดคล้องกับภาวะปกติควรพบองค์ประกอบกลุ่มใดเป็นหลัก", ["น้ำ เม็ดเลือดแดง และเกล็ดเลือดจำนวนมาก", "น้ำ กลูโคส และโปรตีนปริมาณมาก", "น้ำ ยูเรีย และเกลือแร่ที่ละลายอยู่"], "ค", "ปัสสาวะปกติมีน้ำเป็นส่วนใหญ่ มียูเรียและสารละลายอื่น เช่น เกลือแร่และครีอะตินิน ไม่ควรมีเม็ดเลือดหรือโปรตีนปริมาณมาก และโดยปกติไม่พบกลูโคสจากการตรวจทั่วไป"], ["none", "ในแบบจำลองการรักษาดุลยภาพ ถ้าความเข้มข้นของสารละลายในเลือดเพิ่มขึ้น สัญญาณใดช่วยให้ร่างกายสงวนน้ำไว้ได้", ["เพิ่มการหลั่ง ADH ทำให้ท่อรวมดูดกลับน้ำน้อยลง", "เพิ่ม ADH ทำให้ท่อรวมดูดกลับน้ำมากขึ้น", "ลดการหลั่ง ADH ทำให้ท่อรวมดูดกลับน้ำมากขึ้น"], "ข", "ความเข้มข้นของสารละลายในเลือดที่เพิ่มขึ้นกระตุ้นการหลั่ง ADH ซึ่งทำให้ท่อรวมยอมให้น้ำผ่านได้มากขึ้นและช่วยสงวนน้ำ"], ["none", "นักเรียนต้องทำกิจกรรมกลางแจ้งในวันที่อากาศร้อน เหงื่อออกมากและเริ่มปวดปัสสาวะ ข้อใดเป็นพฤติกรรมที่ช่วยดูแลระบบทางเดินปัสสาวะได้เหมาะสม", ["ดื่มน้ำให้เพียงพอและเข้าห้องน้ำเมื่อปวดปัสสาวะ", "ดื่มน้ำเฉพาะเมื่อกลับถึงบ้าน และกลั้นปัสสาวะระหว่างกิจกรรม", "งดดื่มน้ำจนจบกิจกรรม และรอเข้าห้องน้ำพร้อมเพื่อน"], "ก", "การดื่มน้ำอย่างเพียงพอและไม่กลั้นปัสสาวะเป็นเวลานานช่วยสนับสนุนการทำงานของระบบทางเดินปัสสาวะ ปริมาณน้ำที่เหมาะสมขึ้นกับอายุ กิจกรรม อากาศและภาวะสุขภาพ"], ["none", "นักเรียนอ่านฉลากอาหารจำลอง X และ Y ซึ่งมีขนาดหนึ่งหน่วยบริโภคเท่ากัน X มีโซเดียม 700 มก. และ Y มีโซเดียม 150 มก. ข้อใดสรุปความสัมพันธ์กับสุขภาพไตได้เหมาะสมที่สุด", ["X มีโซเดียมสูงกว่า การได้รับโซเดียมสูงเป็นประจำเพิ่มความเสี่ยงความดันเลือดสูง", "Y มีโซเดียมต่ำกว่า แต่ทำให้เกิดโรคไตมากกว่า X โดยไม่ขึ้นกับพฤติกรรมอื่น", "X มีโซเดียมสูงกว่า แต่ปริมาณโซเดียมไม่เกี่ยวข้องกับการควบคุมความดันเลือด"], "ก", "การได้รับโซเดียมสูงเป็นประจำสัมพันธ์กับความดันเลือดสูง ซึ่งเป็นปัจจัยเสี่ยงต่อโรคไต อาหารแปรรูปบางชนิด เช่น บะหมี่กึ่งสำเร็จรูป เนื้อแปรรูป และอาหารดองมีโซเดียมสูง ควรตีความฉลากในบริบทของอาหารที่หลากหลาย ไม่ใช่ตัดสินว่าอาหารชนิดเดียวทำให้เกิดโรค"], ["none", "ในบทเรียนสุขภาพ นักเรียนเปรียบเทียบปัจจัยเสี่ยงของโรคไตเรื้อรัง ข้อใดเป็นคู่ปัจจัยเสี่ยงที่ได้รับการยืนยันว่ามีความสำคัญ", ["โรคหอบหืดและภูมิแพ้จมูก", "ไมเกรนและสายตาสั้น", "เบาหวานและความดันเลือดสูง"], "ค", "เบาหวานและความดันเลือดสูงเป็นปัจจัยเสี่ยงสำคัญของโรคไตเรื้อรัง แต่การมีปัจจัยเสี่ยงไม่ได้หมายความว่าบุคคลนั้นเป็นโรคแล้ว"], ["none", "ในกิจกรรมสุขศึกษา นักเรียนอ่านข้อมูลว่ายาแก้ปวดกลุ่ม NSAIDs อาจมีผลต่อไตในบางสถานการณ์ ข้อใดเป็นข้อสรุปเกี่ยวกับการใช้ยาที่เหมาะสม", ["ยาที่ซื้อได้โดยไม่ต้องมีใบสั่งแพทย์มักไม่มีผลต่อการทำงานของไต", "ยาบางชนิดมีความเสี่ยงต่อไต จึงควรใช้ตามคำแนะนำของบุคลากรสุขภาพ", "ยาที่ช่วยลดอาการปวดจะช่วยเพิ่มการกรองของไตในทุกสถานการณ์"], "ข", "ยากลุ่ม NSAIDs อาจมีผลต่อการทำงานของไต โดยเฉพาะในบางภาวะหรือใช้ต่อเนื่อง การใช้ยาตามคำแนะนำของแพทย์หรือเภสัชกรช่วยลดความเสี่ยง"], ["none", "แบบจำลอง A และ B กรองของเหลวปริมาตรเท่ากัน แต่ A ดูดกลับน้ำมากกว่า B โดยปริมาณตัวละลายในปัสสาวะของทั้งสองเท่ากันและปัจจัยอื่นคงเดิม ข้อสรุปใดถูกต้อง", ["A มีปัสสาวะปริมาตรมากกว่าแต่เจือจางกว่า", "A มีปัสสาวะปริมาตรเท่ากันแต่เข้มข้นน้อยกว่า", "A มีปัสสาวะปริมาตรน้อยกว่าและเข้มข้นกว่า"], "ค", "สมมติ A และ B กรอง 100 มล. เท่ากัน A ดูดกลับน้ำ 90 มล. เหลือปัสสาวะ 10 มล. ส่วน B ดูดกลับ 80 มล. เหลือ 20 มล. หากทั้งคู่มีตัวละลาย 2 หน่วยเท่ากัน ความเข้มข้น A = 2÷10 = 0.2 หน่วย/มล. และ B = 2÷20 = 0.1 หน่วย/มล. ดังนั้น A มีปัสสาวะน้อยกว่าและเข้มข้นกว่า (เป็นตัวเลขจำลอง)"], ["none", "สถานการณ์จำลอง: นักเรียนมีอาการปวดแสบขณะปัสสาวะ ปัสสาวะบ่อย และมีไข้ ข้อใดเป็นการแปลผลเบื้องต้นและการตอบสนองที่เหมาะสมที่สุด", ["คาดว่าอาการเกิดจากนิ่วเพียงอย่างเดียว จึงตรวจหานิ่วแต่ไม่สนใจภาวะติดเชื้อ", "อาจมีการติดเชื้อทางเดินปัสสาวะ ควรแจ้งผู้ใหญ่และพบแพทย์เพื่อตรวจประเมิน", "อาจเป็นการขาดน้ำอย่างเดียว จึงรอดูอาการโดยไม่แจ้งผู้ใหญ่แม้มีไข้"], "ข", "อาการดังกล่าวอาจสัมพันธ์กับการติดเชื้อทางเดินปัสสาวะหรือสาเหตุอื่น ต้องอาศัยการตรวจประเมิน โดยเฉพาะเมื่อมีไข้ ไม่ควรวินิจฉัยเองจากอาการเพียงอย่างเดียว"], ["albuminTable", "ตารางจำลองแสดงผลตรวจแอลบูมินในปัสสาวะสองครั้งเทียบกับเกณฑ์ห้องแล็บของตัวอย่าง A และ B ตัวอย่างใดมีผลที่ควรติดตามเรื่องความผิดปกติของตัวกรองไตมากกว่า เพราะเหตุใด", ["B เพราะตรวจพบแอลบูมินสูงซ้ำ ซึ่งอาจบ่งชี้ความเสียหายของไต", "A เพราะไม่ตรวจพบแอลบูมินสูง จึงแสดงว่ากรองเลือดได้ไม่ดี", "A และ B มีผลเท่ากัน เพราะปัสสาวะปกติต้องมีแอลบูมินสูง"], "ก", "การตรวจพบแอลบูมินในปัสสาวะสูงซ้ำเป็นสัญญาณสำคัญที่ควรให้แพทย์ประเมินร่วมกับการทำงานของไตและข้อมูลอื่น ไม่ใช่ผลที่ระบุโรคหรือสาเหตุได้ด้วยตัวเอง"], ["none", "สถานการณ์จำลอง: พบก้อนผลึกแร่ธาตุอยู่ในไตและอาจเคลื่อนเข้าสู่ท่อไต ภาวะนี้สัมพันธ์กับโรคใดมากที่สุด", ["การอักเสบของโกลเมอรูลัสในไต", "การติดเชื้อแบคทีเรียในกระเพาะปัสสาวะ", "นิ่วในไตหรือทางเดินปัสสาวะ"], "ค", "นิ่วเกิดจากผลึกของสารในปัสสาวะรวมตัวเป็นก้อน นิ่วอาจเคลื่อนและกีดขวางทางเดินปัสสาวะได้ การวินิจฉัยจริงต้องใช้การตรวจโดยแพทย์"], ["egfrTable", "ตารางจำลองแสดงผลประเมินการกรองของไต (eGFR) ของผู้ใหญ่สมมติ A และ B ต่อเนื่อง 4 เดือน ข้อใดตีความผลได้อย่างเหมาะสมที่สุด", ["B มีค่าการกรองต่ำลงต่อเนื่อง ควรประเมินการทำงานของไตเพิ่มเติม", "A มีค่าการกรองคงที่ จึงเป็นกลุ่มที่มีความเสี่ยงมากกว่า B", "A และ B มีค่าต่างกัน แต่ eGFR ไม่ได้ใช้ประเมินการทำงานของไต"], "ก", "eGFR เป็นค่าประมาณอัตรากรองของโกลเมอรูลัสที่คำนวณจากข้อมูล เช่น ครีอะตินินในเลือด ค่าที่ลดลงต่อเนื่องควรประเมินร่วมกับอายุ ผลตรวจอื่น และระยะเวลา ไม่ใช้ตารางจำลองเพื่อวินิจฉัยผู้ป่วยจริง"], ["none", "ในการเรียนเรื่องการตรวจคัดกรองโรคไต ข้อใดจับคู่ตัวอย่างตรวจและตัวชี้วัดการทำงานหรือความเสียหายของไตได้ถูกต้อง", ["เลือด—ฮีโมโกลบินเพื่อประเมิน eGFR และปัสสาวะ—แป้ง", "เลือด—ครีอะตินินเพื่อประเมิน eGFR และปัสสาวะ—แอลบูมิน", "เลือด—กลูโคสเพื่อคำนวณ eGFR โดยตรง และปัสสาวะ—ไขมัน"], "ข", "ครีอะตินินในเลือดใช้เป็นข้อมูลหนึ่งในการประมาณ eGFR และแอลบูมินในปัสสาวะเป็นตัวชี้วัดความเสียหายของไตที่สำคัญ ต้องตีความตามบริบทและไม่ควรสรุปโรคจากผลเดียว"], ["none", "ข้อมูลจำลองพบกลูโคสในปัสสาวะและระดับน้ำตาลในเลือดสูง ข้อใดเป็นการตีความที่เหมาะสมที่สุด", ["ยืนยันว่าเป็นเบาหวานจากผลปัสสาวะ โดยไม่ต้องประเมินระดับน้ำตาลในเลือดเพิ่มเติม", "ยืนยันว่าเป็นโรคไตเรื้อรัง เพราะปัสสาวะมีกลูโคสจึงแสดงว่าหน่วยไตเสียทั้งหมด", "อาจเกี่ยวข้องกับน้ำตาลในเลือดสูง ควรตรวจเพิ่มเติมก่อนสรุปโรค"], "ค", "กลูโคสในปัสสาวะอาจเกี่ยวข้องกับระดับน้ำตาลในเลือดสูงหรือกลไกอื่น การวินิจฉัยเบาหวานและโรคไตต้องใช้เกณฑ์ตรวจที่เหมาะสมและการประเมินโดยบุคลากรสุขภาพ"]],abc='กขค',parts=['ของเสียและหน้าที่ของไต','โครงสร้างไตและทางเดินปัสสาวะ','หน่วยไตและการสร้างปัสสาวะ','สมดุลและการดูแลไต','โรคและการตรวจทางห้องปฏิบัติการ'],icons=['⚗️','💧','🔬','⚖️','🧪'];
+const english=[["Cells produce metabolic waste. Which example represents excretion of a waste product rather than egestion of undigested food?", ["Movement of food from stomach to intestine", "Elimination of undigested food through the anus", "Removal of carbon dioxide from the blood by the lungs"], "Excretion removes metabolic wastes such as carbon dioxide. Egestion removes undigested food."], ["When excess amino acids are broken down, which process converts nitrogenous waste into a form that can be excreted by the kidneys?", ["The liver converts ammonia from amino acid breakdown into urea", "The lungs convert ammonia into carbon dioxide", "The kidneys convert urea into ammonia to return it to the blood"], "The liver converts ammonia from amino acid breakdown into urea, which travels in the blood to the kidneys."], ["A sample of eccrine sweat contains several substances. Which combination best represents the typical composition of sweat?", ["Mostly water, with abundant proteins and red blood cells", "Mostly lipids, with starch and small amounts of salts", "Mostly water, with salts and a small amount of urea"], "Eccrine sweat is mainly water, with electrolytes such as sodium chloride and small amounts of metabolic wastes such as urea."], ["Exhaled air also contains oxygen and nitrogen. Which two metabolic products are removed through breathing?", ["Carbon dioxide and water vapor", "Nitrogen and carbon monoxide", "Oxygen and nitrogen gas"], "Carbon dioxide is a product of cellular respiration, and some body water is lost as water vapor in exhaled air. Oxygen and nitrogen are also present."], ["Besides waste removal, how does sweat secretion contribute to temperature regulation?", ["Sweat increases heat production by skin cells", "Evaporation of sweat removes heat from the skin", "Sweat stops heat transfer from the skin"], "Evaporation requires heat energy, so it cools the skin. Sweat also contains water, salts and small amounts of urea."], ["Kidneys do more than produce urine. Which pair correctly links a kidney function with a body process?", ["Produce bile for fat digestion and hormones to regulate skin temperature", "Produce hormones for red blood cell formation and blood pressure regulation", "Produce pepsin to digest protein and regulate stomach contractions"], "Kidneys make erythropoietin (EPO), which stimulates red blood cell formation in bone marrow, and help regulate blood pressure, water and electrolytes."], ["In the urinary tract diagram, X points to a tube carrying urine from a kidney to the bladder. Which structure is it?", ["Renal vein", "Urethra", "Ureter"], "A ureter carries urine to the bladder. The urethra carries urine from the bladder to the outside."], ["A kidney cross-section shows X in the funnel-shaped cavity that collects urine before it enters the ureter. What is this structure?", ["Renal cortex", "Renal pelvis", "Renal medulla"], "The renal pelvis receives urine from the calyces and passes it to the ureter."], ["Which sequence shows the correct urine pathway from the renal pelvis to the outside of the body?", ["Renal pelvis → ureter → bladder → urethra", "Renal pelvis → urethra → bladder → ureter", "Renal pelvis → bladder → ureter → urethra"], "Urine travels through a ureter, is stored in the bladder and exits through the urethra."], ["In the kidney diagram, X indicates the outer layer, which contains many glomeruli. Which region is indicated?", ["Renal pelvis, the urine-collecting cavity", "Renal cortex, the outer region", "Renal medulla, the inner region"], "Glomeruli and Bowman’s capsules are in the cortex. Nephron loops and collecting ducts extend into the medulla."], ["In the diagram, blood enters a kidney through the renal artery (A) and leaves through the renal vein (B). Which comparison is expected under normal conditions?", ["Outgoing blood contains no glucose after excretion", "Outgoing blood loses most red blood cells during filtration", "Outgoing blood contains less urea than incoming blood"], "Some urea is excreted. Red blood cells normally remain in circulation, and filtered glucose is largely reabsorbed."], ["Approximately how many nephrons are found in one human kidney, and what is their function?", ["About one million; filter blood and modify tubular fluid", "About one hundred thousand; store urine before excretion", "About two million; carry urine out of the bladder"], "Each kidney has roughly one million nephrons, with individual variation. They filter blood and modify filtrate through reabsorption and secretion."], ["In the nephron diagram, arrows show fluid moving from the glomerulus into Bowman’s capsule. Which process occurs?", ["Glomerular filtration", "Tubular secretion", "Tubular reabsorption"], "Glomerular capillary pressure drives water and small solutes across the filtration barrier into the capsule."], ["Arrows show glucose moving from tubular fluid back into nearby capillaries. Which process explains its movement?", ["Filtration at the glomerulus", "Secretion across the tubule wall", "Reabsorption from the renal tubule into blood"], "Reabsorption returns useful substances such as glucose, water and certain ions from tubular fluid to blood."], ["Arrows show a substance moving from capillaries into a renal tubule after filtration has occurred. What is this process?", ["Tubular secretion", "Glomerular filtration", "Reabsorption from the renal tubule"], "Tubular secretion moves certain substances from blood into the tubule, contributing to waste removal and ion balance."], ["In a normally functioning kidney, which pair can pass through the glomerular filter into Bowman’s capsule more readily than the other pairs?", ["Red blood cells and platelets", "Water and glucose dissolved in plasma", "Albumin and white blood cells"], "Water and glucose pass readily through the filtration barrier. Blood cells and most large proteins are retained in blood."], ["In the nephron diagram, X points to the U-shaped segment that helps establish a concentration gradient in the renal medulla. Which structure is it?", ["Bowman’s capsule", "Loop of Henle", "Proximal convoluted tubule"], "The descending and ascending limbs have different permeabilities to water and salts, helping establish the medullary concentration gradient."], ["Which group of substances is expected to form the main composition of a typical normal urine sample?", ["Water, abundant red blood cells and platelets", "Water, glucose and large amounts of protein", "Water, urea and dissolved mineral salts"], "Typical urine contains mostly water, urea and other dissolved substances such as salts and creatinine. Large amounts of blood cells or protein and detectable glucose are not expected in routine testing."], ["In a homeostasis model, the solute concentration of blood increases. Which response helps conserve water?", ["More ADH decreases water reabsorption in collecting ducts", "More ADH increases water reabsorption in collecting ducts", "Less ADH increases water reabsorption in collecting ducts"], "Higher blood solute concentration stimulates ADH release, increasing collecting-duct water permeability and conserving water."], ["Students are outdoors on a hot day, sweating heavily and feeling an urge to urinate. Which habit supports urinary tract health?", ["Drink sufficient water and use the restroom when needed", "Drink water only after returning home and hold urine during the activity", "Avoid drinking water until the activity ends and wait to go with friends"], "Adequate hydration and responding to the urge to urinate support urinary health. Fluid needs vary with age, activity, weather and health."], ["Students compare labels for foods X and Y with equal serving sizes. X contains 700 mg of sodium and Y contains 150 mg. Which conclusion about kidney health is most appropriate?", ["X has more sodium; routinely high intake may raise blood pressure", "Y has less sodium but causes more kidney disease than X regardless of other habits", "X has more sodium, but sodium amount is unrelated to blood pressure regulation"], "Regular high sodium intake can contribute to high blood pressure, a kidney disease risk factor. Some processed or salty foods contain lots of sodium. One food alone does not establish disease."], ["In a health lesson, students compare risk factors for chronic kidney disease. Which pair represents well-established major risk factors?", ["Asthma and nasal allergies", "Migraine and nearsightedness", "Diabetes and high blood pressure"], "Diabetes and high blood pressure are major risk factors for chronic kidney disease, but having a risk factor does not establish a diagnosis."], ["In a health education activity, students learn that NSAID pain relievers can affect kidneys in some circumstances. Which conclusion about medicine safety is appropriate?", ["Medicines available without a prescription generally have no effect on kidney function", "Some medicines can affect kidneys, so follow health professional guidance", "Pain relief medicines increase kidney filtration in every situation"], "NSAIDs can affect kidney function, especially under certain conditions or with prolonged use. Guidance from a health professional helps reduce risk."], ["Models A and B filter equal fluid volumes. A reabsorbs more water than B, while the amount of urinary solute remains equal and other factors are unchanged. Which conclusion is correct?", ["A produces more urine with a lower concentration", "A produces equal urine volume with lower concentration", "A produces less urine with a higher concentration"], "Assume each model filters 100 mL. A reabsorbs 90 mL, leaving 10 mL of urine, while B reabsorbs 80 mL, leaving 20 mL. If both have 2 units of solute, A = 2/10 = 0.2 units/mL and B = 2/20 = 0.1 units/mL. Thus A produces less, more concentrated urine (simulated figures)."], ["A simulated case describes a student with burning during urination, frequent urination and fever. Which interpretation and response are most appropriate?", ["Assume the symptoms are only a kidney stone and investigate stones but ignore infection", "A urinary tract infection is possible; tell an adult and seek medical assessment", "Assume dehydration alone and wait without telling an adult despite the fever"], "These symptoms may indicate a urinary tract infection or another condition. Medical assessment is important, especially with fever; symptoms alone do not establish a diagnosis."], ["A simulated table shows two urine test results for albumin, compared with laboratory reference limits, in samples A and B. Which findings warrant further assessment of the kidney filtration barrier?", ["B, because repeated elevated urine albumin may indicate kidney damage", "A, because no elevated urine albumin means filtration is impaired", "A and B are equivalent because normal urine must contain elevated albumin"], "Persistently elevated urine albumin is an important marker that warrants assessment alongside kidney function and other findings; it does not identify a cause by itself."], ["In a simulated case, a solid mass of mineral crystals forms in a kidney and may move into a ureter. Which condition best matches this finding?", ["Inflammation of the kidney glomeruli", "A bacterial infection of the bladder", "A kidney or urinary tract stone"], "Stones form when substances in urine crystallize into a solid mass. A stone can move and obstruct urine flow. Actual diagnosis requires clinical assessment."], ["A simulated table shows estimated glomerular filtration rate (eGFR) for adult samples A and B over four months. Which interpretation is most appropriate?", ["B has persistently reduced filtration and warrants further kidney assessment", "A has stable filtration and therefore has a greater risk than B", "A and B differ, but eGFR is not used to assess kidney function"], "eGFR estimates glomerular filtration using information such as blood creatinine. Persistent reduction warrants assessment in context with age, other tests and duration."], ["In a lesson about kidney disease screening, which combination correctly pairs test samples with markers of kidney function or damage?", ["Blood—hemoglobin for estimating eGFR; urine—starch", "Blood—creatinine for estimating eGFR; urine—albumin", "Blood—glucose for directly calculating eGFR; urine—lipids"], "Blood creatinine is used to estimate eGFR, and urine albumin is an important marker of kidney damage. Interpretation depends on context and other findings."], ["Simulated data show glucose in urine together with elevated blood glucose. Which interpretation is most appropriate?", ["It confirms diabetes from urine findings without further blood glucose assessment", "It confirms chronic kidney disease because urinary glucose means all nephrons have failed", "It may relate to high blood glucose and warrants assessment before diagnosis"], "Urine glucose can relate to elevated blood glucose or other mechanisms. Diabetes and kidney disease require appropriate testing criteria and professional assessment."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Waste and kidney functions','Kidney and urinary anatomy','Nephrons and urine formation','Balance and kidney care','Diseases and laboratory tests'];
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+function digestArt(kind){
+ const T=(x,y,t,z=14,c='#383768')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-family="Arial,Tahoma,sans-serif" font-weight="700" fill="'+c+'">'+t+'</text>';
+ const P=(d,c='#7467b0',w=2,f='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const R=(x,y,w,h,f,stroke='#b9b5e0',sw=1.5,rx=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const arrow=(x1,y1,x2,y2,col='#4866ac')=>{let a=Math.atan2(y2-y1,x2-x1),l=9;return P('M'+x1+' '+y1+'L'+x2+' '+y2,col,3)+P('M'+(x2-l*Math.cos(a-.56))+' '+(y2-l*Math.sin(a-.56))+'L'+x2+' '+y2+'L'+(x2-l*Math.cos(a+.56))+' '+(y2-l*Math.sin(a+.56)),col,3)};
+ const mark=(x,y,xx,yy)=>arrow(x,y,xx,yy,'#41318a')+C(x,y,14,'#51429c')+T(x,y+6,'X',17,'#fff');
+ const pink='#d67d9c',blue='#5484bc',purple='#7d6cc7',gold='#d8ab57';
+ function kidney(){return P('M81 21C38 8 23 56 31 87C37 118 68 127 87 107C105 88 71 73 86 59C101 44 109 27 81 21Z','#9e4770',2.5,'#d795ab')+P('M84 61Q73 74 98 87L104 111','#edc5a0',8)+P('M77 63H111','#ba596e',5)+P('M79 72H111','#507fb8',5)}
+ function urinary(label=false){
+   let a=kidney()+'<g transform="translate(360 0) scale(-1 1)">'+kidney()+'</g>';
+   a+=P('M99 91C110 123 129 130 155 151M261 91C250 123 231 130 205 151','#c98c4d',7)+P('M155 144Q180 129 205 144Q221 152 212 164Q180 185 148 164Q139 152 155 144Z','#ac7b4d',2,'#f4ce90')+P('M180 173V193','#c98c4d',7);
+   a+=P('M111 63H167V21M249 63H193V21','#ba596e',5)+P('M111 72H159V11M249 72H201V11','#507fb8',4);
+   if(label)a+=mark(79,136,121,128);
+   return a;
+ }
+ function cutaway(m){
+   let a=P('M154 13C74 4 34 53 46 106C57 161 121 190 177 173C202 164 207 144 192 123C159 85 200 75 217 55C240 28 196 16 154 13Z','#974e83',3,'#cd91bd');
+   a+=P('M147 29C89 18 56 62 64 106C72 149 122 174 164 160Q183 156 178 139Q131 94 188 61Q206 45 183 35Z','#ad73b0',2,'#f2d4e4');
+   for(const d of ['M79 55L137 83L91 92Z','M71 108L132 100L105 147Z','M130 38L154 76L177 43Z','M125 157L150 111L168 153Z'])a+=P(d,'#a96aa4',2,'#a98dcb');
+   a+=P('M160 81L191 81L219 114L283 156L275 169L213 132L182 115L151 101Z','#b68b53',2,'#f3d49b');
+   a+=P('M194 66L290 66','#b9536c',9)+P('M190 76L290 76','#567fb3',8);
+   a+=m==='cortex'?mark(21,34,74,32):mark(303,106,189,103);
+   return a;
+ }
+ function nephron(markType){
+   let a=P('M49 20H340','#b3b6e4',1.5)+P('M49 91H340','#b3b6e4',1.5);
+   a+=C(72,54,34,'#e8def8','#7d6cc7',4)+P('M25 42H55Q84 23 89 48Q103 75 65 76Q30 60 63 46Q86 38 92 61L115 61','#ba5b79',5);
+   a+=P('M102 70Q130 56 143 73Q153 85 164 70Q177 54 188 75V150Q188 180 212 180Q236 180 236 150V74Q245 50 257 70Q265 87 277 71Q285 60 294 73L312 73','#8065bc',10);
+   a+=P('M312 34V183','#b79fe9',13)+P('M312 183V194','#8065bc',3);
+   if(markType==='loop')a+=mark(145,158,201,177);if(markType==='collect')a+=mark(344,127,312,127);
+   return a;
+ }
+ function capToTube(reverse){
+   let a=R(31,36,298,54,'#f7dce8','#ba5b79',3,12)+R(31,115,298,54,'#e5defa','#8065bc',3,12);
+   a+=T(180,65,tr('หลอดเลือดฝอย','Blood capillary'),17)+T(180,151,tr('ท่อหน่วยไต','Renal tubule'),17);
+   for(let x of [82,180,278])a+=reverse?arrow(x,112,x,94,'#476bac'):arrow(x,94,x,112,'#a36bcb');
+   return a;
+ }
+ function table(head,rows,widths){
+  const start=17,total=326, rh=44,top=27;
+  let a=R(start,top,total,rh*(rows.length+1),'#fff','#a6b1e0',2,12)+R(start,top,total,rh,'#dcd8fa','none',0,10);
+  let x=start;for(let k=0;k<widths.length;k++){if(k)a+=P('M'+x+' '+top+'V'+(top+rh*(rows.length+1)),'#b8b7d9',1);a+=T(x+widths[k]/2,top+27,head[k],13);x+=widths[k]}
+  for(let i=0;i<rows.length;i++){let y=top+rh*(i+1);a+=P('M'+start+' '+y+'H'+(start+total),'#b8b7d9',1);let x=start;for(let k=0;k<widths.length;k++){a+=T(x+widths[k]/2,y+28,rows[i][k],String(rows[i][k]).length>10?12:16);x+=widths[k]}}
+  return a;
+ }
+ let a='';
+ switch(kind){
+
+  case 'renalFlow':
+   a=P('M234 25C289 15 330 54 322 106C316 154 272 175 236 159Q218 151 228 129Q250 108 236 93Q212 76 216 57Q217 37 234 25Z','#985b86',3,'#dfaed0');
+   a+=P('M248 38C287 29 310 62 305 100C300 137 270 154 246 144Q238 138 246 126Q267 101 249 85Q234 72 237 57Z','#b482b8',2,'#f7d8e9');
+   a+=P('M249 91Q266 112 247 125L229 151V187','#ce9a58',8);
+   a+=P('M42 65H237','#c75d78',10)+arrow(77,65,206,65,'#fff');
+   a+=P('M42 112H237','#5888c2',10)+arrow(208,112,78,112,'#fff');
+   a+=C(29,65,14,'#a74665')+T(29,71,'A',16,'white')+C(29,112,14,'#3b6ca4')+T(29,118,'B',16,'white');
+   a+=T(125,40,tr('หลอดเลือดแดงไต','Renal artery'),16)+T(125,93,tr('หลอดเลือดดำไต','Renal vein'),16)+T(273,180,tr('ท่อไต','Ureter'),15);
+   break;
+  case 'albuminTable':
+   a=T(180,20,tr('แอลบูมินในปัสสาวะ','Urine albumin'),16)+table([tr('ตัวอย่าง','Sample'),tr('ครั้งที่ 1','Test 1'),tr('ครั้งที่ 2','Test 2')],[['A',tr('ไม่สูง','Not elevated'),tr('ไม่สูง','Not elevated')],['B',tr('สูง','Elevated'),tr('สูง','Elevated')]],[78,124,124])+T(180,182,tr('ข้อมูลสมมติ','Simulated findings'),13);
+   break;
+  case 'egfrTable':
+   a=T(180,20,'eGFR',17)+table([tr('ตัวอย่าง','Sample'),tr('เริ่มต้น','Month 0'),tr('เดือน 2','Month 2'),tr('เดือน 4','Month 4')],[['A','98','100','99'],['B','55','51','48']],[74,84,84,84])+T(180,181,'mL/min/1.73 m²',14);
+   break;
+  case 'cover':a=urinary();break;
+  case 'ureter':a=urinary(true);break;
+  case 'pelvis':case 'cortex':a=cutaway(kind);break;
+  case 'filter':
+   a=P('M78 35C38 35 25 94 47 131C60 155 88 161 115 147L155 147L155 124L119 124','#8065bc',5,'#e8def8');
+   a+=P('M23 47H70Q100 25 108 58Q113 86 82 88Q51 86 67 59Q94 48 98 86Q104 104 76 111Q49 108 46 79L19 79','#bd5d7b',7);
+   a+=arrow(70,91,70,128)+arrow(105,92,130,123)+arrow(115,61,138,91);
+   a+=P('M155 147Q187 147 199 160L332 160M155 124Q194 124 213 138L332 138','#8065bc',5);
+   a+=T(246,33,tr('เลือด','Blood'),16)+P('M211 38L106 50','#9e5777',2)+T(260,114,tr('ของเหลวที่กรอง','Filtrate'),16)+P('M248 118L215 140','#8065bc',2);
+   break;
+  case 'reabsorb':a=capToTube(true);break;
+  case 'secrete':a=capToTube(false);break;
+  case 'loop':case 'collect':a=nephron(kind);break;
+  case 'adh':
+   for(let j=0;j<2;j++){let x=j?213:53;a+=R(x,32,94,136,'#e4defc','#8065bc',3,13)+T(x+47,23,j?'B':'A',19)+T(x+47,185,tr('ท่อรวม','Duct'),14);for(let k=0;k<(j?6:2);k++){let y=j?49+k*20:74+k*48;a+=R(x+86,y,16,12,'#6fbae7','#477da9',1.3,4);}}
+   break;
+  case 'table26':a=table([tr('สาร','Substance'),tr('เลือด','Blood'),tr('แคปซูล','Capsule'),tr('ปัสสาวะ','Urine')],[['X','✓','✓','—']],[73,82,90,81])+T(180,148,tr('✓ พบ     — ไม่พบ','✓ Present     — Absent'),15);break;
+  case 'table28':a=table([tr('หน่วยไต','Nephron'),tr('กรอง','Filtered'),tr('ขับออก','Excreted')],[['A','50','30'],['B','50','40']],[106,110,110])+T(180,183,tr('หน่วยสมมติ','Simulated units'),13);break;
+ }
+ return '<svg viewBox="0 0 360 200" role="img" aria-label="'+tr('แผนภาพประกอบโจทย์','Question diagram')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="renalBG" x2="1" y2="1"><stop stop-color="#faf5ff"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient></defs>'+R(1,1,358,198,'url(#renalBG)','none',0,18)+a+'</svg>';
+}
+function diagram(j){return data[j][0]==='none'?'':digestArt(data[j][0]);}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><div class=art cell-cover-art>${digestArt('cover')}</div><span>${dual('EXCRETORY EXPLORER • วิทยาศาสตร์สองภาษา ชุดที่ 07','Bilingual Science • Set 07')}</span><h1>${dual('ระบบขับถ่าย<br><span>ไตและหน่วยไต</span>','EXCRETORY<br>EXPLORER')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div><p style="font-size:13px;line-height:1.5;margin:16px 4px;color:#575294">NIDDK: <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work" target="_blank" rel="noopener">Kidney functions</a> · <a href="https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis" target="_blank" rel="noopener">Kidney tests</a> · <a href="https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/prevention" target="_blank" rel="noopener">Prevention</a> · <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-infections-in-children/symptoms-causes" target="_blank" rel="noopener">UTI</a> · <a href="https://openstax.org/books/anatomy-and-physiology/pages/5-2-accessory-structures-of-the-skin" target="_blank" rel="noopener">OpenStax: Sweat</a></p>`}
+function start(){student=who.value.trim()||tr('นักสำรวจ','Explorer');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+(diagram(j)?'<p>'+diagram(j)+'</p>':'')+'<b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["metabolic waste", "ของเสียจากเมแทบอลิซึม"], ["excretion", "การขับถ่าย"], ["waste product", "ผลิตผลของเสีย"], ["egestion", "การกำจัดกากอาหาร"], ["undigested food", "อาหารที่ไม่ย่อย"], ["carbon dioxide", "คาร์บอนไดออกไซด์"]], [["excess", "ส่วนเกิน"], ["amino acids", "กรดอะมิโน"], ["broken down", "ถูกสลาย"], ["nitrogenous waste", "ของเสียไนโตรเจน"], ["ammonia", "แอมโมเนีย"], ["urea", "ยูเรีย"]], [["eccrine sweat", "เหงื่อจากต่อมเอคไครน์"], ["sample", "ตัวอย่าง"], ["combination", "ส่วนประกอบที่รวมกัน"], ["typical composition", "องค์ประกอบโดยทั่วไป"], ["salts", "เกลือแร่"], ["urea", "ยูเรีย"]], [["exhaled air", "อากาศหายใจออก"], ["oxygen", "ออกซิเจน"], ["nitrogen", "ไนโตรเจน"], ["metabolic products", "ผลิตผลจากเมแทบอลิซึม"], ["carbon dioxide", "คาร์บอนไดออกไซด์"], ["water vapor", "ไอน้ำ"]], [["sweat secretion", "การหลั่งเหงื่อ"], ["contribute", "มีส่วนช่วย"], ["temperature regulation", "การควบคุมอุณหภูมิ"], ["evaporation", "การระเหย"], ["heat transfer", "การถ่ายเทความร้อน"], ["skin cells", "เซลล์ผิวหนัง"]], [["produce urine", "สร้างปัสสาวะ"], ["kidney function", "หน้าที่ของไต"], ["body process", "กระบวนการของร่างกาย"], ["hormones", "ฮอร์โมน"], ["red blood cell formation", "การสร้างเม็ดเลือดแดง"], ["blood pressure regulation", "การควบคุมความดันเลือด"]], [["urinary tract", "ทางเดินปัสสาวะ"], ["tube", "ท่อ"], ["carrying", "ลำเลียง"], ["bladder", "กระเพาะปัสสาวะ"], ["ureter", "ท่อไต"], ["urethra", "ท่อปัสสาวะ"]], [["cross-section", "ภาพตัดขวาง"], ["funnel-shaped", "รูปกรวย"], ["cavity", "โพรง"], ["collects", "รวบรวม"], ["renal pelvis", "กรวยไต"], ["renal cortex", "เนื้อไตชั้นนอก"]], [["sequence", "ลำดับ"], ["pathway", "เส้นทาง"], ["renal pelvis", "กรวยไต"], ["outside", "ภายนอก"], ["bladder", "กระเพาะปัสสาวะ"], ["urethra", "ท่อปัสสาวะ"]], [["outer layer", "ชั้นนอก"], ["contains", "ประกอบด้วย"], ["glomeruli", "โกลเมอรูลัสหลายหน่วย"], ["region", "บริเวณ"], ["renal medulla", "เนื้อไตชั้นใน"], ["urine-collecting cavity", "โพรงรวบรวมปัสสาวะ"]], [["renal artery", "หลอดเลือดแดงไต"], ["renal vein", "หลอดเลือดดำไต"], ["comparison", "การเปรียบเทียบ"], ["outgoing", "ขาออก"], ["incoming", "ขาเข้า"], ["filtration", "การกรอง"]], [["approximately", "โดยประมาณ"], ["nephrons", "หน่วยไต"], ["human kidney", "ไตมนุษย์"], ["function", "หน้าที่"], ["filter blood", "กรองเลือด"], ["tubular fluid", "ของเหลวในท่อหน่วยไต"]], [["nephron", "หน่วยไต"], ["fluid", "ของเหลว"], ["glomerulus", "โกลเมอรูลัส"], ["capsule", "แคปซูล"], ["filtration", "การกรอง"], ["tubular secretion", "การหลั่งสารในท่อหน่วยไต"]], [["glucose", "กลูโคส"], ["tubular fluid", "ของเหลวในท่อหน่วยไต"], ["nearby", "ใกล้เคียง"], ["capillaries", "หลอดเลือดฝอย"], ["movement", "การเคลื่อนที่"], ["reabsorption", "การดูดกลับ"]], [["substance", "สาร"], ["capillaries", "หลอดเลือดฝอย"], ["renal tubule", "ท่อหน่วยไต"], ["after", "หลังจาก"], ["occurred", "เกิดขึ้นแล้ว"], ["tubular secretion", "การหลั่งสารในท่อหน่วยไต"]], [["functioning", "ทำงาน"], ["glomerular filter", "ตัวกรองโกลเมอรูลัส"], ["readily", "ได้ง่าย"], ["platelets", "เกล็ดเลือด"], ["albumin", "แอลบูมิน"], ["white blood cells", "เม็ดเลือดขาว"]], [["U-shaped", "รูปตัวยู"], ["segment", "ส่วน"], ["establish", "สร้างให้เกิด"], ["concentration gradient", "ความชันความเข้มข้น"], ["loop of Henle", "ห่วงเฮนเล"], ["proximal convoluted tubule", "ท่อขดส่วนต้น"]], [["main composition", "องค์ประกอบหลัก"], ["normal urine", "ปัสสาวะปกติ"], ["sample", "ตัวอย่าง"], ["dissolved", "ที่ละลายอยู่"], ["mineral salts", "เกลือแร่"], ["platelets", "เกล็ดเลือด"]], [["solute concentration", "ความเข้มข้นของสารละลาย"], ["increases", "เพิ่มขึ้น"], ["response", "การตอบสนอง"], ["conserve", "สงวน"], ["ADH", "ฮอร์โมนต้านการขับปัสสาวะ"], ["collecting ducts", "ท่อรวม"]], [["outdoors", "กลางแจ้ง"], ["sweating heavily", "เหงื่อออกมาก"], ["urge to urinate", "ความรู้สึกปวดปัสสาวะ"], ["habit", "พฤติกรรม"], ["urinary tract health", "สุขภาพทางเดินปัสสาวะ"], ["restroom", "ห้องน้ำ"]], [["labels", "ฉลาก"], ["serving sizes", "ขนาดหนึ่งหน่วยบริโภค"], ["sodium", "โซเดียม"], ["kidney health", "สุขภาพไต"], ["routinely", "เป็นประจำ"], ["blood pressure", "ความดันเลือด"]], [["health lesson", "บทเรียนสุขภาพ"], ["risk factors", "ปัจจัยเสี่ยง"], ["chronic kidney disease", "โรคไตเรื้อรัง"], ["well-established", "มีหลักฐานยืนยัน"], ["diabetes", "เบาหวาน"], ["high blood pressure", "ความดันเลือดสูง"]], [["pain relievers", "ยาแก้ปวด"], ["circumstances", "สถานการณ์"], ["medicine safety", "ความปลอดภัยในการใช้ยา"], ["health professional", "บุคลากรสุขภาพ"], ["prescription", "ใบสั่งแพทย์"], ["kidney function", "การทำงานของไต"]], [["fluid volumes", "ปริมาตรของเหลว"], ["reabsorbs", "ดูดกลับ"], ["urinary solute", "ตัวละลายในปัสสาวะ"], ["remains equal", "ยังเท่ากัน"], ["conclusion", "ข้อสรุป"], ["higher concentration", "ความเข้มข้นสูงกว่า"]], [["burning", "อาการแสบ"], ["urination", "การปัสสาวะ"], ["frequent", "บ่อย"], ["fever", "ไข้"], ["urinary tract infection", "การติดเชื้อทางเดินปัสสาวะ"], ["medical assessment", "การตรวจประเมินทางการแพทย์"]], [["urine test", "การตรวจปัสสาวะ"], ["findings", "ผลที่พบ"], ["further assessment", "การประเมินเพิ่มเติม"], ["filtration barrier", "ตัวกรองของไต"], ["elevated", "สูงกว่าปกติ"], ["kidney damage", "ความเสียหายของไต"]], [["solid mass", "ก้อนของแข็ง"], ["mineral crystals", "ผลึกแร่ธาตุ"], ["forms", "ก่อตัว"], ["ureter", "ท่อไต"], ["condition", "ภาวะ"], ["inflammation", "การอักเสบ"]], [["estimated glomerular filtration rate", "อัตราการกรองของไตโดยประมาณ"], ["samples", "ตัวอย่าง"], ["over four months", "ตลอดสี่เดือน"], ["interpretation", "การตีความ"], ["persistently", "อย่างต่อเนื่อง"], ["stable", "คงที่"]], [["kidney disease screening", "การคัดกรองโรคไต"], ["combination", "คู่ที่ประกอบกัน"], ["markers", "ตัวชี้วัด"], ["creatinine", "ครีอะตินิน"], ["estimating", "การประมาณ"], ["albumin", "แอลบูมิน"]], [["simulated data", "ข้อมูลจำลอง"], ["elevated", "สูงกว่าปกติ"], ["blood glucose", "น้ำตาลในเลือด"], ["interpretation", "การตีความ"], ["warrants assessment", "ควรได้รับการประเมิน"], ["nephrons", "หน่วยไต"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board class="${p==='none'?'no-art':'renal-board'}">${p==='none'?'':`<section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section>`}<section><small>${p==='none'?icons[m]+' '+tr('หมวด','Mission')+' 0'+(m+1)+' • '+chapter(m)+' · ':''}${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('ระบบขับถ่ายและไต','Excretory Explorer')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>

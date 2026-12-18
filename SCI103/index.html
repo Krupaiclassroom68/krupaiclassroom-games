@@ -1,0 +1,346 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • Blood &amp; Circulation Lab | เลือดและระบบหมุนเวียนเลือด</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+
+/* Cell Explorer – violet and turquoise edition */
+body{background:radial-gradient(#d9d3f5 1px,transparent 1px) 0 0/19px 19px,#f7f5ff;color:#292051}
+nav{background:#f7f5ff}small,b{color:#5545a7}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#654bc8;color:white;border-color:#654bc8}
+.hero{background:radial-gradient(circle at 80% 20%,#2ab5c1 0%,transparent 37%),linear-gradient(125deg,#25164e,#5946b5 68%,#315ba8);padding:5%}
+.hero h1{font-size:clamp(42px,6.0vw,92px);line-height:1.14;letter-spacing:-1px;max-width:68%;margin:20px 0}
+.hero span{color:#9fffee}.hero .details{max-width:70%}
+.cell-cover-art{display:flex;align-items:center;opacity:1;width:42%;right:2%;height:auto;top:22%;filter:drop-shadow(0 15px 25px #17164f88);transform:rotate(-5deg)}
+.cell-cover-art svg{width:100%;height:auto;border:3px solid #c4ffef88;border-radius:22px;background:#e9efff}
+.tiles article{border-bottom-color:#8c72db;background:linear-gradient(145deg,#fff,#f6f3ff)}
+#board{border:1px solid #e1d9f6}#board svg{background:#f3efff}
+.vocab-card{background:linear-gradient(145deg,#f4f0ff,#eafbf9);border-color:#d8cdf5}.vocab-card strong{color:#5945b7}
+@media(max-width:800px){.hero .cell-cover-art{display:none}.hero h1,.hero .details{max-width:100%}}
+
+/* Cell Division Lab — deep blue and amber */
+body{background:radial-gradient(#c8dcf1 1px,transparent 1px) 0 0/19px 19px,#eff6ff;color:#183351}
+nav{background:#eff6ff}small,b{color:#1e5da2}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#2266b3;color:white;border-color:#2266b3}
+.hero{background:radial-gradient(circle at 80% 22%,#28a9bd 0%,transparent 36%),linear-gradient(125deg,#102744,#174c85 66%,#1f7f9f)}
+.hero span{color:#ffd08a}.hero h1{font-size:clamp(39px,5.7vw,82px)}.hero h1 span{font-size:.73em}
+.tiles article{border-bottom-color:#eda359;background:linear-gradient(145deg,#fff,#eff7ff)}
+#board{border:1px solid #d8e7f4}#board svg{background:#e3f5ff}
+.vocab-card{background:linear-gradient(145deg,#f0f8ff,#fff9ed);border-color:#d2e4f3}.vocab-card strong{color:#215b9b}
+
+/* Blood & Circulation Lab — ruby, rose and navy */
+body{background:radial-gradient(#eed3dc 1px,transparent 1px) 0 0/19px 19px,#fff6f8;color:#40263e}
+nav{background:#fff6f8}small,b{color:#a13c63}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#b74670;color:white;border-color:#b74670}
+.hero{background:radial-gradient(circle at 80% 22%,#b94773 0%,transparent 36%),linear-gradient(125deg,#2b1f43,#733052 65%,#28456f)}
+.hero span{color:#ffc0cc}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.75em}
+.tiles article{border-bottom-color:#dd7497;background:linear-gradient(145deg,#fff,#fff1f5)}
+#board{border:1px solid #f0d9e2}#board svg{background:#fff1f5}
+.vocab-card{background:linear-gradient(145deg,#fff1f5,#edf7ff);border-color:#ebccd9}.vocab-card strong{color:#ad426d}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["plasma", "เมื่อแยกส่วนประกอบของเลือดด้วยเครื่องปั่นเหวี่ยงโดยมีสารกันเลือดแข็ง ชั้นของเหลวสีเหลืองอ่อนบนสุดคืออะไร", ["เกล็ดเลือด", "พลาสมา", "เม็ดเลือดแดง"], "ข", "พลาสมาเป็นส่วนของเหลวของเลือด มีน้ำและสารละลาย เช่น โปรตีนและแร่ธาตุ"], ["rbc", "เซลล์ X ในภาพมีรูปร่างกลมแบนเว้าตรงกลางทั้งสองด้าน หน้าที่หลักคืออะไร", ["สร้างแอนติบอดี", "สร้างลิ่มเลือด", "ลำเลียงออกซิเจน"], "ค", "เม็ดเลือดแดงมีฮีโมโกลบินที่จับออกซิเจนและลำเลียงไปยังเนื้อเยื่อ"], ["hemoglobin", "โปรตีนในเม็ดเลือดแดงที่มีธาตุเหล็กและสามารถจับออกซิเจนได้คือสารใด", ["ไฟบริน", "อะไมเลส", "ฮีโมโกลบิน"], "ค", "ฮีโมโกลบินเป็นโปรตีนที่มีหมู่ฮีมประกอบด้วยเหล็กและช่วยจับออกซิเจน"], ["rbccompare", "เม็ดเลือดแดงของมนุษย์ที่เจริญเต็มที่ไม่มีนิวเคลียส ข้อใดเป็นประโยชน์ของลักษณะนี้", ["มีพื้นที่สำหรับฮีโมโกลบินมากขึ้น", "สามารถแบ่งเซลล์ได้รวดเร็วขึ้น", "สร้างแอนติบอดีได้มากขึ้น"], "ก", "การไม่มีนิวเคลียสเพิ่มพื้นที่สำหรับบรรจุฮีโมโกลบินและช่วยให้เซลล์มีความยืดหยุ่น"], ["marrow", "ส่วนใดเป็นแหล่งหลักของการสร้างเม็ดเลือดแดงในร่างกายมนุษย์หลังคลอด", ["ไขกระดูกแดง", "ถุงลมปอด", "กระเพาะอาหาร"], "ก", "เซลล์ต้นกำเนิดสร้างเม็ดเลือดในไขกระดูกแดงเป็นแหล่งหลักของการสร้างเม็ดเลือดแดงหลังคลอด"], ["spleen", "เม็ดเลือดแดงที่เสื่อมสภาพมักถูกกำจัดและรีไซเคิลโดยแมคโครฟาจในอวัยวะคู่ใด", ["หัวใจและผิวหนัง", "ม้ามและตับ", "กระเพาะอาหารและหลอดลม"], "ข", "แมคโครฟาจในม้ามและตับช่วยกำจัดเม็ดเลือดแดงที่เสื่อมสภาพและนำเหล็กกลับมาใช้ใหม่"], ["neutro", "เม็ดเลือดขาว X มีนิวเคลียสหลายพูและช่วยกลืนกินแบคทีเรีย เป็นเซลล์ชนิดใด", ["นิวโทรฟิล", "ลิมโฟไซต์", "เม็ดเลือดแดง"], "ก", "นิวโทรฟิลมีนิวเคลียสหลายพูและเป็นเซลล์สำคัญที่กลืนกินจุลชีพโดยฟาโกไซโทซิส"], ["eos", "เม็ดเลือดขาวชนิดใดมีนิวเคลียสสองพูและแกรนูลสีส้มแดง มีบทบาทสำคัญในการตอบสนองต่อพยาธิ", ["เบโซฟิล", "อีโอซิโนฟิล", "ลิมโฟไซต์"], "ข", "อีโอซิโนฟิลมีแกรนูลที่ติดสีส้มแดงและเกี่ยวข้องกับการตอบสนองต่อพยาธิและปฏิกิริยาภูมิแพ้"], ["baso", "เม็ดเลือดขาว X มีแกรนูลสีม่วงเข้มจำนวนมากและหลั่งฮิสตามีน มีความเกี่ยวข้องกับกระบวนการใด", ["การลำเลียงออกซิเจน", "การสร้างแผ่นกั้นเซลล์", "การอักเสบและภูมิแพ้"], "ค", "เบโซฟิลมีแกรนูลที่เก็บฮิสตามีนและมีบทบาทในปฏิกิริยาอักเสบและภูมิแพ้"], ["lymph", "ลิมโฟไซต์กลุ่มใดสามารถพัฒนาเป็นพลาสมาเซลล์ที่สร้างแอนติบอดีได้", ["นิวโทรฟิล", "บีลิมโฟไซต์", "เกล็ดเลือด"], "ข", "บีลิมโฟไซต์บางส่วนพัฒนาเป็นพลาสมาเซลล์ซึ่งหลั่งแอนติบอดีจำเพาะ"], ["mono", "เม็ดเลือดขาว X มีนิวเคลียสรูปคล้ายเมล็ดถั่วและสามารถพัฒนาเป็นแมคโครฟาจเมื่อเข้าสู่เนื้อเยื่อ คือเซลล์ใด", ["โมโนไซต์", "อีโอซิโนฟิล", "เม็ดเลือดแดง"], "ก", "โมโนไซต์หมุนเวียนในเลือดและสามารถพัฒนาเป็นแมคโครฟาจในเนื้อเยื่อเพื่อกำจัดสิ่งแปลกปลอม"], ["platelet", "ส่วนประกอบ Y ในภาพเป็นชิ้นส่วนเซลล์ขนาดเล็กไม่มีนิวเคลียส หน้าที่สำคัญคืออะไร", ["ผลิตฮีโมโกลบิน", "หลั่งแอนติบอดี", "ช่วยห้ามเลือดโดยสร้างจุกเกล็ดเลือดและช่วยการแข็งตัว"], "ค", "เกล็ดเลือดเป็นชิ้นส่วนเซลล์จากเมกะแครีโอไซต์ มีบทบาทสร้างจุกเกล็ดเลือดและส่งเสริมการแข็งตัว"], ["heart_ra", "จากภาพหัวใจห้อง X รับเลือดจากหลอดเลือดเวนาคาวา ห้องนี้คือห้องใด", ["หัวใจห้องล่างขวา", "หัวใจห้องบนซ้าย", "หัวใจห้องบนขวา"], "ค", "หลอดเลือดเวนาคาวานำเลือดจากร่างกายกลับสู่หัวใจห้องบนขวา"], ["heart_lv", "ห้อง X ในภาพมีผนังกล้ามเนื้อหนาที่สุด เพราะต้องทำหน้าที่ใด", ["สูบฉีดเลือดไปทั่วร่างกาย", "รับเลือดจากหลอดเลือดเวนาคาวา", "สูบฉีดเลือดไปปอดเท่านั้น"], "ก", "หัวใจห้องล่างซ้ายต้องสร้างความดันเพื่อส่งเลือดไปเลี้ยงทั่วร่างกาย จึงมีผนังกล้ามเนื้อหนา"], ["heart_la", "หลอดเลือดจากปอดที่มีออกซิเจนสูงนำเลือดเข้าสู่หัวใจห้องใด", ["หัวใจห้องล่างขวา", "หัวใจห้องบนซ้าย", "หัวใจห้องบนขวา"], "ข", "หลอดเลือดดำปอดนำเลือดที่ได้รับออกซิเจนจากปอดเข้าสู่หัวใจห้องบนซ้าย"], ["tricuspid", "ลิ้นหัวใจ X อยู่ระหว่างห้องบนขวากับห้องล่างขวา คือลิ้นชนิดใด", ["ลิ้นไมตรัล", "ลิ้นไตรคัสปิด", "ลิ้นเอออร์ตา"], "ข", "ลิ้นไตรคัสปิดกั้นระหว่างหัวใจห้องบนขวากับห้องล่างขวาและป้องกันเลือดไหลย้อน"], ["mitral", "ถ้าลิ้นระหว่างห้องบนซ้ายและห้องล่างซ้ายปิดสนิทขณะห้องล่างหดตัว จะป้องกันเลือดไหลย้อนกลับไปที่ใด", ["หลอดเลือดเอออร์ตา", "หัวใจห้องบนซ้าย", "หลอดเลือดดำใหญ่"], "ข", "ลิ้นไมตรัลปิดเมื่อความดันในห้องล่างซ้ายสูงขึ้นเพื่อป้องกันเลือดไหลกลับไปห้องบนซ้าย"], ["aorta", "หลอดเลือด X รับเลือดที่ถูกสูบจากหัวใจห้องล่างซ้ายเพื่อส่งไปทั่วร่างกาย คือหลอดเลือดใด", ["หลอดเลือดแดงปอด", "หลอดเลือดดำปอด", "เอออร์ตา"], "ค", "เอออร์ตารับเลือดจากหัวใจห้องล่างซ้ายและแตกแขนงไปยังส่วนต่าง ๆ ของร่างกาย"], ["vessels", "จากภาพตัดขวางหลอดเลือด A มีผนังกล้ามเนื้อหนากว่า B และช่องภายในค่อนข้างเล็กกว่า A น่าจะเป็นอะไร", ["หลอดเลือดดำ", "หลอดเลือดฝอย", "หลอดเลือดแดง"], "ค", "โดยทั่วไปหลอดเลือดแดงมีผนังกล้ามเนื้อและชั้นยืดหยุ่นหนากว่าหลอดเลือดดำ เพื่อรับความดันจากหัวใจ"], ["capillary", "เหตุใดหลอดเลือดฝอยจึงเหมาะสำหรับแลกเปลี่ยนแก๊สและสารอาหารกับเนื้อเยื่อ", ["ผนังบางประกอบด้วยเซลล์บุผนังเพียงชั้นเดียว", "ผนังกล้ามเนื้อหนามาก", "มีลิ้นป้องกันเลือดไหลย้อนจำนวนมาก"], "ก", "ผนังหลอดเลือดฝอยบางมาก ประกอบด้วยเยื่อบุชั้นเดียว จึงช่วยให้สารแพร่ผ่านได้"], ["vein", "ภาพหลอดเลือด X มีลิ้นเป็นแผ่นเปิดไปทางเดียว ลิ้นนี้มีประโยชน์อย่างไร", ["ทำให้เลือดรับออกซิเจนในหลอดเลือด", "สร้างแรงดันโดยหดกล้ามเนื้อหัวใจ", "ช่วยป้องกันเลือดไหลย้อนในหลอดเลือดดำ"], "ค", "ลิ้นในหลอดเลือดดำหลายแห่งช่วยป้องกันเลือดไหลย้อน โดยเฉพาะในแขนขา"], ["pulmonary", "เส้นทางใดถูกต้องสำหรับการไหลเวียนเลือดไปปอดเมื่อเริ่มจากหัวใจห้องล่างขวา", ["ห้องล่างขวา → เอออร์ตา → ร่างกาย → ห้องบนซ้าย", "ห้องล่างขวา → หลอดเลือดแดงปอด → ปอด → หลอดเลือดดำปอด → ห้องบนซ้าย", "ห้องล่างขวา → หลอดเลือดดำปอด → ปอด → ห้องบนขวา"], "ข", "เลือดจากห้องล่างขวาไปปอดทางหลอดเลือดแดงปอด และกลับห้องบนซ้ายทางหลอดเลือดดำปอด"], ["systemic", "เส้นทางใดแสดงการไหลเวียนเลือดไปเลี้ยงร่างกายได้ถูกต้อง", ["ห้องล่างซ้าย → เอออร์ตา → เนื้อเยื่อร่างกาย → เวนาคาวา → ห้องบนขวา", "ห้องล่างซ้าย → หลอดเลือดแดงปอด → ปอด → ห้องบนซ้าย", "ห้องบนขวา → เอออร์ตา → ร่างกาย → ห้องล่างซ้าย"], "ก", "การไหลเวียนทั่วร่างกายเริ่มจากห้องล่างซ้าย ส่งเลือดออกเอออร์ตาและกลับสู่ห้องบนขวาทางเวนาคาวา"], ["exchange", "ข้อใดเป็นลักษณะของเลือดในหลอดเลือดแดงปอดเมื่อเทียบกับหลอดเลือดดำปอดตามปกติ", ["มีออกซิเจนน้อยกว่า", "มีออกซิเจนมากกว่าเสมอ", "ไม่มีเม็ดเลือดแดง"], "ก", "หลอดเลือดแดงปอดนำเลือดที่มีออกซิเจนต่ำจากหัวใจไปปอด ส่วนหลอดเลือดดำปอดนำเลือดที่ได้รับออกซิเจนกลับหัวใจ"], ["pulse", "นักเรียนนับชีพจรได้ 36 ครั้งใน 30 วินาที หากจังหวะคงที่ จะมีอัตราชีพจรกี่ครั้งต่อนาที", ["36 ครั้งต่อนาที", "108 ครั้งต่อนาที", "72 ครั้งต่อนาที"], "ค", "30 วินาทีคือครึ่งนาที จึงคูณ 36 ด้วย 2 ได้ 72 ครั้งต่อนาที"], ["output", "หัวใจจำลองเต้น 80 ครั้งต่อนาที และสูบเลือด 60 มิลลิลิตรต่อครั้งจากห้องล่างซ้าย ปริมาตรเลือดต่อนาทีเท่าใด", ["4,800 มิลลิลิตรต่อนาที", "1,400 มิลลิลิตรต่อนาที", "140 มิลลิลิตรต่อนาที"], "ก", "ปริมาตรเลือดต่อนาที = อัตราการเต้นหัวใจ × ปริมาตรต่อครั้ง = 80 × 60 = 4,800 มิลลิลิตร"], ["fibrin", "โปรตีนที่ก่อตัวเป็นเส้นใยตาข่ายช่วยทำให้จุกเกล็ดเลือดมั่นคงขึ้นคืออะไร", ["ฮีโมโกลบิน", "ไฟบริน", "อัลบูมิน"], "ข", "ไฟบริโนเจนถูกเปลี่ยนเป็นไฟบรินที่สร้างเส้นใยตาข่ายช่วยทำให้ลิ่มเลือดคงตัว"], ["buffy", "ในหลอดตัวอย่างเลือดที่ปั่นแยกแล้ว ชั้น B บาง ๆ อยู่ระหว่างพลาสมาและเม็ดเลือดแดง ส่วนใหญ่ประกอบด้วยอะไร", ["เม็ดเลือดแดงและฮีโมโกลบินอิสระ", "พลาสมาและน้ำเท่านั้น", "เม็ดเลือดขาวและเกล็ดเลือด"], "ค", "ชั้น buffy coat มีเม็ดเลือดขาวและเกล็ดเลือด อยู่ระหว่างชั้นพลาสมากับเม็ดเลือดแดง"], ["exercise", "นักเรียนวัดชีพจรก่อนและหลังออกกำลังกาย พบว่าหลังออกกำลังกายชีพจรเพิ่มขึ้น ข้อใดอธิบายได้เหมาะสม", ["ร่างกายต้องส่งออกซิเจนและสารอาหารให้กล้ามเนื้อที่ทำงานมากขึ้น", "หัวใจหยุดสูบฉีดเลือด", "เม็ดเลือดแดงทั้งหมดหายไป"], "ก", "เมื่อกล้ามเนื้อทำงานมากขึ้น ความต้องการออกซิเจนเพิ่มขึ้น หัวใจจึงมักเต้นเร็วขึ้นเพื่อส่งเลือด"], ["sequence", "ข้อใดอธิบายการไหลของเลือดในหลอดเลือดที่ถูกต้อง ไม่ว่าปริมาณออกซิเจนจะมากหรือน้อย", ["หลอดเลือดแดงมีออกซิเจนมากเสมอ และหลอดเลือดดำไม่มีออกซิเจนเลย", "หลอดเลือดแดงนำเลือดออกจากหัวใจ ส่วนหลอดเลือดดำนำเลือดกลับสู่หัวใจ", "หลอดเลือดทุกชนิดนำเลือดไปทางเดียวกันคือออกจากหัวใจ"], "ข", "จำแนกหลอดเลือดแดงและดำตามทิศทางเทียบกับหัวใจ ไม่ใช่ปริมาณออกซิเจน เช่น หลอดเลือดแดงปอดมีออกซิเจนต่ำ"]],abc='กขค',parts=['ส่วนประกอบและหน้าที่ของเลือด','เม็ดเลือดขาวและเกล็ดเลือด','หัวใจและลิ้นหัวใจ','หลอดเลือดและทางเดินเลือด','วิเคราะห์ข้อมูลและประยุกต์'],icons=['🩸','🔬','❤️','🔄','🧪'];
+const english=[["When blood containing an anticoagulant is separated by centrifugation, what is the pale yellow liquid layer at the top?", ["Platelets", "Plasma", "Red blood cells"], "Plasma is the liquid portion of blood, containing water and dissolved substances such as proteins and minerals."], ["Cell X is a biconcave disc with a thin center. What is its main function?", ["Produce antibodies", "Form blood clots", "Transport oxygen"], "Red blood cells carry oxygen using hemoglobin."], ["Which iron-containing protein in red blood cells can bind oxygen?", ["Fibrin", "Amylase", "Hemoglobin"], "Hemoglobin contains iron within heme groups and binds oxygen."], ["Mature human red blood cells lack a nucleus. Which is an advantage of this adaptation?", ["More space for hemoglobin", "Faster cell division", "More antibody production"], "Lacking a nucleus allows more room for hemoglobin and helps the cell remain flexible."], ["What is the main site of red blood cell production in humans after birth?", ["Red bone marrow", "Lung alveoli", "Stomach"], "Blood-forming stem cells in red bone marrow produce red blood cells."], ["Worn-out red blood cells are commonly removed and recycled by macrophages in which pair of organs?", ["Heart and skin", "Spleen and liver", "Stomach and trachea"], "Macrophages in the spleen and liver help remove aging red blood cells and recycle iron."], ["White blood cell X has a multilobed nucleus and helps engulf bacteria. Which cell type is it?", ["Neutrophil", "Lymphocyte", "Red blood cell"], "Neutrophils have multilobed nuclei and help eliminate microbes by phagocytosis."], ["Which white blood cell has a bilobed nucleus, orange-red granules, and an important role in responses to parasites?", ["Basophil", "Eosinophil", "Lymphocyte"], "Eosinophils have orange-red granules and help respond to parasitic infections and allergic reactions."], ["White blood cell X contains many dark purple granules and releases histamine. Which process is it associated with?", ["Oxygen transport", "Cell plate formation", "Inflammatory and allergic responses"], "Basophils release histamine and participate in inflammatory and allergic responses."], ["Which group of lymphocytes can develop into antibody-producing plasma cells?", ["Neutrophils", "B lymphocytes", "Platelets"], "Activated B lymphocytes can differentiate into plasma cells that secrete antibodies."], ["White blood cell X has a bean-shaped nucleus and can develop into macrophages after entering tissues. Which cell is it?", ["Monocyte", "Eosinophil", "Red blood cell"], "Monocytes can enter tissues and differentiate into macrophages that engulf foreign material."], ["Component Y consists of small cell fragments without nuclei. What is its important function?", ["Produce hemoglobin", "Secrete antibodies", "Help stop bleeding by forming a platelet plug and supporting clotting"], "Platelets are cell fragments that help form platelet plugs and support clotting."], ["Heart chamber X receives blood from the venae cavae. Which chamber is it?", ["Right ventricle", "Left atrium", "Right atrium"], "The venae cavae return blood from the body to the right atrium."], ["Chamber X has the thickest muscular wall. Why?", ["It pumps blood throughout the body", "It receives blood from the venae cavae", "It pumps blood only to the lungs"], "The left ventricle has a thick wall to generate pressure for systemic circulation."], ["Oxygen-rich blood returning from the lungs enters which heart chamber?", ["Right ventricle", "Left atrium", "Right atrium"], "Pulmonary veins carry oxygen-rich blood from the lungs into the left atrium."], ["Valve X is between the right atrium and right ventricle. Which valve is it?", ["Mitral valve", "Tricuspid valve", "Aortic valve"], "The tricuspid valve lies between the right atrium and right ventricle and helps prevent backflow."], ["When the valve between the left atrium and left ventricle closes during ventricular contraction, where does it prevent blood from flowing back?", ["Aorta", "Left atrium", "Vena cava"], "The mitral valve closes when ventricular pressure rises, preventing backflow into the left atrium."], ["Vessel X carries blood pumped from the left ventricle to the body. Which vessel is it?", ["Pulmonary artery", "Pulmonary vein", "Aorta"], "The aorta carries blood from the left ventricle into systemic circulation."], ["In cross section, vessel A has a thicker muscular wall and relatively smaller lumen than vessel B. What is A most likely?", ["A vein", "A capillary", "An artery"], "Arteries generally have thicker muscular and elastic walls than veins."], ["Why are capillaries well suited for exchanging gases and nutrients with tissues?", ["Their walls are thin, with a single layer of endothelial cells", "Their muscular walls are very thick", "They have many valves to prevent backflow"], "A thin endothelial wall enables exchange between blood and tissues."], ["Vessel X contains flaps that open in one direction. What is their benefit?", ["They oxygenate blood inside the vessel", "They generate pressure by contracting heart muscle", "They help prevent backflow in veins"], "Valves in many veins help prevent backward flow."], ["Which route correctly describes pulmonary circulation starting from the right ventricle?", ["Right ventricle → aorta → body → left atrium", "Right ventricle → pulmonary artery → lungs → pulmonary vein → left atrium", "Right ventricle → pulmonary vein → lungs → right atrium"], "Blood travels from the right ventricle to the lungs and returns to the left atrium."], ["Which route correctly shows systemic circulation?", ["Left ventricle → aorta → body tissues → venae cavae → right atrium", "Left ventricle → pulmonary artery → lungs → left atrium", "Right atrium → aorta → body → left ventricle"], "Systemic circulation starts at the left ventricle and returns to the right atrium."], ["Compared with blood in the pulmonary vein, blood in the pulmonary artery normally has which feature?", ["Less oxygen", "Always more oxygen", "No red blood cells"], "The pulmonary artery carries oxygen-poor blood toward the lungs, while pulmonary veins return oxygen-rich blood."], ["A student counts 36 pulse beats in 30 seconds. If the rhythm is steady, what is the pulse rate per minute?", ["36 beats per minute", "108 beats per minute", "72 beats per minute"], "Thirty seconds is half a minute, so 36 × 2 = 72 beats per minute."], ["A model heart beats 80 times per minute and ejects 60 mL per beat from the left ventricle. What is its output per minute?", ["4,800 mL per minute", "1,400 mL per minute", "140 mL per minute"], "Cardiac output equals heart rate times stroke volume: 80 × 60 = 4,800 mL per minute."], ["Which protein forms a fiber mesh that helps stabilize a platelet plug?", ["Hemoglobin", "Fibrin", "Albumin"], "Fibrin forms a mesh that helps stabilize the clot after fibrinogen is converted to fibrin."], ["In a centrifuged blood sample, thin layer B lies between plasma and red blood cells. What is it mainly composed of?", ["Red blood cells and free hemoglobin", "Plasma and water only", "White blood cells and platelets"], "The buffy coat contains white blood cells and platelets."], ["A student measures pulse before and after exercise and finds it increases. Which explanation is most appropriate?", ["The body needs to deliver more oxygen and nutrients to working muscles", "The heart stops pumping blood", "All red blood cells disappear"], "Working muscles require more oxygen, and the heart often beats faster to increase delivery."], ["Which statement about blood vessel direction is correct, regardless of oxygen content?", ["Arteries always contain much oxygen and veins contain no oxygen", "Arteries carry blood away from the heart, while veins return blood to the heart", "All vessels carry blood away from the heart"], "Arteries and veins are defined by the direction of blood flow relative to the heart, not oxygen content."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Blood components and functions','White blood cells and platelets','Heart and valves','Vessels and circulation','Data analysis and applications'];
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+function bloodArt(kind){
+ const T=(x,y,t,z=14,c='#20365b')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-family="Arial,Tahoma,sans-serif" font-weight="700" fill="'+c+'">'+t+'</text>';
+ const P=(d,c='#607cce',w=2,fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const E=(x,y,rx,ry,f,stroke='#3894ad',w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const R=(x,y,w,h,f,stroke='#8fb4cc',sw=2,rx=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const G=(x,y,s,z)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+z+'</g>';
+ const arrow=(x1,y1,x2,y2,col='#44649f')=>{let a=Math.atan2(y2-y1,x2-x1),l=9;return P('M'+x1+' '+y1+'L'+x2+' '+y2,col,3)+P('M'+(x2-l*Math.cos(a-.5))+' '+(y2-l*Math.sin(a-.5))+'L'+x2+' '+y2+'L'+(x2-l*Math.cos(a+.5))+' '+(y2-l*Math.sin(a+.5)),col,3)};
+ const red='#d84f68',blue='#4389c3',purple='#7b56ac',light='#f5c7e8',ink='#473a74';
+ const rbc=(x,y,s=1,tilt=0)=>'<g transform="translate('+x+' '+y+') rotate('+tilt+') scale('+s+')">'+E(0,0,32,22,'url(#rbcGrad)','#b84658',2.5)+E(0,0,16,8,'#e49b9f','#c65b69',1.2)+'</g>';
+ const platelet=(x,y,s=1)=>G(x,y,s,P('M-11 -4L-3 -10L6 -7L12 2L5 10L-5 7Z','#986799',1.5,'#d5a3c8')+C(1,1,2.3,'#8e629a'));
+ const granules=(n,c,r=3)=>Array.from({length:n},(_,i)=>{let ang=i*2.39996,rad=13+((i*19)%42);return C(180+Math.cos(ang)*rad,100+Math.sin(ang)*rad,r+(i%3)*.4,c)}).join('');
+ function wbc(type){
+  let shell=E(180,100,77,76,'#fbf7fe','#bba2cb',3),n='';
+  if(type==='neutro'){n=granules(70,'#d9bdde',1.25)+P('M153 76Q165 101 187 91T211 117',purple,12)+E(151,74,19,24,purple,'#654493',1)+E(185,91,20,21,purple,'#654493',1)+E(211,121,19,23,purple,'#654493',1)}
+  else if(type==='eos'){n=granules(54,'#e18b68',2.8)+P('M157 100L202 100',purple,11)+E(157,100,20,30,purple,'#654493',1)+E(203,100,20,30,purple,'#654493',1)}
+  else if(type==='baso'){n=E(180,100,39,47,'#9d77c5','#654493',1)+granules(82,'#65419a',3.9)}
+  else if(type==='lymph'){n=C(175,99,61,'#8664b5','#65508f',2)+C(190,89,12,'#a690cc')}
+  else if(type==='mono'){n=P('M135 58Q203 31 224 85Q242 135 196 153Q148 169 124 120Q110 89 135 58Z',purple,2,'#8b6abb')+P('M211 66Q165 66 171 106Q180 129 217 115','#f6ecfb',20)}
+  return shell+n;
+ }
+ const labelX=(x,y,xx,yy,t='X')=>P('M'+x+' '+y+'L'+xx+' '+yy,'#584883',2)+C(x,y,13,ink)+T(x,y+5,t,15,'white');
+ function tube(tag){
+  let a=R(105,16,150,169,'#fff','#9caec6',3,22)+R(114,25,132,78,'#f2d47c','none',0,7)+R(114,103,132,8,'#f2e4ee','none',0,0)+R(114,111,132,65,'#a84660','none',0,9);
+  if(tag==='plasma')a+=labelX(281,52,244,57,'A');
+  else a+=labelX(284,108,244,107,'B');
+  return a;
+ }
+ function heart(mark){
+  // Schematic four chambers: anatomical right on viewer's left, not to scale.
+  let a=P('M70 76Q49 38 89 26Q140 7 180 40Q235 6 277 42Q312 78 292 115Q264 158 180 190Q116 170 81 128Z','#bc7290',3,'#ffe3e7');
+  a+=R(83,49,79,50,'#aed4ef','#488cc3',2,14)+R(83,108,79,58,'#8fbfe7','#488cc3',2,17)+R(198,49,79,50,'#ffc1ca','#d56b7d',2,14)+R(194,108,88,65,'#f5a1ad','#c65d73',7,19);
+  a+=P('M180 48V173','#a56d85',7);
+  a+=P('M105 7V49',blue,15)+arrow(105,15,105,43,'#23639e')+arrow(122,83,122,127,'#23639e');
+  a+=P('M95 133H55V20H39',blue,12)+arrow(55,77,55,34,'#23639e');
+  a+=P('M321 63H277',red,12)+arrow(319,63,280,63,'#af3c57')+arrow(235,83,235,127,'#af3c57');
+  a+=P('M276 137H303V27H328',red,13)+arrow(303,73,303,32,'#af3c57');
+  a+=P('M88 103Q121 115 158 103','#fefdfb',4)+P('M202 103Q236 115 274 103','#fefdfb',4);
+  a+=T(122,76,'RA',17,'#215d98')+T(122,151,'RV',17,'#215d98')+T(237,76,'LA',17,'#ae3956')+T(237,151,'LV',17,'#ae3956');
+  const marks={heart_ra:[154,22,140,51],heart_lv:[335,146,280,151],heart_la:[310,93,269,80],tricuspid:[56,109,124,106],mitral:[312,105,237,106],aorta:[339,12,307,27]};
+  if(marks[mark])a+=labelX(...marks[mark]);
+  return a;
+ }
+ function lungs(){return P('M177 35V79M183 35V79M177 63L150 91M183 63L210 91','#b98daa',5)+P('M148 48Q103 63 104 120Q105 148 147 130Q166 100 173 62Q162 45 148 48Z','#c486ad',2,'#f2ccdf')+P('M213 48Q258 63 257 120Q256 148 214 130Q195 100 187 62Q200 45 213 48Z','#c486ad',2,'#f2ccdf')}
+ function circuit(which){
+  const label=(a,b)=>tr(a,b);
+  let nodes=which==='pulmonary'?[['RV',blue],[label('ปอด','Lungs'),'#af83b9'],['LA',red]]:[['LV',red],[label('เนื้อเยื่อ','Tissues'),'#af83b9'],['RA',blue]];
+  return nodes.map(([text,c],i)=>R(17+i*124,70,78,64,'#fff',c,3,15)+T(56+i*124,108,text,16,c)).join('')+arrow(99,102,137,102,which==='pulmonary'?blue:red)+arrow(223,102,261,102,which==='pulmonary'?red:blue)+T(180,164,label('เส้นทางการไหลเวียน','Circulation pathway'),14);
+ }
+ let a='';
+ switch(kind){
+ case 'plasma':a=tube('plasma');break;
+ case 'buffy':a=tube('buffy');break;
+ case 'rbc':a=rbc(165,100,2.4,-15)+rbc(278,132,.85,25)+labelX(280,34,220,72);break;
+ case 'hemoglobin':a=rbc(90,99,1.65,-14)+arrow(146,99,195,99)+C(246,95,50,'#e7a1b9','#b7698b',2)+[[-20,-17],[20,-17],[-20,17],[20,17]].map(([x,y])=>C(246+x,95+y,16,'#ba627f')+T(246+x,99+y,'Fe',10,'white')).join('')+T(245,165,'O₂',19);break;
+ case 'rbccompare':a=rbc(91,99,1.65)+E(267,100,54,47,'#ece0f5','#b294c9',2)+C(267,100,28,'#9c76bb')+T(91,169,'RBC',16)+T(267,169,'WBC',16);break;
+ case 'marrow':a=P('M83 37Q43 13 37 46Q28 68 60 82L60 120Q39 130 42 153Q47 179 83 160L277 160Q314 177 319 147Q322 125 300 119V80Q320 67 318 44Q311 18 278 37Z','#b49875',3,'#f8e9ce')+R(79,62,202,76,'#d7a0ac','#bc7286',2,25)+Array.from({length:12},(_,i)=>rbc(92+i%6*33,81+Math.floor(i/6)*32,.32)).join('');break;
+ case 'spleen':a=P('M47 72Q83 24 154 65Q133 140 71 142Q36 131 47 72Z','#a76881',3,'#d79ab0')+P('M187 48Q267 32 325 70Q318 120 271 141Q233 157 179 116Z','#aa6973',3,'#c98692')+T(92,169,tr('ม้าม','Spleen'),16)+T(251,169,tr('ตับ','Liver'),16);break;
+ case 'neutro':case 'eos':case 'baso':case 'lymph':case 'mono':a=wbc(kind)+(kind==='lymph'?T(180,191,'B / T',15):labelX(294,41,244,65));break;
+ case 'platelet':a=rbc(89,112,1.4)+rbc(270,115,1.23,20)+platelet(182,68,1.5)+platelet(171,122,1)+platelet(204,137,.9)+labelX(252,34,189,62,'Y');break;
+ case 'heart_ra':case 'heart_lv':case 'heart_la':case 'tricuspid':case 'mitral':case 'aorta':a=heart(kind);break;
+ case 'vessels':a=C(95,95,61,'#eda4ac','#c47180',2)+C(95,95,25,'#faf9ff','#be7c95',2)+E(265,95,65,48,'#a2cce8','#6d9dc1',2)+E(265,95,51,34,'#faf9ff','#6d9dc1',2)+T(95,174,'A',22)+T(265,174,'B',22);break;
+ case 'capillary':a=R(45,73,270,55,'#ffe3e7','#be7890',2,12)+Array.from({length:6},(_,i)=>rbc(70+i*44,100,.48,15)).join('')+Array.from({length:7},(_,i)=>C(55+i*42,71,3,'#b27d9f')+C(55+i*42,130,3,'#b27d9f')).join('')+arrow(130,54,130,70,'#568ac6')+arrow(220,130,220,151,'#d06a78');break;
+ case 'vein':a=R(39,55,282,90,'#dceefd','#8fb2d1',4,15)+P('M165 57Q153 83 191 100M165 143Q153 117 191 100','#81a8c9',7)+arrow(74,100,146,100,blue)+arrow(208,100,285,100,blue)+labelX(178,24,177,75);break;
+ case 'pulmonary':a=circuit('pulmonary');break;
+ case 'systemic':a=circuit('systemic');break;
+ case 'exchange':a=G(0,0,1,lungs())+arrow(75,150,124,115,blue)+arrow(233,116,282,150,red)+T(50,172,'O₂ ↓',18,blue)+T(309,172,'O₂ ↑',18,red);break;
+ case 'pulse':a=P('M25 103H75L87 83L96 124L111 50L127 103H183L195 83L204 124L219 50L235 103H335','#d66383',3)+T(180,165,'36 / 30 s',25);break;
+ case 'output':a=heart('')+R(22,161,100,35,'#fff','#b4c6d8',1,5)+T(72,184,'80 / min',14)+R(239,161,102,35,'#fff','#b4c6d8',1,5)+T(289,184,'60 mL',14);break;
+ case 'fibrin':a=R(38,37,284,132,'#f7e8f0','#c7a0ba',2,12)+Array.from({length:9},(_,i)=>P('M'+(42+i*32)+' 42L'+(320-i*32)+' 165','#bda5da',2)).join('')+rbc(92,88,.65)+rbc(250,108,.6)+platelet(155,65)+platelet(192,124)+platelet(209,77);break;
+ case 'exercise':a=R(48,112,95,45,'#a8c8e5','none',0,6)+R(215,57,95,100,'#e49aa8','none',0,6)+T(96,177,tr('ก่อน','Before'),15)+T(263,177,tr('หลัง','After'),15)+T(180,30,tr('ชีพจร (จำลอง)','Pulse (model)'),17);break;
+ case 'sequence':a=heart('')+T(180,196,'RA · RV · LA · LV',11);break;
+ default:a=rbc(180,100,2);
+ }
+ return '<svg viewBox="0 0 360 200" role="img" aria-label="'+tr('ภาพจำลองประกอบโจทย์','Question model diagram')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bloodBG" x2="1" y2="1"><stop stop-color="#fff3f5"/><stop offset="1" stop-color="#e8f5ff"/></linearGradient><radialGradient id="rbcGrad"><stop stop-color="#ed9b9e"/><stop offset=".58" stop-color="#df6a7b"/><stop offset="1" stop-color="#c94d67"/></radialGradient></defs>'+R(1,1,358,198,'url(#bloodBG)','none',0,20)+a+'</svg>';
+}
+function diagram(j){const kind=data[j][0];return bloodArt(kind)+(['heart_ra','heart_lv','heart_la','tricuspid','mitral','aorta','pulmonary','systemic','exchange','output','sequence'].includes(kind)?'<div class=diagramlabel>'+dual('สีฟ้าแทนเลือดที่มีออกซิเจนต่ำ ไม่ใช่สีจริง','Blue represents oxygen-poor blood, not its actual color.')+'</div>':'');}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><div class=art cell-cover-art>${bloodArt('heart_ra')}</div><span>${dual('BLOOD &amp; CIRCULATION LAB • วิทยาศาสตร์สองภาษา ชุดที่ 04','Bilingual Science • Set 04')}</span><h1>${dual('เลือดและ<br><span>ระบบหมุนเวียนเลือด</span>','BLOOD &amp;<br>CIRCULATION LAB')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div>`}
+function start(){student=who.value.trim()||tr('นักสำรวจ','Explorer');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+'<p>'+diagram(j)+'</p><b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["anticoagulant", "สารกันเลือดแข็ง"], ["separated", "ถูกแยก"], ["centrifugation", "การปั่นเหวี่ยง"], ["pale yellow", "สีเหลืองอ่อน"], ["liquid layer", "ชั้นของเหลว"], ["plasma", "พลาสมา"]], [["biconcave disc", "แผ่นกลมเว้าสองด้าน"], ["thin center", "ตรงกลางบาง"], ["main function", "หน้าที่หลัก"], ["transport", "ลำเลียง"], ["oxygen", "ออกซิเจน"], ["antibodies", "แอนติบอดี"]], [["iron-containing", "มีธาตุเหล็ก"], ["protein", "โปรตีน"], ["red blood cells", "เม็ดเลือดแดง"], ["bind", "จับ"], ["oxygen", "ออกซิเจน"], ["hemoglobin", "ฮีโมโกลบิน"]], [["mature", "เจริญเต็มที่"], ["lack", "ไม่มี"], ["nucleus", "นิวเคลียส"], ["advantage", "ข้อดี"], ["adaptation", "การปรับตัว"], ["space", "พื้นที่"]], [["main site", "แหล่งหลัก"], ["red blood cell", "เม็ดเลือดแดง"], ["production", "การสร้าง"], ["after birth", "หลังคลอด"], ["red bone marrow", "ไขกระดูกแดง"], ["lung alveoli", "ถุงลมปอด"]], [["worn-out", "เสื่อมสภาพ"], ["removed", "ถูกกำจัด"], ["recycled", "นำกลับมาใช้ใหม่"], ["macrophages", "แมคโครฟาจ"], ["organs", "อวัยวะ"], ["spleen", "ม้าม"]], [["white blood cell", "เม็ดเลือดขาว"], ["multilobed", "หลายพู"], ["nucleus", "นิวเคลียส"], ["engulf", "กลืนกิน"], ["bacteria", "แบคทีเรีย"], ["neutrophil", "นิวโทรฟิล"]], [["bilobed", "สองพู"], ["orange-red", "สีส้มแดง"], ["granules", "แกรนูลหรือเม็ดสาร"], ["role", "บทบาท"], ["responses", "การตอบสนอง"], ["parasites", "ปรสิต"]], [["dark purple", "สีม่วงเข้ม"], ["granules", "แกรนูล"], ["releases", "ปล่อย"], ["histamine", "ฮิสตามีน"], ["associated with", "เกี่ยวข้องกับ"], ["inflammatory", "เกี่ยวกับการอักเสบ"]], [["group", "กลุ่ม"], ["lymphocytes", "ลิมโฟไซต์"], ["develop into", "พัฒนาเป็น"], ["antibody-producing", "ที่สร้างแอนติบอดี"], ["plasma cells", "พลาสมาเซลล์"], ["platelets", "เกล็ดเลือด"]], [["bean-shaped", "รูปเมล็ดถั่ว"], ["nucleus", "นิวเคลียส"], ["develop into", "พัฒนาเป็น"], ["macrophages", "แมคโครฟาจ"], ["entering", "เข้าสู่"], ["tissues", "เนื้อเยื่อ"]], [["component", "ส่วนประกอบ"], ["cell fragments", "ชิ้นส่วนเซลล์"], ["nuclei", "นิวเคลียสหลายอัน"], ["platelet plug", "จุกเกล็ดเลือด"], ["clotting", "การแข็งตัวของเลือด"], ["secrete", "หลั่ง"]], [["heart chamber", "ห้องหัวใจ"], ["receives", "รับ"], ["blood", "เลือด"], ["venae cavae", "หลอดเลือดเวนาคาวาบนและล่าง"], ["right atrium", "หัวใจห้องบนขวา"], ["ventricle", "หัวใจห้องล่าง"]], [["thickest", "หนาที่สุด"], ["muscular wall", "ผนังกล้ามเนื้อ"], ["pumps", "สูบฉีด"], ["throughout", "ทั่ว"], ["body", "ร่างกาย"], ["lungs", "ปอด"]], [["oxygen-rich", "ออกซิเจนสูง"], ["returning", "ไหลกลับ"], ["lungs", "ปอด"], ["enters", "เข้าสู่"], ["heart chamber", "ห้องหัวใจ"], ["left atrium", "หัวใจห้องบนซ้าย"]], [["valve", "ลิ้นหัวใจ"], ["between", "ระหว่าง"], ["right atrium", "หัวใจห้องบนขวา"], ["right ventricle", "หัวใจห้องล่างขวา"], ["tricuspid valve", "ลิ้นไตรคัสปิด"], ["mitral valve", "ลิ้นไมตรัล"]], [["closes", "ปิด"], ["during", "ระหว่าง"], ["ventricular contraction", "การหดตัวของห้องล่าง"], ["prevent", "ป้องกัน"], ["flowing back", "ไหลย้อนกลับ"], ["aorta", "เอออร์ตา"]], [["vessel", "หลอดเลือด"], ["carries", "ลำเลียง"], ["pumped", "ถูกสูบฉีด"], ["left ventricle", "หัวใจห้องล่างซ้าย"], ["pulmonary artery", "หลอดเลือดแดงปอด"], ["pulmonary vein", "หลอดเลือดดำปอด"]], [["cross section", "ภาพตัดขวาง"], ["thicker", "หนากว่า"], ["muscular wall", "ผนังกล้ามเนื้อ"], ["relatively", "เมื่อเปรียบเทียบ"], ["lumen", "ช่องภายในหลอดเลือด"], ["artery", "หลอดเลือดแดง"]], [["capillaries", "หลอดเลือดฝอย"], ["well suited", "เหมาะสม"], ["exchanging", "การแลกเปลี่ยน"], ["gases", "แก๊ส"], ["nutrients", "สารอาหาร"], ["single layer", "ชั้นเดียว"]], [["flaps", "แผ่นลิ้น"], ["one direction", "ทิศทางเดียว"], ["benefit", "ประโยชน์"], ["prevent", "ป้องกัน"], ["backflow", "การไหลย้อน"], ["veins", "หลอดเลือดดำ"]], [["route", "เส้นทาง"], ["describes", "อธิบาย"], ["pulmonary circulation", "การไหลเวียนเลือดไปปอด"], ["starting from", "เริ่มจาก"], ["pulmonary artery", "หลอดเลือดแดงปอด"], ["pulmonary vein", "หลอดเลือดดำปอด"]], [["systemic circulation", "การไหลเวียนเลือดทั่วร่างกาย"], ["route", "เส้นทาง"], ["left ventricle", "หัวใจห้องล่างซ้าย"], ["aorta", "เอออร์ตา"], ["body tissues", "เนื้อเยื่อร่างกาย"], ["venae cavae", "หลอดเลือดเวนาคาวา"]], [["compared with", "เมื่อเปรียบเทียบกับ"], ["pulmonary vein", "หลอดเลือดดำปอด"], ["pulmonary artery", "หลอดเลือดแดงปอด"], ["normally", "โดยปกติ"], ["feature", "ลักษณะ"], ["less", "น้อยกว่า"]], [["counts", "นับ"], ["pulse beats", "จำนวนชีพจร"], ["seconds", "วินาที"], ["rhythm", "จังหวะ"], ["steady", "คงที่"], ["per minute", "ต่อนาที"]], [["model heart", "หัวใจจำลอง"], ["beats", "เต้น"], ["ejects", "สูบออก"], ["per beat", "ต่อครั้ง"], ["left ventricle", "หัวใจห้องล่างซ้าย"], ["output", "ปริมาตรที่สูบออก"]], [["protein", "โปรตีน"], ["forms", "สร้าง"], ["fiber mesh", "ตาข่ายเส้นใย"], ["stabilize", "ทำให้มั่นคง"], ["platelet plug", "จุกเกล็ดเลือด"], ["fibrin", "ไฟบริน"]], [["centrifuged", "ผ่านการปั่นเหวี่ยง"], ["sample", "ตัวอย่าง"], ["thin layer", "ชั้นบาง"], ["lies between", "อยู่ระหว่าง"], ["mainly", "เป็นหลัก"], ["composed of", "ประกอบด้วย"]], [["measures", "วัด"], ["pulse", "ชีพจร"], ["exercise", "การออกกำลังกาย"], ["increases", "เพิ่มขึ้น"], ["explanation", "คำอธิบาย"], ["working muscles", "กล้ามเนื้อที่กำลังทำงาน"]], [["statement", "ข้อความ"], ["direction", "ทิศทาง"], ["regardless of", "โดยไม่ขึ้นกับ"], ["oxygen content", "ปริมาณออกซิเจน"], ["away from", "ออกจาก"], ["return", "นำกลับ"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board><section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section><section><small>${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('เลือดและระบบหมุนเวียนเลือด','Blood &amp; Circulation Lab')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>

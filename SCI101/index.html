@@ -1,0 +1,373 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • Digestive Discovery | ระบบย่อยอาหารและสารอาหาร</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+
+/* Cell Explorer – violet and turquoise edition */
+body{background:radial-gradient(#d9d3f5 1px,transparent 1px) 0 0/19px 19px,#f7f5ff;color:#292051}
+nav{background:#f7f5ff}small,b{color:#5545a7}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#654bc8;color:white;border-color:#654bc8}
+.hero{background:radial-gradient(circle at 80% 20%,#2ab5c1 0%,transparent 37%),linear-gradient(125deg,#25164e,#5946b5 68%,#315ba8);padding:5%}
+.hero h1{font-size:clamp(42px,6.0vw,92px);line-height:1.14;letter-spacing:-1px;max-width:68%;margin:20px 0}
+.hero span{color:#9fffee}.hero .details{max-width:70%}
+.cell-cover-art{display:flex;align-items:center;opacity:1;width:42%;right:2%;height:auto;top:22%;filter:drop-shadow(0 15px 25px #17164f88);transform:rotate(-5deg)}
+.cell-cover-art svg{width:100%;height:auto;border:3px solid #c4ffef88;border-radius:22px;background:#e9efff}
+.tiles article{border-bottom-color:#8c72db;background:linear-gradient(145deg,#fff,#f6f3ff)}
+#board{border:1px solid #e1d9f6}#board svg{background:#f3efff}
+.vocab-card{background:linear-gradient(145deg,#f4f0ff,#eafbf9);border-color:#d8cdf5}.vocab-card strong{color:#5945b7}
+@media(max-width:800px){.hero .cell-cover-art{display:none}.hero h1,.hero .details{max-width:100%}}
+
+/* Cell Division Lab — deep blue and amber */
+body{background:radial-gradient(#c8dcf1 1px,transparent 1px) 0 0/19px 19px,#eff6ff;color:#183351}
+nav{background:#eff6ff}small,b{color:#1e5da2}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#2266b3;color:white;border-color:#2266b3}
+.hero{background:radial-gradient(circle at 80% 22%,#28a9bd 0%,transparent 36%),linear-gradient(125deg,#102744,#174c85 66%,#1f7f9f)}
+.hero span{color:#ffd08a}.hero h1{font-size:clamp(39px,5.7vw,82px)}.hero h1 span{font-size:.73em}
+.tiles article{border-bottom-color:#eda359;background:linear-gradient(145deg,#fff,#eff7ff)}
+#board{border:1px solid #d8e7f4}#board svg{background:#e3f5ff}
+.vocab-card{background:linear-gradient(145deg,#f0f8ff,#fff9ed);border-color:#d2e4f3}.vocab-card strong{color:#215b9b}
+
+/* Blood & Circulation Lab — ruby, rose and navy */
+body{background:radial-gradient(#eed3dc 1px,transparent 1px) 0 0/19px 19px,#fff6f8;color:#40263e}
+nav{background:#fff6f8}small,b{color:#a13c63}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#b74670;color:white;border-color:#b74670}
+.hero{background:radial-gradient(circle at 80% 22%,#b94773 0%,transparent 36%),linear-gradient(125deg,#2b1f43,#733052 65%,#28456f)}
+.hero span{color:#ffc0cc}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.75em}
+.tiles article{border-bottom-color:#dd7497;background:linear-gradient(145deg,#fff,#fff1f5)}
+#board{border:1px solid #f0d9e2}#board svg{background:#fff1f5}
+.vocab-card{background:linear-gradient(145deg,#fff1f5,#edf7ff);border-color:#ebccd9}.vocab-card strong{color:#ad426d}
+
+/* Respiratory Explorer — aqua, mint and deep teal */
+body{background:radial-gradient(#bfdfdf 1px,transparent 1px) 0 0/19px 19px,#effbf9;color:#184b59}
+nav{background:#effbf9}small,b{color:#187e84}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#168d91;color:white;border-color:#168d91}
+.hero{background:radial-gradient(circle at 80% 22%,#46c9c2 0%,transparent 39%),linear-gradient(125deg,#153b53,#177f8b 66%,#237ca3)}
+.hero span{color:#d1ffdd}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.85em}
+.tiles article{border-bottom-color:#64c4b5;background:linear-gradient(145deg,#fff,#eafcf7)}
+#board{border:1px solid #d6efea}#board svg{background:#eefbf7}
+.vocab-card{background:linear-gradient(145deg,#eafbf7,#edf7ff);border-color:#cce8e2}.vocab-card strong{color:#187e84}
+
+/* Digestive Discovery — honey gold, leaf green and warm cream */
+body{background:radial-gradient(#e6d9b9 1px,transparent 1px) 0 0/19px 19px,#fffbf1;color:#574333}
+nav{background:#fffbf1}small,b{color:#8f6b29}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#a77b27;color:white;border-color:#a77b27}
+.hero{background:radial-gradient(circle at 80% 22%,#9bae64 0%,transparent 39%),linear-gradient(125deg,#44351e,#80632c 65%,#527b53)}
+.hero span{color:#ffedaa}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.85em}
+.tiles article{border-bottom-color:#d8b65d;background:linear-gradient(145deg,#fff,#fff6e2)}
+#board{border:1px solid #eee0c5}#board svg{background:#fff7e5}
+.vocab-card{background:linear-gradient(145deg,#fff8e6,#f0fae8);border-color:#e5d9ba}.vocab-card strong{color:#8b6728}
+
+#board.no-art{grid-template-columns:minmax(0,1fr)}
+#board.no-art section:first-child{order:0;align-self:stretch;padding:clamp(16px,2.5vw,36px)}
+#board.no-art h3{max-width:100%;line-height:1.5}
+#board.no-art .opt{min-height:58px}
+#board.lacteal-board section:first-child svg{width:100%;max-height:330px;height:auto}
+@media(max-width:850px){#board.lacteal-board section:first-child svg{max-width:390px;height:auto;max-height:210px}}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["pathway", "ข้อใดเรียงลำดับเส้นทางอาหารผ่านทางเดินอาหารของมนุษย์ได้ถูกต้อง", ["ปาก → หลอดอาหาร → ลำไส้เล็ก → กระเพาะอาหาร → ลำไส้ใหญ่", "ปาก → หลอดอาหาร → กระเพาะอาหาร → ลำไส้เล็ก → ลำไส้ใหญ่", "ปาก → หลอดอาหาร → กระเพาะอาหาร → ลำไส้ใหญ่ → ลำไส้เล็ก"], "ข", "อาหารผ่านทางเดินอาหารจากปากผ่านคอหอยและหลอดอาหารไปกระเพาะอาหาร ลำไส้เล็ก แล้วจึงลำไส้ใหญ่"], ["teeth", "เมื่อฟันบดอาหารเป็นชิ้นเล็กลงโดยยังไม่เปลี่ยนชนิดของโมเลกุลอาหาร กระบวนการนี้คืออะไร", ["การย่อยเชิงเคมี", "การย่อยเชิงกล", "การดูดซึมสารอาหาร"], "ข", "การบดเคี้ยวทำให้อาหารมีขนาดเล็กลงและเพิ่มพื้นที่ผิวที่เอนไซม์สัมผัสได้"], ["peristalsis", "ภาพแสดงผนังหลอดอาหารบีบตัวเป็นคลื่นเพื่อดันก้อนอาหารลงไปยังกระเพาะ กลไกนี้เรียกว่าอะไร", ["เพอริสตัลซิส", "การแพร่แบบธรรมดา", "การหดตัวแบบแบ่งส่วน"], "ก", "การหดตัวและคลายตัวของกล้ามเนื้อผนังทางเดินอาหารเป็นคลื่นช่วยดันอาหารไปข้างหน้า เรียกว่าเพอริสตัลซิส"], ["stomach", "กระเพาะอาหารทำหน้าที่สำคัญด้านใดทั้งเชิงกลและเชิงเคมี", ["คลุกเคล้าอาหารและเริ่มย่อยแป้ง", "คลุกเคล้าอาหารและเริ่มย่อยโปรตีน", "คลุกเคล้าอาหารและสร้างน้ำดีเพื่อย่อยไขมัน"], "ข", "กระเพาะอาหารบีบคลุกอาหารกับน้ำย่อยและกรด เอนไซม์เพปซินเริ่มย่อยโปรตีน"], ["liver", "อวัยวะ X ในภาพสร้างน้ำดี ส่วนถุงน้ำดีทำหน้าที่เก็บน้ำดี อวัยวะ X คืออะไร", ["ตับ", "ตับอ่อน", "ถุงน้ำดี"], "ก", "ตับสร้างน้ำดี ถุงน้ำดีเก็บและทำให้น้ำดีเข้มข้นก่อนปล่อยไปลำไส้เล็ก"], ["pancreas", "อวัยวะ X อยู่ใกล้กระเพาะและหลั่งน้ำย่อยที่มีเอนไซม์หลายชนิดเข้าสู่ลำไส้เล็ก คืออวัยวะใด", ["ตับอ่อน", "ต่อมน้ำลาย", "ถุงน้ำดี"], "ก", "ตับอ่อนหลั่งน้ำย่อยที่มีเอนไซม์ย่อยคาร์โบไฮเดรต โปรตีน และไขมันเข้าสู่ลำไส้เล็ก"], ["amylase", "เอนไซม์อะไมเลสในน้ำลายเริ่มย่อยสารอาหารชนิดใดในปาก", ["โปรตีน", "แป้ง", "ไขมัน"], "ข", "อะไมเลสช่วยย่อยแป้งให้เป็นน้ำตาลสายสั้นลง การย่อยคาร์โบไฮเดรตจะดำเนินต่อในลำไส้เล็ก"], ["pepsin", "เพปซินทำงานได้ดีในสภาพกรดของกระเพาะอาหาร มีหน้าที่อะไร", ["ย่อยโปรตีนเป็นสายเปปไทด์สั้นลง", "ย่อยแป้งเป็นโมเลกุลน้ำตาลขนาดเล็ก", "ย่อยไตรกลีเซอไรด์เป็นกรดไขมัน"], "ก", "เพปซินเป็นเอนไซม์ย่อยโปรตีนในกระเพาะอาหาร โดยตัดพันธะเปปไทด์"], ["bile", "ภาพแสดงหยดไขมันขนาดใหญ่แตกเป็นหยดเล็ก ๆ ด้วยน้ำดี เหตุใดกระบวนการนี้จึงช่วยการย่อย", ["เพิ่มความเป็นกรดให้อะไมเลสทำงานดีขึ้น", "น้ำดีสลายพันธะไขมันแทนเอนไซม์ไลเปส", "เพิ่มพื้นที่ผิวให้เอนไซม์ไลเปสทำงาน"], "ค", "น้ำดีช่วยทำให้ไขมันแตกกระจายเป็นหยดเล็ก เพิ่มพื้นที่สัมผัสของไลเปส โดยน้ำดีไม่ใช่เอนไซม์"], ["lipase", "เอนไซม์ไลเปสจากตับอ่อนมีบทบาทสำคัญในการย่อยสารใด", ["ไกลโคเจนในเนื้อเยื่อสัตว์", "โปรตีนในเนื้อเยื่อกล้ามเนื้อ", "ไตรกลีเซอไรด์ในไขมัน"], "ค", "ไลเปสย่อยไตรกลีเซอไรด์ให้เป็นกรดไขมันและโมโนกลีเซอไรด์เป็นหลัก"], ["ph", "ตารางแสดงเอนไซม์ X ทำงานเร็วที่สุดที่ pH 2 ส่วน Y ทำงานเร็วที่สุดที่ pH 7 หาก X เป็นเพปซิน อวัยวะใดเหมาะสมที่สุด", ["กระเพาะอาหาร", "ลำไส้เล็กส่วนต้น", "ช่องปาก"], "ก", "เพปซินทำงานดีในสภาพกรดจัดซึ่งพบในกระเพาะอาหาร"], ["products", "เมื่อโปรตีนถูกย่อยจนได้หน่วยย่อยที่ร่างกายนำไปสร้างโปรตีนใหม่ได้ หน่วยย่อยหลักคืออะไร", ["กรดไขมัน", "น้ำตาลกลูโคส", "กรดอะมิโน"], "ค", "โปรตีนประกอบด้วยกรดอะมิโนจำนวนมากที่เชื่อมกัน การย่อยปลดปล่อยกรดอะมิโนและเปปไทด์ขนาดเล็ก"], ["small", "ตำแหน่งใดเป็นบริเวณหลักของการย่อยทางเคมีและการดูดซึมสารอาหารในมนุษย์", ["ลำไส้เล็ก", "กระเพาะอาหาร", "ลำไส้ใหญ่"], "ก", "ลำไส้เล็กได้รับน้ำย่อยและน้ำดี และมีโครงสร้างช่วยดูดซึมสารอาหารอย่างมีประสิทธิภาพ"], ["villi", "ภาพแสดงส่วนยื่นคล้ายนิ้วจำนวนมากบนผนังลำไส้เล็ก เรียกว่าวิลลัส ลักษณะนี้ช่วยอะไร", ["เพิ่มแรงบีบตัวเพื่อบดอาหารให้ละเอียด", "เพิ่มพื้นที่ผิวสำหรับการดูดซึม", "ลดพื้นที่สัมผัสอาหารกับผนังลำไส้"], "ข", "วิลลัสและไมโครวิลลัสเพิ่มพื้นที่ผิวของลำไส้เล็ก ช่วยให้ดูดซึมสารอาหารได้มากขึ้น"], ["blood", "จากภาพวิลลัส X ชี้เครือข่ายหลอดเลือดฝอย สารอาหารคู่ใดมักถูกดูดซึมเข้าสู่หลอดเลือดฝอยในวิลลัส", ["กรดไขมันสายยาวและไตรกลีเซอไรด์", "กลูโคสจากแป้งและกรดอะมิโนจากโปรตีน", "แป้งและสายโปรตีนที่ยังไม่ถูกย่อย"], "ข", "กลูโคสและกรดอะมิโนผ่านเซลล์เยื่อบุเข้าสู่หลอดเลือดฝอยและลำเลียงไปยังตับ"], ["lacteal", "จากภาพวิลลัส X ชี้ไปยังหลอดน้ำเหลืองขนาดเล็ก (แลกทีล) หลอดนี้มีบทบาทสำคัญในการรับสารชนิดใดหลังผ่านเซลล์เยื่อบุ", ["ไขมันที่ประกอบใหม่เป็นอนุภาคไคโลไมครอน", "โปรตีนที่ยังเป็นสายพอลิเพปไทด์", "คาร์โบไฮเดรตในรูปพอลิแซ็กคาไรด์"], "ก", "ไขมันสายยาวส่วนใหญ่ถูกประกอบใหม่และบรรจุในไคโลไมครอนเข้าสู่แลกทีล ก่อนเข้าสู่กระแสเลือด"], ["colon", "เนื้ออาหารส่วนที่เหลือจากลำไส้เล็กไหลผ่านลำไส้ใหญ่ ลำไส้ใหญ่มีหน้าที่สำคัญอย่างไร", ["ดูดซึมกรดอะมิโนและน้ำตาลที่ย่อยแล้ว", "ย่อยแป้งที่เหลือด้วยเอนไซม์อะไมเลสเป็นหลัก", "ดูดซึมน้ำและเกลือแร่ พร้อมก่อตัวเป็นอุจจาระ"], "ค", "ลำไส้ใหญ่ดูดซึมน้ำและเกลือแร่ส่วนที่ยังเหลืออยู่ และจัดเก็บกากอาหารก่อนขับถ่าย"], ["surface", "แบบจำลอง A มีผิวเรียบและ B มีรอยพับจำนวนมาก หากมีขนาดภายนอกเท่ากัน แบบใดให้พื้นที่สำหรับดูดซึมมากกว่า", ["A เพราะผิวเรียบไม่มีส่วนที่ทับซ้อนกัน", "ทั้งสองเท่ากัน เพราะขนาดภายนอกเท่ากัน", "B เพราะรอยพับทำให้พื้นที่ผิวสัมผัสเพิ่มขึ้น"], "ค", "รอยพับเพิ่มพื้นที่ผิวภายในโดยไม่จำเป็นต้องเพิ่มขนาดภายนอก เป็นหลักเดียวกับลำไส้เล็ก"], ["carbs", "คาร์โบไฮเดรต เช่น แป้งและน้ำตาล มีบทบาทสำคัญอย่างไรในร่างกาย", ["เป็นวัตถุดิบสร้างแอนติบอดี", "ให้พลังงานสำหรับการทำงานของเซลล์", "เป็นส่วนประกอบหลักของเยื่อหุ้มเซลล์"], "ข", "คาร์โบไฮเดรตที่ย่อยได้ให้กลูโคส ซึ่งเซลล์ใช้ในกระบวนการสร้างพลังงาน"], ["none", "ในแบบจำลองเซลล์ A และ B ได้รับกลูโคสและออกซิเจนเท่ากัน แต่ B ขาดกรดอะมิโนจำเป็นหนึ่งชนิด พบว่าการสร้างโปรตีนชนิดหนึ่งใน B ลดลง ข้อใดอธิบายผลได้ดีที่สุด", ["กรดอะมิโนที่ขาดจำกัดการสร้างโปรตีน แม้เซลล์มีกลูโคสให้พลังงานเพียงพอ", "กลูโคสสามารถเข้าแทนกรดอะมิโนที่ขาดในลำดับโปรตีนได้ หากมีพลังงานเพียงพอ", "การสร้างพลังงานที่เพิ่มขึ้นทำให้เซลล์เปลี่ยนกลูโคสเป็นกรดอะมิโนจำเป็นที่ขาดได้"], "ก", "กรดอะมิโนเป็นหน่วยย่อยของโปรตีน หากกรดอะมิโนจำเป็นที่ต้องใช้ไม่เพียงพอ การสร้างโปรตีนอาจลดลง แม้เซลล์จะได้รับพลังงานเพียงพอ"], ["fat", "ไขมันมีบทบาทสำคัญเกี่ยวกับวิตามินบางชนิดอย่างไร", ["ช่วยดูดซึมวิตามินบีและซีเป็นหลัก", "ช่วยเปลี่ยนวิตามินดีให้เป็นโปรตีนในเยื่อบุลำไส้", "ช่วยดูดซึมวิตามินที่ละลายในไขมัน ได้แก่ A D E และ K"], "ค", "วิตามิน A D E และ K ละลายในไขมัน การดูดซึมจึงเกี่ยวข้องกับกระบวนการย่อยและดูดซึมไขมัน"], ["none", "ในการทดลองเพาะเลี้ยงเซลล์เนื้อเยื่อเกี่ยวพัน กลุ่ม A และ B ได้รับกรดอะมิโนเท่ากัน แต่ B ไม่มีวิตามินซี คอลลาเจนใน B มีความเสถียรลดลง ข้อสรุปใดเหมาะสมที่สุด", ["วิตามินซีช่วยการปรับแต่งคอลลาเจนให้มีความเสถียร แม้กรดอะมิโนเท่ากัน", "วิตามินซีเป็นหน่วยย่อยของคอลลาเจนที่เข้าแทนกรดอะมิโนบางชนิด", "วิตามินซีเป็นแหล่งพลังงานหลักสำหรับกระบวนการสร้างโปรตีนของเซลล์"], "ก", "วิตามินซีช่วยการทำงานของเอนไซม์ในขั้นปรับแต่งกรดอะมิโนบางตำแหน่งของคอลลาเจน จึงช่วยให้โครงสร้างคอลลาเจนมีความเสถียร ไม่ได้ทำหน้าที่เป็นหน่วยย่อยของโปรตีน"], ["none", "แบบจำลองการดูดซึมแคลเซียมในลำไส้ 2 กลุ่มได้รับแคลเซียมเท่ากัน กลุ่ม A มีการทำงานของวิตามินดีตามปกติ พบแคลเซียมผ่านเยื่อบุ 60 หน่วย ส่วนกลุ่ม B ซึ่งมีการทำงานของวิตามินดีลดลง พบเพียง 25 หน่วย ข้อมูลสนับสนุนข้อใด", ["วิตามินดีเพิ่มแคลเซียมโดยเปลี่ยนตัวเองเป็นแคลเซียมภายในเยื่อบุลำไส้", "วิตามินดีมีส่วนส่งเสริมการดูดซึมแคลเซียม แม้ได้รับแคลเซียมในปริมาณเท่ากัน", "ปริมาณแคลเซียมที่ได้รับเป็นปัจจัยเดียวในการกำหนดปริมาณที่ดูดซึม"], "ข", "วิตามินดีช่วยควบคุมกระบวนการขนส่งแคลเซียมผ่านเยื่อบุลำไส้ ผลจำลองแสดงว่าปริมาณแคลเซียมที่ได้รับเท่ากันอาจมีการดูดซึมต่างกัน"], ["none", "นักเรียนวิเคราะห์ข้อมูลจำลองของใยอาหารชนิดหนึ่ง เริ่มต้นทั้งสองชุดมีใยอาหาร 10 หน่วย หลังสัมผัสเอนไซม์ย่อยอาหารของมนุษย์ยังเหลือ 10 หน่วยทั้งคู่ แต่เมื่อเติมจุลินทรีย์จากลำไส้ใหญ่ลงในชุด B พบว่าเหลือ 4 หน่วย ขณะที่ชุด A ซึ่งไม่เติมจุลินทรีย์ยังเหลือ 10 หน่วย โดยควบคุมเวลาและสภาพอื่นให้เท่ากัน ข้อใดสรุปได้ถูกต้อง", ["ผลทดลองยืนยันว่าเอนไซม์ของมนุษย์สามารถย่อยใยอาหารชนิดนี้ได้เอง", "ใยอาหารชนิดนี้ลดลงจากการทำงานของเอนไซม์มนุษย์ โดยจุลินทรีย์ไม่มีผลต่อการทดลอง", "ใยอาหารชนิดนี้ทนต่อเอนไซม์มนุษย์ในการทดลอง แต่จุลินทรีย์บางชนิดย่อยสลายได้"], "ค", "เมื่อมีเฉพาะเอนไซม์ของมนุษย์ ปริมาณใยอาหารไม่เปลี่ยน แต่ชุดที่มีจุลินทรีย์ลดลง 6 หน่วย จึงสนับสนุนว่าจุลินทรีย์ย่อยสลายใยอาหารชนิดนี้ได้บางส่วน ไม่ได้หมายความว่าใยอาหารทุกชนิดจะให้ผลแบบเดียวกัน"], ["iodine", "ผลการทดสอบอาหารในภาพด้วยไอโอดีนเปลี่ยนจากสีน้ำตาลเหลืองเป็นสีน้ำเงินดำ แสดงว่าพบสารใด", ["โปรตีน", "ไกลโคเจน", "แป้ง"], "ค", "ไอโอดีนให้สีน้ำเงินดำเมื่อมีแป้งที่เหมาะกับการเกิดสารเชิงซ้อน"], ["benedict", "ตัวอย่าง A มีผลทดสอบเบเนดิกต์เป็นสีส้มอิฐ ส่วนตัวอย่าง B ยังคงสีฟ้า ผลนี้ชี้ว่าสารใดตรวจพบใน A", ["โปรตีนที่มีพันธะเปปไทด์", "น้ำตาลรีดิวซ์ เช่น กลูโคส", "พอลิแซ็กคาไรด์ เช่น แป้ง"], "ข", "ภายใต้เงื่อนไขการทดสอบที่เหมาะสม เบเนดิกต์ให้ตะกอนสีเขียวถึงแดงอิฐตามปริมาณน้ำตาลรีดิวซ์"], ["biuret", "ผลการทดสอบไบยูเร็ตของอาหารเปลี่ยนจากสีฟ้าเป็นสีม่วง สารอาหารใดเป็นสาเหตุหลัก", ["แป้ง", "น้ำตาลรีดิวซ์", "โปรตีน"], "ค", "ไบยูเร็ตให้สีม่วงเมื่อมีพันธะเปปไทด์จำนวนเพียงพอ เช่น ในโปรตีน"], ["table", "ผลทดสอบตัวอย่าง A: ไอโอดีนสีน้ำเงินดำ ไบยูเร็ตสีฟ้า และเบเนดิกต์สีฟ้า สรุปผลใดเหมาะสมที่สุด", ["ตรวจพบโปรตีน แต่ไม่ตรวจพบแป้งหรือน้ำตาลรีดิวซ์ภายใต้เงื่อนไขนี้", "ตรวจพบน้ำตาลรีดิวซ์ แต่ไม่ตรวจพบแป้งหรือโปรตีนภายใต้เงื่อนไขนี้", "ตรวจพบแป้ง แต่ไม่ตรวจพบโปรตีนหรือน้ำตาลรีดิวซ์ภายใต้เงื่อนไขนี้"], "ค", "ผลบวกเฉพาะการทดสอบไอโอดีนชี้ว่าตรวจพบแป้ง ผลลบอื่นหมายถึงไม่ตรวจพบในเงื่อนไขที่ใช้"], ["enzymegraph", "กราฟแสดงการทำงานของเอนไซม์สมมติที่อุณหภูมิ 10, 25, 37 และ 60 องศาเซลเซียส โดยจุดสูงสุดอยู่ที่ 37 องศา ข้อใดสรุปจากข้อมูลได้", ["เอนไซม์ทุกชนิดทำงานเร็วที่สุดที่ 37 องศาเช่นเดียวกับเอนไซม์นี้", "ในอุณหภูมิที่ทดลอง เอนไซม์ทำงานเร็วที่สุดที่ 37 องศา", "เอนไซม์ทำงานเร็วขึ้นเมื่ออุณหภูมิสูงกว่า 37 องศา"], "ข", "กราฟบอกผลของเอนไซม์สมมติภายใต้ช่วงที่ทดสอบ ไม่สามารถสรุปแทนเอนไซม์ทุกชนิดได้"], ["control", "นักเรียนเปรียบเทียบผลของ pH ต่อการทำงานของเอนไซม์ตัวเดียวกัน จากตัวเลือกใดเป็นการออกแบบการทดลองที่เหมาะสม", ["เปลี่ยนเฉพาะ pH ควบคุมอุณหภูมิ ปริมาณเอนไซม์ และความเข้มข้นของสารตั้งต้น", "เปลี่ยน pH และอุณหภูมิพร้อมกัน ควบคุมเอนไซม์และสารตั้งต้น", "เปลี่ยน pH และปริมาณสารตั้งต้นพร้อมกัน ควบคุมอุณหภูมิและเอนไซม์"], "ก", "การทดสอบผลของ pH ควรเปลี่ยนเฉพาะ pH ส่วนตัวแปรอื่นควบคุมให้เท่ากันเพื่อเปรียบเทียบผลได้"]],abc='กขค',parts=['ทางเดินอาหารและอวัยวะ','เอนไซม์และการย่อยอาหาร','การดูดซึมสารอาหาร','สารอาหารและหน้าที่','วิเคราะห์ผลการทดสอบ'],icons=['🍽️','🧬','🔬','🌽','🧪'];
+const english=[["Which sequence correctly shows the route of food through the human digestive tract?", ["Mouth → esophagus → small intestine → stomach → large intestine", "Mouth → esophagus → stomach → small intestine → large intestine", "Mouth → esophagus → stomach → large intestine → small intestine"], "Food travels from the mouth via the pharynx and esophagus to the stomach, then the small and large intestines."], ["When teeth break food into smaller pieces without changing the types of food molecules, what process occurs?", ["Chemical digestion of food", "Mechanical digestion", "Nutrient absorption"], "Chewing breaks food into smaller pieces and increases the surface available to enzymes."], ["The esophageal wall contracts in waves to push a food bolus toward the stomach. What is this mechanism called?", ["Peristalsis", "Simple diffusion", "Segmental contraction"], "Coordinated waves of smooth muscle contractions propel food along the digestive tract."], ["Which important mechanical and chemical functions occur in the stomach?", ["Mixing food and beginning starch digestion", "Mixing food and beginning protein digestion", "Mixing food and producing bile for fat digestion"], "The stomach mixes food with gastric secretions and starts protein digestion using pepsin."], ["Organ X produces bile, while the gallbladder stores it. Which organ is X?", ["Liver", "Pancreas", "Gallbladder"], "The liver produces bile. The gallbladder stores and concentrates bile before release into the small intestine."], ["Organ X lies near the stomach and releases digestive juice containing several enzymes into the small intestine. What is X?", ["Pancreas", "Salivary gland", "Gallbladder"], "The pancreas secretes digestive enzymes for carbohydrates, proteins, and lipids into the small intestine."], ["Which food substance does salivary amylase begin to digest in the mouth?", ["Protein", "Starch", "Lipids"], "Salivary amylase breaks starch into shorter carbohydrates."], ["Pepsin works well in the acidic environment of the stomach. What does it do?", ["Breaks proteins into shorter peptide chains", "Breaks starch into smaller sugar molecules", "Breaks triglycerides into fatty acids"], "Pepsin is a stomach protease that cleaves peptide bonds in proteins."], ["Bile disperses large fat droplets into smaller droplets. Why does this help digestion?", ["It increases acidity so amylase works better", "It breaks lipid bonds in place of the enzyme lipase", "It increases surface area available to lipase"], "Bile emulsifies fats, increasing exposure to lipase. Bile is not an enzyme."], ["Pancreatic lipase plays an important role in digesting which substance?", ["Glycogen in animal tissues", "Proteins in muscle tissues", "Triglycerides in fats"], "Pancreatic lipase mainly breaks triglycerides into fatty acids and monoglycerides."], ["Enzyme X works fastest at pH 2, while enzyme Y works fastest at pH 7. If X is pepsin, which organ is most suitable?", ["Stomach", "Upper small intestine", "Oral cavity"], "Pepsin works well in the strongly acidic conditions of the stomach."], ["When protein is digested into building blocks that the body can use to make new proteins, what are the main units?", ["Fatty acids", "Glucose", "Amino acids"], "Protein digestion releases amino acids and small peptides for absorption."], ["Where do most chemical digestion and nutrient absorption occur in humans?", ["Small intestine", "Stomach", "Large intestine"], "The small intestine receives digestive secretions and bile and is specialized for absorption."], ["Many finger-like projections called villi cover the small intestine lining. How does this feature help?", ["They increase muscle force to crush food", "They increase surface area for absorption", "They reduce contact between food and the lining"], "Villi and microvilli increase the surface area available for nutrient absorption."], ["In the villus diagram, X marks a network of blood capillaries. Which pair of nutrients is usually absorbed into these capillaries?", ["Long-chain fatty acids and triglycerides", "Glucose from starch and amino acids from protein", "Starch and undigested protein chains"], "Glucose and amino acids enter villus blood capillaries and travel toward the liver."], ["In the villus diagram, X points to the small lymphatic vessel called a lacteal. What does it mainly receive from absorptive cells?", ["Reassembled lipids packaged in chylomicrons", "Proteins in intact polypeptide chains", "Carbohydrates as intact polysaccharides"], "Most long-chain dietary lipids are assembled into chylomicrons that enter lacteals."], ["Material remaining after the small intestine enters the large intestine. What is an important function of the large intestine?", ["Absorb amino acids and sugars from digested food", "Digest remaining starch chiefly through amylase", "Absorb water and electrolytes and form feces"], "The large intestine absorbs remaining water and electrolytes and helps form feces."], ["Model A has a smooth surface and B has many folds. If outer size is equal, which offers more area for absorption?", ["A, because its smooth surface does not overlap", "Both, because their outer dimensions are equal", "B, because folds increase the total contact area"], "Folds increase available surface area without requiring a larger outer size."], ["What important role do carbohydrates such as starch and sugars play in the body?", ["Provide building blocks for antibodies", "Provide energy for cellular activities", "Form the main structural component of cell membranes"], "Digestible carbohydrates supply sugars that cells can use for energy."], ["In a cell model, A and B receive equal amounts of glucose and oxygen, but B lacks one essential amino acid. Synthesis of a particular protein decreases in B. Which explanation best fits the result?", ["A missing amino acid limits protein synthesis even when glucose provides adequate energy", "Glucose can replace the missing amino acid in the protein sequence when energy is sufficient", "Increased energy production lets cells convert glucose into the missing essential amino acid"], "Amino acids are protein building blocks. Insufficient supply of a required essential amino acid can slow protein synthesis even when energy is available."], ["How do dietary fats support the absorption of certain vitamins?", ["They mainly aid absorption of vitamins B and C", "They convert vitamin D into protein in the intestinal lining", "They support absorption of the fat-soluble vitamins A, D, E and K"], "Vitamins A, D, E and K are fat-soluble; their absorption is linked to lipid digestion and absorption."], ["In a culture of connective tissue cells, groups A and B receive equal amino acids, but B lacks vitamin C. Collagen in B shows reduced stability. Which conclusion is best supported?", ["Vitamin C supports collagen modification and stability even with equal amino acid supply", "Vitamin C is a collagen building block that replaces some amino acids", "Vitamin C serves as the main energy source for protein synthesis in these cells"], "Vitamin C supports enzymes that modify certain amino acids in collagen, helping stabilize its structure. It does not serve as a protein building block."], ["In a model of intestinal calcium uptake, two groups receive equal calcium. Group A has normal vitamin D activity: 60 units cross the intestinal lining. Group B has reduced vitamin D activity: only 25 units cross. Which inference is supported?", ["Vitamin D increases calcium by converting itself into calcium inside intestinal cells", "Vitamin D promotes calcium absorption even when the amount of calcium supplied is equal", "Calcium intake is the sole factor determining the amount absorbed"], "Vitamin D helps regulate calcium transport across the intestinal lining. The simulated data illustrate that equal calcium supply does not guarantee equal absorption."], ["Students analyze simulated data for one type of dietary fiber. Both samples start with 10 units. After exposure to human digestive enzymes, both retain 10 units. After adding large intestine microbes, sample B retains 4 units; sample A without microbes still retains 10. Time and other conditions are kept equal. Which conclusion is valid?", ["The results confirm that human enzymes independently digest this type of fiber", "Human enzymes break down the fiber, and the intestinal microbes do not affect the results", "This fiber resists human enzymes in the experiment, but certain microbes break down some of it"], "Fiber remains unchanged with human enzymes alone but decreases by 6 units with microbes. This supports partial microbial breakdown of this specific fiber, not a universal conclusion about all fibers."], ["A food sample tested with iodine changes from yellow-brown to blue-black. Which substance is detected?", ["Protein", "Glycogen", "Starch"], "Iodine gives a blue-black color in the presence of starch."], ["Sample A gives an orange-red Benedict's test result while sample B stays blue. What does A indicate?", ["Proteins containing peptide bonds", "Reducing sugar such as glucose", "Polysaccharides such as starch"], "Under appropriate test conditions, a positive Benedict's result indicates reducing sugars."], ["A Biuret test on food changes from blue to violet. Which nutrient is mainly responsible?", ["Starch", "Reducing sugar", "Protein"], "A positive Biuret test indicates sufficient peptide bonds, such as those in proteins."], ["Sample A: iodine blue-black, Biuret blue, Benedict's blue. Which conclusion is most appropriate?", ["Protein was detected but starch and reducing sugar were not detected under these conditions", "Reducing sugar was detected but starch and protein were not detected under these conditions", "Starch was detected but protein and reducing sugar were not detected under these conditions"], "Only the iodine result is positive, indicating starch under the test conditions."], ["A model enzyme activity graph shows temperatures of 10, 25, 37 and 60°C, with the highest point at 37°C. What can be concluded?", ["All enzymes work fastest at 37°C, just like the enzyme in this model", "Among tested temperatures, the enzyme works fastest at 37°C", "The enzyme works faster at temperatures above 37°C"], "The data support a maximum among the tested temperatures, not a universal rule."], ["Students compare the effect of pH on the activity of the same enzyme. Which experimental design is appropriate?", ["Vary only pH; control temperature, enzyme amount and substrate concentration", "Vary pH and temperature together; control enzyme and substrate amounts", "Vary pH and substrate amount together; control temperature and enzyme amount"], "A fair comparison changes only pH while keeping other relevant variables constant."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Digestive tract and organs','Enzymes and digestion','Nutrient absorption','Nutrients and functions','Test results and analysis'];
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+function digestArt(kind){
+ const T=(x,y,t,z=14,c='#54412d')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-family="Arial,Tahoma,sans-serif" font-weight="700" fill="'+c+'">'+t+'</text>';
+ const P=(d,c='#bd946b',w=2,fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const E=(x,y,rx,ry,f,stroke='#bf9b78',w=2)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const R=(x,y,w,h,f,stroke='#c9bb9d',sw=2,rx=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const G=(x,y,s,z)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+z+'</g>';
+ const arrow=(x1,y1,x2,y2,col='#428e85')=>{let a=Math.atan2(y2-y1,x2-x1),l=8;return P('M'+x1+' '+y1+'L'+x2+' '+y2,col,3)+P('M'+(x2-l*Math.cos(a-.55))+' '+(y2-l*Math.sin(a-.55))+'L'+x2+' '+y2+'L'+(x2-l*Math.cos(a+.55))+' '+(y2-l*Math.sin(a+.55)),col,3)};
+ const gold='#eeb365',teal='#429a88',rose='#d88d81',plum='#9e76ad';
+ const X=(x,y,xx,yy,t='X')=>P('M'+x+' '+y+'L'+xx+' '+yy,'#8a684d',2)+C(x,y,12,'#9b6c43')+T(x,y+5,t,14,'white');
+ function stomach(){return P('M151 14V43Q153 68 179 61Q211 36 247 62Q289 90 269 132Q252 169 198 169Q159 162 141 139Q128 116 102 117L90 106L127 88Q151 74 151 14Z','#b96d74',3,'#efb8b0')+P('M181 74Q236 64 246 104Q235 140 191 148M168 89Q181 111 226 115','#d28b86',3)}
+ function system(mark=''){
+  let a=P('M177 12V54','#be8a80',13)+E(177,13,21,8,'#f0bfb2','#c4867f',2);
+  a+=P('M177 48Q179 66 196 56Q227 35 253 59Q274 84 249 108Q224 123 199 113Q182 102 170 105L162 96Q178 85 177 48Z','#b96d74',2.5,'#efb8b0');
+  a+=P('M77 47Q120 31 164 46Q170 63 155 83Q110 96 77 70Z','#a66d60',2,'#ca8c77');
+  a+=E(144,82,8,13,'#86b77b','#679d66',2);
+  a+=P('M162 104Q196 87 232 104Q220 114 168 115Z','#ceab67',2,'#eacb87');
+  a+=P('M163 97Q142 104 158 120','#e7b78d',10);
+  a+=P('M114 123V165Q114 181 134 181H226Q246 181 246 165V124Q246 115 234 115H128','#bd8172',13);
+  a+=P('M151 119Q217 120 213 134Q156 142 145 151Q133 164 213 170','#edb58f',9);
+  a+=P('M181 181V194','#bd8172',11);
+  if(mark==='liver')a+=X(58,42,101,55);
+  if(mark==='pancreas')a+=X(290,100,220,106);
+  if(mark==='small')a+=X(286,149,210,150);
+  if(mark==='colon')a+=X(282,180,246,162);
+  return a;
+ }
+ function villus(target=''){
+  let a=P('M81 181Q91 151 95 113L112 58Q126 15 180 16Q234 15 248 58L265 113Q269 151 279 181Z','#ce8f87',3,'#fce1ce');
+  a+=P('M123 178V79Q123 44 150 43Q165 53 155 91L150 178','#cc6b7a',8)+P('M237 178V79Q237 44 210 43Q195 53 205 91L210 178','#669fc8',8)+P('M168 176V65Q180 44 192 65V176','#91bf80',11);
+  for(let i=0;i<9;i++)a+=C(117+((i*19)%128),42+((i*31)%112),2.8,'#d6a379');
+  if(target==='blood')a+=X(58,65,126,78);
+  if(target==='lacteal')a+=X(302,62,183,78);
+  return a;
+ }
+ function tube(x,col,t){return R(x-25,28,50,131,'#fff','#a4b1b7',2,17)+R(x-20,80,40,72,col,'none',0,12)+P('M'+(x-25)+' 38H'+(x+25),'#a4b1b7',2)+T(x,181,t,15)}
+ const chain=(x,y,n,c)=>Array.from({length:n},(_,i)=>C(x+i*24,y+(i%2)*10,10,c,'#b3896a',1.4)).join('');
+ const block=(a,b,c='#e6d7af')=>R(a,b,36,36,c,'#b8a072',2,7);
+ let a='';
+ switch(kind){
+ case 'pathway':a=system()+arrow(177,0,177,8)+T(72,185,tr('ทางเดินอาหาร','Digestive tract'),13);break;
+ case 'teeth':a=[0,1,2,3].map(i=>P('M'+(60+i*61)+' 43q-16 25 0 49q8 9 14 -7q14 16 23 -8q12 -25 -3 -34Z','#c7b08e',2,'#fff7e6')).join('')+arrow(180,105,180,141)+[0,1,2,3,4,5].map(i=>R(94+i*32,151+(i%2)*12,21,17,'#e7bc81','#cba16e',1,4)).join('');break;
+ case 'peristalsis':a=P('M34 62Q90 38 143 62Q180 94 217 62Q270 38 326 62L326 138Q270 162 217 138Q180 106 143 138Q90 162 34 138Z','#c7837e',2,'#f2c8ad')+E(136,100,29,23,'#c9a56f','#9e8050',2)+arrow(173,100,276,100)+P('M184 41V80M184 159V120','#a97361',3);break;
+ case 'stomach':a=stomach()+arrow(156,12,156,45)+chain(176,114,3,'#bcb2c9');break;
+ case 'liver':case 'pancreas':case 'small':case 'colon':a=system(kind);break;
+ case 'amylase':a=chain(45,80,6,gold)+arrow(191,99,232,99)+chain(252,65,3,gold)+chain(252,130,3,gold)+T(180,175,tr('เอนไซม์','Enzyme'),15);break;
+ case 'pepsin':a=chain(35,77,6,'#d7b0d8')+arrow(180,100,225,100)+chain(242,66,3,'#d7b0d8')+chain(242,131,3,'#d7b0d8')+T(180,178,'pH 2',19);break;
+ case 'bile':a=C(86,100,58,'#f7cf68','#d5ad4b',2)+arrow(150,100,206,100)+Array.from({length:10},(_,i)=>C(229+i%3*37,44+Math.floor(i/3)*38,13,'#f7cf68','#d5ad4b',2)).join('');break;
+ case 'lipase':a=C(81,100,48,'#f3d17d','#caaa59',3)+arrow(136,100,205,100)+P('M223 61L253 78L281 57M223 107L253 124L281 103','#c89150',6)+C(313,85,12,'#a6c6b2','#7ba18d',2);break;
+ case 'ph':a=R(45,30,270,136,'white','#c0c6b2',2,9)+T(117,59,'X',20)+T(246,59,'Y',20)+P('M180 40V155','#d2d4c6',2)+T(117,97,'pH 2',23,'#b76961')+T(246,97,'pH 7',23,'#4b9889')+T(180,149,tr('อัตราสูงสุด','Peak activity'),15);break;
+ case 'products':a=chain(30,90,6,'#d6b1d8')+arrow(180,90,223,90)+Array.from({length:6},(_,i)=>C(247+i%3*29,66+Math.floor(i/3)*56,10,'#d6b1d8','#b180bc',1.5)).join('');break;
+ case 'villi':case 'blood':a=villus(kind);break;
+ case 'lacteal':
+  a=P('M100 183L116 76Q125 20 180 20Q235 20 244 76L260 183Z','#c98c7d',3,'#fbe2cd');
+  a+=P('M139 181V88Q139 51 180 43','#c95162',8)+P('M180 43Q221 51 221 88V181','#4b86bb',8);
+  a+=P('M151 91Q169 79 180 91Q191 103 210 91M151 120Q169 108 180 120Q191 132 210 120','#b56b88',3);
+  a+=P('M180 181V79','#329966',20)+P('M180 181V79','#c5e9b5',13);
+  a+=P('M300 91H192','#265b45',3)+P('M192 91L202 84M192 91L202 98','#265b45',3)+C(311,91,16,'#1f7952')+T(311,97,'X',19,'white');
+  a+=P('M49 115H128','#9f5760',2)+P('M128 115L120 109M128 115L120 121','#9f5760',2);
+  if(lang==='en'){a+=T(57,80,'Blood',13)+T(57,96,'capillary',13)}else{a+=T(56,81,'หลอดเลือดฝอย',13);if(lang==='both')a+=T(56,98,'Blood capillary',10)}
+  break;
+ case 'surface':a=R(29,42,135,117,'#f9e2cd','#d4a684',2,7)+R(196,42,135,117,'#f9e2cd','#d4a684',2,7)+P('M39 89H154','#b87966',5)+P('M206 89Q213 44 220 89T234 89T248 89T262 89T276 89T290 89T304 89T318 89','#b87966',5)+T(97,179,'A',19)+T(264,179,'B',19);break;
+ case 'carbs':a=[0,1,2,3].map(i=>block(42+(i%2)*43,57+Math.floor(i/2)*43,'#f5dcb0')).join('')+arrow(141,100,215,100)+C(272,100,46,'#f9e7ad','#d9b866',2)+T(272,108,'ATP',25);break;
+ case 'protein':a=chain(38,74,6,'#d6b0d6')+arrow(174,110,225,110)+P('M232 61Q294 66 322 104Q291 148 232 151Z','#b698c7',2,'#e2cce7')+P('M243 84L301 104M243 104L301 104M243 124L301 104','#a98cbb',3);break;
+ case 'fat':a=C(84,100,52,'#f3ce6b','#d3ac5c',2)+arrow(145,100,204,100)+['A','D','E','K'].map((l,i)=>C(238+(i%2)*58,69+Math.floor(i/2)*60,23,'#c2ddab','#8fb67b',1.5)+T(238+(i%2)*58,75+Math.floor(i/2)*60,l,18)).join('');break;
+ case 'vitc':a=C(78,99,54,'#ffcf96','#e09e64',2)+T(78,107,'C',35,'#a87041')+arrow(141,100,205,100)+[0,1,2].map(i=>P('M222 '+(63+i*30)+'q18 -13 36 0t36 0','#b39ccf',7)).join('');break;
+ case 'calcium':a=P('M72 65Q40 44 48 23Q63 11 86 30L134 72Q158 56 174 75Q186 101 159 115Q142 120 132 107L82 67Z','#c3ad88',2,'#f7ebd6')+P('M218 47Q247 18 282 47Q310 91 281 147Q266 176 250 140Q234 175 218 147Q192 91 218 47Z','#c3ad88',2,'#fff7e4')+T(180,185,'Ca',23);break;
+ case 'fiber':a=R(38,47,284,108,'#f3dfb8','#cfb57a',2,12)+Array.from({length:12},(_,i)=>P('M'+(52+i*22)+' 66q13 23 0 45t0 28','#b29c63',3)).join('');break;
+ case 'iodine':a=tube(83,'#d7a65a',tr('ก่อน','Before'))+arrow(124,101,221,101)+tube(270,'#304375',tr('หลัง','After'));break;
+ case 'benedict':a=tube(90,'#c96f43','A')+tube(270,'#7ac1dd','B');break;
+ case 'biuret':a=tube(83,'#7ac1dd',tr('ก่อน','Before'))+arrow(124,101,221,101)+tube(270,'#9265b5',tr('หลัง','After'));break;
+ case 'table':a=tube(61,'#304375',tr('ไอโอดีน','Iodine'))+tube(180,'#7ac1dd',tr('ไบยูเร็ต','Biuret'))+tube(299,'#7ac1dd',tr('เบเนดิกต์','Benedict'));break;
+ case 'enzymegraph':a=P('M52 27V158H332','#8b9b8c',2.5)+P('M88 132L154 91L220 42L296 143','#a57f58',3)+[[88,132],[154,91],[220,42],[296,143]].map(([x,y])=>C(x,y,5,'#dd9865','#aa744c',1)).join('')+T(88,179,'10',14)+T(154,179,'25',14)+T(220,179,'37',14)+T(296,179,'60',14)+T(304,195,'°C',13)+T(103,23,tr('อัตรา','Rate'),13);break;
+ case 'control':a=tube(78,'#d2b9e2','pH 3')+tube(180,'#ece3ae','pH 7')+tube(282,'#b8dcca','pH 9');break;
+ default:a=system();
+ }
+ return '<svg viewBox="0 0 360 200" role="img" aria-label="'+tr('ภาพจำลองประกอบโจทย์','Question model diagram')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="digestBG" x2="1" y2="1"><stop stop-color="#fff7e8"/><stop offset="1" stop-color="#e9f7e6"/></linearGradient></defs>'+R(1,1,358,198,'url(#digestBG)','none',0,20)+a+'</svg>';
+}
+function diagram(j){return data[j][0]==='none'?'':digestArt(data[j][0]);}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><div class=art cell-cover-art>${digestArt('pathway')}</div><span>${dual('DIGESTIVE DISCOVERY • วิทยาศาสตร์สองภาษา ชุดที่ 06','Bilingual Science • Set 06')}</span><h1>${dual('ระบบย่อยอาหาร<br><span>และสารอาหาร</span>','DIGESTIVE<br>DISCOVERY')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div>`}
+function start(){student=who.value.trim()||tr('นักสำรวจ','Explorer');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+(diagram(j)?'<p>'+diagram(j)+'</p>':'')+'<b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["sequence", "ลำดับ"], ["route", "เส้นทาง"], ["digestive tract", "ทางเดินอาหาร"], ["esophagus", "หลอดอาหาร"], ["small intestine", "ลำไส้เล็ก"], ["large intestine", "ลำไส้ใหญ่"]], [["teeth", "ฟัน"], ["break", "บดให้แตก"], ["smaller pieces", "ชิ้นเล็กลง"], ["food molecules", "โมเลกุลอาหาร"], ["mechanical digestion", "การย่อยเชิงกล"], ["absorption", "การดูดซึม"]], [["esophageal wall", "ผนังหลอดอาหาร"], ["contracts", "หดตัว"], ["waves", "คลื่น"], ["food bolus", "ก้อนอาหาร"], ["mechanism", "กลไก"], ["peristalsis", "การบีบตัวเป็นคลื่น"]], [["mechanical", "เชิงกล"], ["chemical", "เชิงเคมี"], ["stomach", "กระเพาะอาหาร"], ["mixing", "การคลุกเคล้า"], ["protein digestion", "การย่อยโปรตีน"], ["producing", "การสร้าง"]], [["organ", "อวัยวะ"], ["produces", "สร้าง"], ["bile", "น้ำดี"], ["while", "ในขณะที่"], ["gallbladder", "ถุงน้ำดี"], ["stores", "เก็บ"]], [["lies near", "อยู่ใกล้"], ["releases", "ปล่อย"], ["digestive juice", "น้ำย่อย"], ["containing", "ประกอบด้วย"], ["enzymes", "เอนไซม์"], ["pancreas", "ตับอ่อน"]], [["food substance", "สารในอาหาร"], ["salivary amylase", "อะไมเลสในน้ำลาย"], ["begin", "เริ่ม"], ["digest", "ย่อย"], ["mouth", "ปาก"], ["starch", "แป้ง"]], [["pepsin", "เพปซิน"], ["acidic environment", "สภาพกรด"], ["stomach", "กระเพาะอาหาร"], ["breaks", "สลาย"], ["proteins", "โปรตีน"], ["peptide chains", "สายเปปไทด์"]], [["disperses", "ทำให้กระจาย"], ["fat droplets", "หยดไขมัน"], ["smaller", "เล็กลง"], ["digestion", "การย่อย"], ["surface area", "พื้นที่ผิว"], ["lipase", "ไลเปส"]], [["pancreatic", "จากตับอ่อน"], ["lipase", "ไลเปส"], ["role", "บทบาท"], ["digesting", "กำลังย่อย"], ["triglycerides", "ไตรกลีเซอไรด์"], ["fats", "ไขมัน"]], [["enzyme", "เอนไซม์"], ["fastest", "เร็วที่สุด"], ["pH", "ค่าพีเอช"], ["while", "ในขณะที่"], ["pepsin", "เพปซิน"], ["suitable", "เหมาะสม"]], [["digested", "ถูกย่อย"], ["building blocks", "หน่วยย่อย"], ["body", "ร่างกาย"], ["new proteins", "โปรตีนใหม่"], ["main units", "หน่วยหลัก"], ["amino acids", "กรดอะมิโน"]], [["most", "ส่วนใหญ่"], ["chemical digestion", "การย่อยเชิงเคมี"], ["nutrient", "สารอาหาร"], ["absorption", "การดูดซึม"], ["occur", "เกิดขึ้น"], ["small intestine", "ลำไส้เล็ก"]], [["finger-like projections", "ส่วนยื่นคล้ายนิ้ว"], ["villi", "วิลไลหรือปุ่มดูดซึม"], ["lining", "เยื่อบุ"], ["feature", "ลักษณะ"], ["surface area", "พื้นที่ผิว"], ["contact", "การสัมผัส"]], [["villus", "วิลลัส"], ["network", "เครือข่าย"], ["blood capillaries", "หลอดเลือดฝอย"], ["pair", "คู่"], ["absorbed", "ถูกดูดซึม"], ["glucose", "กลูโคส"]], [["lymphatic vessel", "หลอดน้ำเหลือง"], ["lacteal", "หลอดน้ำเหลืองในวิลลัส"], ["receive", "รับ"], ["absorptive cells", "เซลล์ดูดซึม"], ["lipids", "ไขมัน"], ["chylomicrons", "ไคโลไมครอน"]], [["material", "สิ่งที่เหลือ"], ["remaining", "ที่เหลืออยู่"], ["enters", "เข้าสู่"], ["large intestine", "ลำไส้ใหญ่"], ["electrolytes", "เกลือแร่"], ["feces", "อุจจาระ"]], [["model", "แบบจำลอง"], ["smooth surface", "ผิวเรียบ"], ["folds", "รอยพับ"], ["outer size", "ขนาดภายนอก"], ["equal", "เท่ากัน"], ["absorption", "การดูดซึม"]], [["carbohydrates", "คาร์โบไฮเดรต"], ["starch", "แป้ง"], ["sugars", "น้ำตาล"], ["role", "บทบาท"], ["energy", "พลังงาน"], ["cellular activities", "กิจกรรมของเซลล์"]], [["cell model", "แบบจำลองเซลล์"], ["equal amounts", "ปริมาณเท่ากัน"], ["essential amino acid", "กรดอะมิโนจำเป็น"], ["synthesis", "การสังเคราะห์"], ["sequence", "ลำดับ"], ["replace", "แทนที่"]], [["dietary fats", "ไขมันจากอาหาร"], ["support", "ช่วยส่งเสริม"], ["absorption", "การดูดซึม"], ["certain", "บางชนิด"], ["vitamins", "วิตามิน"], ["convert", "เปลี่ยน"]], [["culture", "การเพาะเลี้ยง"], ["connective tissue", "เนื้อเยื่อเกี่ยวพัน"], ["collagen", "คอลลาเจน"], ["reduced stability", "ความเสถียรลดลง"], ["modification", "การปรับแต่ง"], ["building block", "หน่วยย่อย"]], [["intestinal lining", "เยื่อบุลำไส้"], ["calcium uptake", "การดูดซึมแคลเซียม"], ["vitamin D activity", "การทำงานของวิตามินดี"], ["units", "หน่วย"], ["inference", "ข้อสรุปจากข้อมูล"], ["determining", "กำหนด"]], [["simulated data", "ข้อมูลจำลอง"], ["exposure", "การสัมผัส"], ["retain", "ยังคงเหลือ"], ["microbes", "จุลินทรีย์"], ["resists", "ทนต่อ"], ["break down", "ย่อยสลาย"]], [["food sample", "ตัวอย่างอาหาร"], ["tested", "ถูกทดสอบ"], ["iodine", "ไอโอดีน"], ["yellow-brown", "น้ำตาลเหลือง"], ["blue-black", "น้ำเงินดำ"], ["detected", "ตรวจพบ"]], [["sample", "ตัวอย่าง"], ["orange-red", "ส้มแดง"], ["Benedict's test", "การทดสอบเบเนดิกต์"], ["result", "ผล"], ["stays blue", "ยังคงสีฟ้า"], ["reducing sugar", "น้ำตาลรีดิวซ์"]], [["Biuret test", "การทดสอบไบยูเร็ต"], ["changes", "เปลี่ยน"], ["violet", "ม่วง"], ["nutrient", "สารอาหาร"], ["responsible", "เป็นสาเหตุ"], ["protein", "โปรตีน"]], [["sample", "ตัวอย่าง"], ["iodine", "ไอโอดีน"], ["Biuret", "ไบยูเร็ต"], ["conclusion", "ข้อสรุป"], ["detected", "ตรวจพบ"], ["conditions", "เงื่อนไข"]], [["model enzyme", "เอนไซม์สมมติ"], ["activity", "การทำงาน"], ["graph", "กราฟ"], ["temperatures", "อุณหภูมิ"], ["highest point", "จุดสูงสุด"], ["concluded", "สรุปได้"]], [["compare", "เปรียบเทียบ"], ["effect", "ผล"], ["pH", "ค่าพีเอช"], ["experimental design", "การออกแบบการทดลอง"], ["enzyme amount", "ปริมาณเอนไซม์"], ["substrate", "สารตั้งต้น"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board class="${p==='none'?'no-art':p==='lacteal'?'lacteal-board':''}">${p==='none'?'':`<section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section>`}<section><small>${p==='none'?icons[m]+' '+tr('หมวด','Mission')+' 0'+(m+1)+' • '+chapter(m)+' · ':''}${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('ระบบย่อยอาหารและสารอาหาร','Digestive Discovery')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>

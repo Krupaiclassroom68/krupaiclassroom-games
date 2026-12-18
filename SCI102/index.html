@@ -1,0 +1,351 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • Respiratory Explorer | ระบบหายใจ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+
+/* Cell Explorer – violet and turquoise edition */
+body{background:radial-gradient(#d9d3f5 1px,transparent 1px) 0 0/19px 19px,#f7f5ff;color:#292051}
+nav{background:#f7f5ff}small,b{color:#5545a7}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#654bc8;color:white;border-color:#654bc8}
+.hero{background:radial-gradient(circle at 80% 20%,#2ab5c1 0%,transparent 37%),linear-gradient(125deg,#25164e,#5946b5 68%,#315ba8);padding:5%}
+.hero h1{font-size:clamp(42px,6.0vw,92px);line-height:1.14;letter-spacing:-1px;max-width:68%;margin:20px 0}
+.hero span{color:#9fffee}.hero .details{max-width:70%}
+.cell-cover-art{display:flex;align-items:center;opacity:1;width:42%;right:2%;height:auto;top:22%;filter:drop-shadow(0 15px 25px #17164f88);transform:rotate(-5deg)}
+.cell-cover-art svg{width:100%;height:auto;border:3px solid #c4ffef88;border-radius:22px;background:#e9efff}
+.tiles article{border-bottom-color:#8c72db;background:linear-gradient(145deg,#fff,#f6f3ff)}
+#board{border:1px solid #e1d9f6}#board svg{background:#f3efff}
+.vocab-card{background:linear-gradient(145deg,#f4f0ff,#eafbf9);border-color:#d8cdf5}.vocab-card strong{color:#5945b7}
+@media(max-width:800px){.hero .cell-cover-art{display:none}.hero h1,.hero .details{max-width:100%}}
+
+/* Cell Division Lab — deep blue and amber */
+body{background:radial-gradient(#c8dcf1 1px,transparent 1px) 0 0/19px 19px,#eff6ff;color:#183351}
+nav{background:#eff6ff}small,b{color:#1e5da2}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#2266b3;color:white;border-color:#2266b3}
+.hero{background:radial-gradient(circle at 80% 22%,#28a9bd 0%,transparent 36%),linear-gradient(125deg,#102744,#174c85 66%,#1f7f9f)}
+.hero span{color:#ffd08a}.hero h1{font-size:clamp(39px,5.7vw,82px)}.hero h1 span{font-size:.73em}
+.tiles article{border-bottom-color:#eda359;background:linear-gradient(145deg,#fff,#eff7ff)}
+#board{border:1px solid #d8e7f4}#board svg{background:#e3f5ff}
+.vocab-card{background:linear-gradient(145deg,#f0f8ff,#fff9ed);border-color:#d2e4f3}.vocab-card strong{color:#215b9b}
+
+/* Blood & Circulation Lab — ruby, rose and navy */
+body{background:radial-gradient(#eed3dc 1px,transparent 1px) 0 0/19px 19px,#fff6f8;color:#40263e}
+nav{background:#fff6f8}small,b{color:#a13c63}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#b74670;color:white;border-color:#b74670}
+.hero{background:radial-gradient(circle at 80% 22%,#b94773 0%,transparent 36%),linear-gradient(125deg,#2b1f43,#733052 65%,#28456f)}
+.hero span{color:#ffc0cc}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.75em}
+.tiles article{border-bottom-color:#dd7497;background:linear-gradient(145deg,#fff,#fff1f5)}
+#board{border:1px solid #f0d9e2}#board svg{background:#fff1f5}
+.vocab-card{background:linear-gradient(145deg,#fff1f5,#edf7ff);border-color:#ebccd9}.vocab-card strong{color:#ad426d}
+
+/* Respiratory Explorer — aqua, mint and deep teal */
+body{background:radial-gradient(#bfdfdf 1px,transparent 1px) 0 0/19px 19px,#effbf9;color:#184b59}
+nav{background:#effbf9}small,b{color:#187e84}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#168d91;color:white;border-color:#168d91}
+.hero{background:radial-gradient(circle at 80% 22%,#46c9c2 0%,transparent 39%),linear-gradient(125deg,#153b53,#177f8b 66%,#237ca3)}
+.hero span{color:#d1ffdd}.hero h1{font-size:clamp(38px,5.4vw,80px)}.hero h1 span{font-size:.85em}
+.tiles article{border-bottom-color:#64c4b5;background:linear-gradient(145deg,#fff,#eafcf7)}
+#board{border:1px solid #d6efea}#board svg{background:#eefbf7}
+.vocab-card{background:linear-gradient(145deg,#eafbf7,#edf7ff);border-color:#cce8e2}.vocab-card strong{color:#187e84}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["nose", "อากาศที่หายใจเข้าทางจมูกผ่านโพรงจมูกก่อนเข้าสู่คอหอย หน้าที่สำคัญของโพรงจมูกคืออะไร", ["กรอง อุ่น และเพิ่มความชื้นให้อากาศ", "แลกเปลี่ยนแก๊สกับเลือดเป็นหลัก", "สร้างเม็ดเลือดแดง"], "ก", "ขนจมูก เมือก และเยื่อบุโพรงจมูกช่วยกรอง อุ่น และเพิ่มความชื้นให้อากาศ"], ["epiglottis", "ขณะกลืนอาหาร โครงสร้าง X ช่วยปิดทางเข้าสู่กล่องเสียงเพื่อลดโอกาสที่อาหารเข้าสู่หลอดลม โครงสร้างนี้คืออะไร", ["ฝาปิดกล่องเสียง", "ถุงลมปอด", "กะบังลม"], "ก", "ฝาปิดกล่องเสียงช่วยปิดทางเข้ากล่องเสียงขณะกลืนอาหาร"], ["trachea", "หลอดลมคอมีวงกระดูกอ่อนรูปตัว C หน้าที่สำคัญของวงกระดูกอ่อนคืออะไร", ["สร้างออกซิเจนให้เลือด", "สูบฉีดเลือดไปปอด", "ช่วยให้หลอดลมคอไม่แฟบปิดขณะอากาศไหลผ่าน"], "ค", "วงกระดูกอ่อนช่วยค้ำจุนหลอดลมคอให้ช่องทางเดินอากาศเปิดอยู่"], ["bronchi", "จากภาพ หลอดลมคอแยกเป็นท่อ X สองข้างเข้าสู่ปอด ท่อ X เรียกว่าอะไร", ["หลอดเลือดแดงปอด", "หลอดอาหาร", "หลอดลมหลักซ้ายและขวา"], "ค", "หลอดลมคอแยกเป็นหลอดลมหลักซ้ายและขวา จากนั้นแตกแขนงเป็นหลอดลมเล็กลง"], ["cilia", "เยื่อบุหลอดลมมีเมือกและซิเลียจำนวนมาก ทำงานร่วมกันอย่างไร", ["ซิเลียลำเลียงเลือดออกจากปอด", "เมือกดักจับฝุ่น ซิเลียพัดเมือกไปทางคอหอย", "เมือกสร้างคาร์บอนไดออกไซด์"], "ข", "เมือกดักจับสิ่งแปลกปลอม ซิเลียเคลื่อนเมือกขึ้นสู่คอหอยเพื่อช่วยกำจัดออกจากทางเดินหายใจ"], ["pathway", "ข้อใดเรียงลำดับเส้นทางอากาศจากจมูกไปยังถุงลมปอดได้ถูกต้องที่สุด", ["โพรงจมูก → คอหอย → กล่องเสียง → หลอดลมคอ → หลอดลมหลัก → หลอดลมฝอย → ถุงลม", "โพรงจมูก → ถุงลม → หลอดลมคอ → กล่องเสียง", "โพรงจมูก → หลอดอาหาร → กระเพาะอาหาร → ถุงลม"], "ก", "อากาศผ่านโพรงจมูก คอหอย กล่องเสียง หลอดลมคอ และหลอดลมที่แตกแขนงจนถึงถุงลม"], ["inhale", "เมื่อหายใจเข้าในภาวะปกติ กะบังลมเปลี่ยนแปลงอย่างไร", ["คลายตัวและเคลื่อนสูงขึ้น", "ไม่เปลี่ยนแปลงเลย", "หดตัวและเคลื่อนต่ำลง"], "ค", "กะบังลมหดตัวและแบนลง ทำให้ปริมาตรช่องอกเพิ่มขึ้น"], ["exhale", "ขณะหายใจออกตามปกติโดยไม่ออกแรง กะบังลมมีลักษณะอย่างไร", ["หดตัวและแบนราบลง", "คลายตัวและโค้งสูงขึ้น", "เคลื่อนต่ำลงตลอดเวลา"], "ข", "เมื่อคลายตัว กะบังลมกลับเป็นรูปโดมและปริมาตรช่องอกลดลง"], ["ribs", "ขณะหายใจเข้า กล้ามเนื้อระหว่างซี่โครงชั้นนอกหดตัว ทำให้ซี่โครงและช่องอกเปลี่ยนอย่างไร", ["ซี่โครงลดลงและหุบเข้า ปริมาตรช่องอกลดลง", "ซี่โครงไม่เคลื่อนที่เลย", "ซี่โครงยกขึ้นและกางออก ปริมาตรช่องอกเพิ่มขึ้น"], "ค", "กล้ามเนื้อระหว่างซี่โครงชั้นนอกช่วยยกซี่โครง ทำให้ช่องอกกว้างขึ้นขณะหายใจเข้า"], ["pressure", "เมื่อปริมาตรช่องอกเพิ่มขึ้นในช่วงหายใจเข้า ความดันอากาศภายในถุงลมเทียบกับภายนอกเปลี่ยนอย่างไร", ["ลดต่ำกว่าความดันบรรยากาศชั่วขณะ", "สูงกว่าความดันบรรยากาศตลอดเวลา", "เท่ากับความดันบรรยากาศตลอดเวลา"], "ก", "เมื่อปอดขยายตัว ความดันในถุงลมลดกว่าภายนอกชั่วขณะ ทำให้อากาศไหลเข้า"], ["lungs", "พิจารณาภาพ A และ B ที่แสดงการหายใจต่างระยะกัน ภาพใดแสดงการหายใจเข้า", ["ภาพ A เพราะกะบังลมต่ำลงและปอดขยาย", "ภาพ B เพราะกะบังลมสูงขึ้น", "ทั้งสองภาพเป็นการหายใจเข้า"], "ก", "ภาพ A มีปริมาตรช่องอกมากขึ้นและกะบังลมแบนลง สอดคล้องกับการหายใจเข้า"], ["bottle", "ในแบบจำลองปอดแบบขวด เมื่อลากแผ่นยางด้านล่างลง ลูกโป่งภายในพองขึ้น แผ่นยางแทนอวัยวะใด", ["กะบังลม", "หลอดลมคอ", "หัวใจ"], "ก", "แผ่นยางที่ดึงลงเพิ่มปริมาตรภายในขวด ทำให้ความดันลดและอากาศเข้าลูกโป่ง คล้ายกะบังลมขณะหายใจเข้า"], ["alveoli", "ถุงลมปอดจำนวนมากมีขนาดเล็กและผนังบาง ลักษณะนี้มีประโยชน์สำคัญอย่างไร", ["เพิ่มความหนาของผนังเพื่อเก็บแก๊ส", "เพิ่มพื้นที่ผิวและลดระยะทางในการแพร่ของแก๊ส", "ทำให้ออกซิเจนไม่สัมผัสเลือด"], "ข", "ถุงลมจำนวนมากรวมกันมีพื้นที่ผิวใหญ่ ผนังบางช่วยให้แก๊สแพร่ได้มีประสิทธิภาพ"], ["oxygen", "ในภาพถุงลมปอด X กับหลอดเลือดฝอย Y ภายใต้สภาวะปกติ ออกซิเจนแพร่สุทธิไปทางใด", ["จากถุงลม X เข้าสู่เลือด Y", "จากเลือด Y เข้าสู่ถุงลม X", "ไม่มีการแพร่ของออกซิเจน"], "ก", "ความดันย่อยออกซิเจนในถุงลมสูงกว่าเลือดที่ไหลมาจากหัวใจขวา ออกซิเจนจึงแพร่เข้าสู่เลือด"], ["carbon", "ที่ถุงลมปอด คาร์บอนไดออกไซด์เคลื่อนที่สุทธิอย่างไร", ["จากเลือดเข้าสู่ถุงลมแล้วถูกหายใจออก", "จากถุงลมเข้าสู่เลือดเท่านั้น", "จากอากาศเข้าสู่หัวใจโดยตรง"], "ก", "คาร์บอนไดออกไซด์จากเลือดแพร่เข้าสู่อากาศในถุงลมและออกจากร่างกายขณะหายใจออก"], ["diffusion", "การแลกเปลี่ยนออกซิเจนและคาร์บอนไดออกไซด์ผ่านผนังถุงลมและหลอดเลือดฝอยเกิดด้วยกระบวนการใดเป็นหลัก", ["การลำเลียงแบบใช้พลังงานโดยเม็ดเลือดแดง", "การแพร่ตามความแตกต่างของความดันย่อยของแก๊ส", "ออสโมซิสของน้ำ"], "ข", "แก๊สแพร่จากบริเวณที่มีความดันย่อยของแก๊สชนิดนั้นสูงไปต่ำโดยไม่ต้องใช้ ATP โดยตรง"], ["surface", "สมมติว่าผนังแลกเปลี่ยนแก๊ส A หนากว่า B แต่ปัจจัยอื่นเท่ากัน แก๊สจะแพร่ผ่านผนังใดได้รวดเร็วกว่าตามหลักการแพร่", ["A เพราะผนังหนากว่า", "เท่ากันเสมอ", "B เพราะระยะทางการแพร่สั้นกว่า"], "ค", "ถ้าปัจจัยอื่นคงที่ ผนังที่บางกว่าทำให้ระยะทางการแพร่สั้นและมีอัตราแพร่สูงกว่า"], ["exchange", "เลือดที่ไหลออกจากหลอดเลือดฝอยรอบถุงลมปอดตามปกติ เมื่อเทียบกับเลือดที่ไหลเข้า มีการเปลี่ยนแปลงอย่างไร", ["มีออกซิเจนเพิ่มและคาร์บอนไดออกไซด์ลดลง", "มีออกซิเจนลดและคาร์บอนไดออกไซด์เพิ่ม", "ไม่มีการเปลี่ยนแปลงของแก๊ส"], "ก", "การแลกเปลี่ยนแก๊สที่ถุงลมทำให้เลือดรับออกซิเจนและปล่อยคาร์บอนไดออกไซด์"], ["hb", "ออกซิเจนส่วนใหญ่ที่ถูกลำเลียงจากปอดไปทั่วร่างกายไปกับสารใดในเม็ดเลือดแดง", ["ไฟบริน", "น้ำย่อยอะไมเลส", "ฮีโมโกลบิน"], "ค", "ฮีโมโกลบินจับออกซิเจนได้ย้อนกลับและเป็นตัวลำเลียงออกซิเจนหลักในเลือด"], ["bicarbonate", "คาร์บอนไดออกไซด์ส่วนใหญ่ถูกลำเลียงในเลือดในรูปใด", ["แก๊สออกซิเจน", "กลูโคส", "ไบคาร์บอเนตไอออน"], "ค", "คาร์บอนไดออกไซด์จำนวนมากเปลี่ยนเป็นไบคาร์บอเนตไอออนซึ่งละลายในเลือดและลำเลียงกลับไปยังปอด"], ["mitochondria", "ออกซิเจนที่ส่งมาถึงเซลล์มีบทบาทสำคัญในการหายใจระดับเซลล์แบบใช้ออกซิเจน ซึ่งเกี่ยวข้องกับออร์แกเนลล์ใดมากที่สุด", ["ไมโทคอนเดรีย", "ผนังเซลล์", "กอลจิคอมเพล็กซ์"], "ก", "ไมโทคอนเดรียเป็นแหล่งสำคัญของการสร้าง ATP ผ่านการหายใจระดับเซลล์แบบใช้ออกซิเจน"], ["internal", "การแลกเปลี่ยนแก๊สระหว่างหลอดเลือดฝอยในเนื้อเยื่อกับเซลล์ร่างกายตามปกติ ออกซิเจนมีทิศทางสุทธิอย่างไร", ["จากเซลล์เนื้อเยื่อเข้าสู่เลือดเสมอ", "จากเลือดเข้าสู่เซลล์เนื้อเยื่อ", "จากถุงลมเข้าสู่หลอดลมคอ"], "ข", "เซลล์ใช้ O₂ ในการหายใจระดับเซลล์ จึงมีการแพร่สุทธิจากเลือดสู่เนื้อเยื่อในภาวะปกติ"], ["products", "ข้อใดเป็นผลิตผลโดยรวมที่สำคัญของการหายใจระดับเซลล์แบบใช้ออกซิเจนจากกลูโคส", ["ออกซิเจนและกลูโคส", "ATP คาร์บอนไดออกไซด์ และน้ำ", "แป้งและไนโตรเจน"], "ข", "ในกระบวนการหายใจระดับเซลล์แบบใช้ออกซิเจน กลูโคสถูกสลายโดยมีออกซิเจนให้พลังงานในรูป ATP และได้คาร์บอนไดออกไซด์กับน้ำ"], ["activity", "เมื่อกล้ามเนื้อทำงานมากขึ้น เซลล์ใช้พลังงานเพิ่มขึ้น ข้อใดอธิบายการหายใจที่มักเร็วขึ้นได้เหมาะสม", ["ทำให้เซลล์หยุดใช้ออกซิเจน", "ทำให้หัวใจหยุดส่งเลือดไปปอด", "เพิ่มการนำออกซิเจนเข้าและกำจัดคาร์บอนไดออกไซด์ที่สร้างเพิ่มขึ้น"], "ค", "เซลล์ที่ทำงานมากขึ้นต้องการ ATP และสร้างคาร์บอนไดออกไซด์มากขึ้น การหายใจที่เร็วขึ้นช่วยแลกเปลี่ยนแก๊สให้เหมาะกับความต้องการ"], ["rate", "นักเรียนสังเกตการเคลื่อนไหวของทรวงอกในแบบจำลองได้ 9 รอบใน 30 วินาที หากอัตราคงที่ จะเท่ากับกี่รอบต่อนาที", ["9 รอบต่อนาที", "18 รอบต่อนาที", "27 รอบต่อนาที"], "ข", "30 วินาทีเท่ากับครึ่งนาที จึงนำ 9 คูณ 2 ได้ 18 รอบต่อนาที"], ["volume", "เครื่องจำลองปอดรับอากาศ 500 มิลลิลิตรต่อรอบ และทำงาน 12 รอบต่อนาที ปริมาตรอากาศที่รับเข้าต่อนาทีเท่าใด", ["512 มิลลิลิตร", "4,800 มิลลิลิตร", "6,000 มิลลิลิตร"], "ค", "ปริมาตรอากาศรวมต่อนาที = ปริมาตรต่อรอบ × จำนวนรอบต่อนาที = 500 × 12 = 6,000 มิลลิลิตร"], ["gasdata", "ตารางแสดงอากาศ A มี O₂ ประมาณ 21% และ CO₂ ประมาณ 0.04% ส่วน B มี O₂ ประมาณ 16% และ CO₂ ประมาณ 4% ข้อใดสรุปเหมาะสม", ["A เป็นอากาศหายใจออก และ B เป็นอากาศหายใจเข้า", "A เป็นอากาศหายใจเข้า และ B เป็นอากาศหายใจออก", "B ไม่มีออกซิเจนเลย"], "ข", "อากาศหายใจออกโดยทั่วไปมีออกซิเจนลดลงและคาร์บอนไดออกไซด์เพิ่มขึ้นเมื่อเทียบกับอากาศหายใจเข้า ค่าจริงอาจแปรผัน"], ["limit", "แบบจำลองปอดแบบขวดมีขวดพลาสติกแข็งและแผ่นยางด้านล่าง ข้อใดอธิบายข้อจำกัดของแบบจำลองได้ถูกต้อง", ["ขวดแสดงการแลกเปลี่ยนแก๊สในเลือดได้สมบูรณ์", "ลูกโป่งสร้างฮีโมโกลบินได้", "ขวดแข็งไม่สามารถแสดงการเคลื่อนไหวของซี่โครงจริงได้ครบถ้วน"], "ค", "ผนังขวดแข็งไม่ขยับเหมือนทรวงอกจริง จึงจำลองการทำงานของซี่โครงได้ไม่ครบ"], ["fair", "นักเรียนใช้แบบจำลองศึกษาผลของขนาดช่องอากาศต่ออัตราการพองของลูกโป่ง ข้อใดเป็นการทดลองที่ยุติธรรม", ["เปลี่ยนทั้งช่องอากาศและชนิดลูกโป่งทุกครั้ง", "เปลี่ยนเฉพาะขนาดช่องอากาศและใช้ลูกโป่งชนิดเดียวกัน โดยดึงแผ่นยางระยะเท่ากัน", "ไม่เปลี่ยนขนาดช่องอากาศและไม่บันทึกผล"], "ข", "ควบคุมปัจจัยอื่นให้เท่ากัน เปลี่ยนเฉพาะตัวแปรต้นคือขนาดช่องอากาศ แล้ววัดผลที่เกิดขึ้น"], ["summary", "ระบบหายใจและระบบหมุนเวียนเลือดทำงานประสานกันอย่างไร", ["ระบบหายใจสร้างเม็ดเลือดแดง และระบบหมุนเวียนสร้างอากาศ", "ระบบหายใจแลกเปลี่ยนแก๊สกับอากาศ ระบบหมุนเวียนเลือดลำเลียงแก๊สระหว่างปอดกับเนื้อเยื่อ", "ทั้งสองระบบทำงานแยกกันโดยไม่เกี่ยวข้อง"], "ข", "ปอดแลกเปลี่ยนแก๊สกับเลือด ส่วนหัวใจและหลอดเลือดลำเลียงออกซิเจนไปยังเนื้อเยื่อและนำคาร์บอนไดออกไซด์กลับสู่ปอด"]],abc='กขค',parts=['ทางเดินอากาศและอวัยวะ','กลไกการหายใจ','การแลกเปลี่ยนแก๊ส','การลำเลียงแก๊สและพลังงาน','คำนวณและวิเคราะห์การทดลอง'],icons=['🫁','💨','🔬','⚡','🧪'];
+const english=[["Inhaled air passes through the nasal cavity before reaching the pharynx. What is an important function of the nasal cavity?", ["Filter, warm, and humidify air", "Exchange gases with blood as its main role", "Produce red blood cells"], "The nasal cavity helps filter, warm, and humidify incoming air."], ["During swallowing, structure X helps cover the entrance to the larynx and keeps food out of the airway. What is X?", ["Epiglottis", "Alveolus", "Diaphragm"], "The epiglottis helps cover the laryngeal entrance during swallowing."], ["The trachea has C-shaped cartilage rings. What is their main function?", ["Produce oxygen for the blood", "Pump blood to the lungs", "Help keep the airway open"], "Cartilage rings support the trachea and help prevent airway collapse."], ["The trachea divides into two tubes X that enter the lungs. What are these tubes called?", ["Pulmonary arteries", "Esophagus", "Left and right main bronchi"], "The trachea branches into the two main bronchi, which divide into smaller airways."], ["The airway lining contains mucus and many cilia. How do they work together?", ["Cilia transport blood out of the lungs", "Mucus traps dust and cilia move it toward the pharynx", "Mucus produces carbon dioxide"], "Mucus traps inhaled particles; cilia move mucus toward the pharynx."], ["Which sequence correctly shows the airflow route from the nose to the alveoli?", ["Nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli", "Nasal cavity → alveoli → trachea → larynx", "Nasal cavity → esophagus → stomach → alveoli"], "Air travels through the nasal cavity, pharynx, larynx, trachea, and branching airways to the alveoli."], ["During normal inhalation, what happens to the diaphragm?", ["It relaxes and moves upward", "It does not change", "It contracts and moves downward"], "The diaphragm contracts and flattens, increasing thoracic volume."], ["During quiet exhalation, what happens to the diaphragm?", ["It contracts and flattens", "It relaxes and curves upward", "It moves downward continuously"], "The diaphragm relaxes and returns to a dome shape as thoracic volume decreases."], ["When the external intercostal muscles contract during inhalation, how do the ribs and chest change?", ["The ribs move down and inward, decreasing chest volume", "The ribs do not move", "The ribs move up and outward, increasing chest volume"], "External intercostal muscles lift the ribs and help expand the chest."], ["As thoracic volume increases during inhalation, how does air pressure inside the alveoli change relative to atmospheric pressure?", ["It becomes temporarily lower", "It stays higher at all times", "It stays equal at all times"], "Lung expansion briefly lowers alveolar pressure below atmospheric pressure, drawing air inward."], ["Diagrams A and B show different phases of breathing. Which diagram represents inhalation?", ["A, because the diaphragm moves down and the lungs expand", "B, because the diaphragm moves up", "Both diagrams show inhalation"], "A shows a flattened diaphragm and expanded lungs, indicating inhalation."], ["In a bottle lung model, pulling the rubber sheet downward makes the balloons inside inflate. What body structure does the sheet represent?", ["Diaphragm", "Trachea", "Heart"], "Pulling the sheet increases internal volume and lowers pressure, modeling the diaphragm during inhalation."], ["Many small alveoli have thin walls. What is the main benefit of these features?", ["A thick wall for storing gases", "A large surface area and a short diffusion distance for gases", "Preventing oxygen from contacting blood"], "Numerous alveoli increase surface area, while thin walls shorten the diffusion distance."], ["Diagram X shows an alveolus and Y a capillary. Under normal conditions, which way does oxygen diffuse overall?", ["From alveolus X into blood Y", "From blood Y into alveolus X", "Oxygen does not diffuse"], "Oxygen diffuses from alveolar air into incoming pulmonary capillary blood."], ["At the alveoli, how does carbon dioxide move overall?", ["From blood into the alveoli and then out through exhalation", "Only from alveoli into blood", "From the air directly into the heart"], "Carbon dioxide diffuses from pulmonary capillary blood into alveolar air and is exhaled."], ["Which process mainly drives oxygen and carbon dioxide exchange across the alveolar and capillary walls?", ["Active transport by red blood cells", "Diffusion down partial pressure gradients", "Osmosis of water"], "Gases diffuse from higher to lower partial pressure without direct ATP expenditure."], ["Assume gas exchange barrier A is thicker than B and all other factors are equal. Across which barrier is diffusion faster?", ["A, because the barrier is thicker", "Always the same rate", "B, because the diffusion distance is shorter"], "A thinner barrier gives a shorter diffusion path and generally a higher diffusion rate, other factors equal."], ["Compared with incoming blood, how does blood leaving the alveolar capillaries normally change?", ["It gains oxygen and loses carbon dioxide", "It loses oxygen and gains carbon dioxide", "Its gas content does not change"], "Blood gains oxygen and releases carbon dioxide at the alveoli."], ["Most oxygen transported from the lungs throughout the body is carried by which substance in red blood cells?", ["Fibrin", "Amylase", "Hemoglobin"], "Hemoglobin reversibly binds oxygen and is the main oxygen carrier in blood."], ["Most carbon dioxide is transported in the blood in which form?", ["Oxygen gas", "Glucose", "Bicarbonate ions"], "Much carbon dioxide is converted into bicarbonate ions for transport back to the lungs."], ["Oxygen delivered to cells plays an important role in aerobic cellular respiration. Which organelle is most closely involved?", ["Mitochondria", "Cell wall", "Golgi apparatus"], "Mitochondria are major sites of ATP production through aerobic cellular respiration."], ["During gas exchange between tissue capillaries and body cells, what is the normal net direction of oxygen movement?", ["Always from tissue cells to blood", "From blood to tissue cells", "From alveoli to trachea"], "Oxygen moves from blood into tissues where it is used for cellular respiration."], ["Which are important overall products of aerobic cellular respiration using glucose?", ["Oxygen and glucose", "ATP, carbon dioxide, and water", "Starch and nitrogen"], "Aerobic respiration uses glucose and oxygen to provide ATP, with carbon dioxide and water as overall products."], ["When muscles work harder, cells use more energy. Which explanation best accounts for the usual increase in breathing rate?", ["It makes cells stop using oxygen", "It stops the heart sending blood to the lungs", "It increases oxygen intake and removal of additional carbon dioxide"], "Ventilation often increases to meet oxygen demand and remove additional carbon dioxide."], ["A student observes nine chest movement cycles in a model over 30 seconds. At a steady rate, how many cycles occur per minute?", ["9 cycles per minute", "18 cycles per minute", "27 cycles per minute"], "There are two 30-second intervals in one minute, so nine times two equals 18."], ["A lung simulator draws in 500 mL of air per cycle and operates at 12 cycles per minute. What volume enters per minute?", ["512 mL", "4,800 mL", "6,000 mL"], "Total incoming air volume per minute is 500 × 12 = 6,000 mL."], ["Air sample A has about 21% O₂ and 0.04% CO₂. Sample B has about 16% O₂ and 4% CO₂. Which conclusion is most appropriate?", ["A is exhaled air and B is inhaled air", "A is inhaled air and B is exhaled air", "B contains no oxygen"], "Exhaled air usually contains less oxygen and more carbon dioxide than inhaled air; actual values vary."], ["A bottle lung model has a rigid plastic bottle and a rubber sheet. Which statement correctly identifies a limitation?", ["The bottle perfectly shows gas exchange in blood", "The balloons produce hemoglobin", "The rigid bottle cannot fully show real rib movement"], "A rigid bottle does not move like the rib cage, so it cannot model all chest movements."], ["Students use a model to study how airway opening size affects balloon inflation rate. Which test is fairest?", ["Change opening size and balloon type every time", "Change only opening size, use identical balloons, and pull the sheet the same distance", "Never change the opening size or record results"], "A fair test changes only the airway opening size and controls other variables."], ["How do the respiratory and circulatory systems work together?", ["The respiratory system produces red blood cells and the circulatory system produces air", "The respiratory system exchanges gases with air, and the circulatory system transports gases between lungs and tissues", "The two systems work separately without a connection"], "Gas exchange at the lungs and blood circulation connect air to body tissues."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Airways and organs','Breathing mechanics','Gas exchange','Gas transport and energy','Calculations and experiments'];
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+function respArt(kind){
+ const T=(x,y,t,z=14,c='#204e62')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-family="Arial,Tahoma,sans-serif" font-weight="700" fill="'+c+'">'+t+'</text>';
+ const P=(d,c='#6595a4',w=2,fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const E=(x,y,rx,ry,f,stroke='#3894ad',w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const R=(x,y,w,h,f,stroke='#8fb4cc',sw=2,rx=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const G=(x,y,s,z)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+z+'</g>';
+ const arrow=(x1,y1,x2,y2,col='#248a9d')=>{let a=Math.atan2(y2-y1,x2-x1),l=8;return P('M'+x1+' '+y1+'L'+x2+' '+y2,col,3)+P('M'+(x2-l*Math.cos(a-.55))+' '+(y2-l*Math.sin(a-.55))+'L'+x2+' '+y2+'L'+(x2-l*Math.cos(a+.55))+' '+(y2-l*Math.sin(a+.55)),col,3)};
+ const teal='#278ca5',blue='#3c8ecd',red='#e27183',orange='#ef9757';
+ const label=(x,y,xx,yy,n='X')=>P('M'+x+' '+y+'L'+xx+' '+yy,'#206674',2)+C(x,y,12,'#236d80')+T(x,y+5,n,14,'white');
+ function chest(mode){
+  let inhaled=mode==='in',exhaled=mode==='out',bigger=inhaled?1:exhaled?.78:.9;
+  let a=P('M100 32Q53 56 47 119Q45 168 94 179H267Q315 160 313 116Q305 61 260 32','#a3ccd3',3,'#edfafa');
+  const lungL=P('M157 59Q130 35 105 53Q68 76 67 122Q65 147 112 150Q150 145 157 118Z','#c97891',2,'#f4bdc9');
+  const lungR=P('M203 59Q230 35 255 53Q292 76 293 122Q295 147 248 150Q210 145 203 118Z','#c97891',2,'#f4bdc9');
+  a+=G(180*(1-bigger),106*(1-bigger),bigger,lungL+lungR);
+  a+=P('M180 13V72M180 72L121 110M180 72L239 110','#6798a6',13)+P('M121 110L105 87M121 110L98 131M239 110L255 87M239 110L262 131','#8cb8c1',5);
+  a+=Array.from({length:5},(_,i)=>P('M173 '+(22+i*9)+'H187','#d6eced',1.8)).join('');
+  a+=P(inhaled?'M52 159Q180 150 308 159':exhaled?'M52 160Q180 91 308 160':'M52 160Q180 128 308 160','#367d91',7);
+  if(inhaled)a+=arrow(180,0,180,12)+arrow(180,161,180,188)+arrow(53,100,20,100)+arrow(307,100,340,100);
+  if(exhaled)a+=arrow(180,13,180,1)+arrow(180,164,180,134)+arrow(15,100,45,100)+arrow(345,100,315,100);
+  return a;
+ }
+ function airway(){
+  return P('M139 21Q95 10 76 36Q66 47 51 66L70 72L58 91L78 98L80 133Q94 147 137 141L159 165H218L212 71Q209 29 167 22Z','#ab9da1',2,'#f8e3d7')+
+  P('M55 65Q91 51 143 60L173 80Q183 97 173 128','#91bfcb',15)+P('M68 87L143 84L173 100','#d49f9b',10)+P('M173 113V183','#6cabb8',15)+P('M182 116Q204 141 206 183','#ce988b',7)+P('M170 109L182 96','#e5a85f',7);
+ }
+ function alveolus(show=''){
+  let a=P('M180 10V37','#88bcc5',14)+E(180,83,67,51,'#fce5ee','#d3a0b4',3)+P('M44 150Q100 121 122 136Q180 170 236 136Q265 121 316 150','#a8c3da',32)+P('M44 150Q100 121 122 136','#62a5cd',25)+P('M236 136Q265 121 316 150','#dc8395',25);
+  for(let i=0;i<7;i++)a+=E(60+i*40,141+(i%2)*8,13,6,i<3?'#7fa9d2':'#d98095','#a8728a',.8);
+  a+=arrow(27,150,43,150,blue)+arrow(316,150,337,150,red);
+  if(show==='oxygen')a+=label(89,50,118,69,'X')+label(90,186,120,146,'Y')+T(180,80,'O₂',23,teal);
+  if(show==='carbon')a+=T(180,92,'CO₂',23,orange);
+  if(show==='exchange')a+=T(75,183,tr('เลือดเข้า','In'),13)+T(285,183,tr('เลือดออก','Out'),13);
+  if(show==='diffusion')a+=T(156,73,'O₂',18,teal)+T(206,73,'CO₂',18,orange);
+  return a;
+ }
+ function bottle(){
+  return P('M120 19H240V37L278 61V159H82V61L120 37Z','#78b4c1',3,'#e4f7f8')+P('M180 7V82L135 104M180 82L225 104','#499eb1',11)+E(135,117,34,32,'#edb4c7','#c77a97',2)+E(225,117,34,32,'#edb4c7','#c77a97',2)+P('M82 159Q180 195 278 159','#6777b5',6)+arrow(180,177,180,194);
+ }
+ let a='';
+ switch(kind){
+ case 'nose':a=airway()+label(27,32,96,62)+arrow(26,64,51,64);break;
+ case 'epiglottis':a=airway()+label(249,91,178,105);break;
+ case 'trachea':a=R(126,22,108,153,'#b7dfe6','#639ca9',3,16)+Array.from({length:9},(_,i)=>P('M136 '+(34+i*15)+'Q180 '+(46+i*15)+' 224 '+(34+i*15),'#68a2ae',5)).join('')+T(180,194,tr('กระดูกอ่อน','Cartilage'),14);break;
+ case 'bronchi':a=chest('')+label(90,24,124,106)+label(270,24,237,107);break;
+ case 'cilia':a=R(33,103,294,67,'#b5ddd8','#7cbcb5',2,5)+Array.from({length:13},(_,i)=>R(35+i*22,105,20,63,'#8fcac5','#73b1ab',1,3)+E(45+i*22,146,5,8,'#678da4','none',0)+P('M39 '+103+'q8 -20 15 -16','#388a93',2)).join('')+P('M37 65Q180 81 323 65','#e4ba6f',10)+[85,137,206,269].map((x,i)=>C(x,60+(i%2)*6,4,'#736e7b')).join('')+arrow(274,40,91,40);break;
+ case 'pathway':a=airway()+G(198,73,.47,chest(''))+arrow(210,100,244,130);break;
+ case 'inhale':a=chest('in');break;
+ case 'exhale':a=chest('out');break;
+ case 'ribs':a=chest('in')+[44,66,88,110].map(y=>P('M71 '+y+'Q180 '+(y+30)+' 289 '+y,'#c79e77',2)).join('');break;
+ case 'pressure':a=chest('in')+T(180,193,'P',15);break;
+ case 'lungs':a=G(0,7,.5,chest('in'))+G(180,7,.5,chest('out'))+T(90,145,'A',23)+T(270,145,'B',23);break;
+ case 'bottle':case 'limit':a=bottle();break;
+ case 'alveoli':a=P('M180 12V60M180 60L135 83M180 60L225 83','#86b9bd',13)+[[114,91],[147,105],[129,137],[192,105],[225,88],[250,119],[209,139]].map(([x,y])=>C(x,y,26,'#f5c8d4','#cb8da6',2)).join('')+P('M77 149Q100 181 180 170T283 149','#77aaca',9);break;
+ case 'oxygen':case 'carbon':case 'diffusion':case 'exchange':a=alveolus(kind);break;
+ case 'surface':a=R(75,30,44,140,'#d3cfef','#a39dc5',2,1)+R(247,30,10,140,'#d3cfef','#a39dc5',2,1)+[0,1,2,3].map(i=>C(48,47+i*37,5,teal)+C(213,47+i*37,5,teal)).join('')+T(97,191,'A',19)+T(252,191,'B',19);break;
+ case 'hb':a=E(87,100,57,38,'#dda0b1','#bf688a',3)+E(87,100,26,14,'#e9b8c3','#c9829c',1)+arrow(153,100,193,100)+[[220,72],[263,72],[220,121],[263,121]].map(([x,y])=>C(x,y,24,'#a86eaa','#8a568f',2)+T(x,y+5,'O₂',12,'white')).join('');break;
+ case 'bicarbonate':a=R(30,55,105,82,'#e7f5fc','#88b2cb',2,12)+T(82,102,'CO₂',25)+arrow(142,96,210,96)+R(221,55,110,82,'#f4e8fe','#ad93c9',2,12)+T(276,102,'?',31);break;
+ case 'mitochondria':a=E(180,100,111,60,'#ffdbb7','#c98a60',4)+P('M88 100q20 -54 38 0t38 0t38 0t38 0t35 0','#b47859',7)+T(180,183,'ATP',20);break;
+ case 'internal':a=R(28,27,304,55,'#f6cbd6','#c5839b',3,24)+[0,1,2,3,4].map(i=>E(58+i*61,55,18,8,'#db7890','#be6980',1)).join('')+[68,180,292].map(x=>E(x,146,38,34,'#c7e5d9','#7eb5a2',2)+C(x,146,12,'#9cb1ca')).join('')+T(180,108,'O₂',19,teal);break;
+ case 'products':a=R(16,60,111,76,'#dff4e7','#9ec9b1',2,10)+T(71,88,'C₆H₁₂O₆',16)+T(71,115,'+ O₂',17)+arrow(130,98,207,98)+R(215,60,129,76,'#fff6dd','#d8bb72',2,10)+T(279,105,'?',29);break;
+ case 'activity':a=G(0,7,.5,chest(''))+G(180,7,.5,chest('in'))+T(90,151,tr('พัก','Rest'),17)+T(270,151,tr('ทำงาน','Active'),17);break;
+ case 'rate':a=C(180,91,66,'#fff','#87b3bb',4)+P('M180 91V51M180 91L211 113',teal,6)+T(180,180,'9 / 30 s',24);break;
+ case 'volume':a=bottle()+R(9,74,93,39,'white','#9dcad2',1,8)+T(55,100,'500 mL',14)+R(258,74,93,39,'white','#9dcad2',1,8)+T(304,100,'12 / min',14);break;
+ case 'gasdata':a=R(25,26,310,149,'white','#99bfc8',2,9)+T(165,52,'A',18)+T(275,52,'B',18)+P('M34 63H326M34 113H326M107 33V166','#b8d6dc',1.5)+T(67,95,'O₂',20)+T(67,145,'CO₂',20)+T(165,95,'21%',19)+T(275,95,'16%',19)+T(165,145,'0.04%',18)+T(275,145,'4%',19);break;
+ case 'fair':a=G(0,6,.5,bottle())+G(180,6,.5,bottle())+T(90,156,'A',19)+T(270,156,'B',19)+T(180,188,tr('แบบจำลอง A / B','Models A / B'),13);break;
+ case 'summary':a=G(0,17,.5,chest(''))+R(236,73,100,65,'#cfe9d7','#81bba2',2,15)+T(286,111,tr('เนื้อเยื่อ','Tissues'),15)+arrow(162,86,231,86,red)+arrow(231,124,162,124,blue)+T(196,75,'O₂',15,red)+T(196,148,'CO₂',15,blue);break;
+ default:a=chest('');
+ }
+ return '<svg viewBox="0 0 360 200" role="img" aria-label="'+tr('ภาพจำลองประกอบโจทย์','Question model diagram')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="respBG" x2="1" y2="1"><stop stop-color="#ecfbf5"/><stop offset="1" stop-color="#e5f3fe"/></linearGradient></defs>'+R(1,1,358,198,'url(#respBG)','none',0,20)+a+'</svg>';
+}
+function diagram(j){return respArt(data[j][0]);}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><div class=art cell-cover-art>${respArt('inhale')}</div><span>${dual('RESPIRATORY EXPLORER • วิทยาศาสตร์สองภาษา ชุดที่ 05','Bilingual Science • Set 05')}</span><h1>${dual('ภารกิจสำรวจ<br><span>ระบบหายใจ</span>','RESPIRATORY<br>EXPLORER')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div>`}
+function start(){student=who.value.trim()||tr('นักสำรวจ','Explorer');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+'<p>'+diagram(j)+'</p><b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["inhaled air", "อากาศที่หายใจเข้า"], ["nasal cavity", "โพรงจมูก"], ["pharynx", "คอหอย"], ["filter", "กรอง"], ["warm", "ทำให้อุ่น"], ["humidify", "เพิ่มความชื้น"]], [["swallowing", "การกลืน"], ["structure", "โครงสร้าง"], ["cover", "ปิด"], ["entrance", "ทางเข้า"], ["larynx", "กล่องเสียง"], ["airway", "ทางเดินอากาศ"]], [["trachea", "หลอดลมคอ"], ["C-shaped", "รูปตัวซี"], ["cartilage", "กระดูกอ่อน"], ["rings", "วงแหวน"], ["main function", "หน้าที่หลัก"], ["airway", "ทางเดินอากาศ"]], [["trachea", "หลอดลมคอ"], ["divides", "แยก"], ["tubes", "ท่อ"], ["enter", "เข้าสู่"], ["lungs", "ปอด"], ["main bronchi", "หลอดลมหลัก"]], [["airway lining", "เยื่อบุทางเดินหายใจ"], ["mucus", "เมือก"], ["cilia", "ซิเลีย"], ["traps", "ดักจับ"], ["dust", "ฝุ่น"], ["toward", "ไปทาง"]], [["sequence", "ลำดับ"], ["airflow", "การไหลของอากาศ"], ["route", "เส้นทาง"], ["bronchi", "หลอดลมหลัก"], ["bronchioles", "หลอดลมฝอย"], ["alveoli", "ถุงลมปอด"]], [["normal", "ปกติ"], ["inhalation", "การหายใจเข้า"], ["diaphragm", "กะบังลม"], ["contracts", "หดตัว"], ["downward", "ลงด้านล่าง"], ["relaxes", "คลายตัว"]], [["quiet", "โดยไม่ออกแรง"], ["exhalation", "การหายใจออก"], ["relaxes", "คลายตัว"], ["curves", "โค้ง"], ["upward", "สูงขึ้น"], ["flattens", "แบนราบ"]], [["external intercostal muscles", "กล้ามเนื้อระหว่างซี่โครงชั้นนอก"], ["contract", "หดตัว"], ["ribs", "ซี่โครง"], ["outward", "ออกด้านนอก"], ["chest volume", "ปริมาตรช่องอก"], ["inward", "เข้าใน"]], [["thoracic volume", "ปริมาตรช่องอก"], ["increases", "เพิ่มขึ้น"], ["air pressure", "ความดันอากาศ"], ["alveoli", "ถุงลมปอด"], ["atmospheric pressure", "ความดันบรรยากาศ"], ["temporarily", "ชั่วคราว"]], [["diagrams", "แผนภาพ"], ["different phases", "ระยะที่แตกต่างกัน"], ["breathing", "การหายใจ"], ["represents", "แสดงถึง"], ["inhalation", "หายใจเข้า"], ["expand", "ขยายตัว"]], [["bottle", "ขวด"], ["lung model", "แบบจำลองปอด"], ["rubber sheet", "แผ่นยาง"], ["downward", "ลง"], ["balloons", "ลูกโป่ง"], ["inflate", "พองตัว"]], [["alveoli", "ถุงลมปอด"], ["thin walls", "ผนังบาง"], ["benefit", "ประโยชน์"], ["features", "ลักษณะ"], ["surface area", "พื้นที่ผิว"], ["diffusion distance", "ระยะทางการแพร่"]], [["alveolus", "ถุงลมหนึ่งถุง"], ["capillary", "หลอดเลือดฝอย"], ["normal conditions", "สภาวะปกติ"], ["oxygen", "ออกซิเจน"], ["diffuse", "แพร่"], ["overall", "โดยสุทธิ"]], [["carbon dioxide", "คาร์บอนไดออกไซด์"], ["move", "เคลื่อนที่"], ["overall", "โดยสุทธิ"], ["blood", "เลือด"], ["exhalation", "หายใจออก"], ["directly", "โดยตรง"]], [["exchange", "การแลกเปลี่ยน"], ["across", "ผ่าน"], ["alveolar", "เกี่ยวกับถุงลม"], ["capillary walls", "ผนังหลอดเลือดฝอย"], ["partial pressure", "ความดันย่อย"], ["gradients", "ความแตกต่างตามแนว"]], [["assume", "สมมติ"], ["barrier", "แนวกั้น"], ["thicker", "หนากว่า"], ["factors", "ปัจจัย"], ["equal", "เท่ากัน"], ["faster", "เร็วกว่า"]], [["compared with", "เมื่อเทียบกับ"], ["incoming blood", "เลือดที่ไหลเข้า"], ["leaving", "ไหลออก"], ["normally", "ปกติ"], ["gains", "ได้รับเพิ่ม"], ["loses", "สูญเสีย"]], [["transported", "ถูกลำเลียง"], ["throughout", "ทั่ว"], ["body", "ร่างกาย"], ["substance", "สาร"], ["red blood cells", "เม็ดเลือดแดง"], ["hemoglobin", "ฮีโมโกลบิน"]], [["carbon dioxide", "คาร์บอนไดออกไซด์"], ["transported", "ถูกลำเลียง"], ["blood", "เลือด"], ["form", "รูปแบบ"], ["bicarbonate ions", "ไบคาร์บอเนตไอออน"], ["glucose", "กลูโคส"]], [["delivered", "ถูกส่งไป"], ["cells", "เซลล์"], ["aerobic", "ใช้ออกซิเจน"], ["cellular respiration", "การหายใจระดับเซลล์"], ["organelle", "ออร์แกเนลล์"], ["involved", "เกี่ยวข้อง"]], [["tissue capillaries", "หลอดเลือดฝอยในเนื้อเยื่อ"], ["body cells", "เซลล์ร่างกาย"], ["normal", "ปกติ"], ["net direction", "ทิศทางสุทธิ"], ["oxygen", "ออกซิเจน"], ["movement", "การเคลื่อนที่"]], [["overall", "โดยรวม"], ["products", "ผลิตผล"], ["aerobic", "ใช้ออกซิเจน"], ["cellular respiration", "การหายใจระดับเซลล์"], ["glucose", "กลูโคส"], ["carbon dioxide", "คาร์บอนไดออกไซด์"]], [["muscles", "กล้ามเนื้อ"], ["work harder", "ทำงานมากขึ้น"], ["energy", "พลังงาน"], ["accounts for", "อธิบายสาเหตุ"], ["breathing rate", "อัตราหายใจ"], ["intake", "การนำเข้า"]], [["observes", "สังเกต"], ["chest movement", "การเคลื่อนไหวทรวงอก"], ["cycles", "รอบ"], ["model", "แบบจำลอง"], ["steady rate", "อัตราคงที่"], ["per minute", "ต่อนาที"]], [["lung simulator", "เครื่องจำลองปอด"], ["draws in", "ดึงเข้า"], ["air", "อากาศ"], ["per cycle", "ต่อรอบ"], ["operates", "ทำงาน"], ["volume", "ปริมาตร"]], [["air sample", "ตัวอย่างอากาศ"], ["about", "ประมาณ"], ["conclusion", "ข้อสรุป"], ["appropriate", "เหมาะสม"], ["inhaled air", "อากาศหายใจเข้า"], ["exhaled air", "อากาศหายใจออก"]], [["rigid", "แข็ง"], ["plastic bottle", "ขวดพลาสติก"], ["rubber sheet", "แผ่นยาง"], ["statement", "ข้อความ"], ["limitation", "ข้อจำกัด"], ["rib movement", "การเคลื่อนไหวของซี่โครง"]], [["study", "ศึกษา"], ["opening size", "ขนาดช่องเปิด"], ["affects", "ส่งผลต่อ"], ["balloon inflation", "การพองของลูกโป่ง"], ["fairest", "ยุติธรรมที่สุด"], ["identical", "เหมือนกัน"]], [["respiratory system", "ระบบหายใจ"], ["circulatory system", "ระบบหมุนเวียนเลือด"], ["work together", "ทำงานร่วมกัน"], ["exchanges", "แลกเปลี่ยน"], ["transports", "ลำเลียง"], ["tissues", "เนื้อเยื่อ"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board><section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section><section><small>${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('ระบบหายใจ','Respiratory Explorer')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>

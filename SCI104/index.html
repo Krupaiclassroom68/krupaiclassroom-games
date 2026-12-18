@@ -1,0 +1,323 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KPC • Cell Division Lab | การแบ่งเซลล์</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbdaf4 1px,transparent 1px) 0 0/19px 19px,#effafa;color:#172950;font:18px/1.55 Arial,Tahoma,sans-serif}main{width:min(96%,1540px);margin:auto}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0}header{justify-content:space-between}button,input{font:inherit;color:inherit;border:1px solid #ccd8ed;border-radius:14px;background:white;padding:9px 14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#5972ea}button:disabled{opacity:1;cursor:default}.on,.go{background:#007a80;color:white}.gold{background:#ffda62;color:#322553}.ok{background:#c3f7df;color:#00634b}.bad{background:#ffe0e5;color:#a91d46}section,article,dialog{background:white;border:1px solid #d9e2f5;padding:clamp(16px,2vw,36px);border-radius:24px;box-shadow:0 8px 25px #283c8110}section{background:#fbfdff}article{margin:12px 0}#board{display:grid;grid-template-columns:1fr 1fr;gap:15px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:clamp(20px,1.62vw,32px)}section{min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}.draw{pointer-events:auto;cursor:crosshair}small,b{color:#006675}small{font-weight:bold;letter-spacing:1px}h2{background:#15386a;color:#fff;text-align:center;border:6px double white;padding:24px 10px;border-radius:15px}h3{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.8em}td{padding:6px;border:1px solid #cbd7ec}tr:first-child{background:#dcf4ff;font-weight:bold}.opt{display:flex;align-items:center;text-align:left;width:100%;gap:12px;margin:10px 0;font-weight:500}.opt strong{background:#e8ecff;color:#4445ab;padding:3px 11px;border-radius:10px}nav{position:sticky;top:0;background:#effafa;z-index:2;font-size:16px}footer{justify-content:space-between}dialog{width:min(650px,95%);color:inherit;max-height:88dvh}dialog::backdrop{background:#10204cb0}.hero{background:linear-gradient(125deg,#092840,#007b85);color:white;padding:6%;overflow:hidden;position:relative}.hero h1{font-size:clamp(48px,7vw,115px);line-height:1;margin:28px 0;letter-spacing:-2px}.hero span{color:#ff9294}.hero input{color:#142850;width:min(100%,320px);margin:6px 0}.art{position:absolute;width:43%;right:2%;top:6%}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles article{font-weight:bold}.hint{background:#eef1ff;padding:14px;border-radius:14px}#map button{min-width:42px;padding:7px;margin:3px}#map .here{outline:3px solid #5752dd}p{margin:12px 0}
+@media(max-width:850px){#board,.tiles{grid-template-columns:1fr}.tiles{gap:0}.tiles article{margin:4px}.art{width:32%;top:13%}nav button{font-size:14px;padding:7px}table{font-size:14px}td{padding:3px}header{font-size:15px}}
+@media(max-width:510px){.art{display:none}.hero h1{font-size:52px}}
+@media print{button,nav,header,footer,dialog{display:none}article{break-inside:avoid}}
+#board{grid-template-columns:1.2fr 1fr;background:white;border-radius:24px;gap:0}#board section{box-shadow:none;border:0;background:none}#board section:first-child{order:2;align-self:center}#board svg,dialog svg{width:100%;max-height:340px;background:#f0fbfa;border-radius:50%}dialog svg{max-height:155px}h3{font-size:1.22em;line-height:1.45;text-decoration:underline;text-decoration-color:#49d6cd;text-underline-offset:6px}.opt strong{border:2px solid #92b7bb;background:white;color:#105968;border-radius:7px}.opt.ok strong:after{content:' ✓'}.opt.bad strong:after{content:' ×'}@media(max-width:850px){#board{grid-template-columns:1fr}#board section:first-child{order:0;padding:6px 16px}#board section:first-child p{margin:0}#board svg{height:130px}#board section+section{padding-top:0}.opt{margin:6px 0;padding:7px}h3{margin:6px 0}}@media(max-width:510px){.art{display:block;width:30%;top:14%}.hero h1{font-size:44px}}@media print{#map{display:none}}.sound{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}.sound button,.hint button,.rate{font-size:16px;padding:8px 11px}.sound button:nth-child(5){background:#ffe391;color:#172950}.sound button.on,.hint button.on{background:#006e78;color:white}@media print{.sound{display:none}}.hero span{color:#89ffda}.hero h1{line-height:1.22;letter-spacing:0}.art{height:82%;pointer-events:none}.tiles{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.tiles article{cursor:pointer;border-bottom:5px solid #35cdb9}#board svg,dialog svg{border-radius:22px}select{max-width:100%}@media(max-width:800px){.art{display:none}.hero h1{font-size:42px}}@media print{article{box-shadow:none}body{background:white}}
+/* KPC V5-compatible pen controls */
+#board canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#board #markerLayer{pointer-events:none;opacity:.34;z-index:2}
+#board.writing,#board.writing *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board #c.draw{pointer-events:auto;cursor:crosshair;touch-action:none;-webkit-user-drag:none}
+nav{z-index:5}
+nav button[aria-pressed=true]{background:#007a80;color:white}
+nav button:disabled{opacity:.45}
+#eraser.on{background:#a04a79;color:white}
+
+.langgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.langgroup button{padding:7px 13px}.langgroup button.selected{background:#007a80;color:white;border-color:#007a80}
+.dualtext{display:block;color:#3e5376;font-size:.78em;font-weight:500;line-height:1.4;margin-top:6px}.opt .dualtext{margin-top:3px}.opt>span{min-width:0}h3 .dualtext{text-decoration:none}.soundline{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.soundline b{font-size:14px}.sound{display:block}.soundline+.soundline{margin-top:5px}.hero h1{position:relative}.hero .dualtext{color:#b5ffef;font-size:.48em}.hero .art{opacity:.7}.hero .details{position:relative}.diagramlabel{font-size:.85em;text-align:center;color:#485f80;margin:4px 0}
+
+/* Per-question English vocabulary: bilingual reading support. */
+.vocab-intro{font-size:.82em;color:#496486;margin:2px 0 14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vocab-card{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:13px;border:1px solid #c6e3e8;border-radius:15px;background:linear-gradient(145deg,#f0fcfb,#f7f7ff);min-width:0}
+.vocab-card strong{display:block;color:#075f78;font-size:clamp(16px,2.4vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.vocab-card span{display:block;font-size:15px;color:#425477;margin-top:5px;line-height:1.45}
+.vocab-card button{flex-shrink:0;border-radius:12px;padding:9px;font-size:17px;background:white}
+.vocab-card button.on{background:#007a80;color:white}
+@media(max-width:510px){.vocab-grid{grid-template-columns:1fr}.vocab-card{padding:10px}}
+
+/* Compact diagram and direct question navigator. */
+#board section:first-child svg{display:block;width:84%;max-height:285px;margin:0 auto;height:auto}
+#board section:first-child p{margin:9px 0}
+#map{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:1px solid #d9e2f5;border-radius:16px}
+#map button{min-width:0;min-height:40px;padding:5px 2px;margin:0;border-radius:10px;font-size:16px;white-space:nowrap}
+#map button.here{outline:3px solid #5362d8;outline-offset:1px}
+#map button.ok{color:#00634b;background:#c3f7df;border-color:#6ecaaa}
+#map button.bad{color:#a91d46;background:#ffe0e5;border-color:#ee9ca9}
+.question-progress{font-size:15px;font-weight:bold;color:#006675;padding:7px 5px}
+@media(max-width:1050px){#map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:850px){#board section:first-child svg{width:85%;max-width:300px;height:112px;max-height:112px}}
+@media(max-width:520px){#map{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#map button{min-height:39px;font-size:14px}}
+@media print{#map{display:none}}
+
+/* Cell Explorer – violet and turquoise edition */
+body{background:radial-gradient(#d9d3f5 1px,transparent 1px) 0 0/19px 19px,#f7f5ff;color:#292051}
+nav{background:#f7f5ff}small,b{color:#5545a7}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#654bc8;color:white;border-color:#654bc8}
+.hero{background:radial-gradient(circle at 80% 20%,#2ab5c1 0%,transparent 37%),linear-gradient(125deg,#25164e,#5946b5 68%,#315ba8);padding:5%}
+.hero h1{font-size:clamp(42px,6.0vw,92px);line-height:1.14;letter-spacing:-1px;max-width:68%;margin:20px 0}
+.hero span{color:#9fffee}.hero .details{max-width:70%}
+.cell-cover-art{display:flex;align-items:center;opacity:1;width:42%;right:2%;height:auto;top:22%;filter:drop-shadow(0 15px 25px #17164f88);transform:rotate(-5deg)}
+.cell-cover-art svg{width:100%;height:auto;border:3px solid #c4ffef88;border-radius:22px;background:#e9efff}
+.tiles article{border-bottom-color:#8c72db;background:linear-gradient(145deg,#fff,#f6f3ff)}
+#board{border:1px solid #e1d9f6}#board svg{background:#f3efff}
+.vocab-card{background:linear-gradient(145deg,#f4f0ff,#eafbf9);border-color:#d8cdf5}.vocab-card strong{color:#5945b7}
+@media(max-width:800px){.hero .cell-cover-art{display:none}.hero h1,.hero .details{max-width:100%}}
+
+/* Cell Division Lab — deep blue and amber */
+body{background:radial-gradient(#c8dcf1 1px,transparent 1px) 0 0/19px 19px,#eff6ff;color:#183351}
+nav{background:#eff6ff}small,b{color:#1e5da2}.on,.go,nav button[aria-pressed=true],.langgroup button.selected{background:#2266b3;color:white;border-color:#2266b3}
+.hero{background:radial-gradient(circle at 80% 22%,#28a9bd 0%,transparent 36%),linear-gradient(125deg,#102744,#174c85 66%,#1f7f9f)}
+.hero span{color:#ffd08a}.hero h1{font-size:clamp(39px,5.7vw,82px)}.hero h1 span{font-size:.73em}
+.tiles article{border-bottom-color:#eda359;background:linear-gradient(145deg,#fff,#eff7ff)}
+#board{border:1px solid #d8e7f4}#board svg{background:#e3f5ff}
+.vocab-card{background:linear-gradient(145deg,#f0f8ff,#fff9ed);border-color:#d2e4f3}.vocab-card strong{color:#215b9b}
+</style><main id=app></main><dialog id=pop></dialog>
+<script>
+const data=[["cycle", "เซลล์ก่อนเข้าสู่การแบ่งนิวเคลียสต้องจำลอง DNA ในช่วงใดของวัฏจักรเซลล์", ["ระยะแอนาเฟส", "ระยะเทโลเฟส", "ระยะ S ของอินเตอร์เฟส"], "ค", "ระยะ S เป็นช่วงที่จำลอง DNA ก่อนเข้าสู่การแบ่งนิวเคลียส"], ["replicate", "เมื่อ DNA จำลองเสร็จ โครโมโซมหนึ่งแท่งที่ยังไม่แยกจะประกอบด้วยอะไร", ["โครโมโซมคู่เหมือนสองแท่งที่แยกจากกัน", "นิวเคลียสสองอัน", "ซิสเตอร์โครมาทิดสองเส้นเชื่อมกันที่เซนโทรเมียร์"], "ค", "หลังจำลอง DNA โครโมโซมหนึ่งแท่งมีซิสเตอร์โครมาทิดสองเส้น จนกว่าจะแยกจากกัน"], ["interphase", "จากภาพ เซลล์ยังมีนิวเคลียสชัดเจน และ DNA ไม่ขดตัวเป็นแท่งที่มองเห็นเด่นชัด เซลล์น่าจะอยู่ในระยะใด", ["เมทาเฟส", "อินเตอร์เฟส", "แอนาเฟส"], "ข", "อินเตอร์เฟสเป็นช่วงที่เซลล์ทำงานและเตรียมตัวแบ่ง DNA อยู่ในรูปโครมาตินเป็นส่วนใหญ่"], ["growth", "เซลล์ผิวหนังสร้างเซลล์ใหม่เพื่อทดแทนเซลล์ที่หลุดออก กระบวนการใดเหมาะสมที่สุด", ["ไมโอซิส", "ไมโทซิส", "การปฏิสนธิ"], "ข", "ไมโทซิสช่วยเพิ่มจำนวนเซลล์ร่างกายเพื่อการเจริญเติบโตและซ่อมแซมเนื้อเยื่อ"], ["cytokinesis", "ภาพแสดงเซลล์สัตว์ที่กำลังคอดตรงกลาง กระบวนการนี้แบ่งส่วนใดออกเป็นสองส่วนโดยตรง", ["DNA หนึ่งสาย", "เซนโทรเมียร์", "ไซโทพลาซึม"], "ค", "ไซโทไคเนซิสคือการแบ่งไซโทพลาซึมเพื่อแยกเซลล์ลูกออกจากกัน"], ["checkpoint", "หากเซลล์ยังจำลอง DNA ไม่ครบ การหยุดวัฏจักรเซลล์ชั่วคราวมีประโยชน์อย่างไร", ["ทำให้ไม่ต้องมี DNA ในเซลล์ลูก", "เพิ่มจำนวนโครโมโซมทันที", "ลดโอกาสส่ง DNA ที่จำลองไม่สมบูรณ์ไปยังเซลล์ลูก"], "ค", "จุดตรวจสอบของวัฏจักรเซลล์ช่วยให้เซลล์เตรียมพร้อมก่อนแบ่งและลดความผิดพลาด"], ["prophase", "จากภาพ โครโมโซมขดตัวแน่นและเริ่มเกิดเส้นใยสปินเดิล แต่ยังไม่เรียงกลางเซลล์ ระยะใดเหมาะสมที่สุด", ["โพรเฟส", "เมทาเฟส", "เทโลเฟส"], "ก", "โพรเฟสเป็นช่วงที่โครโมโซมขดตัวชัดเจนและเริ่มสร้างสปินเดิล"], ["metaphase", "ดูภาพโครโมโซมเรียงทีละแท่งบริเวณแนวกึ่งกลางเซลล์ในการแบ่งไมโทซิส เป็นระยะใด", ["เมทาเฟส", "แอนาเฟส", "อินเตอร์เฟส"], "ก", "เมทาเฟสของไมโทซิสมีโครโมโซมที่จำลองแล้วเรียงตัวบริเวณระนาบศูนย์สูตร"], ["anaphase", "ในภาพไมโทซิส ซิสเตอร์โครมาทิดแยกและเคลื่อนไปยังขั้วตรงข้ามของเซลล์ เป็นระยะใด", ["แอนาเฟส", "โพรเฟส", "เมทาเฟส"], "ก", "ในแอนาเฟส ซิสเตอร์โครมาทิดแยกจากกันและแต่ละเส้นนับเป็นโครโมโซมที่เคลื่อนไปยังขั้วเซลล์"], ["telophase", "จากภาพเริ่มเกิดเยื่อหุ้มนิวเคลียสใหม่รอบโครโมโซมสองกลุ่ม และโครโมโซมคลายตัว เป็นระยะใด", ["เมทาเฟส", "เทโลเฟส", "แอนาเฟส"], "ข", "เทโลเฟสมีการสร้างเยื่อหุ้มนิวเคลียสใหม่รอบแต่ละกลุ่มโครโมโซม"], ["order", "รูป A–D แสดงระยะไมโทซิสสลับลำดับกัน จงเลือกลำดับที่ถูกต้อง", ["B → D → A → C", "A → B → C → D", "D → C → B → A"], "ก", "B คือโพรเฟส D คือเมทาเฟส A คือแอนาเฟส และ C คือเทโลเฟส"], ["plantplate", "เซลล์พืชมีผนังเซลล์แข็ง จึงแบ่งไซโทพลาซึมต่างจากเซลล์สัตว์โดยสร้างโครงสร้างใดที่กึ่งกลาง", ["ร่องคอด", "แผ่นกั้นเซลล์", "เซนโทรเมียร์ใหม่"], "ข", "เซลล์พืชสร้างแผ่นกั้นเซลล์ (cell plate) จากกลางเซลล์ขยายออกจนเกิดผนังเซลล์ใหม่"], ["pair", "ในไมโอซิสระยะโพรเฟส I โครโมโซมคู่เหมือนเข้าคู่กัน โครงสร้างที่ประกอบด้วยโครมาทิดสี่เส้นเรียกว่าอะไร", ["เทแทรด", "เซลล์ลูก", "ไรโบโซม"], "ก", "โครโมโซมคู่เหมือนสองแท่งที่จำลองแล้วมีซิสเตอร์โครมาทิดรวมสี่เส้น เรียกว่าเทแทรด"], ["crossing", "ในภาพ โครมาทิดต่างซิสเตอร์ของโครโมโซมคู่เหมือนแลกเปลี่ยนชิ้นส่วน DNA กระบวนการนี้มีผลอย่างไร", ["ทำให้จำนวนโครโมโซมเพิ่มเป็นสองเท่า", "เพิ่มความหลากหลายทางพันธุกรรม", "ทำลายยีนทั้งหมด"], "ข", "ครอสซิงโอเวอร์ในโพรเฟส I แลกเปลี่ยนชิ้นส่วน DNA ระหว่างโครมาทิดต่างซิสเตอร์ ส่งผลให้เกิดชุดแอลลีลใหม่"], ["meta1", "ในภาพโครโมโซมคู่เหมือนเรียงเป็นคู่บริเวณกลางเซลล์ ระยะของไมโอซิสคืออะไร", ["เมทาเฟส I", "เมทาเฟส II", "แอนาเฟส II"], "ก", "เมทาเฟส I โครโมโซมคู่เหมือนเรียงเป็นคู่ ต่างจากเมทาเฟส II ที่เรียงทีละแท่ง"], ["ana1", "ภาพแสดงโครโมโซมคู่เหมือนแยกออกจากกัน แต่ซิสเตอร์โครมาทิดยังติดกันอยู่ เหตุการณ์นี้เกิดในระยะใด", ["แอนาเฟส II", "แอนาเฟสของไมโทซิส", "แอนาเฟส I"], "ค", "แอนาเฟส I แยกโครโมโซมคู่เหมือนโดยยังไม่แยกซิสเตอร์โครมาทิด"], ["meta2", "หลังไมโอซิส I เซลล์ลูกแต่ละเซลล์มีโครโมโซมที่ยังประกอบด้วยสองโครมาทิด ในไมโอซิส II โครโมโซมเรียงกลางเซลล์ในระยะใด", ["โพรเฟส I", "เมทาเฟส II", "เทโลเฟส I"], "ข", "เมทาเฟส II มีโครโมโซมเรียงทีละแท่งในแต่ละเซลล์ ก่อนซิสเตอร์โครมาทิดแยกในแอนาเฟส II"], ["four", "จากเซลล์ตั้งต้นหนึ่งเซลล์ ไมโอซิสครบสองครั้งโดยทั่วไปได้ผลอย่างไร", ["เซลล์ดิพลอยด์สองเซลล์", "เซลล์แฮพลอยด์สี่เซลล์", "เซลล์ดิพลอยด์สี่เซลล์"], "ข", "ไมโอซิสหนึ่งรอบประกอบด้วยการแบ่งสองครั้งจากเซลล์ดิพลอยด์ โดยทั่วไปได้ผลิตผลแฮพลอยด์สี่เซลล์"], ["count8", "เซลล์ร่างกายของสิ่งมีชีวิตชนิดหนึ่งมีโครโมโซม 2n = 8 เมื่อไมโทซิสและไซโทไคเนซิสเสร็จสมบูรณ์ เซลล์ลูกแต่ละเซลล์มีกี่โครโมโซม", ["4 แท่ง", "16 แท่ง", "8 แท่ง"], "ค", "ไมโทซิสรักษาจำนวนโครโมโซมไว้เท่าเซลล์ตั้งต้น ดังนั้นเซลล์ลูกแต่ละเซลล์มี 8 แท่ง"], ["count6", "เซลล์สืบพันธุ์ตั้งต้นมี 2n = 6 เมื่อการแบ่งทั้งสองครั้งของไมโอซิสเสร็จ ผลิตผลแต่ละเซลล์มีโครโมโซมกี่แท่ง", ["6 แท่ง", "12 แท่ง", "3 แท่ง"], "ค", "ไมโอซิสลดจำนวนชุดโครโมโซมลงครึ่งหนึ่ง ดังนั้น n = 3"], ["count4x", "จากภาพมีโครโมโซมที่จำลองแล้ว 4 แท่ง (แต่ละแท่งมีเซนโทรเมียร์หนึ่งตำแหน่ง) มีกี่โครมาทิด", ["4 เส้น", "16 เส้น", "8 เส้น"], "ค", "แต่ละโครโมโซมที่จำลองแล้วประกอบด้วยสองโครมาทิด จึงมี 4 × 2 = 8 เส้น"], ["afterS", "ก่อนระยะ S เซลล์มีโครโมโซม 10 แท่ง หลังระยะ S เสร็จ จำนวนโครโมโซมและโครมาทิดเป็นเท่าใด", ["20 โครโมโซม 20 โครมาทิด", "5 โครโมโซม 10 โครมาทิด", "10 โครโมโซม 20 โครมาทิด"], "ค", "การจำลอง DNA เพิ่มจำนวนโครมาทิด แต่จำนวนโครโมโซมที่นับตามเซนโทรเมียร์ยังคง 10"], ["afterI", "เซลล์ตั้งต้น 2n = 12 เมื่อไมโอซิส I และการแบ่งไซโทพลาซึมรอบแรกเสร็จ เซลล์ลูกแต่ละเซลล์มีจำนวนเท่าใด", ["6 โครโมโซม 12 โครมาทิด", "12 โครโมโซม 12 โครมาทิด", "6 โครโมโซม 6 โครมาทิด"], "ก", "หลังไมโอซิส I โครโมโซมคู่เหมือนแยกกัน เซลล์ลูกมี n = 6 แต่ละโครโมโซมยังมีสองโครมาทิด"], ["doubling", "ถ้าเซลล์หนึ่งเซลล์แบ่งไมโทซิสครบ 3 รอบ โดยเซลล์ลูกทุกเซลล์แบ่งต่อได้ จะได้เซลล์ทั้งหมดกี่เซลล์", ["6 เซลล์", "4 เซลล์", "8 เซลล์"], "ค", "แต่ละรอบจำนวนเซลล์เพิ่มเป็นสองเท่า เริ่ม 1 → 2 → 4 → 8"], ["compare", "เปรียบเทียบไมโทซิสและไมโอซิส ข้อใดเป็นความแตกต่างสำคัญโดยทั่วไป", ["ไมโทซิสรักษาจำนวนโครโมโซม ไมโอซิสลดจำนวนชุดโครโมโซมลงครึ่งหนึ่ง", "ทั้งสองชนิดลดจำนวนโครโมโซมลงครึ่งหนึ่ง", "ไมโอซิสให้เซลล์ลูกที่เหมือนกันทางพันธุกรรมเสมอ"], "ก", "ไมโทซิสรักษาชุดโครโมโซมเดิม ส่วนไมโอซิสลดจากดิพลอยด์เป็นแฮพลอยด์และช่วยเพิ่มความหลากหลาย"], ["orientation", "ในเมทาเฟส I โครโมโซมคู่เหมือนแต่ละคู่หันเข้าหาขั้วได้หลายแบบอย่างเป็นอิสระ เหตุการณ์นี้ส่งผลอย่างไร", ["ช่วยเพิ่มความหลากหลายของชุดโครโมโซมในเซลล์ผลผลิต", "ทำให้ DNA ไม่ต้องจำลอง", "ทำให้เซลล์ลูกทุกเซลล์มีชุดโครโมโซมเหมือนกันเสมอ"], "ก", "การจัดเรียงอย่างเป็นอิสระของคู่เหมือนในเมทาเฟส I ทำให้ชุดโครโมโซมจากพ่อและแม่ในเซลล์ผลผลิตแตกต่างกันได้"], ["root", "นักเรียนส่องปลายรากหอม พบเซลล์จำนวนมากในอินเตอร์เฟสมากกว่าระยะอื่น หากเซลล์อยู่ในวัฏจักรแบบไม่พร้อมกันและมีอัตราแบ่งคงที่ ข้อใดสรุปได้เหมาะสม", ["อินเตอร์เฟสเป็นระยะสั้นที่สุด", "เซลล์ใช้เวลาในอินเตอร์เฟสค่อนข้างนาน", "ทุกเซลล์แบ่งตัวพร้อมกันเสมอ"], "ข", "ภายใต้สมมติฐานที่กำหนด ระยะที่พบเซลล์มากกว่ามักกินเวลานานกว่า"], ["percent", "นับเซลล์ปลายรากทั้งหมด 100 เซลล์ พบว่ามี 15 เซลล์อยู่ในระยะไมโทซิส ร้อยละของเซลล์ที่อยู่ในระยะไมโทซิสเท่าใด", ["85%", "15%", "6.7%"], "ข", "ร้อยละ = (15 ÷ 100) × 100 = 15%"], ["nondisjunction", "ในไมโอซิส I หากโครโมโซมคู่เหมือนคู่หนึ่งไม่แยกไปคนละขั้ว แต่คู่อื่นแยกตามปกติ ผลที่อาจเกิดขึ้นคืออะไร", ["เซลล์ผลผลิตทุกเซลล์มีโครโมโซมปกติแน่นอน", "เซลล์ผลผลิตอาจมีโครโมโซมเกินหรือขาดหนึ่งแท่ง", "จำนวนโครโมโซมทุกเซลล์เพิ่มเป็นสองเท่า"], "ข", "การไม่แยกตัวของโครโมโซมอาจทำให้ผลิตผลมีจำนวนโครโมโซมมากหรือน้อยกว่าปกติ"], ["fusion", "เซลล์สืบพันธุ์ของสิ่งมีชีวิตหนึ่งมี n = 5 เมื่อเซลล์สืบพันธุ์สองเซลล์รวมกันตามปกติ ไซโกตมีจำนวนโครโมโซมเท่าใด", ["10 แท่ง", "5 แท่ง", "20 แท่ง"], "ก", "การปฏิสนธิรวมโครโมโซมหนึ่งชุดจากแต่ละเซลล์เป็นสองชุด ดังนั้น 5 + 5 = 10"]],abc='กขค',parts=['วัฏจักรเซลล์','ระยะของไมโทซิส','ไมโอซิสและความหลากหลาย','นับโครโมโซมและโครมาทิด','วิเคราะห์ภาพและข้อมูล'],icons=['🔄','🔬','🧬','🔢','🧪'];
+const english=[["During which part of the cell cycle is DNA replicated before nuclear division?", ["Anaphase", "Telophase", "S phase of interphase"], "DNA is replicated during S phase of interphase before nuclear division."], ["After DNA replication, what does one duplicated chromosome consist of before separation?", ["Two separate homologous chromosomes", "Two nuclei", "Two sister chromatids joined at a centromere"], "A duplicated chromosome contains two sister chromatids joined at the centromere until separation."], ["The cell has an intact nucleus, and its DNA is not visibly condensed into distinct chromosomes. Which phase is most likely?", ["Metaphase", "Interphase", "Anaphase"], "During interphase the cell functions and prepares for division; DNA is mostly uncondensed chromatin."], ["Skin cells produce new cells to replace those that are shed. Which process is most appropriate?", ["Meiosis", "Mitosis", "Fertilization"], "Mitosis increases the number of body cells for growth and tissue repair."], ["The animal cell shown is pinching in the middle. Which component is directly divided during this process?", ["One DNA strand", "Centromere", "Cytoplasm"], "Cytokinesis divides the cytoplasm, separating the daughter cells."], ["If DNA replication is incomplete, why is temporarily pausing the cell cycle useful?", ["It removes the need for DNA in daughter cells", "It immediately increases chromosome number", "It reduces the chance of passing incompletely copied DNA to daughter cells"], "Cell-cycle checkpoints help prevent division before the cell is ready, reducing errors."], ["Chromosomes condense and spindle fibers begin forming, but chromosomes are not aligned at the center. Which phase is most appropriate?", ["Prophase", "Metaphase", "Telophase"], "In prophase chromosomes condense and the spindle begins to form."], ["In mitosis, duplicated chromosomes align individually along the equator of the cell. Which phase is shown?", ["Metaphase", "Anaphase", "Interphase"], "In metaphase duplicated chromosomes align along the cell equator."], ["During mitosis, sister chromatids separate and move toward opposite poles. Which phase is this?", ["Anaphase", "Prophase", "Metaphase"], "In anaphase sister chromatids separate and become individual chromosomes moving to opposite poles."], ["New nuclear envelopes form around two chromosome groups, and chromosomes begin to decondense. Which phase is shown?", ["Metaphase", "Telophase", "Anaphase"], "During telophase new nuclear envelopes form and chromosomes decondense."], ["Diagrams A–D show mitotic phases in a mixed order. Which sequence is correct?", ["B → D → A → C", "A → B → C → D", "D → C → B → A"], "B is prophase, D is metaphase, A is anaphase and C is telophase."], ["Plant cells have rigid cell walls. What structure forms at the center during cytokinesis instead of a cleavage furrow?", ["Cleavage furrow", "Cell plate", "New centromere"], "A cell plate forms in the center and expands outward to establish a new cell wall."], ["In prophase I of meiosis, homologous chromosomes pair up. What is the structure containing four chromatids called?", ["Tetrad", "Daughter cell", "Ribosome"], "Two duplicated homologous chromosomes contain four chromatids together, forming a tetrad."], ["Non-sister chromatids of homologous chromosomes exchange DNA segments. What is an effect of this process?", ["A doubling of chromosome number", "Increased genetic variation", "Destruction of all genes"], "Crossing over in prophase I produces new allele combinations and increases genetic variation."], ["Homologous chromosome pairs line up at the cell equator. Which stage of meiosis is shown?", ["Metaphase I", "Metaphase II", "Anaphase II"], "Homologous pairs align together in metaphase I; individual chromosomes align in metaphase II."], ["Homologous chromosomes separate, while sister chromatids remain attached. During which stage does this occur?", ["Anaphase II", "Anaphase of mitosis", "Anaphase I"], "Anaphase I separates homologous chromosomes without separating sister chromatids."], ["After meiosis I, chromosomes still consist of two chromatids. During which stage of meiosis II do they align at the center?", ["Prophase I", "Metaphase II", "Telophase I"], "In metaphase II individual duplicated chromosomes align before sister chromatids separate in anaphase II."], ["From one parent cell, what is the typical result after both divisions of meiosis are complete?", ["Two diploid cells", "Four haploid cells", "Four diploid cells"], "Meiosis involves two divisions and typically produces four haploid cells from one diploid cell."], ["A body cell of an organism has 2n = 8 chromosomes. After mitosis and cytokinesis are complete, how many chromosomes are in each daughter cell?", ["4 chromosomes", "16 chromosomes", "8 chromosomes"], "Mitosis preserves the chromosome number, so each daughter cell has eight chromosomes."], ["A diploid precursor cell has 2n = 6 chromosomes. After meiosis is complete, how many chromosomes does each product cell contain?", ["6 chromosomes", "12 chromosomes", "3 chromosomes"], "Meiosis halves the number of chromosome sets, so n = 3."], ["The diagram contains four duplicated chromosomes, each with one centromere. How many chromatids are present?", ["4 chromatids", "16 chromatids", "8 chromatids"], "Each duplicated chromosome has two chromatids, so four chromosomes contain eight chromatids."], ["Before S phase a cell has 10 chromosomes. After S phase is complete, what are the chromosome and chromatid numbers?", ["20 chromosomes and 20 chromatids", "5 chromosomes and 10 chromatids", "10 chromosomes and 20 chromatids"], "DNA replication doubles the number of chromatids but leaves the chromosome count unchanged at ten."], ["A parent cell has 2n = 12 chromosomes. After meiosis I and the first cytokinesis, what are the counts in each daughter cell?", ["6 chromosomes and 12 chromatids", "12 chromosomes and 12 chromatids", "6 chromosomes and 6 chromatids"], "After meiosis I each cell has six duplicated chromosomes, totaling twelve chromatids."], ["One cell undergoes three complete rounds of mitosis, with every daughter cell dividing again. How many cells are produced in total?", ["6 cells", "4 cells", "8 cells"], "The cell count doubles each round: 1, 2, 4, then 8."], ["What is a key difference between mitosis and meiosis in general?", ["Mitosis maintains chromosome number, while meiosis halves the number of chromosome sets", "Both halve chromosome number", "Meiosis always produces genetically identical daughter cells"], "Mitosis maintains chromosome sets; meiosis reduces diploid to haploid and promotes variation."], ["Homologous pairs can orient toward the poles in different ways independently during metaphase I. What is the effect?", ["Greater variation in chromosome combinations in product cells", "DNA no longer needs replication", "All daughter cells always contain identical chromosome sets"], "Independent assortment of homologous pairs produces different combinations of maternal and paternal chromosomes."], ["A student observes many more onion root tip cells in interphase than in other stages. Assuming asynchronous cycling and a steady division rate, which conclusion is appropriate?", ["Interphase is the shortest stage", "Cells spend a relatively long time in interphase", "All cells always divide simultaneously"], "Under the stated assumptions, seeing more cells in a stage suggests that the stage lasts longer."], ["Among 100 root tip cells counted, 15 are undergoing mitosis. What percentage of the cells are in mitosis?", ["85%", "15%", "6.7%"], "The percentage is (15 ÷ 100) × 100 = 15%."], ["During meiosis I, one homologous pair fails to separate toward opposite poles while other pairs segregate normally. What may result?", ["All product cells must have normal chromosome numbers", "Product cells may have one extra or one missing chromosome", "Every cell doubles its chromosome number"], "Nondisjunction can produce cells with an extra or missing chromosome."], ["Gametes of an organism have n = 5 chromosomes. When two gametes fuse normally, how many chromosomes does the zygote contain?", ["10 chromosomes", "5 chromosomes", "20 chromosomes"], "Fertilization combines two haploid sets, restoring the diploid number: 5 + 5 = 10."]];
+let lang='th',screen='home',speed=1,active
+const ep=['Cell cycle','Stages of mitosis','Meiosis and variation','Chromosome and chromatid counts','Images and data analysis'];
+const tr=(th,en)=>lang==='en'?en:th
+const dual=(th,en)=>lang==='en'?en:lang==='both'?th+'<span class="dualtext" lang="en">'+en+'</span>':th
+const qtext=j=>dual(data[j][1],english[j][0])
+const opttext=(j,k)=>dual(data[j][2][k],english[j][1][k])
+const chapter=j=>dual(parts[j],ep[j])
+const letter=k=>lang==='en'?'ABC'[k]:lang==='both'?abc[k]+' / '+'ABC'[k]:abc[k]
+const number=j=>tr('ข้อ ','Question ')+(j+1)
+function divisionArt(kind){
+ const T=(x,y,t,z=14,c='#20365b')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-family="Arial,Tahoma,sans-serif" font-weight="700" fill="'+c+'">'+t+'</text>';
+ const P=(d,c='#607cce',w=2,fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const C=(x,y,r,f,stroke='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const E=(x,y,rx,ry,f,stroke='#3894ad',w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const R=(x,y,w,h,f,stroke='#8fb4cc',sw=2,rx=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const G=(x,y,s,z)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+z+'</g>';
+ const arrow=(x1,y1,x2,y2)=>P('M'+x1+' '+y1+'L'+x2+' '+y2,'#4168b6',2.8)+'<path d="M'+x2+' '+y2+'" stroke="none"/>'+((x2>x1&&Math.abs(x2-x1)>Math.abs(y2-y1))?P('M'+(x2-8)+' '+(y2-6)+'L'+x2+' '+y2+'L'+(x2-8)+' '+(y2+6),'#4168b6',2.8):x2<x1?P('M'+(x2+8)+' '+(y2-6)+'L'+x2+' '+y2+'L'+(x2+8)+' '+(y2+6),'#4168b6',2.8):P('M'+(x2-6)+' '+(y2-8)+'L'+x2+' '+y2+'L'+(x2+6)+' '+(y2-8),'#4168b6',2.8));
+ const blue='#436acd',red='#f08369',dark='#284f9f',orange='#c95b4a';
+ const X=(x,y,col=blue,s=1)=>G(x,y,s,P('M-8 -15L0 0L8 15M8 -15L0 0L-8 15',col,5.8)+C(0,0,3,'#fff','#344a6a',1));
+ const I=(x,y,col=blue,s=1,side=1)=>G(x,y,s,P('M'+(side*8)+' -11L0 0L'+(side*8)+' 11',col,5.4)+C(0,0,2,'#fff'));
+ const pole=(x,y)=>C(x,y,5,'#f5b84f','#bc8737',1.3)+[0,1,2,3,4,5].map(i=>P('M'+(x+7*Math.cos(i*Math.PI/3))+' '+(y+7*Math.sin(i*Math.PI/3))+'L'+(x+12*Math.cos(i*Math.PI/3))+' '+(y+12*Math.sin(i*Math.PI/3)),'#e0a246',1.2)).join('');
+ const frame=()=>E(180,100,145,80,'#e4faff','#4e9ab5',3.5);
+ const nuclear=(x,y,rx,ry)=>E(x,y,rx,ry,'#dce8ff','#8d9dd1',2.3);
+ const chromatin=(x,y,scale=1)=>G(x,y,scale,P('M-21 -11q12 -18 24 -1t18 6M-23 13q15 -15 25 -3t21 0','#6583bf',2.5)+P('M-5 -17q-17 13 8 23t-1 15','#ec9075',2.5));
+ const parent=(phase)=>{
+  let b=frame();
+  if(phase==='interphase')return b+nuclear(180,100,62,53)+chromatin(180,100,1.5)+C(196,85,9,'#98acd8');
+  if(phase==='prophase')return b+'<ellipse cx="180" cy="100" rx="79" ry="65" fill="#e9edff" stroke="#a4b3dc" stroke-dasharray="5 6" stroke-width="2"/>'+pole(53,100)+pole(307,100)+P('M53 100L97 66M53 100L97 134M307 100L264 66M307 100L264 134','#99c3d6',1.5)+X(132,65,blue,1.1)+X(220,76,red,1.1)+X(151,130,blue,.72)+X(227,126,red,.72);
+  if(phase==='metaphase'){
+   const ys=[47,82,118,150],ss=[1,1,.68,.68],cs=[blue,red,blue,red];
+   return b+pole(53,100)+pole(307,100)+P('M180 25V175','#b3c4e3',1,'none')+ys.map(y=>P('M53 100L180 '+y+'L307 100','#98bcd5',1.3)).join('')+ys.map((y,i)=>X(180,y,cs[i],ss[i])).join('');
+  }
+  if(phase==='anaphase'){
+   return b+pole(53,100)+pole(307,100)+[54,85,115,146].map(y=>P('M53 100L113 '+y+'M307 100L247 '+y,'#91b9d4',1.4)).join('')+[54,85,115,146].map((y,i)=>I(113,y,i%2?red:blue,i>1?.68:1,1)+I(247,y,i%2?red:blue,i>1?.68:1,-1)).join('');
+  }
+  if(phase==='telophase')return '<path d="M181 62C125 -5 29 28 27 100C29 171 125 205 181 137C235 205 331 171 333 100C331 28 235 -5 181 62Z" fill="#e4faff" stroke="#4e9ab5" stroke-width="3.5"/>'+nuclear(103,100,50,50)+nuclear(257,100,50,50)+chromatin(103,100,1.15)+chromatin(257,100,1.15);
+  return b;
+ };
+ const mini=(kind,x,y,s)=>G(x,y,s,parent(kind));
+ let a='';
+ switch(kind){
+ case 'cycle':a=E(180,99,85,66,'#edf6ff','#b2c4df',16)+P('M180 33A85 66 0 0 1 265 99','#f0a65c',16)+P('M265 99A85 66 0 0 1 180 165','#7397e0',16)+P('M180 165A85 66 0 0 1 95 99','#58bfbf',16)+T(180,103,tr('วัฏจักรเซลล์','Cell cycle'),17)+T(224,49,'G₁',18)+T(241,151,'S',18)+T(122,154,'G₂',18)+T(115,49,'M',18);break;
+ case 'replicate':a=I(83,99,blue,3)+arrow(128,100,213,100)+X(269,100,blue,3)+T(83,167,tr('ก่อน','Before'))+T(269,167,tr('หลัง','After'));break;
+ case 'interphase':case 'prophase':case 'metaphase':case 'anaphase':case 'telophase':a=parent(kind);break;
+ case 'growth':a=Array.from({length:12},(_,i)=>{let x=18+i%6*54,y=36+Math.floor(i/6)*65;return R(x,y,51,61,'#f7e2c8','#c49271',1.5,8)+C(x+25,y+29,9,'#9c82c7')}).join('')+T(180,184,tr('เนื้อเยื่อผิวหนัง (จำลอง)','Skin tissue (model)'),15);break;
+ case 'cytokinesis':a=parent('telophase')+P('M180 24V61M180 175V139','#db795b',3)+arrow(180,35,180,61);break;
+ case 'checkpoint':a=R(37,56,286,88,'#eef4ff','#95b4df',2,15)+P('M60 100H300','#9eb9e2',5)+C(103,100,22,'#6b9ee9')+C(180,100,26,'#ffbb6e')+C(257,100,22,'#5cb9bd')+T(103,105,'DNA',12,'white')+T(180,105,'Ⅱ',25,'#734b2c')+T(257,105,'M',17,'white');break;
+ case 'order':a=mini('anaphase',7,5,.46)+mini('prophase',187,5,.46)+mini('telophase',7,103,.46)+mini('metaphase',187,103,.46)+T(17,20,'A',15)+T(197,20,'B',15)+T(17,119,'C',15)+T(197,119,'D',15);break;
+ case 'plantplate':a=R(42,27,276,150,'#d9f6df','#539c76',7,8)+R(53,38,254,128,'#e7f9e7','#85c297',2,4)+nuclear(106,100,38,33)+nuclear(254,100,38,33)+chromatin(106,100,.7)+chromatin(254,100,.7)+P('M180 43V158','#e1a05e',8)+P('M180 43V158','#fff1c7',2);break;
+ case 'pair':a=X(154,100,blue,3.1)+X(206,100,red,3.1)+P('M134 47Q180 29 226 47M134 153Q180 171 226 153','#a0b4d9',2);break;
+ case 'crossing':a='<g stroke-linecap="round" stroke-width="7" fill="none"><path d="M66 31L100 91L65 150M104 31L100 91L136 151" stroke="'+blue+'"/><path d="M124 31L160 91L123 150M196 31L160 91L197 151" stroke="'+red+'"/><path d="M113 120L136 151" stroke="'+red+'"/><path d="M137 128L123 150" stroke="'+blue+'"/></g>'+C(100,91,4,'white','#35548a')+C(160,91,4,'white','#b95c4e')+arrow(212,95,268,95)+X(283,69,blue,1.05)+X(283,133,red,1.05)+P('M286 78L291 84',red,5.5)+P('M286 142L291 148',blue,5.5);break;
+ case 'meta1':a=frame()+pole(53,100)+pole(307,100)+[60,133].map(y=>P('M53 100L159 '+y+'M307 100L201 '+y,'#91b9d4',1.4)).join('')+X(159,60,blue,1.25)+X(201,60,red,1.25)+X(159,133,red,.85)+X(201,133,blue,.85);break;
+ case 'ana1':a=frame()+pole(53,100)+pole(307,100)+P('M53 100L107 64M53 100L107 137M307 100L253 64M307 100L253 137','#91b9d4',1.5)+X(107,64,blue,1.3)+X(107,137,red,.8)+X(253,64,red,1.3)+X(253,137,blue,.8);break;
+ case 'meta2':a=E(89,100,77,74,'#e7faff','#4e9ab5',3)+E(271,100,77,74,'#e7faff','#4e9ab5',3)+[89,271].map((x,i)=>pole(x-62,100)+pole(x+62,100)+P('M'+(x-62)+' 100L'+x+' 68L'+(x+62)+' 100M'+(x-62)+' 100L'+x+' 132L'+(x+62)+' 100','#91b9d4',1.2)+X(x,68,i?red:blue,1.2)+X(x,132,i?blue:red,.8)).join('');break;
+ case 'four':a=[80,280].map((x,i)=>[54,146].map(y=>E(x,y,57,38,'#e0f8ff','#4e9ab5',2.3)+I(x-13,y,i?red:blue,.75)+I(x+14,y,i?blue:red,.5)).join('')).join('')+T(180,105,'n',20);break;
+ case 'count8':a=E(85,99,66,67,'#e0f8ff','#4e9ab5',2.5)+T(85,100,'2n = 8',21)+arrow(154,99,201,99)+E(275,52,64,41,'#e0f8ff','#4e9ab5',2)+E(275,148,64,41,'#e0f8ff','#4e9ab5',2)+T(275,59,'?',22)+T(275,154,'?',22);break;
+ case 'count6':a=E(73,100,58,66,'#e0f8ff','#4e9ab5',2)+T(73,105,'2n = 6',19)+arrow(137,100,188,100)+[224,309].map(x=>[55,145].map(y=>E(x,y,34,32,'#e0f8ff','#4e9ab5',2)+T(x,y+6,'?',19)).join('')).join('');break;
+ case 'count4x':a=[70,140,220,290].map((x,i)=>X(x,100,i%2?red:blue,i>1?1.95:2.8)).join('');break;
+ case 'afterS':a=R(26,52,117,96,'#eef4ff','#9ab5de',2,12)+T(85,87,tr('ก่อน S','Before S'),15)+T(85,116,'10',25)+arrow(153,100,204,100)+R(215,52,117,96,'#e7fbff','#7dbbc7',2,12)+T(273,87,tr('หลัง S','After S'),15)+T(273,119,'?',26);break;
+ case 'afterI':a=E(83,100,66,66,'#e0f8ff','#4e9ab5',2)+T(83,105,'2n = 12',18)+arrow(151,100,198,100)+E(271,52,56,40,'#e0f8ff','#4e9ab5',2)+E(271,148,56,40,'#e0f8ff','#4e9ab5',2)+T(271,57,'?',22)+T(271,153,'?',22);break;
+ case 'doubling':a=C(34,100,23,'#dceaff','#698ac7',2)+C(34,100,7,'#8d8ad6')+arrow(62,100,105,100)+R(115,59,94,82,'#fff2d6','#d3a564',2,12)+T(162,95,'3×',25)+T(162,119,tr('รอบ','rounds'),13)+arrow(217,100,257,100)+C(299,100,30,'#def5f9','#629bb8',2)+T(299,109,'?',29);break;
+ case 'compare':a=T(88,25,'Mitosis',16)+T(270,25,'Meiosis',16)+[60,120].map(x=>E(x,94,29,42,'#dff7ff','#4e9ab5',2)+[[-9,-13],[9,-13],[-9,12],[9,12]].map(([dx,dy],i)=>I(x+dx,94+dy,i%2?red:blue,.43)).join('')).join('')+[235,305].map(x=>[69,122].map(y=>E(x,y,29,23,'#dff7ff','#4e9ab5',2)+I(x-8,y,blue,.52)+I(x+8,y,red,.42)).join('')).join('')+T(88,162,tr('2 เซลล์','2 cells'),17)+T(270,162,tr('4 เซลล์','4 cells'),17);break;
+ case 'orientation':a=[0,1].map(i=>G(i*180,20,.5,frame()+pole(53,100)+pole(307,100)+X(159,60,blue,1.2)+X(201,60,red,1.2)+X(159,133,i?blue:red,.8)+X(201,133,i?red:blue,.8))).join('')+T(90,157,'A',18)+T(270,157,'B',18);break;
+ case 'root':a=Array.from({length:24},(_,i)=>{let x=22+i%8*40,y=30+Math.floor(i/8)*49;return R(x,y,38,47,'#fcf1d8','#d4b688',1.5,5)+(i===4?G(x+19,y+23,.5,X(0,0,blue,1)):i===18?G(x+19,y+23,.45,I(-11,0,blue,1)+I(11,0,red,1,-1)):C(x+19,y+24,9,'#b9abdf','#8f7eb5',1))}).join('');break;
+ case 'percent':a=R(30,60,300,61,'#dfebfb','#a9c1df',2,10)+R(30,60,45,61,'#f2ab66','#cd8646',1,7)+T(52,95,'15',16)+T(196,97,'85',20)+T(180,151,tr('ทั้งหมด 100 เซลล์','100 cells counted'),17);break;
+ case 'nondisjunction':a=frame()+pole(53,100)+pole(307,100)+X(107,52,blue,1.1)+X(107,100,red,1.1)+X(107,146,blue,.65)+X(253,100,red,.65)+P('M53 100L107 52M53 100L107 100M53 100L107 146M307 100L253 100','#8fb6d8',1.2);break;
+ case 'fusion':a=E(65,64,48,40,'#e0f8ff','#4e9ab5',2)+E(65,143,48,40,'#e0f8ff','#4e9ab5',2)+T(65,70,'n = 5',16)+T(65,149,'n = 5',16)+arrow(117,65,211,97)+arrow(117,142,211,105)+E(276,100,63,61,'#eaf2ff','#6f8bc6',2)+T(276,105,'2n = ?',20);break;
+ default:a=parent('interphase');
+ }
+ return '<svg viewBox="0 0 360 200" role="img" aria-label="'+tr('ภาพจำลองประกอบโจทย์','Question model diagram')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="divisionBG" x2="1" y2="1"><stop stop-color="#e3f8ff"/><stop offset="1" stop-color="#fef2db"/></linearGradient></defs>'+R(1,1,358,198,'url(#divisionBG)','none',0,20)+a+'</svg>';
+}
+function diagram(j){return divisionArt(data[j][0]);}
+function silence(){window.speechSynthesis?.cancel();active?.classList.remove('on');active=null}
+function listen(el,j,n,l='en'){
+ if(lang==='th'||l!=='en')return;
+ silence();
+ const texts=[english[j][0],...english[j][1].map((v,k)=>'ABC'[k]+'. '+v)];
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ let t=n===9?texts.join(' ... '):texts[n];
+ t=t.replace(/\b(Pp|PP|pp|pP|XY|XX)\b/g,v=>[...v].map(c=>c==='P'?'capital P':c==='p'?'lowercase p':c).join(' '));
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=speed;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};speechSynthesis.speak(u);
+}
+function rateLabel(){return speed===1?tr('ปกติ 1×','Normal 1×'):tr('ช้า 0.75×','Slow 0.75×')}
+function rate(){speed=speed===1?.75:1;document.querySelectorAll('.rate').forEach(b=>b.textContent=rateLabel())}
+let i=0,ans=[],ink=data.map(()=>[]),student='',mode=0,teacher=false
+const score=()=>data.filter((q,j)=>ans[j]===q[3]).length,count=()=>ans.filter(Boolean).length
+function controls(){return '<button class=rate onclick="rate()">'+rateLabel()+'</button><button onclick="silence()">■ '+tr('หยุด','Stop')+'</button>'}
+function bar(j){
+ if(lang==='th')return '';
+ return '<div class=sound><div class=soundline><b>EN</b>'+['🔊 Question','🔊 A','🔊 B','🔊 C','▶ Read all'].map((x,k)=>'<button onclick="listen(this,'+j+','+(k===4?9:k)+')">'+x+'</button>').join('')+controls()+'</div></div>';
+}
+pop.onclose=silence
+function languageSwitch(l){
+ if(l===lang)return;
+ const oldMode=mode,whoValue=document.getElementById('who')?.value,levelValue=document.getElementById('level')?.value;
+ finishCurrent();silence();if(pop.open)pop.close();
+ lang=l;document.documentElement.lang=l==='en'?'en':'th';
+ if(screen==='home'){home();if(whoValue!==undefined)byId('who').value=whoValue;if(levelValue!==undefined)byId('level').value=levelValue;}
+ else if(screen==='report')report();
+ else{go(i);tool(oldMode);}
+}
+function head(){return '<header><b>✦ KRU PAI CLASSROOM</b><div class=langgroup aria-label="Language">'+[['th','ไทย'],['en','English'],['both','ไทย + EN']].map(([l,x])=>'<button class="'+(lang===l?'selected':'')+'" aria-pressed="'+(lang===l)+'" onclick="languageSwitch(\''+l+'\')">'+x+'</button>').join('')+'<button onclick="teach()">♟ '+(teacher?tr('เฉลยครู • เปิดอยู่','Teacher key • unlocked'):tr('โหมดครู','Teacher mode'))+'</button></div></header>'}
+function home(){screen='home';app.innerHTML=head()+`<article class=hero><div class=art cell-cover-art>${divisionArt('order')}</div><span>${dual('CELL DIVISION LAB • วิทยาศาสตร์สองภาษา ชุดที่ 03','Bilingual Science • Set 03')}</span><h1>${dual('การแบ่งเซลล์<br><span>ไมโทซิส • ไมโอซิส</span>','CELL DIVISION<br>LAB')}</h1><div class=details>${dual('30 ข้อ · 5 ภารกิจ · ไม่จับเวลา','30 questions · 5 missions · No timer')}<p><select id=level style="font:inherit;padding:10px;border-radius:12px">${parts.map((x,j)=>'<option value='+j*6+'>'+number(j*6)+' • '+tr(x,ep[j])+'</option>').join('')}</select><br><input id=who placeholder="${tr('ชื่อผู้เล่น','Player name')}" maxlength=48> <button class=gold onclick="start()">${tr('เริ่มเล่น','Start')} →</button></p></div></article><div class=tiles>${parts.map((x,j)=>'<article onclick="level.value='+j*6+';start()">'+icons[j]+' '+chapter(j)+'<br><small>'+number(6*j)+' – '+(6*j+6)+'</small></article>').join('')}</div>`}
+function start(){student=who.value.trim()||tr('นักสำรวจ','Explorer');go(+level.value)}
+function explain(j){const k=abc.indexOf(data[j][3]);return '<h3>'+tr('เฉลย','Answer')+' '+letter(k)+' · '+opttext(j,k)+'</h3><div class=hint>'+dual(data[j][4],english[j][2])+'</div>'}
+function modal(x){silence();pop.innerHTML='<button style="float:right" onclick="pop.close()">'+tr('ปิด','Close')+' ×</button>'+x;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function teach(){if(!teacher){modal('<h3>'+tr('สำหรับครู','For teachers')+'</h3><form onsubmit="event.preventDefault();unlock()"><input type=password inputmode=numeric placeholder="'+tr('รหัสครู','Teacher PIN')+'" id=pin style="width:55%"> <button class=go>'+tr('เปิดเฉลย','Unlock answers')+'</button><p id=error></p></form>');pin.focus()}else guide(i)}
+function unlock(){if(pin.value!=='8888'){error.textContent=tr('รหัสไม่ถูกต้อง','Incorrect PIN');return}teacher=true;document.querySelector('header').outerHTML=head();guide(i)}
+function guide(j){modal('<h3>'+tr('คู่มือครู','Teacher guide')+' • '+number(j)+'</h3><select style="font:inherit" onchange="guide(+this.value)">'+data.map((_,k)=>'<option value='+k+' '+(k===j?'selected':'')+'>'+number(k)+'</option>').join('')+'</select> <button onclick="teacher=false;pop.close();document.querySelector(\'header\').outerHTML=head()">'+tr('ล็อกโหมดครู','Lock teacher mode')+'</button>'+bar(j)+'<p>'+diagram(j)+'</p><b>'+qtext(j)+'</b>'+data[j][2].map((v,k)=>'<div>'+letter(k)+'. '+opttext(j,k)+'</div>').join('')+explain(j))}
+const questionVocab=[[["cell cycle", "วัฏจักรเซลล์"], ["DNA", "ดีเอ็นเอ"], ["replicated", "ถูกจำลอง"], ["before", "ก่อน"], ["nuclear division", "การแบ่งนิวเคลียส"], ["S phase", "ระยะเอส"]], [["replication", "การจำลอง"], ["duplicated chromosome", "โครโมโซมที่จำลองแล้ว"], ["consist of", "ประกอบด้วย"], ["separation", "การแยก"], ["sister chromatids", "ซิสเตอร์โครมาทิด"], ["centromere", "เซนโทรเมียร์"]], [["intact", "ยังคงสมบูรณ์"], ["nucleus", "นิวเคลียส"], ["visibly", "อย่างที่มองเห็นได้"], ["condensed", "ขดตัวแน่น"], ["distinct", "ชัดเจน"], ["phase", "ระยะ"]], [["skin cells", "เซลล์ผิวหนัง"], ["produce", "สร้าง"], ["replace", "ทดแทน"], ["shed", "หลุดออก"], ["process", "กระบวนการ"], ["appropriate", "เหมาะสม"]], [["animal cell", "เซลล์สัตว์"], ["pinching", "กำลังคอด"], ["middle", "ตรงกลาง"], ["component", "องค์ประกอบ"], ["directly", "โดยตรง"], ["divided", "ถูกแบ่ง"]], [["incomplete", "ไม่สมบูรณ์"], ["temporarily", "ชั่วคราว"], ["pausing", "การหยุดพัก"], ["useful", "มีประโยชน์"], ["reduces", "ลด"], ["daughter cells", "เซลล์ลูก"]], [["condense", "ขดตัวแน่น"], ["spindle fibers", "เส้นใยสปินเดิล"], ["begin", "เริ่ม"], ["forming", "ก่อตัว"], ["aligned", "เรียงตัว"], ["center", "ตรงกลาง"]], [["mitosis", "ไมโทซิส"], ["duplicated chromosomes", "โครโมโซมที่จำลองแล้ว"], ["align", "เรียงตัว"], ["individually", "ทีละแท่ง"], ["equator", "แนวกึ่งกลาง"], ["shown", "ที่แสดง"]], [["during", "ระหว่าง"], ["sister chromatids", "ซิสเตอร์โครมาทิด"], ["separate", "แยก"], ["move toward", "เคลื่อนไปยัง"], ["opposite", "ตรงข้าม"], ["poles", "ขั้ว"]], [["nuclear envelopes", "เยื่อหุ้มนิวเคลียส"], ["form", "ก่อตัว"], ["around", "รอบ"], ["groups", "กลุ่ม"], ["decondense", "คลายตัว"], ["phase", "ระยะ"]], [["diagrams", "แผนภาพ"], ["mitotic", "เกี่ยวกับไมโทซิส"], ["phases", "ระยะต่าง ๆ"], ["mixed order", "ลำดับสลับกัน"], ["sequence", "ลำดับ"], ["correct", "ถูกต้อง"]], [["rigid", "แข็ง"], ["cell walls", "ผนังเซลล์"], ["center", "ตรงกลาง"], ["cytokinesis", "การแบ่งไซโทพลาซึม"], ["instead of", "แทนที่"], ["cleavage furrow", "ร่องคอด"]], [["prophase I", "โพรเฟสหนึ่ง"], ["meiosis", "ไมโอซิส"], ["homologous chromosomes", "โครโมโซมคู่เหมือน"], ["pair up", "จับคู่"], ["containing", "ประกอบด้วย"], ["chromatids", "โครมาทิด"]], [["non-sister chromatids", "โครมาทิดต่างซิสเตอร์"], ["homologous chromosomes", "โครโมโซมคู่เหมือน"], ["exchange", "แลกเปลี่ยน"], ["DNA segments", "ชิ้นส่วนดีเอ็นเอ"], ["effect", "ผล"], ["genetic variation", "ความหลากหลายทางพันธุกรรม"]], [["homologous", "คู่เหมือน"], ["chromosome pairs", "คู่โครโมโซม"], ["line up", "เรียงตัว"], ["cell equator", "แนวกึ่งกลางเซลล์"], ["stage", "ระยะ"], ["meiosis", "ไมโอซิส"]], [["homologous chromosomes", "โครโมโซมคู่เหมือน"], ["separate", "แยก"], ["while", "ในขณะที่"], ["remain", "ยังคง"], ["attached", "ติดกัน"], ["occur", "เกิดขึ้น"]], [["after", "หลังจาก"], ["still", "ยังคง"], ["consist of", "ประกอบด้วย"], ["chromatids", "โครมาทิด"], ["align", "เรียงตัว"], ["center", "ตรงกลาง"]], [["parent cell", "เซลล์ตั้งต้น"], ["typical", "โดยทั่วไป"], ["result", "ผลลัพธ์"], ["divisions", "การแบ่ง"], ["complete", "เสร็จสมบูรณ์"], ["haploid cells", "เซลล์แฮพลอยด์"]], [["body cell", "เซลล์ร่างกาย"], ["organism", "สิ่งมีชีวิต"], ["cytokinesis", "การแบ่งไซโทพลาซึม"], ["complete", "เสร็จ"], ["how many", "จำนวนเท่าใด"], ["each daughter cell", "เซลล์ลูกแต่ละเซลล์"]], [["diploid", "ดิพลอยด์"], ["precursor cell", "เซลล์ตั้งต้น"], ["chromosomes", "โครโมโซม"], ["complete", "เสร็จ"], ["product cell", "เซลล์ผลผลิต"], ["contain", "มี"]], [["diagram", "แผนภาพ"], ["contains", "มี"], ["duplicated chromosomes", "โครโมโซมที่จำลองแล้ว"], ["each", "แต่ละ"], ["centromere", "เซนโทรเมียร์"], ["present", "มีอยู่"]], [["before", "ก่อน"], ["S phase", "ระยะเอส"], ["after", "หลัง"], ["complete", "เสร็จ"], ["chromosome", "โครโมโซม"], ["chromatid", "โครมาทิด"]], [["parent cell", "เซลล์ตั้งต้น"], ["first", "ครั้งแรก"], ["cytokinesis", "การแบ่งไซโทพลาซึม"], ["counts", "จำนวน"], ["each", "แต่ละ"], ["daughter cell", "เซลล์ลูก"]], [["undergoes", "ผ่านกระบวนการ"], ["rounds", "รอบ"], ["every", "ทุก"], ["daughter cell", "เซลล์ลูก"], ["dividing", "แบ่งตัว"], ["in total", "ทั้งหมด"]], [["key difference", "ความแตกต่างสำคัญ"], ["in general", "โดยทั่วไป"], ["maintains", "รักษาไว้"], ["while", "ในขณะที่"], ["halves", "ลดครึ่งหนึ่ง"], ["chromosome sets", "ชุดโครโมโซม"]], [["homologous pairs", "คู่โครโมโซมเหมือน"], ["orient", "จัดทิศทาง"], ["poles", "ขั้ว"], ["independently", "อย่างเป็นอิสระ"], ["variation", "ความหลากหลาย"], ["combinations", "การจัดชุด"]], [["observes", "สังเกต"], ["onion root tip", "ปลายรากหอม"], ["interphase", "อินเตอร์เฟส"], ["asynchronous", "ไม่พร้อมกัน"], ["steady", "คงที่"], ["conclusion", "ข้อสรุป"]], [["among", "ในจำนวน"], ["root tip cells", "เซลล์ปลายราก"], ["counted", "ที่นับ"], ["undergoing", "กำลังผ่านกระบวนการ"], ["mitosis", "ไมโทซิส"], ["percentage", "ร้อยละ"]], [["homologous pair", "คู่โครโมโซมเหมือน"], ["fails to separate", "ไม่แยกออก"], ["opposite poles", "ขั้วตรงข้าม"], ["segregate", "แยกไปคนละด้าน"], ["normally", "ตามปกติ"], ["missing", "ขาดหาย"]], [["gametes", "เซลล์สืบพันธุ์"], ["organism", "สิ่งมีชีวิต"], ["chromosomes", "โครโมโซม"], ["fuse", "รวมกัน"], ["normally", "ตามปกติ"], ["zygote", "ไซโกต"]]];
+function speakVocab(el,j,k){
+ if(lang==='th')return;
+ silence();
+ if(!window.speechSynthesis)return alert(tr('อุปกรณ์นี้ไม่รองรับเสียงอ่าน','Speech is not supported on this device'));
+ const u=new SpeechSynthesisUtterance(questionVocab[j][k][0]);
+ u.lang='en-US';u.rate=speed===.75?.75:.9;
+ const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang.toLowerCase().startsWith('en'));if(voice)u.voice=voice;
+ active=el;el.classList.add('on');
+ u.onend=u.onerror=e=>{if(active===el){active=null;el.classList.remove('on');if(e.error&&!['canceled','interrupted'].includes(e.error))alert(tr('กรุณาตรวจสอบเสียงภาษาอังกฤษในอุปกรณ์','Please check English speech voices on this device'));}};
+ speechSynthesis.speak(u);
+}
+function vocab(){
+ const j=i;
+ modal('<h3>'+tr('คำศัพท์เฉพาะข้อ','Question vocabulary')+' • '+number(j)+'</h3><p class="vocab-intro">'+(lang==='th'?'6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ':tr('6 คำและวลีจากโจทย์หรือตัวเลือกภาษาอังกฤษ • กดลำโพงเพื่อฟัง','6 words and phrases from this question or its choices • Tap the speaker to listen'))+'</p><div class="vocab-grid">'+questionVocab[j].map(([term,meaning],k)=>'<div class="vocab-card"><div><strong lang="en">'+term+'</strong><span lang="th">'+meaning+'</span></div>'+(lang==='th'?'':'<button aria-label="Listen: '+term+'" onclick="speakVocab(this,'+j+','+k+')">🔊</button>')+'</div>').join('')+'</div>');
+}
+function jump(){
+ return '<div id=map role="group" aria-label="'+tr('เลือกข้อ 1 ถึง 30','Choose question 1 to 30')+'">'+data.map((q,j)=>{
+   const r=ans[j],status=r?(r===q[3]?'ok':'bad'):'';
+   const label=number(j)+(r?(r===q[3]?tr(' ตอบถูก',' Correct'):tr(' ตอบผิด',' Incorrect')):tr(' ยังไม่ตอบ',' Unanswered'));
+   return '<button class="'+status+(i===j?' here':'')+'" aria-label="'+label+'" '+(i===j?'aria-current="true"':'')+' onclick="if(pop.open)pop.close();go('+j+')">'+(j+1)+(r?(r===q[3]?' ✓':' ✕'):'')+'</button>';
+ }).join('')+'</div>';
+}
+function go(j){finishCurrent();silence();screen='quiz';i=j;mode=0;const [p,q,a,k]=data[i],r=ans[i],m=Math.floor(i/6)
+app.innerHTML=head()+`<nav><span class=question-progress>${number(i)}/30</span><button class=gold onclick="vocab()">${tr('คลังศัพท์ 6 คำ','Vocabulary · 6')}</button><button id=play onclick="tool(0)">${tr('เลือกตอบ','Answer')}</button><button id=pen onclick="tool(1)">✎ ${tr('ปากกา','Pen')}</button><button id=mark onclick="tool(2)">${tr('ไฮไลต์','Highlight')}</button><button id=eraser onclick="tool(3)">▱ ${tr('ยางลบ','Eraser')}</button><button id=undo onclick="undoInk()">↶ ${tr('ย้อน','Undo')}</button><button id=clear onclick="clearInk()">${tr('ล้าง','Clear')}</button><b>★ ${score()}</b></nav>${jump()}${bar(i)}<div id=board><section><small>${icons[m]} ${tr('หมวด','Mission')} 0${m+1} • ${chapter(m)}</small><p>${diagram(i)}</p></section><section><small>${number(i)} / 30</small><h3>${qtext(i)}</h3>${a.map((v,n)=>'<button '+(r?'disabled':'')+' class="opt '+(r&&abc[n]==k?'ok':r==abc[n]?'bad':'')+'" onclick="answer('+n+')"><strong>'+letter(n)+'</strong><span>'+opttext(i,n)+'</span></button>').join('')}</section><canvas id=c aria-label="${tr('พื้นที่เขียนบนโจทย์และรูปภาพ','Question and diagram writing area')}"></canvas><canvas id=markerLayer aria-hidden=true></canvas></div>${r?'<article id=feedback><b>'+(r==k?dual('✅ ถูกต้อง! เก็บได้อีก 1 ดาว','✅ Correct! One more star.'):dual('❌ ลองดูเหตุผลกัน','❌ Let’s review the explanation.'))+'</b>'+explain(i)+'</article>':''}<footer>${i?'<button onclick="go(i-1)">← '+tr('ก่อนหน้า','Previous')+'</button>':''}<button onclick="report()">${tr('สรุปผล','Results')} (${count()}/30)</button><button class=go onclick="${i<29?'go(i+1)':count()<30?'go(data.findIndex((_,j)=>!ans[j]))':'report()'}">${i<29?tr('ถัดไป','Next'):count()<30?tr('ข้อที่เว้นไว้','Unanswered'):tr('ดูคะแนน','View score')} →</button></footer>`
+tool(0);bind();scrollTo(0,0)}
+function answer(n){if(mode||ans[i])return;ans[i]=abc[n];go(i);feedback.scrollIntoView({block:'center'})}
+// KPC V5-compatible: incremental vector strokes with undoable pixel erasing.
+const inkUndo=data.map(()=>[]);
+let obs, finishCurrent=()=>{};
+const byId=id=>document.getElementById(id);
+function refreshInkButtons(){
+ const u=byId('undo'), cl=byId('clear');
+ if(u)u.disabled=!inkUndo[i].length;
+ if(cl)cl.disabled=!ink[i].length;
+}
+function tool(n){
+ finishCurrent();mode=n;
+ const cv=byId('c'),bd=byId('board');
+ cv.className=n?'draw':'';
+ bd.classList.toggle('writing',!!n);
+ ['play','pen','mark','eraser'].forEach((id,j)=>{
+   const el=byId(id);el.className=j===n?'on':'';
+   el.setAttribute('aria-pressed',String(j===n));
+ });
+ if(n)window.getSelection()?.removeAllRanges();
+ refreshInkButtons();
+}
+function undoInk(){
+ finishCurrent();
+ if(inkUndo[i].length){ink[i]=inkUndo[i].pop();paint();}
+ refreshInkButtons();
+}
+function clearInk(){
+ finishCurrent();
+ if(ink[i].length){inkUndo[i].push(ink[i].slice());ink[i]=[];paint();}
+ refreshInkButtons();
+}
+function strokeSegment(ctx,m,a,b,w,h,scale){
+ ctx.globalCompositeOperation=m===3?'destination-out':'source-over';
+ ctx.strokeStyle=ctx.fillStyle=m===1?'#ec2456':m===2?'#ffcb00':'#000';
+ ctx.lineWidth=(m===1?3:m===2?19:26)*scale;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.beginPath();
+ if(a[0]===b[0]&&a[1]===b[1]){
+   ctx.arc(a[0]*w,a[1]*h,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+ }else{ctx.moveTo(a[0]*w,a[1]*h);ctx.lineTo(b[0]*w,b[1]*h);ctx.stroke();}
+ ctx.globalCompositeOperation='source-over';
+}
+function paint(){
+ const cv=byId('c'),layer=byId('markerLayer');
+ if(!cv||!cv.clientWidth)return;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d'),w=cv.width,h=cv.height,scale=w/cv.clientWidth;
+ ctx.clearRect(0,0,w,h);lc.clearRect(0,0,w,h);
+ for(const st of ink[i]){
+   const [m,...pts]=st;
+   if(!pts.length)continue;
+   const dst=m===2?lc:ctx;
+   strokeSegment(dst,m,pts[0],pts[0],w,h,scale);
+   for(let j=1;j<pts.length;j++)strokeSegment(dst,m,pts[j-1],pts[j],w,h,scale);
+   if(m===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,w,h);}
+ }
+}
+function bind(){
+ obs?.disconnect();
+ const cv=byId('c'),layer=byId('markerLayer'),bd=byId('board'),q=i;
+ const ctx=cv.getContext('2d'),lc=layer.getContext('2d');
+ let activeId=null,st=null;
+ function finish(){
+   if(activeId===null)return;
+   const id=activeId;activeId=null;
+   if(st&&st[0]===2){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(layer,0,0);ctx.restore();lc.clearRect(0,0,layer.width,layer.height);}
+   st=null;
+   try{if(cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch{}
+   refreshInkButtons();
+ }
+ finishCurrent=finish;
+ function resize(){
+   const d=Math.min(3,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);
+   if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h||layer.width!==w||layer.height!==h){
+     finish();cv.width=layer.width=w;cv.height=layer.height=h;paint();
+   }
+ }
+ resize();paint();
+ obs=new ResizeObserver(resize);obs.observe(bd);
+ function point(e){
+   const r=cv.getBoundingClientRect();
+   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+ }
+ function add(e){
+   if(!st)return;
+   const p=point(e),last=st[st.length-1];
+   if(p[0]===last[0]&&p[1]===last[1])return;
+   st.push(p);
+   strokeSegment(st[0]===2?lc:ctx,st[0],last,p,cv.width,cv.height,cv.width/cv.clientWidth);
+ }
+ cv.addEventListener('pointerdown',e=>{
+   if(!mode||activeId!==null||e.button!==0||!e.isPrimary)return;
+   e.preventDefault();
+   activeId=e.pointerId;
+   try{cv.setPointerCapture(activeId);}catch{}
+   window.getSelection()?.removeAllRanges();
+   inkUndo[q].push(ink[q].slice());
+   const p=point(e);st=[mode,p];ink[q].push(st);
+   strokeSegment(mode===2?lc:ctx,mode,p,p,cv.width,cv.height,cv.width/cv.clientWidth);
+   refreshInkButtons();
+ });
+ cv.addEventListener('pointermove',e=>{
+   if(e.pointerId!==activeId||!st)return;
+   e.preventDefault();
+   const events=e.getCoalescedEvents?.();
+   for(const v of events?.length?events:[e])add(v);
+ });
+ cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId){add(e);finish();}});
+ for(const name of ['pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{if(e.pointerId===activeId)finish();});
+ for(const name of ['contextmenu','selectstart','dragstart'])bd.addEventListener(name,e=>{if(mode)e.preventDefault();});
+ for(const name of ['touchstart','touchmove'])cv.addEventListener(name,e=>{if(mode&&e.cancelable)e.preventDefault();},{passive:false});
+ refreshInkButtons();
+}
+function report(){finishCurrent();silence();obs?.disconnect();screen='report';app.innerHTML=head()+'<article><h1>'+dual('การแบ่งเซลล์','Cell Division Lab')+' • ★ '+score()+' / 30 · '+Math.round(score()*100/30)+'%</h1><b id=person></b> · '+dual('ตอบแล้ว '+count()+' ข้อ · เว้นไว้ '+(30-count())+' ข้อ','Answered '+count()+' · Unanswered '+(30-count()))+'<p>'+dual('เลือกเลขข้อเพื่อกลับไปดูโจทย์และรอยเขียน','Select a question number to review it and your ink.')+'</p>'+jump()+'<p><button onclick="go(i)">'+tr('กลับไปเล่น','Return to quiz')+'</button> <button onclick="print()">'+tr('พิมพ์ / PDF','Print / PDF')+'</button> <button onclick="if(confirm(tr(\'ล้างคะแนนและรอยเขียนทั้งหมด?\',\'Reset all scores and ink?\')))location.reload()">'+tr('เริ่มใหม่','Restart')+'</button></p></article>'+parts.map((v,j)=>'<article><b>'+chapter(j)+'</b>　'+data.slice(j*6,j*6+6).filter((q,k)=>ans[j*6+k]==q[3]).length+'/6</article>').join('')+data.map((q,j)=>ans[j]?'<article>'+number(j)+' · '+qtext(j)+'<br>'+tr('ตอบ ','Your answer: ')+letter(abc.indexOf(ans[j]))+(ans[j]==q[3]?' ✓':' ✕')+explain(j)+'</article>':'').join('');person.textContent=student;scrollTo(0,0)}
+home()
+</script></html>
