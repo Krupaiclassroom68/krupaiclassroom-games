@@ -1,0 +1,806 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3344"><title>KPC · Earth Explorer ม.2</title>
+<style>
+:root{--ink:#163344;--muted:#58707e;--teal:#087c80;--blue:#195d9d;--line:#d8e5e9;--paper:#f3f9fa;--white:#fff;--accent:#087c80}*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Leelawadee UI",Tahoma,sans-serif;line-height:1.55}button{font:inherit;cursor:pointer;border:0;border-radius:13px;font-weight:700;touch-action:manipulation}button:focus-visible{outline:3px solid #efb042;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b3344;color:white;padding:12px clamp(12px,3.4vw,44px);box-shadow:0 3px 16px #193b4520}.brand{display:flex;align-items:center;gap:10px;background:none;color:white;padding:0;text-align:left}.brand .logo{display:grid;place-content:center;width:39px;height:39px;border:1px solid #78e9c4;border-radius:50%;background:#174e5d;font-size:22px}.brand strong{display:block;line-height:1.15;font-size:18px;letter-spacing:.3px}.brand small{font-size:11px;letter-spacing:1px;color:#a1d6d3}.tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.tool{background:#ffffff13;color:white;padding:9px 12px;font-size:14px;border:1px solid #ffffff30}.tool:hover{background:#ffffff25}main{max-width:1320px;margin:auto;padding:22px clamp(14px,3vw,38px) 60px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;padding:clamp(23px,5vw,52px);border-radius:26px;color:white;background:linear-gradient(120deg,#073c4a,#0c6170 60%,#1b8890);display:flex;align-items:center;box-shadow:0 15px 38px #143d4820}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 51%,#83fcd447,transparent 44%),repeating-linear-gradient(0deg,transparent 0px,transparent 38px,#c4e8ef0d 39px,#c4e8ef0d 40px),repeating-linear-gradient(90deg,transparent 0px,transparent 38px,#c4e8ef0d 39px,#c4e8ef0d 40px);z-index:-2}.herotext{z-index:2;max-width:67%}.eyebrow{font-size:13px;font-weight:800;letter-spacing:2px;color:#a7f3dc;margin:0 0 10px}.hero h1{font-size:clamp(36px,5.5vw,74px);line-height:1.07;margin:0 0 10px;letter-spacing:-1.5px}.hero h2{font-size:clamp(21px,3vw,36px);margin:0;color:#e1fff5}.hero p{max-width:520px;color:#d1efed;font-size:clamp(15px,1.7vw,20px);margin:12px 0 24px}.primary{background:#087c80;color:white;padding:13px 19px;box-shadow:0 5px 12px #087c8025}.primary:hover{filter:brightness(1.09)}.hero .primary{background:#f4d56e;color:#163344;box-shadow:0 6px 20px #001b2430}.globe{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(29vw,322px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 29% 25%,#90dfed,#3895c1 46%,#0c497e 77%,#062d4e);box-shadow:inset -25px -18px 40px #082a4caa,0 0 0 12px #c6fff812,0 0 0 35px #b2fff50c,0 0 60px #93f5e34c;overflow:hidden}.globe .land{position:absolute;background:#8abd71;box-shadow:inset -5px -5px 13px #397c5c;filter:drop-shadow(2px 3px 1px #15597066)}.l1{width:62%;height:43%;top:15%;left:-5%;clip-path:polygon(0 0,48% 4%,56% 16%,81% 9%,90% 29%,100% 43%,81% 57%,67% 48%,61% 69%,42% 79%,35% 98%,23% 76%,19% 47%,0 39%)}.l2{width:40%;height:48%;top:49%;left:32%;clip-path:polygon(0 0,66% 0,92% 25%,75% 50%,63% 76%,36% 100%,29% 64%,12% 45%)}.l3{width:46%;height:38%;top:17%;right:-10%;clip-path:polygon(5% 22%,35% 0,53% 10%,74% 2%,100% 15%,100% 77%,70% 69%,47% 90%,27% 64%,0 48%)}.l4{width:25%;height:22%;right:10%;bottom:16%;clip-path:polygon(0 15%,65% 3%,100% 40%,90% 91%,24% 83%)}.globe:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 12%,#ffffff50,transparent 56%);box-shadow:inset 0 0 30px #8bdbf766;border-radius:50%}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.sectionhead h2{font-size:clamp(23px,3vw,32px);margin:0}.sectionhead p{margin:1px 0 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:16px 19px;display:flex;align-items:center;gap:15px}.stat b{font-size:clamp(24px,3.5vw,38px);color:#087c80;line-height:1}.stat span{color:var(--muted);font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.unit{background:#fff;min-height:180px;border:1px solid var(--line);border-top:5px solid var(--uc);border-radius:18px;padding:18px;display:flex;flex-direction:column;text-align:left;color:var(--ink);box-shadow:0 4px 15px #335c7410;transition:transform .18s,box-shadow .18s}.unit:hover{transform:translateY(-4px);box-shadow:0 8px 22px #335c7422}.unitTop{display:flex;align-items:center;gap:11px}.unitIcon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font-size:26px;background:color-mix(in srgb,var(--uc) 12%,white)}.unit span.tag{color:var(--uc);font:700 11px Arial;letter-spacing:1.25px}.unit h3{font-size:clamp(18px,2vw,24px);line-height:1.3;margin:8px 0 6px}.unit .meta{color:#5c7682;font-size:14px;margin-top:auto;font-weight:400}.unitfoot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;font-size:12px;border-radius:25px;background:#eaf3f4;color:#46707b;font-weight:700}.pill.done{background:#def5e9;color:#0c6f47}.arrow{color:var(--uc);font-size:22px}.bar{height:8px;background:#dfebed;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#0c8e94,#57ba9a);transition:width .25s}.crumb{display:flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:14px;font-size:15px}.flat{background:#e3eef0;color:#275765;padding:10px 14px}.flat:hover{background:#d3e6e9}.lessonHead{border-radius:23px;background:linear-gradient(120deg,#0b3344,var(--accent));color:white;padding:25px clamp(18px,4vw,38px);display:flex;justify-content:space-between;gap:16px;align-items:center}.lessonHead h1{font-size:clamp(25px,4vw,46px);line-height:1.2;margin:4px 0 8px}.lessonHead p{font-size:clamp(15px,1.9vw,20px);margin:0;color:#e3f5f3}.lessonHead .bigIcon{font-size:clamp(40px,7vw,85px)}.stage{display:flex;gap:10px;margin:17px 0}.stage button{flex:1;padding:12px;font-size:16px;border:1px solid var(--line);background:white;color:var(--muted)}.stage button.active{background:#0b6970;color:white;border-color:#0b6970}.visualbox{background:white;padding:15px;border:1px solid var(--line);border-radius:19px;margin:15px 0;box-shadow:0 6px 15px #335c7409}.visualbox canvas{width:100%;height:auto;display:block;max-height:390px;object-fit:contain}.visualbox figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:9px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lessoncard{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;border-left:5px solid var(--accent)}.lessoncard h3{font-size:clamp(19px,2vw,25px);margin:0 0 7px;color:var(--accent)}.lessoncard p{font-size:clamp(16px,1.8vw,20px);margin:0}.lessonEnd{margin-top:22px;background:#e1f2ef;border:1px solid #b8ded8;border-radius:17px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.lessonEnd h3{margin:0}.lessonEnd p{margin:0;color:var(--muted)}.quiztop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.quiztop h2{margin:0;font-size:clamp(20px,3vw,32px)}.qcard{padding:clamp(17px,3vw,34px);border:1px solid var(--line);background:white;border-radius:22px;box-shadow:0 5px 24px #335c7413;margin:15px 0}.qcard h2{font-size:clamp(22px,3.1vw,36px);line-height:1.45;margin:0 0 21px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{padding:17px;text-align:left;background:#f4f9fa;color:var(--ink);border:2px solid #d7e6e8;display:flex;align-items:center;gap:13px;min-height:75px;font-size:clamp(16px,2vw,22px);line-height:1.4;font-weight:600}.choice:disabled{opacity:1;cursor:default}.choice:not(:disabled):hover{border-color:var(--accent);background:#e7f6f4;transform:translateY(-1px)}.letter{background:#e1edef;border-radius:10px;min-width:35px;height:35px;display:grid;place-items:center;color:#26616a;font-weight:700}.choice.correct{border-color:#29a56a;background:#e3f7ea;color:#0e603b}.choice.correct .letter{background:#199357;color:white}.choice.wrong{border-color:#d95050;background:#fff0ed;color:#9f2929}.choice.wrong .letter{background:#d95050;color:white}.choice.faded{opacity:.66}.feedback{border-radius:15px;padding:17px 20px;margin-top:18px;font-size:clamp(17px,2vw,22px);background:#edf5f7}.feedback.good{background:#dff6e8;color:#106942}.feedback.bad{background:#ffefeb;color:#952d32}.feedback strong{display:block;margin-bottom:5px;font-size:1.17em}.qnav{display:flex;justify-content:space-between;gap:10px}.qnums{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.qnum{background:#e3edef;color:#365d69;width:37px;height:37px;border-radius:10px;border:2px solid transparent;font-size:14px}.qnum.right{background:#cdeed9;color:#0d7448}.qnum.bad{background:#ffdcd8;color:#ad3b32}.qnum.active{border-color:#14808c;box-shadow:0 0 0 2px #d7eff0}.quizmedia{max-width:760px;margin:0 auto 18px;background:#eef8f8;border:1px solid var(--line);border-radius:15px;padding:12px}.quizmedia canvas{width:100%;height:auto;display:block;max-height:270px;object-fit:contain}.dataTable{border-collapse:collapse;width:100%;font-size:clamp(16px,2vw,22px);background:white}.dataTable th,.dataTable td{border:1px solid #baccd1;text-align:center;padding:8px}.dataTable th{background:#d8edee;color:#24525a}.result{background:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 24px #335c7414;margin:15px 0;text-align:center}.ring{width:155px;height:155px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;background:conic-gradient(#19a786 var(--pc),#e2ecee 0)}.ring>div{width:125px;height:125px;display:grid;place-content:center;border-radius:50%;background:white;color:#106c72;font-size:35px;font-weight:800;line-height:1.15}.ring small{font-size:14px;color:var(--muted)}.result h1{font-size:clamp(25px,4vw,42px);margin:4px}.result p{color:var(--muted);font-size:18px}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.review{margin-top:18px;display:grid;gap:9px}.revitem{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 17px}.revitem summary{cursor:pointer;font-weight:700;font-size:17px}.revitem p{margin:8px 0}.summaryTable{width:100%;border-collapse:collapse;text-align:left;background:white;border-radius:14px;overflow:hidden}.summaryTable th,.summaryTable td{border-bottom:1px solid var(--line);padding:12px}.summaryTable th{background:#def0ef}.note{color:var(--muted);font-size:13px;margin-top:25px}.note a{color:#157884}.boardOverlay{position:fixed;inset:0;background:#102e3cb8;z-index:100;display:none;align-items:center;justify-content:center;padding:10px}.boardOverlay.open{display:flex}.board{background:#fff;border-radius:18px;width:min(1200px,98vw);height:min(82vh,850px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 50px #0004}.boardtools{display:flex;gap:7px;align-items:center;background:#173d49;color:white;padding:10px;flex-wrap:wrap}.boardtools button{padding:8px 10px;border-radius:8px;background:#ffffff20;color:white}.boardtools button.sel{background:#f1ce70;color:#183242}.boardtools input{height:35px;width:42px;border:0}.boardtools strong{margin-right:auto}.boardcanvas{background-color:#fff;background-image:linear-gradient(#e7f1f3 1px,transparent 1px),linear-gradient(90deg,#e7f1f3 1px,transparent 1px);background-size:24px 24px;flex:1;min-height:0;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#174851;color:white;padding:10px 18px;border-radius:12px;z-index:55;box-shadow:0 4px 12px #0003;animation:appear .25s ease-out}@keyframes appear{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:260px}.herotext{max-width:72%}.hero p{max-width:85%}.stat{padding:12px;gap:7px;flex-direction:column;align-items:flex-start}.tool{padding:7px;font-size:12px}.brand small{display:none}}@media(max-width:530px){header{padding:8px}.brand strong{font-size:12px}.brand .logo{width:32px;height:32px}.tool{font-size:11px}.hero{min-height:285px;align-items:flex-start}.herotext{max-width:100%}.hero h1{font-size:36px}.hero p{max-width:78%;font-size:14px}.globe{width:125px;top:auto;bottom:20px;right:18px;transform:none;opacity:.8;z-index:-1}.grid,.cards,.choices{grid-template-columns:1fr}.unit{min-height:125px}.stats{gap:5px}.stat span{font-size:12px}.sectionhead{align-items:start;flex-direction:column}.quiztop{align-items:flex-start}.qnums{gap:4px}.qnum{width:32px;height:32px}.qcard h2{font-size:22px}.choice{min-height:57px;padding:11px}.lessoncard{padding:15px}.summaryTable{font-size:13px}.summaryTable th,.summaryTable td{padding:8px}.lessonHead .bigIcon{font-size:37px}}@media print{header,.crumb,.stage,.actions,.qnav,.qnums,.hero,.note,.boardOverlay,.sectionhead button,.lessonEnd{display:none!important}main{max-width:none;padding:0}body{background:white}.result,.revitem,.summaryTable{box-shadow:none;break-inside:avoid}}
+
+.lessonMap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:16px 0 20px;box-shadow:0 4px 16px #335c7410}
+.mapheading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.mapheading h2{font-size:clamp(20px,2.2vw,27px);margin:0;line-height:1.3}.mapheading small{color:var(--muted);font-size:14px}.pageCount{padding:7px 12px;background:#eaf3f4;color:#27636b;border-radius:12px;white-space:nowrap;font-weight:800;font-size:18px}
+.detailTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.detailTab{display:flex;align-items:center;gap:8px;text-align:left;padding:11px 10px;background:#f1f7f8;border:1px solid #d6e6e9;color:#365d69;font-size:15px;line-height:1.35;min-height:61px}
+.detailTab span{display:grid;place-items:center;background:#dcebec;color:#26616a;min-width:28px;height:28px;border-radius:9px}.detailTab.on{background:var(--accent);color:white;border-color:var(--accent)}.detailTab.on span{background:#ffffff35;color:white}
+.detailHeader{background:linear-gradient(120deg,#ffffff,#eaf5f5);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:18px;padding:clamp(18px,3vw,30px);margin:15px 0}.detailEyebrow{font-weight:800;color:var(--accent);font-size:15px;letter-spacing:.3px}.detailHeader h2{font-size:clamp(25px,3.8vw,40px);line-height:1.3;margin:5px 0 10px;color:var(--ink)}.detailHeader p{font-size:clamp(17px,2vw,22px);margin:0;max-width:1070px;color:var(--muted)}
+.detailVisual canvas{max-height:470px}.detailtable{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}.detailtable h3{font-size:clamp(19px,2.5vw,27px);margin:0 0 12px;color:var(--accent)}.tableScroll{overflow-x:auto;overscroll-behavior-x:contain;border-radius:11px;border:1px solid var(--line)}.detailtable .dataTable{font-size:clamp(15px,1.65vw,21px);border-collapse:collapse;min-width:520px;text-align:left}.detailtable .dataTable th,.detailtable .dataTable td{text-align:left;padding:12px 13px;border:1px solid var(--line);vertical-align:top}.detailtable .dataTable th{background:#e3f1f2;color:#234b56}.detailtable .dataTable td:first-child{font-weight:700;color:var(--accent)}.detailtable .dataTable tbody tr:nth-child(even){background:#f4f9fa}
+.deepCards{margin:15px 0}.deepCards .lessoncard p{line-height:1.7}.learnnote{margin:14px 0;padding:15px 18px;background:#fff8e3;color:#674a0e;border:1px solid #e7d69b;border-radius:14px;font-size:clamp(15px,1.75vw,19px)}.learnnote strong{display:block;color:#90650c;margin-bottom:3px}
+.checkCard{background:#e7f3f0;border:1px solid #b3d9d0;border-radius:16px;padding:16px 20px;margin:17px 0;color:#225c56}.checkCard summary{font-size:clamp(17px,2vw,22px);font-weight:800;cursor:pointer;line-height:1.5}.checkCard div{margin-top:13px;padding:13px;background:white;border-radius:12px;font-size:clamp(16px,1.8vw,20px);color:#234b56}.checkCard strong{display:block;color:#087c80}
+.detailEnd{gap:14px}.detailEnd>div{flex:1}.detailEnd .primary{min-width:115px}
+@media(max-width:650px){.detailTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.detailTab{font-size:13px;min-height:58px;padding:7px}.detailTab span{min-width:23px;height:23px}.detailtable{padding:12px}.detailtable .dataTable{min-width:570px}.detailEnd>div{order:-1;flex:1 0 100%}.detailEnd .primary{margin-left:auto}.detailVisual{padding:8px}.detailVisual figcaption{font-size:12px}}
+@media print{.lessonMap,.detailEnd{display:none}.detailHeader,.detailtable,.lessoncard,.checkCard{break-inside:avoid}}
+
+/* Always-available catalog navigation. */
+.catalogTool{background:#f4d56e;color:#163344;border-color:#ffeeb3;white-space:nowrap;font-weight:800}
+.catalogTool:hover{background:#ffe28b}
+@media(max-width:530px){header{flex-wrap:wrap;row-gap:8px}.tools{width:100%;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:5px}.tools .tool{padding:8px 3px;font-size:11px;white-space:nowrap}.tools .catalogTool{font-size:12px}.brand strong{font-size:15px}.brand small{display:block;font-size:10px}}
+@media print{.catalogTool{display:none!important}}
+</style></head><body><header><button class="brand" onclick="home()" aria-label="หน้าหลัก"><span class="logo">🌏</span><span><strong>Kru Pai Classroom</strong><small>EARTH EXPLORER · ม.2</small></span></button><div class="tools"><button class="tool catalogTool" onclick="goCatalog()" aria-label="กลับไปหน้าสารบัญบทเรียน">▤ กลับสารบัญ</button><button class="tool" id="soundBtn" onclick="toggleSound()">🔊 เสียง</button><button class="tool" onclick="openBoard()">✍ กระดาน</button><button class="tool" onclick="full()">⛶ เต็มจอ</button></div></header><main id="app"></main>
+<div class="boardOverlay" id="boardOverlay"><div class="board" role="dialog" aria-label="กระดานเขียนสอน"><div class="boardtools"><strong>กระดานเขียนสอน</strong><button class="sel" id="pen" onclick="setPen(false)">ปากกา</button><button id="erase" onclick="setPen(true)">ยางลบ</button><input type="color" id="ink" value="#126fb5" aria-label="สีปากกา"><select id="thickness" aria-label="ขนาดปากกา"><option value="3">เล็ก</option><option value="6" selected>กลาง</option><option value="11">ใหญ่</option></select><button onclick="undoInk()">ย้อนกลับ</button><button onclick="clearInk()">ล้าง</button><button onclick="closeBoard()">ปิด ✕</button></div><canvas class="boardcanvas" id="boardcanvas"></canvas></div></div>
+<script>
+const U=[
+{icon:"🌍",title:"โครงสร้างภายในโลก",tag:"EARTH CORE",color:"#2375ac",visual:"earth",intro:"เดินทางจากผิวโลกสู่ใจกลางโลก ทำความเข้าใจชั้นต่าง ๆ จากองค์ประกอบและสถานะของสสาร",lesson:[
+["โลกแบ่งได้อย่างไร","ตามองค์ประกอบทางเคมีแบ่งเป็น 3 ชั้น ได้แก่ เปลือกโลก เนื้อโลก และแก่นโลก ซึ่งแก่นโลกแยกตามสถานะได้เป็นชั้นนอกและชั้นใน"],
+["เปลือกโลก (Crust)","ชั้นนอกสุด บางและเป็นของแข็ง เปลือกโลกทวีปโดยทั่วไปหนากว่าและมีความหนาแน่นน้อยกว่าเปลือกโลกมหาสมุทร"],
+["เนื้อโลก (Mantle)","ชั้นที่หนาที่สุด ประกอบด้วยหินเป็นหลัก ส่วนใหญ่เป็นของแข็ง แต่บางบริเวณเปลี่ยนรูปและไหลได้ช้ามากในช่วงเวลานาน"],
+["แก่นโลก (Core)","มีเหล็กและนิกเกิลเป็นองค์ประกอบหลัก แก่นโลกชั้นนอกเป็นของเหลว ชั้นในเป็นของแข็งเนื่องจากความดันสูงมาก"],
+["หลักฐานจากภายในโลก","คลื่น P ผ่านของแข็งและของเหลวได้ ส่วนคลื่น S ผ่านของแข็งได้ แต่ไม่ผ่านของเหลว ความเร็วและทิศทางคลื่นช่วยบ่งชี้ขอบเขตระหว่างชั้น"],
+["รู้เพิ่มเติม: แบ่งตามสมบัติเชิงกล","ธรณีภาค = เปลือกโลก + เนื้อโลกส่วนบนสุดที่แข็ง ส่วนฐานธรณีภาคด้านล่างมีสมบัติเปลี่ยนรูปได้ง่ายกว่า ไม่ใช่ทะเลแมกมา"]
+],quiz:`
+ชั้นใดอยู่ด้านนอกสุดของโลก|เปลือกโลก|เนื้อโลก|แก่นโลกชั้นนอก|แก่นโลกชั้นใน|เปลือกโลกเป็นชั้นที่เราดำรงชีวิตอยู่
+เมื่อแบ่งตามองค์ประกอบทางเคมี โลกมีชั้นหลักกี่ชั้น|3 ชั้น|2 ชั้น|4 ชั้น|5 ชั้น|ได้แก่ เปลือกโลก เนื้อโลก และแก่นโลก
+ชั้นใดมีความหนามากที่สุด|เนื้อโลก|เปลือกโลกทวีป|แก่นโลกชั้นใน|เปลือกโลกมหาสมุทร|เนื้อโลกมีความหนาประมาณ 2,900 กิโลเมตร
+เปลือกโลกมหาสมุทรเมื่อเทียบกับเปลือกโลกทวีปโดยทั่วไปเป็นอย่างไร|บางกว่าและหนาแน่นกว่า|หนากว่าและหนาแน่นกว่า|บางกว่าและหนาแน่นน้อยกว่า|หนาเท่ากันเสมอ|หินบะซอลต์ที่พบมากในเปลือกโลกมหาสมุทรมีความหนาแน่นสูงกว่า
+ชั้นใดมีสถานะเป็นของเหลวเป็นหลัก|แก่นโลกชั้นนอก|เปลือกโลก|แก่นโลกชั้นใน|เนื้อโลกทั้งหมด|แก่นโลกชั้นนอกเป็นโลหะหลอมเหลว
+แก่นโลกประกอบด้วยธาตุใดเป็นหลัก|เหล็กและนิกเกิล|ซิลิกอนและออกซิเจน|คาร์บอนและไฮโดรเจน|ไนโตรเจนและออกซิเจน|แก่นโลกมีโลหะเหล็กและนิกเกิลเป็นส่วนสำคัญ
+เหตุใดแก่นโลกชั้นในจึงเป็นของแข็งแม้อุณหภูมิสูง|ความดันสูงมาก|มีอุณหภูมิต่ำที่สุด|สัมผัสน้ำเย็น|ไม่มีแรงโน้มถ่วง|ความดันสูงทำให้จุดหลอมเหลวของวัสดุสูงขึ้น
+เมื่อเคลื่อนจากผิวโลกสู่ศูนย์กลางโลก แนวโน้มโดยทั่วไปคือข้อใด|ความดันและอุณหภูมิสูงขึ้น|ทั้งสองลดลง|ความดันลดลงแต่อุณหภูมิเพิ่ม|ทั้งสองคงที่|บริเวณลึกมีแรงกดทับและอุณหภูมิสูงขึ้น
+หลักฐานสำคัญในการศึกษาภายในโลกที่เข้าถึงไม่ได้คืออะไร|ข้อมูลคลื่นไหวสะเทือน|สีของท้องฟ้า|ระดับน้ำทะเลรายวัน|การวัดปริมาณฝน|คลื่นเปลี่ยนความเร็วและเส้นทางตามสมบัติของวัสดุ
+คลื่นชนิดใดเดินทางผ่านของเหลวได้|คลื่น P|คลื่น S|ทั้ง P และ S ผ่านไม่ได้|เฉพาะคลื่นเสียงในอากาศ|คลื่น P เป็นคลื่นอัดที่ผ่านของแข็ง ของเหลว และแก๊สได้
+การไม่พบคลื่น S ที่ผ่านแก่นโลกชั้นนอกสนับสนุนข้อสรุปใด|แก่นโลกชั้นนอกเป็นของเหลว|แก่นโลกชั้นนอกไม่มีมวล|เปลือกโลกเป็นของเหลว|ภายในโลกเป็นสุญญากาศ|คลื่น S ไม่แพร่ผ่านของเหลว
+ธรณีภาคประกอบด้วยส่วนใด|เปลือกโลกและเนื้อโลกบนสุดที่แข็ง|แก่นโลกทั้งสองชั้น|เนื้อโลกทั้งหมด|เปลือกโลกเท่านั้น|ธรณีภาคเป็นชั้นแข็งอยู่เหนือฐานธรณีภาค
+ข้อความใดเกี่ยวกับเนื้อโลกถูกต้อง|ส่วนใหญ่เป็นของแข็งที่เปลี่ยนรูปได้ช้ามาก|เป็นน้ำทั้งหมด|เป็นโลหะเหลวทั้งหมด|บางกว่าเปลือกโลก|ความร้อนและเวลาทำให้หินบางบริเวณไหลได้ช้ามาก
+ลำดับจากผิวโลกเข้าสู่ศูนย์กลางใดถูกต้อง|เปลือกโลก → เนื้อโลก → แก่นโลกนอก → แก่นโลกใน|เนื้อโลก → เปลือกโลก → แก่นโลกใน → แก่นโลกนอก|เปลือกโลก → แก่นโลกใน → เนื้อโลก → แก่นโลกนอก|แก่นโลกใน → เนื้อโลก → เปลือกโลก → แก่นโลกนอก|เรียงตามตำแหน่งจากนอกเข้าใน
+การไหลของโลหะเหลวในแก่นโลกชั้นนอกเกี่ยวข้องกับอะไร|สนามแม่เหล็กโลก|เมฆฝนโดยตรง|การเกิดดินชั้น A โดยตรง|การขึ้นลงของน้ำทะเลโดยตรง|การเคลื่อนที่ของโลหะนำไฟฟ้ามีบทบาทต่อการเกิดสนามแม่เหล็ก
+เหตุใดการเจาะสำรวจเพียงหลุมเดียวจึงไม่เพียงพอศึกษาทุกชั้นโลก|มนุษย์ยังเจาะได้เพียงส่วนตื้นมากเมื่อเทียบกับรัศมีโลก|เนื้อโลกไม่มีหิน|แก่นโลกอยู่เหนือผิวโลก|เครื่องมือวัดอุณหภูมิทำงานไม่ได้ทุกแห่ง|ความร้อน ความดัน และความลึกจำกัดการเจาะ
+จากใจความว่าคลื่นไหวสะเทือนเปลี่ยนความเร็วทันทีเมื่อผ่านแนวหนึ่ง สิ่งใดเป็นข้อสันนิษฐานเหมาะสม|สมบัติของวัสดุสองด้านต่างกัน|โลกหยุดหมุน|ไม่มีแรงโน้มถ่วงที่แนวนั้น|ชั้นทั้งหมดเป็นชนิดเดียวกัน|ความเร็วคลื่นขึ้นกับสมบัติของตัวกลาง
+ส่วนใดของโลกมีความหนาแน่นโดยเฉลี่ยสูงกว่าเปลือกโลกมาก|แก่นโลก|ชั้นบรรยากาศ|มหาสมุทร|ผิวดินที่มีใบไม้|แก่นโลกประกอบด้วยโลหะหนาแน่นและอยู่ภายใต้ความดันสูง
+ข้อใดจำแนกชั้นโลกตามสถานะได้ถูกต้อง|แก่นนอกเหลว แก่นในแข็ง|แก่นนอกแข็ง แก่นในเหลว|เนื้อโลกเป็นแก๊สทั้งหมด|เปลือกโลกเป็นของเหลวทั้งหมด|สถานะของชั้นแก่นโลกต่างกันเพราะสภาพอุณหภูมิและความดัน
+นักเรียนกล่าวว่าแผ่นธรณีภาคเป็นเพียงเปลือกโลก ควรแก้ไขอย่างไร|รวมเนื้อโลกส่วนบนสุดที่แข็งด้วย|เพิ่มแก่นโลกชั้นในด้วย|เพิ่มมหาสมุทรทั้งหมดด้วย|ไม่ต้องแก้ไข|ธรณีภาคแบ่งตามสมบัติเชิงกลไม่ใช่องค์ประกอบทางเคมี
+`},
+{icon:"🪨",title:"การผุพังอยู่กับที่",tag:"ROCK LAB",color:"#b47a40",visual:"weather",intro:"เมื่อหินเปลี่ยนขนาดหรือองค์ประกอบโดยยังอยู่บริเวณเดิม",lesson:[
+["ผุพังอยู่กับที่ (Weathering)","หินและแร่แตกสลายหรือเปลี่ยนองค์ประกอบโดยไม่จำเป็นต้องถูกพัดพาไปที่อื่น เป็นจุดเริ่มต้นของการเกิดตะกอนและดิน"],
+["ทางกายภาพ","หินแตกเป็นชิ้นเล็กลงโดยองค์ประกอบเคมีเดิมไม่เปลี่ยน เช่น น้ำแข็งในรอยแตกขยายตัว การเปลี่ยนอุณหภูมิ หรือรากไม้ดันรอยแตก"],
+["ทางเคมี","แร่เปลี่ยนองค์ประกอบจากปฏิกิริยากับน้ำ ออกซิเจน หรือกรดอ่อน เช่น แร่เหล็กเกิดออกซิเดชัน หินปูนละลายในน้ำที่มีกรดคาร์บอนิก"],
+["บทบาทของสิ่งมีชีวิต","รากไม้ดันหินเป็นการผุพังทางกายภาพ สิ่งมีชีวิตบางชนิดปล่อยสารที่ช่วยให้แร่เปลี่ยนแปลงทางเคมี"],
+["ปัจจัยควบคุม","ชนิดหิน รอยแตก พื้นที่ผิว น้ำ อุณหภูมิ ภูมิอากาศ และระยะเวลา หินที่แตกละเอียดมักมีพื้นที่ผิวต่อมวลมากขึ้น"],
+["จุดแยกสำคัญ","ผุพัง = แตกหรือเปลี่ยนที่เดิม • กร่อน = หลุดออกและถูกเคลื่อนย้าย • สะสมตัว = ตะกอนตกทับถม"]
+],quiz:`
+กรณีใดเป็นการผุพังอยู่กับที่|หินแตกเป็นชิ้นเล็กยังอยู่ที่เดิม|ทรายถูกน้ำพัดออกทะเล|ตะกอนตกที่ปากแม่น้ำ|ลมพัดฝุ่นข้ามถนน|การผุพังไม่จำเป็นต้องเคลื่อนย้าย
+รากไม้แทรกเข้าไปในรอยแตกของหิน ทำให้รอยแตกกว้างขึ้น เป็นการผุพังแบบใด|ทางกายภาพ|ทางเคมีเท่านั้น|การตกตะกอน|การหลอมเหลว|แรงจากรากไม้ทำให้หินแตกเชิงกล
+น้ำแข็งในรอยแตกทำให้หินแตกเพราะอะไร|น้ำขยายตัวเมื่อแข็งตัว|น้ำแข็งละลายกลายเป็นกรด|น้ำแข็งทำให้เหล็กเกิดสนิมเสมอ|หินเปลี่ยนเป็นน้ำ|การขยายตัวสร้างแรงกดต่อรอยแตก
+กรณีใดเป็นการผุพังทางเคมี|แร่เหล็กเกิดออกซิเดชัน|หินแตกจากแรงกระแทก|รากไม้ดันหิน|หินแตกเมื่อเปลี่ยนอุณหภูมิ|ออกซิเดชันทำให้แร่เปลี่ยนองค์ประกอบ
+หินปูนสัมผัสน้ำฝนที่มีกรดอ่อนเป็นเวลานาน จะเกิดผลใด|แร่ในหินปูนบางส่วนละลาย|หินกลายเป็นเหล็ก|น้ำทั้งหมดกลายเป็นเกลือ|หินไม่เปลี่ยนแปลงเลย|กรดคาร์บอนิกทำให้แคลเซียมคาร์บอเนตละลายได้
+สิ่งใดแยกการผุพังทางกายภาพจากทางเคมีได้ชัดเจน|องค์ประกอบทางเคมีของแร่คงเดิมหรือเปลี่ยนไป|หินมีสีเข้มหรืออ่อนเท่านั้น|หินอยู่ใกล้ทะเลหรือไม่|หินมีรูปร่างกลมหรือเหลี่ยมเท่านั้น|ทางกายภาพเน้นขนาดและรูปร่าง ทางเคมีเปลี่ยนสาร
+หินปูนก้อนเท่ากัน ก้อนหนึ่งบดละเอียดแล้วแช่น้ำกรดอ่อน เหตุใดก้อนบดเปลี่ยนเร็วกว่า|มีพื้นที่ผิวสัมผัสมากขึ้น|มีมวลเพิ่มขึ้น|ไม่มีแคลเซียม|มีความดันสูงขึ้นเอง|พื้นที่ผิวมากขึ้นทำให้สัมผัสสารได้มาก
+ปัจจัยใดมักเร่งการผุพังทางเคมีของหินหลายชนิด|อากาศร้อนชื้น|อากาศเย็นและแห้งจัด|ไม่มีน้ำเลย|ไม่มีออกซิเจนและน้ำ|น้ำและอุณหภูมิสูงมักเร่งปฏิกิริยา
+หินชนิดเดียวกันมีรอยแตกต่างกัน ก้อนที่มีรอยแตกมากมักเปลี่ยนอย่างไร|ผุพังง่ายกว่าเมื่อปัจจัยอื่นเท่ากัน|ผุพังไม่ได้|ไม่สัมผัสน้ำ|มีองค์ประกอบใหม่ทันที|รอยแตกเพิ่มพื้นผิวให้ตัวการเข้าถึง
+คราบสีน้ำตาลแดงบนหินที่มีแร่เหล็กสัมพันธ์กับอะไร|ออกซิเดชัน|การแข็งตัวของน้ำ|การเยือกแข็งของอากาศ|การตกตะกอนของทรายเท่านั้น|แร่เหล็กทำปฏิกิริยากับออกซิเจนและน้ำเกิดสารใหม่
+กรณีใดมีทั้งกายภาพและเคมีร่วมกัน|รากไม้ดันรอยแตก และสารจากรากทำให้แร่เปลี่ยน|ทรายตกก้นแก้วอย่างเดียว|กรวดถูกพัดไปอย่างเดียว|หยดน้ำระเหยจากใบ|แรงดันรากและปฏิกิริยาเคมีเป็นคนละกลไก
+ในบริเวณที่อุณหภูมิเปลี่ยนแปลงมากซ้ำ ๆ หินอาจแตกได้เพราะอะไร|การขยายและหดตัวต่างกันสร้างแรงเค้น|หินดูดน้ำแล้วกลายเป็นโลหะ|อุณหภูมิลดแล้วแรงโน้มถ่วงหาย|แร่ทั้งหมดระเหิดทันที|แรงเค้นสะสมอาจทำให้รอยแตกขยาย
+หินผุพังเป็นเศษหินแล้วถูกน้ำพาไป กระบวนการหลังคืออะไร|การกร่อนและพัดพา|การผุพังเท่านั้น|การหลอมเหลว|การตกผลึก|การเคลื่อนย้ายวัสดุแสดงถึงการกร่อนและพัดพา
+การผุพังมีบทบาทต่อดินอย่างไร|ช่วยสร้างอนุภาคแร่ในดิน|ทำให้ดินไม่มีแร่|ทำให้ดินเกิดจากน้ำเท่านั้น|ทำให้ดินหมดอินทรียวัตถุทุกชนิด|เศษหินและแร่ผุพังเป็นองค์ประกอบอนินทรีย์ของดิน
+ถ้าทดลองเปรียบเทียบการผุพังของหินต่างชนิดในน้ำกรดอ่อน ควรควบคุมสิ่งใด|ขนาดตัวอย่าง ปริมาตรและความเข้มข้นกรด|เปลี่ยนปริมาตรกรดทุกตัวอย่าง|ใช้เวลาต่างกัน|ให้แต่ละชุดอุณหภูมิต่างกัน|ควบคุมตัวแปรอื่นเพื่อดูผลจากชนิดหิน
+ข้อใดเป็นการสังเกตที่สนับสนุนการผุพังทางเคมี|แร่เดิมเปลี่ยนเป็นสารชนิดใหม่|ก้อนหินถูกย้าย|หินแตกแต่แร่คงเดิม|ทรายตกก้นหลอด|การเกิดสารใหม่เป็นหลักฐานของการเปลี่ยนทางเคมี
+หน้าผาหินปูนมีโพรงเพิ่มขึ้นหลังสัมผัสน้ำกรดอ่อนเป็นเวลานาน กลไกเด่นคือข้อใด|การละลายทางเคมี|การแข็งตัวของแมกมา|การทับถมของหิมะ|การเกิดแผ่นดินทรุดจากสูบน้ำเท่านั้น|น้ำกรดอ่อนค่อย ๆ ละลายแร่ในหินปูน
+เหตุใดผิวหินที่สัมผัสอากาศและน้ำมักผุพังก่อนด้านใน|สัมผัสตัวการผุพังโดยตรง|ด้านในไม่มีแร่|ด้านนอกมีอุณหภูมิศูนย์เสมอ|ด้านในไม่มีมวล|ตัวการทางกายภาพและเคมีเข้าถึงผิวได้ก่อน
+ข้อใดเป็นการผุพังโดยไม่มีการเปลี่ยนองค์ประกอบเคมี|ก้อนหินแตกจากน้ำแข็งในรอยแตก|หินปูนละลายในกรด|แร่เหล็กเกิดสนิม|แร่บางชนิดเปลี่ยนเป็นแร่ดินเหนียว|การแตกจากแรงขยายเป็นการผุพังทางกายภาพ
+ข้อสรุปใดถูกต้องเกี่ยวกับการผุพัง|หินต่างชนิดอาจผุพังด้วยอัตราต่างกันในสภาพเดียวกัน|หินทุกชนิดผุพังเร็วเท่ากัน|เกิดขึ้นได้เฉพาะในทะเล|เป็นการสะสมตัวของตะกอนเสมอ|ชนิดแร่และโครงสร้างหินมีผลต่ออัตราการผุพัง
+`},
+{icon:"🏞️",title:"การกร่อน พัดพา และสะสมตัว",tag:"LANDSCAPE",color:"#137f85",visual:"river",intro:"ติดตามตะกอนจากต้นน้ำถึงปลายน้ำ และค้นหาว่าภูมิลักษณ์เกิดขึ้นอย่างไร",lesson:[
+["สามกระบวนการที่สัมพันธ์กัน","การกร่อนทำให้วัสดุหลุดและถูกเคลื่อนย้าย การพัดพาคือระหว่างที่ตะกอนถูกนำไป และการสะสมตัวเกิดเมื่อตัวการพัดพามีพลังลดลง"],
+["น้ำไหล","น้ำไหลแรงมักกร่อนและพัดพาตะกอนขนาดใหญ่ขึ้นได้ หากไหลช้าลงตะกอนตกสะสม โดยทั่วไปตะกอนเม็ดใหญ่ตกก่อนเม็ดเล็ก"],
+["โค้งแม่น้ำ","บริเวณโค้งด้านนอกน้ำไหลเร็วมักกร่อนมาก ด้านในน้ำไหลช้ากว่าจึงมักเกิดการสะสมตะกอน"],
+["ลมและคลื่น","ลมพัดพาเม็ดทราย เมื่อกำลังลมลดลงเกิดเนินทราย คลื่นและกระแสน้ำชายฝั่งกัดเซาะและเคลื่อนย้ายตะกอน เกิดหาดหรือหน้าผาชายฝั่ง"],
+["ธารน้ำแข็งและแรงโน้มถ่วง","ธารน้ำแข็งเคลื่อนที่กัดเซาะและพัดพาหินได้ เมื่อธารน้ำแข็งละลายอาจเหลือตะกอน แรงโน้มถ่วงช่วยให้ตะกอนเคลื่อนลงลาดเขา"],
+["ปัจจัยและภูมิลักษณ์","ความลาดชัน ปริมาณน้ำ ความเร็วการไหล พืชคลุมดิน และชนิดตะกอนมีผล เช่น หุบเขาเกิดจากการกร่อน ส่วนดินดอนสามเหลี่ยมปากแม่น้ำเกิดจากการสะสมตัว"]
+],quiz:`
+ตัวการใดสามารถกร่อนและพัดพาตะกอนได้|น้ำ ลม คลื่น และธารน้ำแข็ง|แสงดาวเท่านั้น|เงาของต้นไม้เท่านั้น|สนามแม่เหล็กเพียงอย่างเดียว|ตัวการเหล่านี้ทำให้วัสดุหลุดและเคลื่อนย้าย
+น้ำไหลช้าลงโดยทั่วไปเกิดกระบวนการใดเด่นขึ้น|การสะสมตัวของตะกอน|การหลอมเหลว|การเกิดแก่นโลก|การระเหิดของตะกอนทั้งหมด|พลังงานลดลงทำให้พัดพาตะกอนได้น้อยลง
+ภูมิลักษณ์ใดเกิดจากการสะสมตัวของแม่น้ำบริเวณปากแม่น้ำ|ดินดอนสามเหลี่ยมปากแม่น้ำ|หุบเขาลึก|หน้าผาที่ถูกคลื่นกัดเซาะ|ร่องน้ำบนภูเขา|น้ำช้าลงเมื่อเข้าสู่แหล่งน้ำขนาดใหญ่
+ขอบโค้งแม่น้ำด้านนอกมักเกิดอะไร|การกร่อนเด่น|การสะสมตัวเด่นเสมอ|การแข็งเป็นน้ำแข็ง|การเกิดแมกมา|กระแสน้ำด้านนอกโค้งมักไหลเร็วกว่า
+ขอบโค้งแม่น้ำด้านในมักพบอะไร|ตะกอนทับถม|หินหลอมเหลว|แก่นโลกชั้นนอก|ธารน้ำแข็งเกิดทันที|น้ำไหลช้าลงและตะกอนตกสะสม
+เมื่อกระแสน้ำที่พัดพากรวด ทราย และดินเหนียวอ่อนกำลังลง เม็ดใดโดยทั่วไปตกก่อน|กรวด|ทรายละเอียด|ดินเหนียว|ทุกชนิดพร้อมกันเสมอ|ตะกอนขนาดใหญ่ต้องใช้พลังงานมากกว่าในการพัดพา
+เหตุใดพื้นที่ไม่มีพืชคลุมดินจึงเสี่ยงกร่อนมากขึ้น|น้ำฝนกระทบผิวดินโดยตรงและไหลบ่าได้ง่าย|พืชทำให้โลกหยุดหมุน|พื้นดินเปลี่ยนเป็นแก๊ส|ดินไม่มีน้ำหนัก|รากและใบพืชช่วยยึดดินและลดแรงกระทบ
+เนินทรายเกิดเด่นจากกระบวนการใด|ลมพัดพาทรายแล้วสะสมตัว|หินหลอมตัวเป็นลาวา|คลื่นไหวสะเทือนในแก่นโลก|ดินทรุดจากสูบน้ำ|เมื่อลมอ่อนกำลังลง ทรายตกสะสม
+หินในลำธารมักมนขึ้นเมื่อเวลาผ่านไปเพราะอะไร|การเสียดสีและกระแทกระหว่างพัดพา|หินสังเคราะห์แสง|หินดูดซับแก๊สจนกลม|หินไม่มีแรงโน้มถ่วง|การขัดถูทำให้มุมหินสึกกร่อน
+หุบเขาที่แม่น้ำไหลกัดเซาะเป็นเวลานานเป็นผลเด่นของอะไร|การกร่อนโดยน้ำ|การสะสมตัวของหิมะ|การเกิดดินชั้น O โดยตรง|การเกิดแก่นโลก|น้ำกัดเซาะร่องและพัดพาวัสดุออก
+ฝนตกเท่ากันบนลาดเขาชันกับพื้นที่ราบ โดยปัจจัยอื่นเท่ากัน ที่ใดมักกร่อนง่ายกว่า|ลาดเขาชัน|พื้นที่ราบ|ทั้งสองไม่กร่อน|ขึ้นกับสีท้องฟ้าเท่านั้น|ความชันทำให้น้ำไหลบ่าเร็วขึ้น
+หลังน้ำท่วมลดลงเห็นโคลนบนทุ่งนา กระบวนการใดทำให้เกิดโคลนนั้นเด่นที่สุด|การสะสมตัว|การหลอมเหลว|การกลั่น|การผุพังทางเคมีเท่านั้น|เมื่อกระแสน้ำช้าลงตะกอนที่พัดพามาตกลง
+หากสร้างแนวพืชตามแนวระดับบนพื้นที่ลาดชัน ผลใดเป็นไปได้มากที่สุด|ชะลอน้ำไหลและลดการกร่อน|เพิ่มความเร็วน้ำทุกจุด|ทำให้ไม่มีฝนตก|ทำให้น้ำขึ้นจากแก่นโลก|พืชช่วยกีดขวางน้ำและยึดหน้าดิน
+ชายหาดที่ทรายเพิ่มหลังคลื่นพัดพาตะกอนมาสะท้อนกระบวนการใด|การสะสมตัวชายฝั่ง|การผุพังของแก่นโลก|การเปลี่ยนสถานะของเนื้อโลก|การละลายของเหล็ก|ชายฝั่งอาจสะสมหรือสูญเสียทรายตามสมดุลตะกอน
+ถ้ากระแสน้ำแรงขึ้นโดยปัจจัยอื่นคงที่ ความสามารถพัดพามักเปลี่ยนอย่างไร|เพิ่มขึ้น|หายไปทันที|ลดลงแน่นอน|ไม่เปลี่ยนในทุกกรณี|น้ำแรงขึ้นมักพัดพาตะกอนได้มากและใหญ่ขึ้น
+ธารน้ำแข็งสร้างภูมิลักษณ์ได้อย่างไร|ขูดกัดผิวหินและพัดพาเศษหิน|ระเหยเป็นทะเลทรายทันที|สร้างแก่นโลก|ไม่เคลื่อนที่เลย|ธารน้ำแข็งไหลช้าและมีเศษหินที่ขัดถูพื้น
+หลังกระแสน้ำพัดทรายออกจากพื้นที่หนึ่งแล้วไปทับถมอีกแห่ง พื้นที่แรกเกิดอะไร|การกร่อน|การสะสมตัวเท่านั้น|การควบแน่น|การสังเคราะห์แสง|วัสดุถูกนำออกจากพื้นที่แรก
+การทดลองน้ำไหลผ่านถาดดินเพื่อศึกษาผลของความชัน ควรเปลี่ยนสิ่งใดเพียงอย่างเดียว|มุมเอียงของถาด|ชนิดดินพร้อมมุมเอียง|ปริมาณน้ำพร้อมชนิดดิน|เวลาและทุกตัวแปร|ตัวแปรต้นคือความชัน ควบคุมปัจจัยอื่นให้คงที่
+ตะกอนละเอียดสามารถไปไกลกว่ากรวดในแม่น้ำได้เพราะอะไร|ต้องใช้พลังงานพัดพาน้อยกว่าโดยทั่วไป|มีแรงโน้มถ่วงเป็นศูนย์|เป็นน้ำทั้งหมด|มีขนาดใหญ่กว่ากรวด|เม็ดเล็กมักแขวนลอยและเคลื่อนที่ได้นาน
+ข้อใดเรียงลำดับการเปลี่ยนแปลงตะกอนได้เหมาะสม|หินผุพัง → กร่อนและพัดพา → สะสมตัว|สะสมตัว → หลอมเหลว → หยุดโลก|พัดพา → สร้างแก่นโลก → ผุพัง|ผุพัง → แก่นโลก → บรรยากาศ|วัสดุเกิดจากการผุพัง หลุดและเคลื่อนย้าย ก่อนตกสะสม
+`},
+{icon:"🌱",title:"การเกิดดินและชั้นหน้าตัดดิน",tag:"SOIL PROFILE",color:"#648444",visual:"soil",intro:"สำรวจหน้าตัดดินจากอินทรียวัตถุบริเวณผิวไปจนถึงหินพื้น",lesson:[
+["ดินเกิดจากอะไร","การผุพังของหินและแร่ร่วมกับการสะสมและย่อยสลายซากสิ่งมีชีวิตเป็นเวลานาน องค์ประกอบหลักคืออนุภาคแร่ อินทรียวัตถุ น้ำ และอากาศ"],
+["ปัจจัยการเกิดดิน","วัตถุต้นกำเนิดดิน ภูมิอากาศ สิ่งมีชีวิต ภูมิประเทศ และเวลา ทำให้ดินแต่ละพื้นที่มีสมบัติต่างกัน"],
+["ชั้น O และ A","O เป็นชั้นอินทรียวัตถุจากซากสิ่งมีชีวิตที่ผิวดิน A เป็นชั้นดินบน มีอนุภาคแร่ผสมฮิวมัส มักมีรากพืชและสิ่งมีชีวิตมาก"],
+["ชั้น E และ B","E เป็นชั้นที่แร่บางชนิดและสารถูกชะล้างออก มักสีอ่อน B เป็นชั้นดินล่างที่อาจสะสมดินเหนียวหรือสารประกอบเหล็กจากชั้นบน"],
+["ชั้น C และ R","C เป็นวัตถุต้นกำเนิดดินที่ผุพังบางส่วน มีเศษหินมาก ส่วน R เป็นหินพื้นที่ยังไม่ผุพังหรือผุพังน้อย"],
+["ข้อควรจำ","ไม่ใช่ดินทุกแห่งมีชั้นครบหรือเรียงชัดเจน ชั้นต่าง ๆ มีความหนา สี และองค์ประกอบแตกต่างกันตามสภาพการเกิดดิน"]
+],quiz:`
+ข้อใดเป็นองค์ประกอบหลักของดิน|แร่ อินทรียวัตถุ น้ำ และอากาศ|หินและเหล็กหลอมเหลวเท่านั้น|น้ำกับเกลือเท่านั้น|อากาศกับแก๊สไนโตรเจนเท่านั้น|ดินมีทั้งส่วนของแข็ง อินทรียวัตถุ น้ำ และช่องอากาศ
+ชั้นที่มีซากใบไม้ กิ่งไม้ และอินทรียวัตถุเป็นหลักคือชั้นใด|O|B|C|R|O คือชั้นอินทรีย์บริเวณผิว
+ชั้น A โดยทั่วไปมีลักษณะใด|แร่ผสมฮิวมัสและรากพืชมาก|หินพื้นไม่ผุพัง|โลหะหลอมเหลว|หินก้อนใหญ่ล้วน|A เป็นดินบนที่มักมีอินทรียวัตถุผสม
+ชั้น E มักมีลักษณะอย่างไร|สีค่อนข้างอ่อนเพราะถูกชะล้าง|มีโลหะเหลว|มีใบไม้สดทั้งหมด|เป็นหินพื้นแข็งเสมอ|การชะล้างนำแร่หรือสารบางส่วนออก
+ชั้น B มีความสำคัญอย่างไร|อาจสะสมดินเหนียวหรือสารจากชั้นบน|เป็นชั้นบรรยากาศ|ไม่มีอนุภาคแร่เลย|เป็นแก่นโลกชั้นใน|สารที่ถูกชะล้างจากด้านบนอาจสะสมใน B
+ชั้น C พบสิ่งใดมาก|วัตถุต้นกำเนิดดินและเศษหินผุพัง|ซากใบไม้ล้วน|โลหะเหลว|รากพืชหนาแน่นเสมอ|C เป็นชั้นที่วัสดุต้นกำเนิดยังผุพังไม่มาก
+ชั้น R หมายถึงอะไร|หินพื้น|ชั้นรากพืชล้วน|ชั้นทรายลมพัด|ชั้นน้ำใต้ดินทุกแห่ง|R แสดงหินพื้นด้านล่าง
+ฮิวมัสเกิดจากกระบวนการใด|การย่อยสลายอินทรียวัตถุ|การหลอมเหล็ก|การระเหยของน้ำบริสุทธิ์|การตกผลึกเกลือล้วน|ฮิวมัสคืออินทรียวัตถุที่เปลี่ยนแปลงจากการย่อยสลาย
+เหตุใดดินจากหินต้นกำเนิดต่างกันอาจมีสมบัติต่างกัน|หินให้แร่และอนุภาคต่างชนิด|ดินทุกชนิดไม่มีแร่|หินทุกชนิดมีองค์ประกอบเท่ากัน|เวลาไม่ส่งผลต่อดิน|วัตถุต้นกำเนิดเป็นหนึ่งในปัจจัยการเกิดดิน
+ปัจจัยใดไม่ใช่ปัจจัยหลักที่ใช้จำแนกกระบวนการเกิดดิน|ชื่อจังหวัดเพียงอย่างเดียว|ภูมิอากาศ|วัตถุต้นกำเนิดดิน|สิ่งมีชีวิต|ชื่อพื้นที่ไม่ได้กำหนดสมบัติดินโดยตรง
+ถ้าหน้าดินถูกชะล้างออกมาก ผลที่มักเกิดคืออะไร|สูญเสียอินทรียวัตถุและความอุดมสมบูรณ์บางส่วน|สร้างฮิวมัสเพิ่มทันที|เกิดแก่นโลกชั้นนอก|ทำให้ดินหนาขึ้นเสมอ|หน้าดินมักมีอินทรียวัตถุและธาตุอาหารมาก
+สิ่งมีชีวิตในดินมีบทบาทใด|ช่วยย่อยสลายอินทรียวัตถุและปรับโครงสร้างดิน|ทำให้ดินไร้ช่องว่างเสมอ|เปลี่ยนดินเป็นโลหะทั้งหมด|หยุดการผุพังทุกชนิด|ผู้ย่อยสลายและสัตว์ดินมีผลต่อสมบัติดิน
+ชั้นใดอยู่ลึกที่สุดในหน้าตัดดินแบบสมบูรณ์ที่แสดง O A E B C R|R|O|A|E|R อยู่ใต้ชั้นวัตถุต้นกำเนิด C
+หากพบชั้นสีอ่อนอยู่ระหว่าง A กับ B ควรสันนิษฐานเบื้องต้นว่าเป็นชั้นใด|E|O|R|C|E เป็นบริเวณที่ถูกชะล้างแร่บางชนิด
+ข้อใดเกี่ยวกับชั้นหน้าตัดดินถูกต้อง|ดินแต่ละพื้นที่อาจมีชั้นไม่ครบ|ดินทุกแห่งต้องมี O ถึง R ครบ|ความหนาแต่ละชั้นเท่ากันเสมอ|ไม่สามารถสังเกตสีได้|สภาพแวดล้อมและประวัติการเกิดดินแตกต่างกัน
+พื้นที่ราบเทียบกับพื้นที่ลาดชัน โดยปัจจัยอื่นเหมือนกัน พื้นที่ใดมักสะสมวัสดุดินได้มากกว่า|พื้นที่ราบ|ลาดชันมาก|ทั้งสองไม่มีดิน|ไม่เกี่ยวกับการกร่อน|พื้นที่ราบมักสูญเสียวัสดุจากการไหลบ่าน้อยกว่า
+เหตุใดการเกิดดินจึงใช้เวลานาน|หินค่อย ๆ ผุพังและอินทรียวัตถุสะสมย่อยสลาย|หินกลายเป็นดินทั้งหมดในคืนเดียว|ดินสร้างจากอากาศอย่างเดียว|แรงโน้มถ่วงหายไป|การเปลี่ยนแปลงของหินและชีวภาพสะสมต่อเนื่อง
+ชั้นดินสีเข้มที่มีฮิวมัสมากและอนุภาคแร่ผสมควรจำแนกเป็นอะไร|ชั้น A|ชั้น R|ชั้นแก่นโลก|ชั้น C เสมอ|ลักษณะดินบนที่มีฮิวมัสผสมเหมาะกับ A
+หากนำเศษใบไม้คลุมหน้าดินเป็นเวลานาน อินทรียวัตถุอาจเพิ่มขึ้นได้เพราะอะไร|ใบไม้ถูกย่อยสลาย|ใบไม้กลายเป็นแก่นโลก|น้ำฝนหยุดตก|แร่ทั้งหมดหายไป|การย่อยสลายเพิ่มวัสดุอินทรีย์ในดิน
+ลำดับชั้นหน้าตัดตัวอย่างจากบนลงล่างที่ถูกต้องคือข้อใด|O → A → E → B → C → R|R → C → B → E → A → O|A → R → O → C → E → B|B → O → R → A → C → E|ลำดับนี้เป็นตัวอย่างชั้นหน้าตัดที่มีครบ
+`},
+{icon:"🧪",title:"สมบัติของดินและการปรับปรุงดิน",tag:"SOIL TEST",color:"#977144",visual:"texture",intro:"ทดสอบเนื้อดิน ความชื้น การอุ้มน้ำ และ pH เพื่อนำข้อมูลไปใช้",lesson:[
+["ชนิดเนื้อดิน","ดินทรายมีอนุภาคค่อนข้างใหญ่ ดินเหนียวมีอนุภาคเล็กมาก ส่วนดินร่วนมีสัดส่วนทราย ทรายแป้ง และดินเหนียวที่ค่อนข้างสมดุล"],
+["การซึมและการอุ้มน้ำ","ดินทรายมักให้น้ำไหลผ่านเร็วและอุ้มน้ำน้อย ดินเหนียวมักระบายน้ำช้าและอุ้มน้ำมาก ดินร่วนมักเหมาะต่อพืชหลายชนิด แต่ขึ้นกับพืชและโครงสร้างดินด้วย"],
+["ความชื้นของดิน","ชั่งมวลดินก่อนและหลังทำให้แห้งอย่างเหมาะสม มวลที่ลดลงประมาณมวลน้ำที่สูญเสียไป หากคิดร้อยละแบบมวลแห้งให้ใช้ (มวลน้ำ ÷ มวลดินแห้ง) × 100"],
+["ความเป็นกรด–เบส","pH ต่ำกว่า 7 เป็นกรด สูงกว่า 7 เป็นเบส และ 7 เป็นกลาง ทดสอบด้วยสารบ่งชี้หรือเครื่องวัด pH ตามวิธีที่กำหนด"],
+["ปรับปรุงดินจากข้อมูล","เติมปุ๋ยหมักหรืออินทรียวัตถุเพื่อปรับโครงสร้าง และยึดหลักตรวจดินก่อนปรับ pH ดินกรดอาจใช้วัสดุปูนทางการเกษตรในปริมาณที่เหมาะสม"],
+["ออกแบบการทดลอง","เปรียบเทียบดินโดยควบคุมมวลดิน ระดับการอัดแน่น ปริมาตรน้ำ ขนาดภาชนะ และระยะเวลาให้เท่ากัน"]
+],quiz:`
+ดินชนิดใดโดยทั่วไปมีอนุภาคใหญ่ที่สุดในสามชนิดที่เรียน|ดินทราย|ดินเหนียว|ดินร่วนทุกชนิด|ทุกชนิดขนาดเท่ากัน|อนุภาคทรายใหญ่กว่าทรายแป้งและดินเหนียว
+ดินชนิดใดมักให้น้ำไหลผ่านเร็วที่สุดเมื่อสภาพอื่นเหมือนกัน|ดินทราย|ดินเหนียวแน่น|ดินร่วนเหนียว|ทุกชนิดเท่ากันเสมอ|ช่องว่างระหว่างเม็ดทรายมักให้น้ำไหลผ่านง่าย
+ดินเหนียวมักอุ้มน้ำมากเพราะอะไร|อนุภาคเล็กและยึดน้ำได้มาก|อนุภาคใหญ่ที่สุด|ไม่มีช่องว่างใดเลย|มีแก่นโลกอยู่ภายใน|เม็ดละเอียดมีพื้นที่ผิวมากและช่องว่างขนาดเล็ก
+ดินร่วนเหมาะกับพืชหลายชนิดเพราะอะไร|ระบายน้ำและอุ้มน้ำได้ค่อนข้างสมดุล|ไม่กักน้ำเลย|ไม่มีธาตุอาหารเลย|มีน้ำท่วมตลอดปี|ดินร่วนมักมีสมบัติที่สมดุลต่อรากพืช
+ดิน pH 5.5 มีสมบัติอย่างไร|เป็นกรด|เป็นเบส|เป็นกลาง|จำแนกไม่ได้จาก pH|ค่าน้อยกว่า 7 หมายถึงกรด
+ดิน pH 8.2 มีสมบัติอย่างไร|เป็นเบส|เป็นกรด|เป็นกลาง|ไม่มีน้ำ|ค่าสูงกว่า 7 หมายถึงเบส
+ดิน pH 7 หมายถึงอะไร|เป็นกลาง|กรดจัด|เบสจัด|น้ำใต้ดิน|pH 7 เป็นค่ากลางตามการจำแนกพื้นฐาน
+มวลดินเปียก 120 กรัม หลังทำให้แห้งเหลือ 100 กรัม มวลน้ำเท่าไร|20 กรัม|100 กรัม|220 กรัม|10 กรัม|120 − 100 = 20 กรัม
+จากดินเปียก 120 กรัม ดินแห้ง 100 กรัม คิดความชื้นแบบมวลแห้งได้เท่าใด|20%|16.7%|120%|83.3%|(20 ÷ 100) × 100 = 20%
+ดินเปียก 90 กรัม ดินแห้ง 75 กรัม คิดความชื้นแบบมวลแห้งได้เท่าใด|20%|15%|75%|90%|(15 ÷ 75) × 100 = 20%
+ดิน A ปล่อยน้ำออก 70 มล. และดิน B ปล่อย 30 มล. เมื่อเทน้ำ 100 มล. เท่ากันในเวลาเท่ากัน ดินใดกักน้ำไว้มากกว่า|ดิน B|ดิน A|เท่ากัน|ระบุไม่ได้แม้เงื่อนไขเหมือนกัน|B ปล่อยน้ำน้อยกว่า จึงมีน้ำค้างในชุดทดลองมากกว่า
+ในการเปรียบเทียบการซึมน้ำของดิน ควรใช้ปริมาตรน้ำอย่างไร|เท่ากันทุกชุด|มากขึ้นตามสีของดิน|เปลี่ยนทุกครั้งโดยไม่บันทึก|ไม่ต้องใช้น้ำ|ควบคุมปริมาตรน้ำเพื่อเปรียบเทียบผลจากเนื้อดิน
+การเติมอินทรียวัตถุช่วยดินทรายได้อย่างไร|ช่วยเพิ่มการกักน้ำและปรับโครงสร้าง|ทำให้ดินทรายเป็นหินพื้นทันที|ทำให้ไม่ต้องการน้ำเลย|ทำให้ดินไม่มีแร่|อินทรียวัตถุเพิ่มสมบัติการอุ้มน้ำและโครงสร้าง
+ดินกรดมากและปลูกพืชที่ต้องการ pH สูงขึ้น ควรทำอย่างไร|ตรวจดินและใช้วัสดุปูนเกษตรตามคำแนะนำ|เพิ่มกรดโดยไม่วัด|เพิ่มเกลือสุ่ม|เปลี่ยนสีภาชนะ|ควรปรับ pH ตามผลตรวจและความต้องการพืช
+เหตุใดต้องวัด pH ดินก่อนเลือกพืชหรือปรับปรุงดิน|pH มีผลต่อความเป็นประโยชน์ของธาตุอาหาร|pH ระบุอายุโลกโดยตรง|pH บอกมวลโลก|ดินทุกชนิดเหมาะกับทุกพืชเท่ากัน|พืชมีช่วง pH ที่เหมาะสมต่างกัน
+หากดินระบายน้ำช้ามากและรากพืชขาดอากาศ ควรเน้นสิ่งใด|ปรับโครงสร้างและการระบายน้ำ|เพิ่มน้ำจนท่วมเสมอ|อัดดินให้แน่นกว่าเดิม|ปิดช่องอากาศทั้งหมด|การระบายน้ำและโครงสร้างดินช่วยเพิ่มอากาศบริเวณราก
+การบีบดินชื้นแล้วขึ้นรูปได้เหนียวติดมือมาก บ่งชี้ว่าอาจมีอะไรสูง|อนุภาคดินเหนียว|เฉพาะกรวดใหญ่|โลหะหลอมเหลว|แก๊สอย่างเดียว|ดินเหนียวเม็ดละเอียดมีความเหนียวเมื่อชื้น
+ดิน A pH 4 และ B pH 6 ข้อใดถูกต้อง|A เป็นกรดมากกว่า B|B เป็นกรดมากกว่า A|A เป็นเบส|ทั้งสองเป็นกลาง|pH ยิ่งต่ำ ความเป็นกรดยิ่งมาก
+หากต้องการทราบผลของเนื้อดินต่อการอุ้มน้ำ ตัวแปรต้นคืออะไร|ชนิดเนื้อดิน|ปริมาตรน้ำที่ค้าง|ผลการวัดเวลา|สีป้ายชื่อ|เปลี่ยนชนิดดิน ส่วนปริมาณน้ำที่กักเป็นผลวัด
+เหตุใดดินทรายระบายน้ำเร็วไม่ได้แปลว่ามีความชื้นสูงเสมอ|น้ำอาจไหลออกมากและเหลือในดินน้อย|ดินทรายไม่มีน้ำหนัก|ดินทรายแปลงน้ำเป็นหิน|ความชื้นเท่ากันทุกดิน|การซึมผ่านและการอุ้มน้ำเป็นคนละสมบัติ
+`},
+{icon:"🌊",title:"แหล่งน้ำผิวดิน",tag:"WATER FLOW",color:"#2582aa",visual:"water",intro:"จากฝนสู่ลำธาร แม่น้ำ ทะเลสาบ และพื้นที่ลุ่มน้ำ",lesson:[
+["แหล่งน้ำผิวดิน","น้ำที่อยู่บนผิวโลก เช่น ลำธาร แม่น้ำ หนอง บึง ทะเลสาบ อ่างเก็บน้ำ และทะเล เกิดจากฝน น้ำไหลบ่า น้ำใต้ดินไหลออก หรือแหล่งน้ำที่เชื่อมต่อกัน"],
+["ลุ่มน้ำและทางน้ำ","ลุ่มน้ำคือพื้นที่ที่น้ำไหลลงสู่ทางน้ำหรือจุดออกเดียวกัน สันปันน้ำแบ่งลุ่มน้ำข้างเคียง ลำน้ำย่อยไหลมารวมกันเป็นลำน้ำใหญ่"],
+["น้ำไหลบ่าและการซึม","เมื่อฝนตก น้ำบางส่วนซึมลงดิน บางส่วนไหลบนผิวดิน สัดส่วนขึ้นกับฝน ความชัน พืชคลุมดิน เนื้อดินและพื้นผิวเมือง"],
+["น้ำผิวดินเปลี่ยนภูมิประเทศ","น้ำไหลกัดเซาะและพัดพาตะกอน น้ำช้าลงทำให้ตะกอนตกสะสม เช่น ที่ราบน้ำท่วมถึงและปากแม่น้ำ"],
+["ประโยชน์และปัญหา","ใช้เพื่ออุปโภค เกษตร อุตสาหกรรม และระบบนิเวศ มลพิษ ขยะ น้ำเสีย และการใช้เกินศักยภาพส่งผลต่อปริมาณและคุณภาพน้ำ"],
+["จัดการอย่างยั่งยืน","รักษาป่าต้นน้ำ ลดน้ำเสียก่อนปล่อย เก็บน้ำอย่างเหมาะสม ไม่ทิ้งขยะลงทางน้ำ และรักษาทางระบายน้ำตามลักษณะพื้นที่"]
+],quiz:`
+ข้อใดเป็นแหล่งน้ำผิวดิน|แม่น้ำ|น้ำในช่องว่างของหินใต้ดิน|ไอน้ำในเมฆ|น้ำบาดาลชั้นลึก|แม่น้ำอยู่บนผิวโลก
+ลุ่มน้ำหมายถึงอะไร|พื้นที่รับน้ำที่ไหลไปยังทางน้ำหรือจุดออกเดียวกัน|เฉพาะน้ำทะเล|ชั้นหินอุ้มน้ำทั้งหมด|พื้นที่ที่ไม่มีฝนตก|ลุ่มน้ำครอบคลุมพื้นที่รับและระบายน้ำ
+สันปันน้ำมีหน้าที่อย่างไรตามภูมิประเทศ|แบ่งเขตการไหลของน้ำไปคนละลุ่มน้ำ|ทำให้น้ำทะเลกลายเป็นน้ำจืดทันที|สร้างแก่นโลก|หยุดการระเหยของน้ำ|สันสูงแบ่งทิศทางการไหลบ่าของน้ำ
+เมื่อฝนตกหนักเร็วกว่าที่ดินรับน้ำได้ อะไรมักเพิ่มขึ้น|น้ำไหลบ่าบนผิวดิน|น้ำแข็งใต้แก่นโลก|การเกิดสนิมทั้งหมด|ความสูงของภูเขาทันที|น้ำส่วนเกินไหลบนผิวดิน
+พื้นที่ปูคอนกรีตเพิ่มขึ้นโดยไม่มีการเพิ่มทางระบาย ผลที่อาจเกิดคืออะไร|น้ำไหลบ่ามากขึ้น|การซึมน้ำเพิ่มทุกกรณี|ฝนหยุดตก|น้ำทั้งหมดกลายเป็นไอ|พื้นทึบน้ำลดการซึมลงดิน
+ป่าต้นน้ำมีประโยชน์เด่นอย่างไร|ชะลอน้ำไหลบ่าและช่วยรักษาดิน|ทำให้ไม่มีฝนตก|ทำให้น้ำเค็มทั้งหมด|เปลี่ยนหินเป็นโลหะ|พืชช่วยลดแรงฝน ยึดดิน และส่งเสริมการซึม
+ลำน้ำสาขาหลายสายไหลรวมกันมักเกิดอะไร|ลำน้ำขนาดใหญ่ขึ้น|ลำน้ำหายไปเสมอ|เกิดแก่นโลกชั้นใน|น้ำระเหยหมดทันที|น้ำจากลำน้ำย่อยรวมกันที่ทางน้ำหลัก
+เหตุใดบริเวณปากแม่น้ำจึงมักมีตะกอนสะสม|ความเร็วและพลังงานการพัดพาลดลง|น้ำไม่มวล|น้ำไหลขึ้นเขาเสมอ|แรงโน้มถ่วงหายไป|น้ำช้าลงแล้วตะกอนตกสะสม
+กิจกรรมใดช่วยรักษาคุณภาพแหล่งน้ำมากที่สุด|บำบัดน้ำเสียก่อนปล่อย|ทิ้งขยะลงแม่น้ำ|เทน้ำมันลงคลอง|ระบายสารเคมีโดยไม่บำบัด|ลดสารปนเปื้อนก่อนเข้าสู่แหล่งน้ำ
+อ่างเก็บน้ำมีประโยชน์หลักด้านใด|เก็บกักน้ำเพื่อการจัดการน้ำ|ทำให้ฝนตกทุกวัน|ทำให้น้ำทั้งหมดดื่มได้ทันที|กำจัดตะกอนทุกเม็ด|ใช้เก็บน้ำไว้ใช้ตามความเหมาะสม
+หากตัดไม้บริเวณต้นน้ำ ผลที่มีโอกาสเพิ่มขึ้นคืออะไร|การกร่อนและน้ำขุ่นจากตะกอน|การสร้างแก่นโลก|การควบแน่นหยุดลง|ความโปร่งใสของน้ำเสมอ|การขาดพืชคลุมเพิ่มการไหลบ่าและพัดพาดิน
+น้ำผิวดินและน้ำใต้ดินสัมพันธ์กันอย่างไร|น้ำผิวดินบางส่วนซึมลงดิน และน้ำใต้ดินอาจไหลออกสู่ลำน้ำ|แยกกันโดยเด็ดขาด|น้ำใต้ดินเกิดจากโลหะเท่านั้น|น้ำผิวดินไม่เกี่ยวกับฝน|แหล่งน้ำเชื่อมโยงกันผ่านวัฏจักรน้ำ
+หากมีฝนตกปริมาณเท่ากัน พื้นที่ใดมักมีน้ำไหลบ่าน้อยกว่าเมื่อปัจจัยอื่นเหมือนกัน|พื้นที่ป่าที่ดินซึมน้ำได้ดี|ถนนลาดยาง|ลานคอนกรีต|หลังคาอาคาร|พื้นดินที่ซึมน้ำและมีพืชช่วยชะลอการไหล
+น้ำขุ่นหลังฝนตกหนักบ่งชี้เบื้องต้นถึงอะไร|ตะกอนถูกพัดพาเพิ่มขึ้น|น้ำกลายเป็นโลหะ|ไม่มีอนุภาคใด|ค่า pH เป็น 7 แน่นอน|อนุภาคแขวนลอยทำให้น้ำขุ่น แต่ความขุ่นไม่ได้บอก pH
+ข้อใดเป็นการใช้แหล่งน้ำแบบยั่งยืน|ใช้น้ำเหมาะสมและลดการปนเปื้อน|สูบน้ำทุกแห่งจนแห้ง|กำจัดป่าต้นน้ำ|ทิ้งขยะเพื่อเพิ่มปริมาตรน้ำ|การจัดการน้ำต้องรักษาทั้งปริมาณและคุณภาพ
+หากทางระบายน้ำอุดตันในเขตเมือง เมื่อฝนหนักมักเกิดอะไร|น้ำท่วมขังง่ายขึ้น|น้ำซึมผ่านคอนกรีตเร็วขึ้น|แม่น้ำหยุดไหลทั่วโลก|น้ำหายจากวัฏจักรน้ำ|สิ่งกีดขวางทำให้ระบายน้ำช้าลง
+ในบริเวณลาดชัน น้ำไหลแรงกว่าพื้นราบเมื่อปัจจัยอื่นเท่ากัน จึงคาดว่าจะมีอะไร|การกร่อนสูงขึ้น|การสะสมตัวเสมอทุกจุด|ไม่มีตะกอน|น้ำไหลขึ้นที่สูง|ความลาดชันและความเร็วน้ำส่งผลต่อการกร่อน
+พื้นที่ที่อยู่ปลายน้ำได้รับผลจากการทิ้งน้ำเสียต้นน้ำได้เพราะอะไร|น้ำไหลพาสารปนเปื้อนตามลำน้ำ|น้ำเสียเปลี่ยนเป็นหินเสมอ|ต้นน้ำและปลายน้ำไม่เชื่อมกัน|น้ำเสียลอยออกสู่อวกาศ|การเชื่อมต่อในลุ่มน้ำทำให้มลพิษเคลื่อนตามน้ำ
+ข้อมูลใดเหมาะใช้เฝ้าระวังน้ำท่วมลุ่มน้ำ|ปริมาณฝน ระดับน้ำ และสภาพการระบาย|สีท้องฟ้าเมื่อหลายปีก่อนเท่านั้น|จำนวนชั้นแก่นโลก|ชื่อหินเพียงอย่างเดียว|ข้อมูลฝนและระดับน้ำสื่อถึงการสะสมและการไหลของน้ำ
+ข้อใดอธิบายทะเลสาบธรรมชาติได้ถูกต้อง|เป็นแหล่งน้ำที่สะสมในแอ่งบนผิวโลก|เป็นชั้นโลหะเหลว|เป็นน้ำใต้ดินทุกกรณี|เกิดได้จากมนุษย์เท่านั้น|ทะเลสาบธรรมชาติเกิดในแอ่งที่น้ำรวมตัวและคงอยู่
+`},
+{icon:"💧",title:"แหล่งน้ำใต้ดินและน้ำบาดาล",tag:"AQUIFER",color:"#4674ab",visual:"aquifer",intro:"ดูเส้นทางน้ำฝนที่ซึมลงสู่ช่องว่างในดินและหิน",lesson:[
+["น้ำใต้ดินเกิดอย่างไร","น้ำฝนและน้ำผิวดินบางส่วนซึมลงผ่านช่องว่างและรอยแตก น้ำในดินอยู่ในเขตที่มีทั้งน้ำและอากาศ ส่วนเขตอิ่มตัวมีช่องว่างที่น้ำเติมเต็ม"],
+["ระดับน้ำใต้ดิน","ผิวบนของเขตอิ่มตัวในชั้นน้ำไร้แรงดัน เรียกว่าระดับน้ำใต้ดิน ระดับนี้เปลี่ยนได้ตามการเติมน้ำ การไหลออก และการสูบน้ำ"],
+["ชั้นหินอุ้มน้ำ","ชั้นวัสดุที่กักเก็บและส่งผ่านน้ำได้ดี เช่น ทราย กรวด หรือหินที่มีรอยแตกเชื่อมต่อ ทั่วไปน้ำบาดาลไม่ได้อยู่ในถ้ำขนาดใหญ่ทั้งหมด"],
+["ความพรุนและการซึมผ่าน","ความพรุนบอกสัดส่วนช่องว่าง การซึมผ่านบอกความง่ายที่น้ำไหลผ่าน ดินเหนียวอาจพรุนแต่ให้น้ำผ่านช้าเพราะช่องว่างเล็กและเชื่อมต่อไม่ดี"],
+["การเติมและนำมาใช้","น้ำเติมผ่านการซึม บ่อน้ำบาดาลใช้น้ำจากชั้นหินอุ้มน้ำ น้ำอาจไหลออกเองเป็นน้ำพุหรือน้ำซับหากเงื่อนไขเหมาะสม"],
+["ข้อควรระวัง","สูบน้ำมากกว่าการเติมในระยะยาวทำให้ระดับน้ำต่ำลง อาจเกิดแผ่นดินทรุดหรือน้ำเค็มรุกในพื้นที่ชายฝั่ง ควรใช้อย่างเหมาะสมและตรวจคุณภาพน้ำ"]
+],quiz:`
+แหล่งกำเนิดสำคัญของน้ำใต้ดินคืออะไร|น้ำที่ซึมลงจากฝนและแหล่งน้ำผิวดิน|โลหะเหลวจากแก่นโลกเท่านั้น|ไอน้ำจากดวงอาทิตย์โดยตรง|ลาวาที่แข็งตัวเท่านั้น|น้ำซึมผ่านช่องว่างและรอยแตกสู่ใต้ดิน
+เขตอิ่มตัวของน้ำใต้ดินหมายถึงอะไร|ช่องว่างในวัสดุถูกเติมด้วยน้ำ|ช่องว่างทั้งหมดมีแต่อากาศ|พื้นที่แห้งไร้รอยแตกทุกแห่ง|น้ำอยู่เหนือพื้นดินทั้งหมด|เป็นบริเวณที่ช่องว่างเต็มด้วยน้ำ
+ระดับน้ำใต้ดินในชั้นน้ำไร้แรงดันคืออะไร|ผิวบนของเขตอิ่มตัว|ก้นแก่นโลก|ยอดเมฆ|ชั้นบนสุดของใบไม้|ตำแหน่งนี้แยกเขตอิ่มตัวกับเขตที่ช่องว่างบางส่วนมีอากาศ
+วัสดุใดมักเป็นชั้นอุ้มน้ำที่ส่งผ่านน้ำได้ดี|กรวดและทรายที่มีช่องว่างเชื่อมต่อ|ดินเหนียวแน่นล้วน|โลหะตันไร้รอยแตก|หินแน่นไร้ช่องว่าง|ช่องที่เชื่อมต่อทำให้น้ำกักและไหลผ่านได้ดี
+ความพรุนของวัสดุหมายถึงอะไร|สัดส่วนปริมาตรช่องว่างต่อปริมาตรรวม|ความเร็วลม|ความเค็มของน้ำเท่านั้น|มวลของเหล็ก|ความพรุนวัดปริมาตรช่องว่างในวัสดุ
+วัสดุมีความพรุนสูงแต่ช่องว่างเล็กและไม่เชื่อมกันดี ผลใดเป็นไปได้|กักน้ำได้แต่น้ำไหลผ่านช้า|น้ำต้องไหลเร็วเสมอ|ไม่มีน้ำได้เลย|กลายเป็นแก๊สทั้งหมด|ความพรุนกับการซึมผ่านไม่ใช่สมบัติเดียวกัน
+การสูบน้ำบาดาลเร็วกว่าการเติมน้ำเป็นเวลานานมักทำให้อะไรเกิดขึ้น|ระดับน้ำใต้ดินลดลง|ระดับน้ำเพิ่มตลอดไป|น้ำฝนหยุดตกทั่วโลก|ชั้นแก่นโลกเปลี่ยนทันที|น้ำออกมากกว่าน้ำเข้าในระบบ
+พื้นที่ชายฝั่งสูบน้ำบาดาลมากเกินไปอาจมีปัญหาใด|น้ำเค็มรุกชั้นน้ำจืด|น้ำทะเลกลายเป็นน้ำจืดทั้งหมด|ภูเขาสูงขึ้นทันที|น้ำบาดาลไม่มีธาตุใด|ระดับน้ำจืดลดลงอาจทำให้น้ำเค็มเคลื่อนเข้าสู่แหล่งน้ำ
+การสูบน้ำบาดาลมากทำให้แผ่นดินทรุดในบริเวณชั้นตะกอนบางแห่งได้อย่างไร|ชั้นตะกอนอัดแน่นเมื่อความดันน้ำในช่องว่างลดลง|ทำให้แก่นโลกหยุดหมุน|เพิ่มความสูงพื้นดินทันที|น้ำกลายเป็นอากาศทั้งหมด|แรงกดบนโครงสร้างตะกอนเพิ่มและเกิดการยุบอัดตัว
+ข้อใดเกี่ยวกับน้ำบาดาลถูกต้อง|อยู่ในช่องว่างและรอยแตกของวัสดุใต้ดินเป็นส่วนมาก|อยู่แต่ในแม่น้ำใต้ดินขนาดใหญ่เท่านั้น|สะอาดและดื่มได้ทุกแห่ง|ไม่มีการเคลื่อนที่เลย|น้ำบาดาลอยู่ในชั้นตะกอนและหินหลายลักษณะ
+เมื่อฝนตกต่อเนื่องและน้ำซึมเติมได้มากกว่าการสูบ ระดับน้ำใต้ดินอาจเป็นอย่างไร|สูงขึ้น|ลดลงเสมอ|ไม่เปลี่ยนแน่นอน|กลายเป็นชั้นหิน|ปริมาณการเติมเพิ่มสามารถทำให้ระดับน้ำสูงขึ้น
+เหตุใดน้ำบาดาลต้องตรวจคุณภาพก่อนใช้ดื่ม|อาจมีเชื้อหรือสารละลายปนเปื้อน|ไม่มีแร่ธาตุเลย|น้ำบาดาลมีแต่แก๊ส|ตรวจแล้วทำให้ฝนไม่ตก|การซึมและชั้นหินไม่ได้รับประกันความปลอดภัยของน้ำ
+ชั้นหินเนื้อแน่นที่มีรอยแตกเชื่อมต่อจำนวนมากอาจมีสมบัติใด|ส่งผ่านน้ำตามรอยแตกได้|ไม่สามารถมีน้ำได้ทุกกรณี|น้ำไหลได้เฉพาะบนผิวโลก|มีแต่โลหะเหลว|น้ำเคลื่อนผ่านรอยแตกที่เชื่อมถึงกัน
+น้ำพุธรรมชาติอาจเกิดขึ้นเมื่อใด|น้ำใต้ดินไหลออกสู่ผิวโลก|น้ำทั้งหมดระเหิด|แม่น้ำหยุดไหลทั่วโลก|ไม่มีน้ำในพื้นที่|น้ำจากใต้ดินอาจผุดหรือซึมออกตามสภาพภูมิประเทศและความดัน
+พื้นเมืองที่มีพื้นที่ซึมน้ำลดลงอาจส่งผลต่อการเติมน้ำบาดาลอย่างไร|ลดลง|เพิ่มเสมอ|ไม่มีผลทุกกรณี|ทำให้ชั้นโลกหายไป|พื้นทึบน้ำขัดขวางการซึมโดยทั่วไป
+การอนุรักษ์น้ำบาดาลควรทำอย่างไร|ควบคุมการสูบตามศักยภาพและป้องกันมลพิษ|สูบให้มากที่สุดตลอดเวลา|ทิ้งน้ำเสียลงหลุม|ไม่ต้องติดตามระดับน้ำ|รักษาสมดุลปริมาณและคุณภาพ
+หากต้องเปรียบเทียบความสามารถให้น้ำซึมผ่านของวัสดุ ควรวัดอะไร|ปริมาณน้ำผ่านในเวลาที่กำหนดเมื่อเงื่อนไขเท่ากัน|สีของภาชนะเท่านั้น|อายุของแก่นโลก|ชื่อสถานที่|ปริมาณน้ำที่ไหลผ่านบอกสมบัติการซึมผ่าน
+ข้อใดแสดงความสัมพันธ์ของน้ำผิวดินกับน้ำบาดาล|น้ำในลำน้ำอาจซึมเติมชั้นน้ำ และน้ำบาดาลอาจไหลกลับสู่ลำน้ำ|ทั้งสองไม่มีวันเชื่อมกัน|น้ำบาดาลอยู่เหนือเมฆ|น้ำผิวดินเป็นโลหะ|ทิศทางการแลกเปลี่ยนน้ำขึ้นกับระดับและความดันน้ำ
+ชั้นกักน้ำที่มีอัตราการซึมผ่านต่ำช่วยทำหน้าที่ใด|จำกัดการไหลผ่านของน้ำระหว่างชั้น|เร่งน้ำไหลทุกกรณี|ทำให้น้ำบริสุทธิ์แน่นอน|ทำให้เกิดเมฆโดยตรง|ชั้นซึมผ่านต่ำช่วยชะลอหรือจำกัดการไหลน้ำ
+ข้อความใดถูกต้องที่สุด|ปริมาณน้ำบาดาลที่นำมาใช้ได้ขึ้นกับการเติมและสมบัติชั้นหิน|น้ำบาดาลมีไม่จำกัด|ความพรุนสูงแปลว่าไหลเร็วแน่นอน|น้ำจากบาดาลทุกแห่งเป็นน้ำจืด|ต้องพิจารณาหลายปัจจัยก่อนใช้น้ำ
+`},
+{icon:"⛰️",title:"ภัยธรรมชาติบนผิวโลก",tag:"EARTH ALERT",color:"#ad5946",visual:"hazard",intro:"เข้าใจสาเหตุ ผลกระทบ และการลดความเสี่ยงในพื้นที่จริง",lesson:[
+["น้ำท่วม","น้ำสะสมเกินความสามารถระบาย เช่น ฝนหนัก น้ำล้นตลิ่ง ทางระบายน้ำอุดตัน ความเสียหายต่อชุมชน พืชผล และการเดินทาง ลดความเสี่ยงด้วยการรักษาทางระบาย ติดตามประกาศและแผนอพยพ"],
+["แผ่นดินถล่ม","มวลดินหรือหินเคลื่อนลงลาดเขาด้วยแรงโน้มถ่วง ฝนทำให้ดินอิ่มน้ำและเสถียรภาพลดลง การตัดไม้และตัดลาดชันอาจเพิ่มความเสี่ยง"],
+["การกัดเซาะชายฝั่ง","คลื่น กระแสน้ำ พายุ และสมดุลตะกอนทำให้แนวชายฝั่งถอยร่น การปกป้องป่าชายเลนหรือมาตรการที่วางแผนตามพื้นที่อาจช่วยลดความเสี่ยง"],
+["หลุมยุบ","พื้นดินยุบลงเมื่อวัสดุใต้ผิวเกิดช่องว่างหรือสูญเสียการรองรับ เช่น การละลายของหินปูน เกิดได้ทั้งแบบค่อยเป็นค่อยไปและรวดเร็ว"],
+["แผ่นดินทรุด","ผิวดินลดระดับลงเป็นบริเวณกว้างหรือเฉพาะจุด อาจเกิดจากการอัดตัวของชั้นตะกอนเมื่อสูบน้ำบาดาลมาก หรือสาเหตุทางธรรมชาติอื่น"],
+["ปลอดภัยไว้ก่อน","ไม่เข้าใกล้บริเวณน้ำเชี่ยว ดินถล่ม หลุมยุบ หรือหน้าผาเสี่ยง ติดตามข้อมูลจากหน่วยงานท้องถิ่น ปฏิบัติตามคำเตือน และแจ้งผู้ใหญ่เมื่อพบความผิดปกติ"]
+],quiz:`
+เหตุใดฝนหนักต่อเนื่องอาจทำให้เกิดแผ่นดินถล่ม|น้ำเพิ่มในดินทำให้เสถียรภาพลาดเขาลดลง|น้ำทำให้แรงโน้มถ่วงหายไป|ฝนทำให้หินกลายเป็นโลหะ|น้ำหยุดเคลื่อนที่ทุกแห่ง|น้ำในดินเพิ่มน้ำหนักและอาจลดความแข็งแรงของลาดเขา
+ปัจจัยใดเพิ่มความเสี่ยงน้ำท่วมขังในเมือง|ทางระบายน้ำอุดตันและพื้นทึบน้ำมาก|ป่าคลุมหนาและดินซึมน้ำดี|น้ำฝนน้อยลงเท่านั้น|การรักษาทางระบาย|น้ำไหลบ่ามากและระบายช้าทำให้สะสม
+ชายฝั่งถอยร่นต่อเนื่องสัมพันธ์กับภัยใด|การกัดเซาะชายฝั่ง|หลุมยุบกลางภูเขาเท่านั้น|น้ำบาดาลกลายเป็นเมฆ|การผุพังของแก่นโลก|ตะกอนชายฝั่งถูกนำออกมากกว่าการเติม
+หลุมยุบในบริเวณหินปูนอาจเกิดจากกระบวนการใด|น้ำกรดอ่อนละลายหินปูนจนเกิดช่องว่าง|น้ำทะเลแข็งตัวทุกฤดู|การเกิดแก่นโลกชั้นใน|ดินทรายกลายเป็นเหล็ก|ช่องว่างใต้ดินทำให้ผิวด้านบนสูญเสียการรองรับ
+แผ่นดินทรุดกับหลุมยุบต่างกันอย่างไรโดยทั่วไป|แผ่นดินทรุดลดระดับจากการอัดตัวหรือสาเหตุอื่น ส่วนหลุมยุบสัมพันธ์กับช่องว่างเฉพาะจุด|ทั้งสองเป็นคลื่นทะเล|หลุมยุบเกิดจากลมเท่านั้น|แผ่นดินทรุดคือภูเขาสูงขึ้น|ทั้งคู่เกี่ยวกับการลดระดับผิวดินแต่กลไกและรูปแบบอาจต่างกัน
+ภาวะใดมักทำให้ชั้นตะกอนอัดตัวและเกิดแผ่นดินทรุดในบางพื้นที่|สูบน้ำบาดาลมากเกินไป|ปลูกต้นไม้|ลดการใช้น้ำบาดาล|นำน้ำเสียไปบำบัด|ความดันน้ำในรูพรุนลดลงอาจทำให้ตะกอนอัดแน่น
+หากพบรอยแตกผิดปกติที่ลาดเขาหลังฝนหนัก ควรทำอย่างไร|ออกจากบริเวณเสี่ยงและแจ้งผู้ใหญ่หรือเจ้าหน้าที่|เข้าไปตรวจใกล้ ๆ คนเดียว|ปีนขึ้นเพื่อถ่ายภาพ|เดินลงร่องดินที่มีน้ำไหล|หลีกเลี่ยงพื้นที่อันตรายและแจ้งผู้รับผิดชอบ
+ป่าชายเลนที่เหมาะสมกับพื้นที่ช่วยลดปัญหาใดได้|การกัดเซาะชายฝั่งบางบริเวณ|การเกิดแก่นโลก|การหยุดฝนทั่วประเทศ|แผ่นดินไหวทุกชนิด|รากและพืชช่วยชะลอน้ำและดักตะกอน
+ข้อใดเป็นปัจจัยตามธรรมชาติที่อาจทำให้ชายฝั่งกร่อนมากขึ้น|คลื่นพายุและกระแสน้ำแรง|การเกิดฮิวมัส|การชั่งมวลดิน|การวัด pH เท่านั้น|คลื่นและกระแสน้ำพาตะกอนออก
+ข้อใดเป็นการลดความเสี่ยงจากน้ำท่วมก่อนเกิดภัย|ติดตามประกาศและรักษาทางระบายน้ำ|ปิดกั้นคลองด้วยขยะ|เล่นบริเวณน้ำเชี่ยว|รอให้น้ำขึ้นสูงแล้วค่อยเตรียม|การเตรียมแผนและระบายน้ำช่วยลดความเสี่ยง
+การตัดต้นไม้บนลาดชันอาจเพิ่มภัยใด|แผ่นดินถล่มและการกร่อน|การเกิดแก่นโลกชั้นใน|หินพื้นกลายเป็นลาวาทันที|น้ำเค็มรุกทุกพื้นที่|รากพืชช่วยยึดดินและลดน้ำไหลบ่า
+แผ่นดินทรุดส่งผลต่อเมืองพื้นที่ต่ำได้อย่างไร|เพิ่มโอกาสน้ำท่วมและความเสียหายโครงสร้าง|ลดน้ำท่วมทุกกรณี|ทำให้ถนนลอยขึ้น|ทำให้ไม่มีน้ำเสีย|พื้นต่ำลงและการทรุดต่างระดับกระทบระบบระบายและโครงสร้าง
+พื้นที่มีหินปูนใต้ดินและพื้นยุบเป็นแอ่งเฉพาะจุด ควรสันนิษฐานเบื้องต้นถึงภัยใด|หลุมยุบ|เนินทราย|ดินดอนสามเหลี่ยม|น้ำขึ้นน้ำลง|โพรงหรือช่องว่างใต้ดินอาจทำให้พื้นยุบตัว
+เมื่อทางการประกาศเตือนน้ำท่วม ควรทำอย่างไร|ปฏิบัติตามคำแนะนำและอพยพหากได้รับแจ้ง|ลงเล่นน้ำท่วม|เดินผ่านกระแสน้ำเชี่ยว|เข้าใกล้สายไฟที่เสียหาย|การทำตามคำเตือนและหลีกเลี่ยงอันตรายเป็นสิ่งสำคัญ
+ข้อใดกล่าวถึงภัยธรรมชาติได้เหมาะสมที่สุด|ความเสี่ยงเกิดจากภัยร่วมกับการสัมผัสและความเปราะบางของพื้นที่หรือชุมชน|ภัยทุกชนิดป้องกันได้ทั้งหมด|เมื่อไม่มีคนอยู่จะไม่มีปรากฏการณ์ธรรมชาติ|ภัยธรรมชาติไม่เกี่ยวข้องกับภูมิประเทศ|การลดความเสี่ยงพิจารณาทั้งปรากฏการณ์และสิ่งที่อาจได้รับผลกระทบ
+หากชายฝั่งสูญเสียตะกอนมากกว่าที่ได้รับติดต่อกัน ผลคืออะไร|แนวชายฝั่งมีแนวโน้มถอยร่น|ชายหาดขยายเสมอ|น้ำกลายเป็นแก๊ส|ชายฝั่งไม่มีการเปลี่ยนแปลง|สมดุลตะกอนติดลบทำให้พื้นที่ชายหาดลดลง
+มาตรการใดสอดคล้องกับการลดแผ่นดินทรุดจากการใช้น้ำบาดาล|จำกัดการสูบและติดตามระดับน้ำ|สูบเพิ่มโดยไม่ตรวจสอบ|ระบายน้ำทุกแหล่งจนแห้ง|ขุดโพรงเพิ่มโดยไม่มีแผน|ลดปริมาณน้ำที่นำออกและเฝ้าระวัง
+สถานการณ์ใดบ่งชี้การเกิดน้ำท่วมจากแม่น้ำ|ฝนหนักต้นน้ำแล้วระดับแม่น้ำสูงจนล้นตลิ่ง|เม็ดทรายกองบนเนิน|หินปูนมีรอยแตกเล็ก|น้ำใต้ดินลดเล็กน้อย|ปริมาณน้ำเกินความจุของลำน้ำทำให้ล้นตลิ่ง
+ข้อใดเป็นผลกระทบที่อาจมีร่วมกันของน้ำท่วมและดินถล่ม|ความเสียหายต่อบ้านเรือนและการเดินทาง|ทำให้โลกหยุดหมุน|ทำให้เกิดชั้นแก่นโลกใหม่|เพิ่มความปลอดภัยเสมอ|ทั้งสองภัยอาจกระทบชุมชนและโครงสร้างพื้นฐาน
+การจัดการภัยชายฝั่งควรคำนึงถึงอะไร|ข้อมูลคลื่น กระแสน้ำ ตะกอน และลักษณะพื้นที่|ใช้วิธีเดียวกันทุกชายฝั่งโดยไม่สำรวจ|เฉพาะสีของทราย|เฉพาะจำนวนชั้นโลก|แต่ละพื้นที่มีสมดุลตะกอนและระบบนิเวศต่างกัน
+`},
+{icon:"🔬",title:"วิเคราะห์ภาพและการทดลอง",tag:"FIELD LAB",color:"#6255ad",visual:"lab",intro:"ฝึกอ่านผลสังเกต ตารางทดลอง และภาพตัดขวางก่อนตัดสินใจเลือกคำตอบ",lesson:[
+["อ่านภาพตัดขวาง","สังเกตตำแหน่งจากบนลงล่างและคำอธิบายสัญลักษณ์ก่อนตอบ เช่น O มักเป็นอินทรียวัตถุ ส่วน R เป็นหินพื้น"],
+["วางแผนทดลองอย่างยุติธรรม","ตัวแปรต้นคือสิ่งที่เปลี่ยน ตัวแปรตามคือผลวัด ตัวแปรควบคุมคือสิ่งที่ทำให้เท่ากัน เปลี่ยนเฉพาะตัวแปรต้นและทำซ้ำเพื่อเพิ่มความน่าเชื่อถือ"],
+["วิเคราะห์ข้อมูลเชิงปริมาณ","เทน้ำ 100 มล. เท่ากัน หากน้ำไหลออก A = 80 มล. และ B = 30 มล. ภายในเวลาเท่ากัน B มีน้ำค้างมากกว่า (หากการสูญเสียอื่นน้อยและเงื่อนไขเท่ากัน)"],
+["มวลดินและความชื้น","มวลดินเปียก − มวลดินแห้ง = มวลน้ำ ร้อยละความชื้นแบบมวลแห้ง = มวลน้ำ ÷ มวลดินแห้ง × 100"],
+["หลักฐานกับข้อสรุป","การสังเกตสีหรือมวลที่เปลี่ยนไม่ได้ยืนยันสารใหม่เสมอไป ใช้หลักฐานที่สอดคล้อง เช่น ฟองแก๊สจากหินคาร์บอเนตสัมผัสกรดอ่อน และอย่าสรุปเกินขอบเขตข้อมูล"],
+["อ่านภูมิลักษณ์","โค้งนอกแม่น้ำมักกร่อน โค้งในมักสะสม หลุมยุบสัมพันธ์กับช่องว่างใต้ดิน น้ำบาดาลพบในช่องว่างและรอยแตก"]
+],quiz:`
+จากภาพตัดขวางโลก จุด X อยู่ในชั้นใด|แก่นโลกชั้นนอก|เนื้อโลก|เปลือกโลก|แก่นโลกชั้นใน|ชั้นแก่นโลกนอกมีสถานะเป็นของเหลว
+จากภาพดิน ชั้นที่ลูกศรชี้ไปยังอินทรียวัตถุบนสุดคืออะไร|ชั้น O|ชั้น C|ชั้น B|ชั้น R|ชั้น O มีซากอินทรียวัตถุบริเวณบนสุด
+จากภาพแม่น้ำโค้ง จุด X ที่อยู่ขอบด้านนอกโค้งมีแนวโน้มเกิดอะไร|กร่อนมาก|ทับถมเด่นเสมอ|เกิดชั้น O เท่านั้น|น้ำหยุดไหล|ด้านนอกโค้งมักมีกระแสน้ำเร็วกว่า
+นักเรียนทดสอบหินปูนขนาดเท่ากันในน้ำ 3 ชนิด ผลหลังเวลาเท่ากัน หินในน้ำกรดอ่อนมวลลดมากที่สุด สรุปอย่างไร|น้ำกรดอ่อนส่งเสริมการละลายของหินปูนในการทดลองนี้|หินทุกชนิดละลายเท่ากัน|กรดไม่เกี่ยวข้อง|น้ำเปล่าละลายหินปูนเร็วที่สุดแน่นอน|ข้อมูลสนับสนุนข้อสรุปเฉพาะสถานการณ์ทดลอง
+จากตาราง A B C ที่เทน้ำเท่ากัน ดินใดระบายน้ำได้มากที่สุดใน 5 นาที|A|B|C|เท่ากัน|A มีน้ำไหลออกมากที่สุด 82 มล.
+จากตารางเดียวกัน ภายใต้เงื่อนไขที่เหมือนกัน ดินใดกักน้ำไว้มากที่สุดเมื่อครบ 5 นาที|C|A|B|เท่ากัน|C มีน้ำไหลออกน้อยสุด 23 มล.
+จากมวลดินก่อนทำให้แห้ง 180 กรัม หลังทำให้แห้ง 150 กรัม ร้อยละความชื้นแบบมวลแห้งเท่าไร|20%|16.7%|30%|120%|น้ำหนักน้ำ 30 กรัม หาร 150 แล้วคูณ 100
+ในภาพชั้นน้ำใต้ดิน จุด X ที่ผิวบนของเขตอิ่มตัวเรียกว่าอะไร|ระดับน้ำใต้ดิน|สันปันน้ำ|ชั้น O|แก่นโลกชั้นนอก|เป็นระดับน้ำใต้ดินในชั้นน้ำไร้แรงดัน
+ผลทดลองกรวดและดินละเอียด ใช้ภาชนะ น้ำ และเวลาเท่ากัน กรวดให้น้ำไหลผ่านเร็วกว่ามาก สรุปได้ว่าอะไร|กรวดชุดนี้ให้น้ำซึมผ่านได้ง่ายกว่า|กรวดกักน้ำได้มากกว่าเสมอ|ดินละเอียดไม่มีช่องว่าง|กรวดเป็นของเหลว|ข้อมูลแสดงการซึมผ่าน ไม่ใช่ความพรุนโดยตรง
+จากตาราง pH ดิน A 4.5 B 6.8 C 8.1 ดินใดเป็นเบส|C|A|B|ทุกชนิด|C มี pH มากกว่า 7
+จากตาราง pH เดิม หากพืชชนิดหนึ่งต้องการ pH 6–7 ดินใดเหมาะที่สุดในเรื่อง pH|B|A|C|ทั้งสามเท่ากัน|B มี pH 6.8 อยู่ในช่วงที่ต้องการ
+ถาดดิน A มีหญ้าคลุม ถาด B ไม่มีหญ้า เทน้ำเท่ากัน B ให้น้ำขุ่นมากกว่า หากเงื่อนไขอื่นเท่ากัน ข้อมูลบ่งชี้อะไร|หญ้าช่วยลดการพัดพาตะกอนในชุดทดลอง|หญ้าทำให้น้ำกลายเป็นแก๊ส|ถาด B ไม่มีดิน|หญ้าทำให้เกิดฝนน้อยกว่า|ความขุ่นที่ลดลงบ่งชี้ตะกอนถูกพัดพาน้อยลงภายใต้การทดลอง
+การทดลองถาดดินเพื่อตรวจผลของพืชคลุมดิน ตัวแปรตามใดเหมาะที่สุด|มวลตะกอนที่ถูกพัดออกมา|ชนิดพืชที่ผู้ทดลองกำหนด|ปริมาตรน้ำที่เทเท่ากัน|ความชันที่คงที่|ปริมาณตะกอนเป็นผลที่วัดได้
+กราฟปริมาณน้ำไหลผ่านเพิ่มตามเวลา ชุด A เพิ่มเร็วกว่า B ในช่วงแรก ข้อสรุปใดสอดคล้องที่สุด|A ให้น้ำไหลผ่านเร็วกว่าในช่วงแรก|B ต้องอุ้มน้ำมากกว่าในทุกเวลา|A มี pH สูงแน่นอน|A มีรากพืชมากกว่าแน่นอน|ความชันของกราฟสะสมแสดงอัตราการไหลผ่าน
+จากตารางระดับน้ำใต้ดินวัดความลึกจากผิวดิน 4, 6, 9 เมตรตามเวลา ถ้าผิวอ้างอิงคงที่ แนวโน้มคืออะไร|ระดับน้ำใต้ดินลดต่ำลง|ระดับน้ำใต้ดินสูงขึ้น|ระดับน้ำคงที่|ระดับน้ำอยู่บนผิวโลก|ค่าความลึกเพิ่ม หมายถึงผิวน้ำอยู่ต่ำลง
+ถ้าทดลองเปลี่ยนขนาดเม็ดหินเพื่อดูการผุพังทางเคมี ตัวแปรใดควรควบคุม|ชนิดหินและมวลเริ่มต้น รวมถึงสารละลายและเวลา|ขนาดเม็ดหินซึ่งเป็นตัวแปรต้น|ผลการผุพังที่ต้องวัด|บันทึกผลให้เท่ากัน|ควบคุมปัจจัยอื่นเพื่อแยกผลของขนาดเม็ดหิน
+ถ้าข้อมูลการทดลองมีค่าแตกต่างมากในแต่ละรอบ ควรทำอะไร|ทบทวนวิธี ควบคุมตัวแปร และทดลองซ้ำ|เลือกรอบที่ตรงใจเท่านั้น|เปลี่ยนคำตอบโดยไม่บันทึก|ละทิ้งข้อมูลทั้งหมดทันที|การทำซ้ำและตรวจความคลาดเคลื่อนช่วยเพิ่มความน่าเชื่อถือ
+ตัวอย่างน้ำจากปลายน้ำขุ่นกว่าเหนือน้ำ สรุปอย่างรอบคอบอย่างไร|ปลายน้ำมีความขุ่นมากกว่า ต้องตรวจเพิ่มเพื่อระบุสาเหตุ|ปลายน้ำเป็นกรดจัดแน่นอน|น้ำขุ่นปลอดภัยดื่มได้|ปลายน้ำมีเกลือมากกว่าแน่นอน|ความขุ่นไม่สามารถบอกชนิดสารปนเปื้อนโดยลำพัง
+จากภาพลุ่มน้ำ น้ำฝนที่ตกบนสันปันน้ำสองด้านมีแนวโน้มอย่างไร|ไหลไปต่างลุ่มน้ำตามความลาดชัน|ไหลขึ้นสู่ยอดเสมอ|อยู่ที่สันตลอดไป|เปลี่ยนเป็นหิน|สันปันน้ำแบ่งเส้นทางการไหลของน้ำ
+เหตุการณ์หลังฝนตก: ระดับน้ำแม่น้ำสูงขึ้น น้ำขุ่น และพบตะกอนใหม่บนพื้นที่ต่ำ ข้อสรุปใดเหมาะสม|เกิดทั้งการพัดพาและการสะสมตัวของตะกอน|มีแต่การผุพังทางเคมี|ไม่มีการเคลื่อนย้ายตะกอน|มีการเกิดแก่นโลก|น้ำพาตะกอนมาและทับถมเมื่อไหลช้าลง
+`},
+{icon:"🏆",title:"ประมวลความรู้ทั้งหน่วย",tag:"FINAL QUEST",color:"#6b729b",visual:"review",intro:"ทบทวนความเชื่อมโยงทั้งหน่วยและพิชิตข้อสอบรวมแบบประยุกต์",lesson:[
+["โลกจากภายในสู่ภายนอก","เปลือกโลก → เนื้อโลก → แก่นโลกนอก (เหลว) → แก่นโลกใน (แข็ง) คลื่นไหวสะเทือนช่วยศึกษาสมบัติภายใน"],
+["หินสู่ตะกอนและดิน","หินผุพังเกิดเศษหินและแร่ ตะกอนถูกกร่อนและพัดพา ตกทับถมได้เมื่อพลังงานลดลง ดินก่อตัวจากแร่และอินทรียวัตถุร่วมกับน้ำและอากาศ"],
+["ดินกับน้ำ","เนื้อดินควบคุมการซึมและการเก็บน้ำ ดินทรายมักระบายเร็ว ดินเหนียวมักอุ้มน้ำมาก ใช้ข้อมูล pH และการทดลองเลือกวิธีปรับปรุงดิน"],
+["แหล่งน้ำที่เชื่อมต่อกัน","น้ำฝนไหลบ่าเป็นน้ำผิวดินหรือซึมเติมน้ำใต้ดิน น้ำใต้ดินอาจกลับสู่ลำน้ำได้ การใช้มากเกินการเติมอาจทำให้ระดับน้ำลดลง"],
+["ภัยธรรมชาติ","ฝนและทางระบายส่งผลต่อน้ำท่วม ลาดชันและดินอิ่มน้ำสัมพันธ์กับดินถล่ม คลื่นและตะกอนสัมพันธ์กับชายฝั่ง โพรงใต้ดินสัมพันธ์กับหลุมยุบ ตะกอนอัดตัวสัมพันธ์กับแผ่นดินทรุด"],
+["วิธีทำข้อสอบวิเคราะห์","แยกสาเหตุ → กระบวนการ → ผลที่เกิด อ่านหน่วยและเงื่อนไขของข้อมูล แยกสิ่งที่สังเกตจริงออกจากข้อสรุป"]
+],quiz:`
+นักวิทยาศาสตร์พบว่า S ไม่ส่งผ่านชั้นหนึ่งแต่ P ส่งผ่านได้ ข้อสรุปที่เหมาะสมคืออะไร|ชั้นนั้นอาจเป็นของเหลว|ชั้นนั้นเป็นสุญญากาศแน่นอน|ชั้นนั้นเป็นหินพื้นแข็งเสมอ|คลื่น P ไม่สามารถผ่านของเหลว|คลื่น S ไม่ผ่านของเหลว แต่ P ผ่านได้
+ธรณีภาคต่างจากเปลือกโลกอย่างไร|ธรณีภาครวมเปลือกโลกกับเนื้อโลกส่วนบนสุดที่แข็ง|ธรณีภาคหมายถึงแก่นโลกเท่านั้น|เปลือกโลกมีชั้นแก่นนอก|ทั้งสองเป็นน้ำทั้งหมด|การแบ่งตามสมบัติเชิงกลต่างจากตามองค์ประกอบ
+หินผุเป็นเศษเล็ก ร่วงลงลาดเขา แล้วทับถมบริเวณเชิงเขา กระบวนการเรียงอย่างไร|ผุพัง → เคลื่อนย้าย → สะสมตัว|สะสมตัว → ผุพัง → สร้างแก่นโลก|ละลายน้ำ → สร้างหิน → ระเหิด|พัดพา → เกิดลาวา → ผุพัง|วัสดุเกิดก่อน เคลื่อนตัวด้วยแรงโน้มถ่วง แล้วสะสม
+การเกิดรอยแตกจากรากไม้และการละลายหินปูนต่างกันอย่างไร|อย่างแรกทางกายภาพ อย่างหลังทางเคมี|ทั้งสองเป็นการสะสมตัว|อย่างแรกทางเคมี อย่างหลังทางกายภาพ|ทั้งสองเป็นการหลอม|แรงกลทำให้แตก ส่วนกรดอ่อนทำให้สารละลายและเปลี่ยนสภาพ
+ทำไมแม่น้ำคดเคี้ยวด้านในจึงมีตะกอนมากกว่าด้านนอกโดยทั่วไป|กระแสน้ำด้านในช้ากว่า|ด้านในมีอุณหภูมิแก่นโลกสูงกว่า|น้ำไม่เคยไหลด้านนอก|ด้านในมีมวลน้ำเป็นศูนย์|พลังพัดพาลดลงและตะกอนตกสะสม
+ดินจากเนินถูกชะล้างไปทับถมทุ่งต่ำ หลังฝนหนัก สิ่งที่เกิดที่เนินคืออะไร|การกร่อน|การตกตะกอนเด่น|การเกิดชั้นแก่นโลก|การควบแน่น|ตะกอนถูกนำออกจากเนิน
+หากหน้าตัดดินมีชั้น A สีเข้มและ B มีแร่เหล็กสะสม ข้อมูลแสดงอะไร|ชั้น A มีอินทรียวัตถุได้มากและ B อาจสะสมสารจากด้านบน|ทั้งสองเป็นชั้นหินพื้น|A อยู่ใต้ R|B ต้องเป็นชั้น O|ลักษณะสอดคล้องกับดินบนและชั้นสะสม
+ดินเปียก 250 กรัม แห้ง 200 กรัม ความชื้นแบบมวลแห้งเท่าไร|25%|20%|50%|125%|(250 − 200) ÷ 200 × 100 = 25%
+ต้องการปลูกพืชที่ต้องการดินระบายน้ำดีและอุ้มน้ำพอเหมาะ ควรเริ่มพิจารณาดินชนิดใด|ดินร่วน|ดินเหนียวแน่นที่น้ำขัง|ดินทรายแห้งจัดเสมอ|หินพื้นตัน|ดินร่วนมักสมดุล แต่ควรตรวจความต้องการพืช
+ดิน pH 5.2 และพืชต้องการ pH 6–7 ขั้นแรกเหมาะสมคืออะไร|ตรวจข้อมูลดินและวางแผนปรับ pH ตามคำแนะนำ|เติมกรดทันที|เติมสารเคมีสุ่ม|สรุปว่าดินเป็นเบส|pH ต่ำกว่าช่วงที่ต้องการ ควรตรวจและปรับอย่างเหมาะสม
+การสร้างลานคอนกรีตจำนวนมากในลุ่มน้ำอาจส่งผลร่วมอย่างไร|น้ำไหลบ่าเพิ่ม การเติมน้ำใต้ดินอาจลด|น้ำไหลบ่าลด การเติมเพิ่มเสมอ|ทั้งคู่เพิ่มเสมอ|ไม่เกี่ยวกับน้ำ|พื้นทึบน้ำลดการซึมและเพิ่มน้ำที่วิ่งบนผิว
+เหตุใดน้ำบาดาลและน้ำในลำธารอาจเปลี่ยนระดับสัมพันธ์กัน|สามารถแลกเปลี่ยนน้ำระหว่างชั้นใต้ดินกับลำน้ำ|น้ำทั้งคู่ไม่มีแรงโน้มถ่วง|น้ำทั้งคู่เป็นโลหะ|แยกจากกันตลอดเวลา|การเชื่อมต่อขึ้นกับระดับน้ำและสภาพธรณี
+พื้นที่หนึ่งใช้บาดาลมากและมีชั้นตะกอนอัดตัว ผลกระทบที่ควรเฝ้าระวังคืออะไร|แผ่นดินทรุด|เนินทรายเพิ่มเสมอ|แก่นโลกแข็งขึ้น|ฝนหยุดตก|การลดความดันน้ำในช่องว่างอาจทำให้ชั้นตะกอนอัดแน่น
+การละลายหินปูนใต้ดินจนเกิดโพรงส่งผลเสี่ยงภัยใดเด่น|หลุมยุบ|ดินดอนสามเหลี่ยม|การขึ้นลงของน้ำทะเล|การเกิดแก่นโลก|โพรงใต้ดินทำให้พื้นด้านบนสูญเสียแรงรองรับ
+ฝนหนักบนลาดเขาที่มีดินอิ่มน้ำและพืชคลุมถูกทำลาย เสี่ยงภัยใดเด่น|แผ่นดินถล่ม|เนินทรายจากลมเท่านั้น|น้ำเค็มรุกเสมอ|หลุมยุบหินปูนแน่นอน|น้ำและความลาดชันรวมกับการสูญเสียรากช่วยยึดดินเพิ่มความเสี่ยง
+ชายฝั่ง A ได้รับตะกอนเพิ่ม ส่วน B สูญเสียตะกอนต่อเนื่อง ข้อใดสอดคล้อง|B มีแนวโน้มกัดเซาะและถอยร่นมากกว่า|A ต้องถอยร่นเสมอ|B ต้องขยายตัว|ทั้งสองไม่เปลี่ยนแปลง|สมดุลตะกอนที่ติดลบทำให้ชายฝั่งสูญเสียวัสดุ
+ทดลองความชันกับการกร่อนโดยใช้ดินเท่ากัน แต่ถาดชันได้รับน้ำมากกว่า ควรแก้ไขอะไร|ควบคุมปริมาตรน้ำให้เท่ากัน|เปลี่ยนชนิดดินเพิ่ม|ไม่ต้องวัดตะกอน|เปลี่ยนทั้งมุมและดิน|ปริมาตรน้ำเป็นตัวแปรแทรก ต้องควบคุมเพื่อแยกผลความชัน
+แม่น้ำมีน้ำขุ่นหลังฝนตก และตะกอนตกในอ่างเก็บน้ำ แสดงความสัมพันธ์ใด|การกร่อนและพัดพาต้นน้ำเชื่อมโยงกับการสะสมปลายน้ำ|การผุพังไม่เกี่ยวกับตะกอน|น้ำขุ่นเกิดจากแก่นโลก|ไม่มีการเคลื่อนย้าย|น้ำพัดวัสดุออกและตกสะสมเมื่อพลังน้ำลดลง
+วิธีใดช่วยรักษาทั้งดินและแหล่งน้ำในลุ่มน้ำ|รักษาพืชคลุมดินและบำบัดน้ำเสีย|ทิ้งสารปนเปื้อนและตัดไม้|สูบน้ำทั้งหมดออก|ปิดทางระบายน้ำ|พืชช่วยลดการกร่อนและการบำบัดลดมลพิษ
+ข้อสรุปใดเชื่อมโยงหน่วยนี้ได้เหมาะสม|น้ำ หิน ดิน พืช และกิจกรรมมนุษย์มีผลต่อการเปลี่ยนแปลงผิวโลก|ผิวโลกไม่เคยเปลี่ยนแปลง|ภัยธรรมชาติทั้งหมดเป็นผลของแก่นโลกเท่านั้น|การใช้ทรัพยากรไม่กระทบสิ่งแวดล้อม|ระบบโลกมีหลายปัจจัยสัมพันธ์กันและเปลี่ยนแปลงตามเวลา
+`},
+];
+const D=[
+[
+ {title:"องค์ประกอบและอุณหภูมิของโลก",lead:"การแบ่งตามองค์ประกอบทางเคมีมี 3 ชั้นหลัก ได้แก่ เปลือกโลก เนื้อโลก และแก่นโลก โดยแก่นโลกแบ่งย่อยได้เป็นชั้นนอกกับชั้นใน",visual:"earth",cards:[
+ ["ภาพรวมโลก","รัศมีโลกประมาณ 6,371 กิโลเมตร เปลือกโลกเป็นเพียงชั้นบาง ๆ ที่หุ้มโลก เนื้อโลกมีปริมาตรมากที่สุด ส่วนแก่นโลกมีความหนาแน่นสูงที่สุดโดยทั่วไป"],
+ ["แนวโน้มอุณหภูมิ ความดัน และความหนาแน่น","โดยทั่วไปเมื่อเข้าสู่ส่วนลึก อุณหภูมิและความดันเพิ่มขึ้น ความหนาแน่นโดยรวมสูงขึ้น ในช่วงใกล้ผิวโลก อุณหภูมิอาจเพิ่มราว 15–30°C ต่อกิโลเมตรในหลายพื้นที่ แต่ไม่เท่ากันทุกบริเวณและไม่เพิ่มแบบเส้นตรงตลอดจนถึงแก่นโลก"],
+ ["เปลือกโลก (Crust)","ส่วนใหญ่เป็นหินและแร่ซิลิเกต มีออกซิเจน (O) และซิลิคอน (Si) มาก รองลงมาคือ Al, Fe, Ca, Na, K, Mg สถานะเป็นของแข็ง อุณหภูมิแตกต่างตามความลึกและพื้นที่"],
+ ["เนื้อโลก (Mantle)","ประกอบด้วยแร่ซิลิเกตที่มี O, Si, Mg และ Fe มาก เช่น แร่โอลิวีนและไพรอกซีนในหินเพอริโดไทต์ ส่วนใหญ่เป็นของแข็งที่เปลี่ยนรูปได้ช้ามากในระยะเวลาทางธรณีวิทยา"],
+ ["แก่นโลก (Core)","ส่วนใหญ่เป็นเหล็ก (Fe) และนิกเกิล (Ni) มีธาตุเบาอื่นร่วมด้วย แก่นนอกเป็นโลหะเหลว ส่วนแก่นในเป็นโลหะของแข็ง ความดันสูงมากช่วยให้แก่นในยังแข็งแม้อุณหภูมิสูง"]
+ ],table:{head:["ชั้น","ความหนาโดยประมาณ","องค์ประกอบหลัก","อุณหภูมิโดยประมาณ","สถานะ"],rows:[["เปลือกโลก","5–70 กม.","O, Si, Al (มี Fe, Ca, Na, K, Mg)","ผิวโลกถึงฐานราว 700–1,000°C ในบางบริเวณ","แข็ง"],["เนื้อโลก","2,900 กม.","O, Si, Mg, Fe","ราว 700–4,000°C","ส่วนใหญ่แข็ง"],["แก่นโลกชั้นนอก","2,260 กม.","Fe, Ni และธาตุเบา","ราว 3,800–5,000°C","เหลว"],["แก่นโลกชั้นใน","รัศมี 1,220 กม.","Fe, Ni","ราว 5,000–6,000°C","แข็ง"]]},note:"ค่าความหนาและอุณหภูมิเป็นช่วงประมาณจากแบบจำลอง ไม่ใช่ค่าคงที่ทุกพื้นที่ อุณหภูมิจริงของผิวโลกอาจต่ำกว่า 0°C และค่าที่ขอบชั้นต่าง ๆ ขึ้นกับแบบจำลอง",check:["ทำไมแก่นในร้อนกว่าแก่นนอกแต่เป็นของแข็ง?","ความดันสูงมากทำให้จุดหลอมเหลวสูงขึ้น ไม่ได้ขึ้นกับอุณหภูมิอย่างเดียว"]},
+ {title:"เปลือกโลกทวีปกับมหาสมุทร",lead:"เปลือกโลกมีสองชนิด ซึ่งต่างกันทั้งองค์ประกอบ สภาพทางกายภาพ ความหนาแน่น และอายุ",visual:"crust",cards:[
+ ["เปลือกโลกทวีป (Continental crust)","เป็นส่วนที่รองรับทวีป รวมถึงไหล่ทวีปบางบริเวณที่อยู่ใต้น้ำ หินตัวแทนคือแกรนิต มีซิลิกาสูงกว่าโดยเฉลี่ย มักมี Al, Na และ K เด่นกว่าเปลือกมหาสมุทร คำจำแบบเดิมว่า SIAL มาจาก Si + Al"],
+ ["เปลือกโลกมหาสมุทร (Oceanic crust)","อยู่ใต้แอ่งมหาสมุทร มีหินบะซอลต์และแกบโบรเป็นตัวแทน มี Mg และ Fe มากกว่าเปลือกทวีปโดยเฉลี่ย คำจำแบบเดิม SIMA จาก Si + Mg ยังมี O และธาตุอื่นด้วย"],
+ ["ความหนาและความหนาแน่น","เปลือกโลกทวีปโดยทั่วไปหนาประมาณ 30–70 กม. และหนาแน่นกว่าอากาศ/น้ำมากแต่เบากว่าเปลือกมหาสมุทร เปลือกมหาสมุทรหนาเพียงประมาณ 5–10 กม. ความหนาแน่นเฉลี่ยประมาณ 2.9–3.0 กรัม/ซม³ เทียบกับทวีปราว 2.7 กรัม/ซม³"],
+ ["อายุและการเกิดใหม่","พื้นสมุทรจำนวนมากเกิดจากแมกมาเย็นตัวบริเวณสันเขากลางมหาสมุทร และถูกนำกลับเข้าสู่เนื้อโลกเมื่อแผ่นธรณีภาคมุดตัว จึงมักมีอายุน้อยกว่าหินเก่าแก่บนทวีป; น้ำทะเลไม่ใช่ส่วนของเปลือกโลก"]
+ ],table:{head:["สมบัติ","ทวีป","มหาสมุทร"],rows:[["ความหนาทั่วไป","30–70 กม.","5–10 กม."],["หินตัวแทน","แกรนิต","บะซอลต์ / แกบโบร"],["ธาตุเด่นเปรียบเทียบ","Si, Al สูงกว่า","Mg, Fe สูงกว่า"],["ความหนาแน่น","ประมาณ 2.7 กรัม/ซม³","ประมาณ 2.9–3.0 กรัม/ซม³"],["สีหินตัวแทน","มักสีอ่อน","มักสีเข้ม"],["อายุ","มีหินเก่าแก่หลายพันล้านปี","ส่วนใหญ่ไม่เกินราว 200 ล้านปี"]]},note:"SIAL และ SIMA เป็นคำช่วยจำเชิงประวัติศาสตร์ ไม่ได้หมายความว่าเปลือกแต่ละแบบมีเพียง 2 ธาตุ และไม่ใช่ชั้นที่ซ้อนกันอย่างง่าย",check:["เปลือกมหาสมุทรบางกว่า แต่ทำไมมักมุดลงใต้แผ่นทวีป?","โดยทั่วไปธรณีภาคมหาสมุทรที่เย็นมีความหนาแน่นสูง การมุดตัวเกี่ยวข้องกับทั้งธรณีภาค ไม่ใช่เปลือกโลกเพียงชั้นเดียว"]},
+ {title:"เนื้อโลกและตำแหน่งแมกมา",lead:"แมกมาคือหินหลอมเหลวใต้ผิวโลก อาจมีผลึกแร่และแก๊สที่ละลายอยู่ ไม่ได้หมายถึงเนื้อโลกทั้งชั้น",visual:"magma",cards:[
+ ["เนื้อโลกตอนบนและตอนล่าง","เนื้อโลกตอนบนอยู่ใต้เปลือกโลกจนถึงความลึกราว 660 กม. เนื้อโลกตอนล่างต่อไปจนถึงราว 2,900 กม. ทั้งสองส่วนเป็นหินของแข็งเป็นหลัก แต่เคลื่อนตัวช้ามากได้ภายใต้ความร้อนและแรงเค้นระยะยาว"],
+ ["แมกมาเกิดที่ไหน","เกิดบริเวณที่หินหลอมเหลวบางส่วน ส่วนใหญ่ในเนื้อโลกตอนบน รวมถึงบริเวณเปลือกโลกบางส่วน เช่น แนวแผ่นธรณีภาคแยกตัว เขตมุดตัว และบริเวณจุดร้อน แมกมาอาจเคลื่อนขึ้นและสะสมเป็นแหล่งแมกมาในเปลือกโลก"],
+ ["หินหลอมได้อย่างไร","แม้หินร้อนมาก แต่ความดันที่สูงมักช่วยให้หินยังแข็ง การลดความดันเมื่อหินร้อนเคลื่อนขึ้น การเติมน้ำที่ลดอุณหภูมิเริ่มหลอม หรือการรับความร้อนเพิ่ม อาจทำให้หินหลอมบางส่วน"],
+ ["แมกมากับลาวา","หินหลอมเหลวอยู่ใต้โลกเรียกแมกมา เมื่อไหลหรือปะทุออกสู่ผิวโลกเรียกลาวา เย็นตัวใต้ผิวเกิดหินอัคนีแทรกซอน เช่น แกรนิต หากเย็นตัวที่ผิวมักเกิดหินอัคนีพุ เช่น บะซอลต์"],
+ ["การพาความร้อน","ความร้อนจากภายในโลกทำให้วัสดุเนื้อโลกบางส่วนร้อนขึ้น มีแนวโน้มลอยสูงอย่างช้า ๆ ส่วนที่เย็นมีแนวโน้มจม การเคลื่อนตัวของเนื้อโลกสัมพันธ์กับการเคลื่อนที่ของแผ่นธรณีภาค"]
+ ],note:"แก่นโลกชั้นนอกเป็นโลหะเหลว Fe-rich ไม่ใช่แมกมา เพราะแมกมาเป็นหินหลอมเหลว (ส่วนใหญ่เป็นซิลิเกต)",check:["เนื้อโลกทั้งหมดเป็นหินหนืดเหลวใช่หรือไม่?","ไม่ใช่ ส่วนใหญ่เป็นของแข็ง มีเพียงบางบริเวณที่เงื่อนไขเหมาะต่อการหลอมบางส่วน"]},
+ {title:"แบ่งตามสมบัติเชิงกล 5 ชั้น",lead:"การแบ่งตามเคมีเน้นชนิดสาร ส่วนการแบ่งตามสมบัติเชิงกลเน้นความแข็ง ความสามารถในการเปลี่ยนรูป และสถานะ",visual:"mechanical",cards:[
+ ["ธรณีภาค (Lithosphere)","เปลือกโลกทั้งหมด + เนื้อโลกบนสุดที่แข็งค่อนข้างเปราะ แตกเป็นแผ่นธรณีภาค เคลื่อนที่สัมพัทธ์กัน ความหนาแตกต่างตามอายุและสภาพพื้นที่ ไม่ใช่เปลือกโลกเพียงอย่างเดียว"],
+ ["ฐานธรณีภาค (Asthenosphere)","ส่วนหนึ่งของเนื้อโลกตอนบนใต้ธรณีภาค หินร้อนอ่อนตัว เปลี่ยนรูปช้าได้ มีการหลอมบางส่วนในบางบริเวณ จึงไม่ใช่ชั้นหินเหลวทั้งหมด"],
+ ["มัชฌิมภาค (Mesosphere)","ในแบบแบ่ง 5 ชั้นใช้เรียกส่วนเนื้อโลกที่อยู่ลึกลงไปใต้ฐานธรณีภาค หินแข็งและมีความดันสูงมาก แต่ยังเปลี่ยนรูปอย่างช้า ๆ ได้"],
+ ["แก่นโลกชั้นนอกและใน","แก่นโลกนอกเป็นของเหลว การเคลื่อนที่ของโลหะนำไฟฟ้าร่วมกับการหมุนโลกมีบทบาทสร้างสนามแม่เหล็กโลก แก่นโลกในเป็นของแข็งจากความดันสูง"]
+ ],table:{head:["แบ่งตามเคมี · 3 ชั้น","แบ่งตามสมบัติเชิงกล · 5 ชั้น"],rows:[["เปลือกโลก + เนื้อโลกส่วนบนสุด","ธรณีภาค"],["เนื้อโลกใต้ธรณีภาค","ฐานธรณีภาค"],["เนื้อโลกส่วนลึกลงไป","มัชฌิมภาค"],["แก่นโลก","แก่นโลกชั้นนอก (เหลว)"],["แก่นโลก","แก่นโลกชั้นใน (แข็ง)"]]},check:["ถ้าถามว่าธรณีภาคประกอบด้วยอะไร ตอบเพียงเปลือกโลกได้ไหม?","ไม่ได้ ต้องรวมเนื้อโลกส่วนบนสุดที่แข็งด้วย"]},
+ {title:"ธาตุสำคัญและหลักฐานจากคลื่น",lead:"นักวิทยาศาสตร์ใช้ข้อมูลหลายชนิดร่วมกันเพื่อตีความภายในโลกที่ไม่สามารถเข้าไปตรวจวัดโดยตรงได้ทั้งหมด",cards:[
+ ["ธาตุในเปลือกโลก","ค่าเฉลี่ยโดยมวลจากชุดข้อมูลตัวอย่าง: O ประมาณ 46.6%, Si 27.7%, Al 8.1%, Fe 5.0%, Ca 3.6%, Na 2.8%, K 2.6%, Mg 2.1% และธาตุอื่นประมาณ 1.5% ค่าเหล่านี้ไม่ใช่ร้อยละของธาตุในโลกทั้งดวง"],
+ ["คลื่น P (Primary wave)","คลื่นอัด อนุภาคสั่นขนานกับทิศที่คลื่นเดินทาง ผ่านของแข็ง ของเหลว และแก๊สได้ เดินทางมาถึงเครื่องบันทึกก่อนคลื่น S โดยทั่วไปในโลก"],
+ ["คลื่น S (Secondary wave)","คลื่นเฉือน อนุภาคสั่นตั้งฉากกับทิศทางคลื่น ผ่านของแข็งได้ แต่ไม่ผ่านของเหลว การไม่พบคลื่น S ที่ผ่านแก่นนอกจึงเป็นหลักฐานสนับสนุนว่าแก่นนอกเหลว"],
+ ["การหักเหและแนวแบ่งชั้น","เมื่อคลื่นผ่านวัสดุสมบัติต่างกัน ความเร็วและทิศทางเปลี่ยนได้ นักวิทยาศาสตร์เปรียบเทียบเวลาเดินทางและเขตเงาคลื่นเพื่อระบุขอบเขตชั้นโลก เช่น แนวโมโฮระหว่างเปลือกโลกกับเนื้อโลก"],
+ ["หลักฐานอื่น","การศึกษาหินจากภูเขาไฟ อุกกาบาต ความหนาแน่นรวมของโลก สนามแม่เหล็ก และการทดลองวัสดุที่ความดันสูง ช่วยสนับสนุนแบบจำลองภายในโลก"]
+ ],table:{head:["คลื่น","ลักษณะ","ผ่านของแข็ง","ผ่านของเหลว"],rows:[["P","คลื่นอัด","✓","✓"],["S","คลื่นเฉือน","✓","✗"]]},check:["เห็นคำว่าไม่พบคลื่น S ที่ผ่านแก่นนอก ควรนึกถึงสถานะใด?","ของเหลว เพราะไม่สามารถส่งผ่านแรงเฉือนระยะยาวได้"]}
+],
+[
+ {title:"ความหมายและชนิดการผุพัง",lead:"การผุพังอยู่กับที่ทำให้หินและแร่เปลี่ยนแปลง แต่ยังไม่จำเป็นต้องเคลื่อนย้ายออกจากตำแหน่งเดิม",visual:"weather",cards:[
+ ["การผุพังทางกายภาพ","เน้นการเปลี่ยนขนาดหรือรูปร่าง โดยองค์ประกอบเคมีเดิมยังคงอยู่ เช่น หินใหญ่แตกเป็นหินเล็ก เศษหินจึงมีพื้นที่ผิวสัมผัสสิ่งแวดล้อมเพิ่มขึ้น"],
+ ["การผุพังทางเคมี","แร่ในหินเปลี่ยนองค์ประกอบหรือถูกละลายเมื่อสัมผัสน้ำ ออกซิเจน และสารละลาย เช่น แร่เหล็กเปลี่ยนเป็นสารประกอบออกไซด์ หินปูนละลายในกรดอ่อน"],
+ ["บทบาทสิ่งมีชีวิต","เป็นได้ทั้งสองกลไก เช่น รากไม้ดันรอยแตกเป็นกายภาพ ขณะที่กรดอินทรีย์จากรากหรือจุลินทรีย์อาจส่งเสริมการเปลี่ยนแร่ทางเคมี"],
+ ["ผุพังกับกร่อน","หินแตกอยู่บนหน้าผา = ผุพัง; น้ำพาเศษหินออกจากหน้าผา = กร่อนและพัดพา; ทรายตกสะสมในที่ราบ = สะสมตัว"]
+ ],table:{head:["ลักษณะ","กายภาพ","เคมี"],rows:[["ขนาด/รูปร่าง","มักเปลี่ยน","อาจเปลี่ยน"],["องค์ประกอบแร่","คงเดิมเป็นหลัก","เปลี่ยนหรือละลาย"],["ตัวอย่าง","รากไม้ดัน น้ำแข็งดัน","ออกซิเดชัน ละลายหินปูน"]]},check:["เศษหินถูกน้ำพาไกลออกไปยังเป็นการผุพังอย่างเดียวหรือไม่?","ไม่ใช่ มีการกร่อนและพัดพาเกิดขึ้นด้วย"]},
+ {title:"การผุพังทางกายภาพ",lead:"แรงที่ทำให้แร่แตกและรอยแตกขยายโดยไม่จำเป็นต้องเกิดสารใหม่",cards:[
+ ["อุณหภูมิเปลี่ยนแปลง","กลางวันหินร้อนและขยายตัว กลางคืนเย็นและหดตัว แร่แต่ละชนิดและส่วนผิว–ส่วนในขยายไม่เท่ากัน เมื่อเกิดซ้ำอาจเกิดแรงเค้นและรอยแตก"],
+ ["การแข็งตัวของน้ำ","น้ำซึมตามรอยแตก เมื่อแข็งเป็นน้ำแข็งจะมีปริมาตรเพิ่มประมาณ 9% แรงดันทำให้รอยแตกกว้าง กระบวนการนี้พบมากในพื้นที่มีการแข็งตัวและละลายสลับกัน"],
+ ["ผลึกเกลือเจริญเติบโต","น้ำที่มีเกลือละลายซึมเข้ารอยแยก เมื่อน้ำระเหย เกลืออาจตกผลึกและขยายจนทำให้ผิวหินแตก เห็นได้ในพื้นที่แห้งหรือชายฝั่งบางแห่ง"],
+ ["รากไม้และแรงคลายความดัน","รากที่โตขึ้นดันรอยแตก ส่วนหินที่เคยอยู่ลึกอาจขยายและแตกเป็นแผ่นเมื่อวัสดุปกคลุมด้านบนถูกกร่อนออกและแรงกดลดลง"],
+ ["ตัวอย่างในธรรมชาติ","ผิวหินแตกร้าว เศษหินร่วงที่เชิงหน้าผา และก้อนหินแตกตามรอยต้นไม้ สาเหตุอาจทำงานร่วมกันหลายชนิด"]
+ ],check:["ถ้าหินแตกแต่ชนิดแร่เหมือนเดิม จัดเป็นแบบใด?","การผุพังทางกายภาพ"]},
+ {title:"การผุพังทางเคมีและปัจจัย",lead:"ชนิดแร่ น้ำ ออกซิเจน สารละลาย อุณหภูมิ และพื้นที่ผิวล้วนมีผลต่อปฏิกิริยา",cards:[
+ ["ออกซิเดชัน","แร่ที่มีเหล็กอาจทำปฏิกิริยากับออกซิเจนและน้ำ เกิดสารประกอบเหล็กออกไซด์/ไฮดรอกไซด์ ผิวหินอาจมีคราบแดงหรือน้ำตาล"],
+ ["การละลายและคาร์บอเนชัน","คาร์บอนไดออกไซด์ละลายในน้ำเกิดกรดคาร์บอนิกอ่อน ๆ (CO₂ + H₂O ⇌ H₂CO₃) ซึ่งช่วยละลายแคลเซียมคาร์บอเนตในหินปูน ทำให้เกิดร่องหรือโพรงได้"],
+ ["ไฮโดรไลซิส","น้ำเข้าทำปฏิกิริยากับแร่ซิลิเกตบางชนิด เช่น เฟลด์สปาร์ อาจเปลี่ยนเป็นแร่ดินเหนียวพร้อมสารที่ละลายออกมา เป็นส่วนหนึ่งของการเกิดดิน"],
+ ["ภูมิอากาศและชนิดแร่","อากาศร้อนชื้นมักส่งเสริมปฏิกิริยาเคมีหลายชนิด ขณะที่อากาศเย็นหรือแห้งจัดอาจช้าลง หินต่างชนิดมีแร่และรอยแตกต่างกัน จึงผุพังไม่เท่ากัน"],
+ ["พื้นที่ผิวและเวลา","หินมวลเท่ากันที่บดละเอียดมีพื้นที่ผิวสัมผัสน้ำหรือสารละลายมากกว่า จึงมักเปลี่ยนเร็วกว่าเมื่อปัจจัยอื่นเท่ากัน การผุพังสะสมผลเป็นเวลานาน"]
+ ],check:["คราบสีน้ำตาลแดงบนหินที่มีแร่เหล็กน่าจะเกี่ยวกับปฏิกิริยาใด?","ออกซิเดชัน"]},
+ {title:"วิเคราะห์หลักฐานจากการทดลอง",lead:"ตัวอย่างข้อมูลสมมติสำหรับฝึกสรุปผลโดยไม่เปลี่ยนตัวแปรหลายอย่างพร้อมกัน",cards:[
+ ["ตัวแปรต้น","เปรียบเทียบหินปูนก้อนกับหินปูนบด ใช้มวลเริ่มต้นเท่ากัน เปลี่ยนเพียงขนาดชิ้นหินเพื่อศึกษาผลพื้นที่ผิว"],
+ ["ตัวแปรควบคุม","ชนิดสารละลาย ความเข้มข้น ปริมาตร อุณหภูมิ และเวลาสัมผัสเท่ากัน ตัวแปรตามคือมวลของตัวอย่างหลังทดลองหรืออัตราการเปลี่ยนแปลง"],
+ ["อ่านผล","หากหินก้อนมวลลด 2 กรัม แต่หินบดลด 6 กรัม ภายใต้เงื่อนไขเดียวกัน ข้อมูลสนับสนุนว่าหินบดเปลี่ยนเร็วกว่าหินก้อนในชุดทดลองนี้"],
+ ["ข้อจำกัด","มวลลดอาจเกิดจากเศษชิ้นเล็กหลุดหรือสารละลายออกด้วย ต้องพิจารณาหลักฐานอื่น เช่น การเกิดแก๊สหรือสารละลาย และทดลองซ้ำ"]
+ ],table:{head:["ตัวอย่าง","มวลก่อน (g)","มวลหลัง (g)","มวลลด (g)"],rows:[["หินก้อน","20","18","2"],["หินบด","20","14","6"]]},check:["ถ้าใช้หินบด 20 กรัมแต่หินก้อน 40 กรัม ควรปรับสิ่งใด?","ควบคุมมวลเริ่มต้นให้เท่ากันเพื่อเปรียบเทียบผลขนาดชิ้นหิน"]}
+],
+[
+ {title:"ผุพัง → กร่อน → พัดพา → สะสม",lead:"วัสดุจากหินหรือดินถูกเคลื่อนย้ายโดยน้ำ ลม คลื่น ธารน้ำแข็ง และแรงโน้มถ่วง",cards:[
+ ["การกร่อน (Erosion)","กระบวนการที่ตัวการทำให้วัสดุบนผิวโลกหลุดและเคลื่อนออกจากตำแหน่งเดิม เช่น น้ำเซาะตลิ่ง ลมพัดหน้าดิน และคลื่นนำทรายจากชายหาดออกไป"],
+ ["การพัดพา (Transportation)","เมื่อตะกอนเคลื่อนที่ อาจกลิ้ง กระโดดเป็นช่วง แขวนลอย หรือเคลื่อนในรูปสารละลาย ตะกอนใหญ่ต้องอาศัยพลังงานมากกว่าโดยทั่วไป"],
+ ["การสะสมตัว (Deposition)","เมื่อตัวการอ่อนกำลัง เช่น น้ำไหลจากทางลาดสู่พื้นที่ราบหรือออกสู่ทะเล วัสดุที่เคยพัดพาจะตกทับถม เม็ดใหญ่มักตกก่อนเม็ดเล็กหากวัสดุชนิดคล้ายกัน"],
+ ["ความต่างของขนาดตะกอน","กรวดใหญ่กว่าทราย ทรายใหญ่กว่าทรายแป้งและดินเหนียว ตะกอนละเอียดแขวนลอยในน้ำได้นานเมื่อกระแสน้ำยังพัดพาได้"]
+ ],table:{head:["กระบวนการ","สิ่งที่สังเกต","ตัวอย่าง"],rows:[["ผุพัง","วัสดุแตกหรือเปลี่ยนที่เดิม","หินแตกร้าว"],["กร่อนและพัดพา","วัสดุหลุดและถูกนำออก","น้ำเซาะตลิ่ง"],["สะสมตัว","วัสดุตกทับถม ณ จุดใหม่","สันดอนทราย"]]},check:["ถ้าพบกองตะกอนหลังน้ำลด กระบวนการเด่นคืออะไร?","การสะสมตัว"]},
+ {title:"น้ำไหลและภูมิลักษณ์แม่น้ำ",lead:"ความลาดชัน ความเร็ว ปริมาณน้ำ และขนาดตะกอนกำหนดการเปลี่ยนแปลงของทางน้ำ",visual:"river",cards:[
+ ["ต้นน้ำ","มักลาดชัน กระแสน้ำแรง กัดเซาะลงลึก พบหุบเขาแคบ หน้าผา ร่องลึก หรือน้ำตกตามสภาพหินและภูมิประเทศ"],
+ ["กลางน้ำและแม่น้ำคดเคี้ยว","โค้งด้านนอกมักกระแสน้ำเร็วกว่าและกัดเซาะตลิ่งเป็นหลัก ด้านในมักน้ำไหลช้าลงและสะสมตะกอน จึงทำให้โค้งเลื่อนไปตามเวลา"],
+ ["ปลายน้ำ","ทางน้ำลาดชันน้อยลง น้ำไหลช้าลงโดยทั่วไป เกิดที่ราบน้ำท่วมถึง สันดอนหรือดินดอนสามเหลี่ยมปากแม่น้ำเมื่อมีตะกอนสะสมเหมาะสม"],
+ ["การคัดขนาดตะกอน","น้ำที่เร็วขึ้นสามารถพัดพาตะกอนได้มากหรือใหญ่ขึ้น เมื่อช้าลงกรวดมักตกก่อนทราย ส่วนอนุภาคละเอียดเดินทางต่อได้ไกลกว่า"],
+ ["รูปร่างของกรวด","ระหว่างถูกพัดพา เศษหินเสียดสีและกระแทกกัน ทำให้เหลี่ยมมุมสึกและมนขึ้น ทั้งนี้ขึ้นกับระยะทางและชนิดหิน"]
+ ],check:["บริเวณใดของโค้งแม่น้ำเสี่ยงตลิ่งพังมากกว่าโดยทั่วไป?","โค้งด้านนอก เพราะกระแสน้ำมักไหลแรงและกร่อนมาก"]},
+ {title:"ลม คลื่น ธารน้ำแข็ง และภูมิลักษณ์",lead:"ตัวการต่างชนิดสร้างภูมิลักษณ์ที่จำแนกได้ด้วยหลักฐานการกร่อนและการสะสมตัว",cards:[
+ ["ลม","พัดฝุ่นและทราย เม็ดทรายที่เคลื่อนอาจขัดถูผิวหิน เมื่อกำลังลมลดลงหรือมีสิ่งขวาง ทรายตกกองเป็นเนินทราย"],
+ ["คลื่นและกระแสน้ำชายฝั่ง","แรงคลื่นและการกระแทกตะกอนกับหินทำให้ชายฝั่งกร่อน อาจเกิดหน้าผาชายฝั่ง โพรงหิน หรือซุ้มหิน ส่วนทรายที่สะสมเกิดชายหาดและสันทราย"],
+ ["ธารน้ำแข็ง","มวลน้ำแข็งเคลื่อนช้าและพาเศษหินติดไป ขัดถูพื้นหินและอาจสร้างหุบเขารูปตัว U เมื่อธารน้ำแข็งละลายจะเหลือตะกอนทับถม"],
+ ["แรงโน้มถ่วง","ดินและเศษหินเคลื่อนลงจากที่สูง เช่น หินร่วง เศษหินสะสมเชิงเขา ไม่จำเป็นต้องมีน้ำเป็นตัวพัดพาเสมอ"],
+ ["ถ้ำหินปูน","การเกิดถ้ำเกี่ยวข้องกับการละลายของหินปูนโดยน้ำกรดอ่อนเป็นเวลานาน หินงอกหินย้อยเกิดจากการตกผลึกของแคลเซียมคาร์บอเนต ไม่ใช่เพียงการสะสมทราย"]
+ ],table:{head:["ตัวการ","ภูมิลักษณ์จากกร่อน/ละลาย","ภูมิลักษณ์จากสะสม"],rows:[["แม่น้ำ","หุบเขา ตลิ่งเว้า","สันดอน ดินดอน"],["ลม","หินถูกขัดถู","เนินทราย"],["คลื่น","หน้าผาชายฝั่ง","ชายหาด สันทราย"],["ธารน้ำแข็ง","หุบเขารูปตัว U","กองตะกอนธารน้ำแข็ง"]]},check:["เนินทรายเกิดเด่นจากการกร่อนหรือสะสมตัว?","การสะสมตัวของทรายที่ลมพัดพามา"]},
+ {title:"ปัจจัย การทดลอง และการอนุรักษ์",lead:"การประเมินความเสี่ยงการกร่อนต้องพิจารณาทั้งตัวการและสภาพพื้นที่",cards:[
+ ["ความลาดชันและฝน","พื้นที่ลาดชันมักมีน้ำไหลบ่าเร็วและกร่อนมากกว่าพื้นราบ เมื่อปริมาณน้ำและปัจจัยอื่นเท่ากัน ฝนหนักกระทบผิวดินและเพิ่มน้ำไหลบ่า"],
+ ["พืชคลุมดิน","ใบและวัสดุคลุมผิวช่วยลดแรงกระแทกของเม็ดฝน รากช่วยยึดดิน พืชอาจชะลอน้ำและเพิ่มการซึม ลดตะกอนที่ถูกพัดออก"],
+ ["การทดลอง","ให้ถาด A และ B มีดินชนิดเดียวกัน มวลเท่ากัน ความชันเท่ากัน A มีพืชคลุม B ไม่มีพืช เทปริมาตรน้ำเท่ากัน แล้วเปรียบเทียบมวลตะกอนที่ถูกพัดไป"],
+ ["การลดการกร่อน","รักษาพืชคลุมดิน ปลูกตามแนวระดับในบริเวณเหมาะสม รักษาป่าต้นน้ำ และจัดทางระบายน้ำไม่ให้กระแสน้ำรวมตัวจนเกิดร่องเซาะ ต้องพิจารณาลักษณะพื้นที่จริง"]
+ ],table:{head:["ถาดทดลอง (ข้อมูลสมมติ)","ตะกอนที่ถูกพัดออก"],rows:[["A มีพืชคลุม","3 กรัม"],["B ไม่มีพืชคลุม","12 กรัม"]]},check:["หากถาด B ชันกว่าถาด A ด้วย จะสรุปผลของพืชอย่างเดียวได้ไหม?","ไม่ได้ ต้องควบคุมความชันให้เท่ากัน"]}
+],
+[
+ {title:"องค์ประกอบและกระบวนการเกิดดิน",lead:"ดินเป็นระบบที่มีอนุภาคแร่ อินทรียวัตถุ น้ำ อากาศ และสิ่งมีชีวิต ไม่ใช่เพียงหินที่แตก",cards:[
+ ["ส่วนอนินทรีย์","เศษหินและแร่ที่เกิดจากการผุพัง มีขนาดตั้งแต่ทราย ทรายแป้ง จนถึงดินเหนียว ให้ธาตุอาหารและกำหนดเนื้อดินบางส่วน"],
+ ["ส่วนอินทรีย์และฮิวมัส","ซากพืชและสัตว์ที่ถูกจุลินทรีย์และสัตว์ดินย่อยสลาย อินทรียวัตถุที่เปลี่ยนแปลงมากแล้วเรียกฮิวมัส ช่วยรวมอนุภาคดิน เก็บน้ำและธาตุอาหาร"],
+ ["น้ำและอากาศ","น้ำอยู่ในช่องว่างดินและละลายธาตุอาหาร อากาศในช่องที่ไม่เต็มด้วยน้ำมีความสำคัญต่อการหายใจของรากและสิ่งมีชีวิต หากน้ำขังนาน ช่องอากาศลดลง"],
+ ["การเกิดดิน","หินต้นกำเนิดผุพัง → มีเศษแร่และวัสดุละเอียด → สิ่งมีชีวิตเพิ่มอินทรียวัตถุ → น้ำชะล้างและเคลื่อนย้ายสาร → ชั้นดินค่อย ๆ ก่อตัว"],
+ ["สัดส่วนดินตัวอย่าง","ดินแร่ที่เหมาะกับพืชหลายชนิดมักใช้องค์ประกอบตัวอย่างโดยปริมาตรประมาณ แร่ 45%, อินทรียวัตถุ 5%, น้ำ 25%, อากาศ 25% แต่ดินจริงแตกต่างได้มากตามชนิดและความชื้น"]
+ ],check:["ดินน้ำขังอาจกระทบต่อรากพืชเพราะเหตุใด?","น้ำเติมในช่องว่างมากขึ้น ทำให้อากาศที่มีออกซิเจนให้รากลดลง"]},
+ {title:"ปัจจัยที่ทำให้ดินแตกต่างกัน",lead:"ปัจจัยหลัก 5 ประการร่วมกันกำหนดลักษณะและสมบัติของดิน",cards:[
+ ["วัตถุต้นกำเนิดดิน","ชนิดหินหรือวัสดุตะกอนเดิมกำหนดชนิดแร่และองค์ประกอบเบื้องต้น เช่น หินปูนมีแคลเซียมคาร์บอเนต ส่วนหินซิลิเกตบางชนิดให้วัสดุที่มีแร่ดินเหนียวหลังผุพัง"],
+ ["ภูมิอากาศ","น้ำฝนและอุณหภูมิควบคุมการผุพัง การย่อยสลาย และการชะล้างสาร ดินในสภาพร้อนชื้นอาจมีการเปลี่ยนแร่และชะล้างมาก"],
+ ["สิ่งมีชีวิต","รากพืช สัตว์ดิน จุลินทรีย์ ช่วยผสมดิน เพิ่มอินทรียวัตถุ ทำช่องว่างและเปลี่ยนสาร รากไม้ยังช่วยให้หินผุพัง"],
+ ["ภูมิประเทศ","ความลาดชันและตำแหน่งพื้นที่ควบคุมการระบายน้ำและการกร่อน พื้นที่ต่ำอาจรับตะกอนจากที่สูง ส่วนพื้นที่ชันอาจสูญเสียดินง่าย"],
+ ["เวลา","การผุพัง การย่อยสลาย และการสร้างชั้นเกิดสะสมเป็นระยะเวลานาน ดินอายุมากไม่ได้อุดมสมบูรณ์กว่าเสมอเพราะอาจถูกชะล้างธาตุอาหาร"]
+ ],check:["ทำไมดินบนภูเขาและบริเวณเชิงเขาจึงต่างกันได้แม้มีหินต้นกำเนิดเดียวกัน?","ภูมิประเทศทำให้การกร่อน การสะสมตะกอน และการระบายน้ำแตกต่างกัน"]},
+ {title:"ชั้นหน้าตัดดิน O–A–E–B–C–R",lead:"ชั้นหน้าตัดดิน (soil profile) คือภาพแนวตั้งที่แสดงชั้นวัสดุจากผิวดินลงไปถึงหินพื้น",visual:"soil",cards:[
+ ["O — ชั้นอินทรีย์","ซากใบไม้ กิ่งไม้ และอินทรียวัตถุสะสมบริเวณผิว มีระดับการย่อยสลายต่างกัน พบบางพื้นที่แต่ไม่ใช่ดินทุกแห่งมีชั้น O ชัดเจน"],
+ ["A — ดินบน","อนุภาคแร่ผสมอินทรียวัตถุ มักสีค่อนข้างเข้มและมีรากพืช/สิ่งมีชีวิตมาก เป็นชั้นที่มีความสำคัญต่อการปลูกพืช"],
+ ["E — ชั้นชะล้าง","น้ำพาสารบางชนิดออกจากชั้นนี้ เช่น ดินเหนียวหรือสารประกอบเหล็ก จึงมักสีอ่อนเมื่อเทียบกับชั้นข้างเคียง ไม่พบชัดทุกแห่ง"],
+ ["B — ดินล่าง","มักมีการสะสมดินเหนียว สารประกอบเหล็ก อะลูมิเนียม หรือสารอื่นในบางชนิดดิน สีและเนื้อดินต่างจากชั้นบนได้"],
+ ["C — วัตถุต้นกำเนิด","หินผุหรือวัสดุตะกอนที่ยังได้รับผลจากกระบวนการสร้างดินไม่มาก มีเศษหินได้มาก ส่วน R คือหินพื้นแข็งที่อยู่ลึกลงไป"]
+ ],table:{head:["ชั้น","จุดสังเกต"],rows:[["O","ซากอินทรีย์เด่น"],["A","แร่ผสมฮิวมัส ดินบน"],["E","มักสีอ่อนจากการชะล้าง"],["B","สะสมสารจากชั้นบนได้"],["C","วัตถุต้นกำเนิดผุบางส่วน"],["R","หินพื้น"]]},note:"ภาพนี้เป็นแบบจำลองตัวอย่าง ดินจริงอาจมีชั้นไม่ครบ ชั้นหนาต่างกัน หรือมีสีไม่เหมือนภาพ",check:["ชั้น E และ B ต่างกันอย่างไร?","E มักสูญเสียสารจากการชะล้าง ส่วน B อาจสะสมสารที่เคลื่อนมาจากชั้นบน"]},
+ {title:"สมบัติที่สังเกตและความสำคัญของดิน",lead:"เมื่อวิเคราะห์หน้าตัด ควรสังเกตหลายลักษณะร่วมกันก่อนสรุปชนิดและสภาพดิน",cards:[
+ ["สีของดิน","ดินสีดำหรือเข้มอาจมีอินทรียวัตถุมาก สีแดงหรือเหลืองอาจสัมพันธ์กับสารประกอบเหล็ก สีเทาในบางพื้นที่อาจบ่งชี้การระบายน้ำไม่ดี แต่มิใช่หลักฐานเพียงอย่างเดียว"],
+ ["เนื้อและโครงสร้างดิน","เนื้อดินคือสัดส่วนขนาดอนุภาค ส่วนโครงสร้างคือการรวมตัวเป็นก้อนหรือกลุ่ม มีผลต่อช่องว่าง การซึมน้ำ และการเจริญของราก"],
+ ["ดินกับระบบนิเวศ","เป็นแหล่งเจริญของพืช ที่อยู่อาศัยของสิ่งมีชีวิต เก็บและหมุนเวียนธาตุอาหาร กรองน้ำบางส่วน และเป็นฐานรองรับกิจกรรมมนุษย์"],
+ ["การอนุรักษ์หน้าดิน","การสูญเสียหน้าดินทำให้สูญเสียแร่ อินทรียวัตถุและธาตุอาหาร ใช้พืชคลุมดิน ลดหน้าดินโล่ง และจัดการน้ำไหลบ่าอย่างเหมาะสม"]
+ ],check:["ดินสีเข้มยืนยันได้หรือไม่ว่าเป็นดินอุดมสมบูรณ์มากที่สุด?","ยังไม่ได้ ต้องตรวจเนื้อดิน pH ธาตุอาหาร ความชื้น และสมบัติอื่นร่วมด้วย"]},
+ {"title":"สีของดินบอกอะไร? แร่และสารที่ทำให้เกิดสี","lead":"สีของดินเป็นหลักฐานเบื้องต้นขององค์ประกอบและสภาพแวดล้อมการเกิดดิน ไม่ใช่เครื่องบอกความอุดมสมบูรณ์โดยตรง","visual":"soilcolors","cards":[["ดำ / น้ำตาลเข้ม","มักสัมพันธ์กับอินทรียวัตถุและฮิวมัส โดยเฉพาะดินบนที่มีซากพืชย่อยสลายมาก บางครั้งสารประกอบแมงกานีสหรือวัตถุต้นกำเนิดก็ทำให้ดินเข้มได้"],["แดง / แดงน้ำตาล","มักเกิดจากสารประกอบเหล็กในรูปออกไซด์ โดยเฉพาะเฮมาไทต์ (Fe₂O₃) ซึ่งให้สีแดง พบได้ในดินที่มีการผุพังและเหล็กถูกออกซิไดซ์ในสภาพมีออกซิเจน"],["เหลือง / เหลืองน้ำตาล","สัมพันธ์กับแร่เหล็กออกซีไฮดรอกไซด์ เช่น เกอไทต์ (FeO(OH)) มักพบในดินที่มีความชื้นและการผุพังต่างจากดินแดง ไม่ได้แปลว่าไม่มีเหล็ก"],["น้ำตาล","มักเกิดจากแร่เหล็กผสมอินทรียวัตถุหรือสีของวัตถุต้นกำเนิด ปริมาณสารและระดับการเปลี่ยนรูปทำให้มีหลายเฉด"],["เทา / เทาอมฟ้า","ในดินที่อิ่มน้ำเป็นเวลานาน ออกซิเจนมีน้อย จุลินทรีย์ช่วยให้เหล็กบางส่วนเปลี่ยนรูปและเคลื่อนย้าย ดินจึงอาจมีสีเทา นอกจากนี้แร่หรือวัตถุต้นกำเนิดสีเทาก็มีผลได้"],["ขาว / สีอ่อน","อาจเกิดจากควอตซ์ แร่ดินเหนียวสีอ่อน แคลเซียมคาร์บอเนต ยิปซัมหรือเกลือสะสม หรือชั้น E ที่ถูกชะล้างเหล็กและอินทรียวัตถุออก"]],"table":{"head":["สีที่สังเกต","แร่หรือสารที่อาจเกี่ยวข้อง","สภาพที่มักพบ"],"rows":[["ดำ/น้ำตาลเข้ม","ฮิวมัส; บางกรณีแมงกานีส","ชั้นดินบนหรือที่มีอินทรียวัตถุสะสม"],["แดง","เฮมาไทต์ Fe₂O₃","เหล็กออกซิไดซ์; มักระบายน้ำดี"],["เหลือง","เกอไทต์ FeO(OH)","ดินชื้นที่มีเหล็กในรูปออกซีไฮดรอกไซด์"],["น้ำตาล","อินทรียวัตถุและแร่เหล็ก","ขึ้นกับวัตถุต้นกำเนิดและการผุพัง"],["เทา","เหล็กเปลี่ยนรูป/ถูกเคลื่อนย้าย","อาจน้ำขังและออกซิเจนต่ำ"],["ขาว/อ่อน","ควอตซ์ คาร์บอเนต ยิปซัม หรือเกลือ","แร่สีอ่อนหรือการชะล้าง"]]},"note":"ตัวอย่างสีเป็นการเปรียบเทียบทั่วไป ดินชื้นมักดูเข้มกว่าดินแห้ง ควรเปรียบเทียบที่ความชื้นและแสงใกล้เคียงกัน ไม่ใช้สีเพียงอย่างเดียวตัดสินชนิดแร่ pH ความเค็ม หรือความอุดมสมบูรณ์","check":["ดินสีแดงและดินสีเหลืองอาจมีเหล็กทั้งคู่หรือไม่?","ได้ สีต่างกันอาจมาจากแร่เหล็กต่างรูป เช่น เฮมาไทต์และเกอไทต์"]},
+ {"title":"อายุของดิน การระบายน้ำ และจุดประสี","lead":"เวลาช่วยให้ดินพัฒนาและแร่เปลี่ยนแปลง แต่สีของดินขึ้นกับปัจจัยหลายอย่าง จึงไม่มีสีใดบอกอายุได้แน่นอน","cards":[["ดินที่เพิ่งก่อตัว","มักยังเห็นสมบัติของวัตถุต้นกำเนิดชัด ชั้นดินอาจยังพัฒนาไม่มาก สีอาจคล้ายตะกอนหรือหินเดิม"],["ดินผ่านการผุพังนาน","ในที่ร้อนชื้นและระบายน้ำดี แร่บางชนิดผุพังและธาตุที่ละลายน้ำได้ถูกชะล้าง อาจเหลือหรือสะสมสารประกอบเหล็กและอะลูมิเนียม จึงพบดินแดงหรือเหลืองได้ แต่ขึ้นกับชนิดหินและสภาพพื้นที่"],["น้ำขังเป็นเวลานาน","ช่องว่างมีน้ำแทนอากาศ ออกซิเจนลดลง สารประกอบเหล็กอาจถูกรีดิวซ์และเคลื่อนออก ทำให้บางบริเวณเป็นเทาหรือสีจาง"],["เปียกสลับแห้ง","เมื่อระดับน้ำขึ้นลง เหล็กอาจละลายและตกสะสมเมื่อกลับมามีออกซิเจน เกิดจุดประแดง น้ำตาล หรือเหลืองบนพื้นดินสีเทา เป็นเบาะแสว่าดินเคยอิ่มน้ำเป็นช่วง ๆ"],["ดินเก่าไม่เท่ากับดินดี","การผุพังและการชะล้างนานอาจทำให้สูญเสียธาตุอาหารบางชนิด ขณะที่อินทรียวัตถุเปลี่ยนแปลงตามพืชและสภาพการย่อยสลาย จึงต้องตรวจดินเพิ่มเติม"]],"table":{"head":["ตัวอย่างหลักฐาน","ข้อสันนิษฐานที่เหมาะสม","สิ่งที่สรุปไม่ได้จากสีอย่างเดียว"],"rows":[["ดินแดงบนที่สูง","เหล็กออกซิไดซ์และอาจระบายน้ำดี","อายุที่แน่นอน/ธาตุอาหาร"],["ดินนาเทามีจุดประสนิม","อาจมีน้ำขังสลับระบายน้ำ","ปริมาณน้ำที่ขังแน่นอน"],["ดินบนสีดำ","อาจมีฮิวมัสมาก","อุดมสมบูรณ์ทุกด้านหรือไม่"]]},"check":["ดินแดงทุกแห่งต้องมีอายุมากกว่าดินดำหรือไม่?","ไม่จำเป็น ต้องรู้วัตถุต้นกำเนิด สภาพการเกิดดิน การผุพัง ระบายน้ำ และข้อมูลอื่น ๆ"]}
+],
+[
+ {title:"เนื้อดินและขนาดของอนุภาค",lead:"เนื้อดิน (soil texture) คือสัดส่วนของอนุภาคทราย ทรายแป้ง และดินเหนียวในส่วนดินละเอียด",visual:"texture",cards:[
+ ["ทราย (Sand)","ขนาดประมาณ 0.05–2 มม. ตามการจำแนกแบบ USDA สัมผัสสาก เม็ดค่อนข้างใหญ่ น้ำมักไหลผ่านเร็ว เก็บน้ำได้น้อยเมื่อเทียบกับดินเนื้อละเอียด"],
+ ["ทรายแป้ง (Silt)","ขนาดประมาณ 0.002–0.05 มม. เมื่อแห้งคล้ายแป้งหรือลื่นมือ และเมื่อชื้นอาจจับตัวได้ มีสมบัติอยู่ระหว่างทรายกับดินเหนียว"],
+ ["ดินเหนียว (Clay)","ขนาดเล็กกว่า 0.002 มม. มีพื้นที่ผิวต่อมวลสูง เมื่อชื้นมักเหนียวและขึ้นรูปได้ดี มักยึดน้ำและสารละลายมาก แต่บางสภาพระบายน้ำและอากาศช้า"],
+ ["ดินร่วน (Loam)","ส่วนผสมทราย ทรายแป้ง และดินเหนียวในสัดส่วนที่ทำให้สมบัติค่อนข้างสมดุล ไม่จำเป็นต้องมีสามส่วนเท่ากัน เหมาะกับพืชหลายชนิด แต่ความเหมาะสมขึ้นกับโครงสร้างและชนิดพืชด้วย"]
+ ],table:{head:["เนื้อดิน","สัมผัสเมื่อชื้น","การระบายน้ำทั่วไป","การอุ้มน้ำทั่วไป"],rows:[["ทราย","สาก แตกง่าย","เร็ว","น้อย"],["ร่วน","ร่วน จับก้อนพอได้","ปานกลาง","ปานกลาง"],["เหนียว","เหนียว ติดมือ ขึ้นรูปได้","ช้า","มาก"]]},check:["ดินเหนียวอุ้มน้ำมากแปลว่าพืชทุกชนิดได้รับน้ำเหมาะสมที่สุดหรือไม่?","ไม่ เพราะน้ำบางส่วนยึดกับอนุภาคแน่น และดินที่น้ำขังอาจมีอากาศไม่พอ"]},
+ {title:"ตรวจเนื้อดิน การซึมน้ำ และการอุ้มน้ำ",lead:"การซึมผ่าน (permeability) และการอุ้มน้ำเป็นคนละสมบัติ ต้องใช้ข้อมูลตรวจวัด",cards:[
+ ["ตรวจเนื้อดินจากการสัมผัส","บดดินให้ละเอียดเหมาะสม เติมน้ำพอชื้นและสังเกตความสาก ความลื่น ความเหนียว และความสามารถในการปั้นก้อน การประเมินนี้เป็นการจำแนกเบื้องต้น"],
+ ["การตกตะกอน","เมื่อวัสดุผสมในน้ำแล้วปล่อยนิ่ง เม็ดใหญ่ตกเร็วกว่าตามหลักทั่วไป ทรายตกก่อนทรายแป้ง ดินเหนียวอาจแขวนลอยนาน จึงประเมินสัดส่วนอนุภาคได้จากชั้นที่ตกสะสมเมื่อแยกได้เหมาะสม"],
+ ["ทดสอบการซึมผ่าน","เปรียบเทียบมวลดินและการอัดแน่นเท่ากัน ใช้ภาชนะขนาดเดียวและเทน้ำเท่ากัน วัดปริมาตรที่ผ่านในเวลาที่กำหนด หรือวัดเวลาที่น้ำผ่านปริมาตรเดียวกัน"],
+ ["ทดสอบการกักน้ำ","เมื่อน้ำที่เทและเวลาเท่ากัน ประมาณปริมาณน้ำที่ค้างในชุดทดลองจาก น้ำที่เท − น้ำที่ไหลออก หากไม่มีการสูญเสียอื่นที่สำคัญ ไม่ใช่ค่าความชื้นจริงของดินเดิมเสมอ"],
+ ["ความพรุนกับโครงสร้าง","ดินเหนียวอาจมีช่องว่างรวมมาก แต่ช่องเล็กและน้ำไหลผ่านยาก ดินทรายช่องใหญ่และมักผ่านน้ำเร็ว การอัดแน่นหรือการรวมตัวเป็นก้อนเปลี่ยนสมบัติเหล่านี้ได้"]
+ ],table:{head:["ดิน","น้ำที่เท (มล.)","น้ำผ่านใน 5 นาที (มล.)","น้ำค้างโดยประมาณ (มล.)"],rows:[["A","100","82","18"],["B","100","51","49"],["C","100","23","77"]]},check:["จากตาราง ดินใดให้น้ำผ่านเร็วที่สุด? ดินใดกักน้ำมากที่สุดใน 5 นาที?","A ให้น้ำผ่านมากที่สุด ส่วน C มีน้ำค้างมากที่สุดภายใต้เงื่อนไขทดลอง"]},
+ {title:"ความชื้นดินและการคำนวณ",lead:"ความชื้นเป็นปริมาณน้ำที่อยู่ในดิน การคำนวณต้องระบุฐานมวลที่ใช้ให้ชัดเจน",cards:[
+ ["การชั่งมวล","มวลดินเปียกคือมวลก่อนทำให้แห้ง มวลดินแห้งคือมวลหลังทำให้แห้งตามวิธีมาตรฐานที่เหมาะสม มวลน้ำประมาณจากผลต่าง การทดลองในห้องเรียนควรมีผู้สอนดูแลอุปกรณ์"],
+ ["สูตรแบบมวลแห้ง","มวลน้ำ = มวลเปียก − มวลแห้ง; ความชื้น (%) = (มวลน้ำ ÷ มวลดินแห้ง) × 100 ตัวอย่าง 120 g แห้ง 100 g → น้ำ 20 g → 20%"],
+ ["สูตรแบบมวลเปียก","หากโจทย์ระบุให้คิดจากมวลดินเปียก ให้หารด้วยมวลดินเปียก เช่น (20 ÷ 120) × 100 ≈ 16.7% สำหรับดินตัวอย่างเดียวกัน คำตอบต่างกันเพราะฐานต่างกัน"],
+ ["การแปลผล","ความชื้นขึ้นกับฝน เวลา การระเหย เนื้อและโครงสร้างดิน หากเปรียบเทียบชนิดดินต้องควบคุมเวลา มวล วิธีทำให้แห้ง และเงื่อนไขทดลอง"]
+ ],table:{head:["ดิน","มวลเปียก (g)","มวลแห้ง (g)","มวลน้ำ (g)","% แบบมวลแห้ง"],rows:[["A","120","100","20","20%"],["B","90","75","15","20%"],["C","250","200","50","25%"]]},note:"ข้อสอบในเกมกำหนดความชื้นแบบมวลแห้งเมื่อใช้สูตรนี้ โปรดอ่านคำว่าแบบมวลแห้งหรือมวลเปียกก่อนคำนวณ",check:["ดินเปียก 160 g แห้ง 125 g คิดความชื้นแบบมวลแห้งเท่าไร?","มวลน้ำ 35 g; (35 ÷ 125) × 100 = 28%"]},
+ {title:"pH ดิน ธาตุอาหาร และการปรับปรุง",lead:"ใช้ผลตรวจดินก่อนเลือกพืชหรือปรับสภาพ ไม่ตัดสินจากสีหรือชนิดดินเพียงอย่างเดียว",cards:[
+ ["สเกล pH","pH ต่ำกว่า 7 เป็นกรด pH 7 เป็นกลาง สูงกว่า 7 เป็นเบส ค่ายิ่งต่ำยิ่งเป็นกรดมาก ในการทดสอบดินใช้น้ำผสมตามวิธีที่กำหนดแล้ววัดด้วยเครื่องวัด pH หรือสารบ่งชี้"],
+ ["ผลต่อพืช","pH มีผลต่อการละลายและความเป็นประโยชน์ของธาตุอาหาร เช่น N, P, K รวมถึงจุลธาตุ พืชแต่ละชนิดต้องการช่วง pH และสภาพน้ำต่างกัน"],
+ ["ดินกรดหรือดินเบส","ตรวจ pH และความต้องการพืชก่อนปรับ หากดินเป็นกรดเกินไปอาจพิจารณาวัสดุปูนเกษตรตามผลวิเคราะห์และคำแนะนำวิชาการ ไม่ควรใส่สารเพื่อปรับ pH แบบสุ่ม"],
+ ["การปรับเนื้อและโครงสร้าง","ปุ๋ยหมักและอินทรียวัตถุช่วยเพิ่มการเก็บน้ำของดินทราย และอาจช่วยปรับโครงสร้าง/การระบายของดินเหนียว รักษาพืชคลุม ลดการอัดแน่นและการสูญเสียหน้าดิน"],
+ ["การใช้ข้อมูลร่วมกัน","ก่อนเลือกใช้ดินพิจารณา pH ความชื้น การระบายน้ำ เนื้อดิน ธาตุอาหาร และชนิดพืช เช่น พืชที่ไม่ชอบน้ำขังต้องการดินระบายน้ำเหมาะสม"]
+ ],table:{head:["ตัวอย่างดิน","pH","สมบัติ"],rows:[["A","4.5","กรด"],["B","6.8","กรดเล็กน้อย ใกล้กลาง"],["C","7.0","กลาง"],["D","8.1","เบส"]]},check:["พืชต้องการ pH 6–7 จากตารางควรเลือก A, B, C หรือ D?","B และ C อยู่ในช่วงที่กำหนดเมื่อพิจารณาเฉพาะ pH"]}
+],
+[
+ {title:"วัฏจักรน้ำและประเภทแหล่งน้ำผิวดิน",lead:"พลังงานจากดวงอาทิตย์และแรงโน้มถ่วงขับเคลื่อนการหมุนเวียนของน้ำ",cards:[
+ ["การระเหยและคายน้ำ","น้ำจากทะเล แหล่งน้ำ และผิวดินเปลี่ยนเป็นไอ พืชปล่อยไอน้ำผ่านการคายน้ำ ไอน้ำลอยและเย็นตัวรวมเป็นหยดน้ำหรือผลึกน้ำแข็งในบรรยากาศ"],
+ ["หยาดน้ำฟ้า","น้ำตกลงในรูปฝน หิมะ หรือลูกเห็บตามสภาพอากาศ เมื่อถึงพื้น บางส่วนซึมลงดิน บางส่วนไหลบ่า และบางส่วนระเหยกลับ"],
+ ["แหล่งน้ำผิวดินตามธรรมชาติ","แม่น้ำ ลำธาร หนอง บึง และทะเลสาบเกิดจากการสะสมน้ำในแอ่งหรือการไหลตามภูมิประเทศ ทะเลและมหาสมุทรเป็นแหล่งน้ำเค็มขนาดใหญ่"],
+ ["แหล่งน้ำผิวดินที่มนุษย์สร้าง","อ่างเก็บน้ำ ขุดสระ คลอง และทางระบายน้ำ ใช้เพื่อเก็บกักหรือจัดการการไหลของน้ำ ไม่ได้หมายความว่าน้ำสามารถดื่มได้ทันที"]
+ ],check:["น้ำฝนที่ตกบนแผ่นดินมีเส้นทางใดบ้าง?","ไหลบ่าบนผิว ซึมลงดิน เก็บในแหล่งน้ำ หรือระเหยกลับสู่บรรยากาศ"]},
+ {title:"ลุ่มน้ำ สันปันน้ำ และน้ำไหลบ่า",lead:"น้ำที่อยู่ในลุ่มน้ำเดียวกันมีแนวโน้มไหลรวมไปยังทางน้ำหรือจุดระบายร่วมกัน",visual:"water",cards:[
+ ["ลุ่มน้ำ (Watershed)","บริเวณพื้นที่ที่น้ำไหลไปยังทางน้ำหรือจุดออกร่วมกัน ประกอบด้วยพื้นที่ลาดชัน ลำน้ำสาขา และลำน้ำหลัก ไม่ใช่เฉพาะบริเวณที่มีน้ำขัง"],
+ ["สันปันน้ำ","แนวที่สูงแบ่งทิศการระบายน้ำ ฝนตกด้านหนึ่งไหลไปยังลุ่มน้ำหนึ่ง อีกด้านไหลไปอีกลุ่มน้ำตามความลาดชัน"],
+ ["น้ำไหลบ่า","เกิดจากน้ำฝนหรือแหล่งน้ำที่ไม่สามารถซึมลงได้ทั้งหมด น้ำไหลจากที่สูงสู่ที่ต่ำตามแรงโน้มถ่วง เมื่อฝนตกเร็วกว่าดินรับน้ำได้ น้ำไหลบ่าเพิ่มขึ้น"],
+ ["ปัจจัยการไหล","ความเข้มของฝน ความชื้นเดิมของดิน ความชัน เนื้อและโครงสร้างดิน พืชคลุมผิว และพื้นทึบน้ำ เช่น ถนนและหลังคา มีผลต่อปริมาณและความเร็วของน้ำไหลบ่า"],
+ ["น้ำกับภูมิลักษณ์","ลำน้ำที่ไหลแรงพัดพาดินและทรายได้มาก เมื่อไหลช้าลงอาจสะสมตะกอนในอ่างเก็บน้ำ ที่ราบ หรือบริเวณปากแม่น้ำ"]
+ ],check:["ถนนคอนกรีตเพิ่มขึ้นแต่ท่อระบายน้ำเท่าเดิม เมื่อฝนหนักจะเกิดผลใด?","การซึมลดลง น้ำไหลบ่าเพิ่มขึ้น และอาจขังหากระบายไม่ทัน"]},
+ {title:"ประโยชน์ คุณภาพ และการอนุรักษ์น้ำ",lead:"แหล่งน้ำผิวดินเป็นทรัพยากรที่ต้องจัดการทั้งด้านปริมาณและคุณภาพ",cards:[
+ ["ประโยชน์","ใช้ผลิตน้ำประปาหลังผ่านการบำบัด ใช้ในเกษตร อุตสาหกรรม คมนาคม พลังงานในบางพื้นที่ และเป็นแหล่งอาศัยของสัตว์น้ำและพืช"],
+ ["ปัญหาคุณภาพน้ำ","น้ำเสียจากครัวเรือน อุตสาหกรรม เกษตร และขยะอาจเพิ่มสารอินทรีย์ สารอาหาร สารเคมี หรือเชื้อโรค น้ำขุ่นอาจมีตะกอนแขวนลอย แต่ไม่บอกความปลอดภัยหรือ pH เพียงอย่างเดียว"],
+ ["อ่านข้อมูลคุณภาพน้ำ","อุณหภูมิ ความขุ่น pH ออกซิเจนละลายน้ำ และข้อมูลสารปนเปื้อนเป็นตัวอย่างตัวชี้วัดที่ต้องตีความร่วมกัน น้ำใสไม่ได้รับประกันว่าสะอาดหรือดื่มได้"],
+ ["ต้นน้ำถึงปลายน้ำ","มลพิษและตะกอนจากต้นน้ำอาจถูกพาไปยังพื้นที่ปลายน้ำ การดูแลรักษาป่าต้นน้ำ พื้นที่ริมน้ำ และบำบัดน้ำเสียก่อนปล่อยช่วยทั้งปริมาณน้ำและคุณภาพน้ำ"],
+ ["ใช้ประโยชน์อย่างยั่งยืน","ลดการสูญเสียน้ำ ใช้น้ำเหมาะสม ไม่ทิ้งขยะ รักษาทางระบาย และปฏิบัติตามการจัดการแหล่งน้ำในท้องถิ่น"]
+ ],table:{head:["ตัวชี้วัด","ความหมายเบื้องต้น"],rows:[["ความขุ่น","อนุภาคในน้ำที่กระเจิงแสง"],["pH","กรด–เบส"],["ออกซิเจนละลายน้ำ","ปริมาณออกซิเจนที่ละลายในน้ำ"],["ระดับน้ำ","ความสูงน้ำ ณ จุดอ้างอิง"]]},check:["น้ำในลำธารใสขึ้นแปลว่าปลอดภัยสำหรับดื่มหรือไม่?","ไม่แน่นอน ต้องตรวจคุณภาพและผ่านการจัดการที่เหมาะสม"]},
+ {"title":"วัฏจักรน้ำฉบับเต็ม: น้ำเดินทางไปไหนบ้าง","lead":"น้ำหมุนเวียนระหว่างทะเล แผ่นดิน บรรยากาศ สิ่งมีชีวิต และใต้ผิวดินอย่างต่อเนื่อง โดยมีพลังงานดวงอาทิตย์และแรงโน้มถ่วงเป็นตัวขับเคลื่อน","visual":"watercycle","cards":[["1. การระเหย (Evaporation)","พลังงานแสงอาทิตย์ทำให้น้ำจากทะเล แม่น้ำ ทะเลสาบ และดินกลายเป็นไอน้ำ"],["2. การคายน้ำ (Transpiration)","พืชปล่อยไอน้ำกลับสู่บรรยากาศ ส่วนการระเหยและคายน้ำรวมเรียกว่า evapotranspiration"],["3. การควบแน่น (Condensation)","ไอน้ำเย็นลงจนเกิดหยดน้ำเล็ก ๆ หรือผลึกน้ำแข็งในบรรยากาศ รวมตัวเป็นเมฆ"],["4. หยาดน้ำฟ้า (Precipitation)","น้ำตกจากบรรยากาศเป็นฝน หิมะ หรือลูกเห็บ น้ำบางส่วนระเหยหรือถูกพืชรับไว้"],["5. น้ำไหลบ่าและการสะสม","น้ำส่วนที่ไม่ซึมลงดินไหลลงพื้นที่ต่ำผ่านลำธาร แม่น้ำ ทะเลสาบ และทะเล เก็บกักอยู่ระยะต่างกัน"],["6. การซึมลงดินและเติมน้ำบาดาล","น้ำซึมผ่านผิวดิน (infiltration) เคลื่อนผ่านเขตไม่อิ่มตัว บางส่วนลงถึงชั้นอุ้มน้ำ กลายเป็นการเติมน้ำ (recharge)"],["7. น้ำบาดาลไหลออกสู่ผิวดิน","น้ำในชั้นอุ้มน้ำเคลื่อนช้าตามความต่างของพลังงานน้ำ อาจไปเติมลำน้ำ น้ำพุ หรือทะเล จึงกลับเข้าสู่วัฏจักรน้ำอีกครั้ง"]],"table":{"head":["กระบวนการ","น้ำเคลื่อนจาก → ไป"],"rows":[["ระเหย / คายน้ำ","ผิวโลกและพืช → บรรยากาศ"],["ควบแน่น","ไอน้ำ → หยดน้ำ/ผลึกน้ำแข็ง"],["หยาดน้ำฟ้า","บรรยากาศ → ผิวโลก"],["ไหลบ่า","ผิวดิน → ทางน้ำและทะเล"],["ซึมลงดิน / เติมน้ำ","ผิวดิน → ดิน → ชั้นอุ้มน้ำ"],["ไหลออก","ชั้นอุ้มน้ำ → น้ำพุ ลำธาร หรือทะเล"]]},"note":"วัฏจักรน้ำไม่จำเป็นต้องเริ่มจากทะเลหรือเดินตามลำดับเดียวกันเสมอ น้ำอาจเก็บอยู่ในดิน น้ำแข็ง ทะเล หรือชั้นอุ้มน้ำเป็นเวลาต่างกัน","check":["เหตุใดแม่น้ำบางสายยังมีน้ำไหลในฤดูฝนตกน้อย?","น้ำบาดาลที่ไหลออกสู่แม่น้ำสามารถช่วยเติมน้ำให้ลำน้ำได้"]}
+],
+[
+ {title:"การเกิดน้ำใต้ดินและเขตอิ่มตัว",lead:"น้ำใต้ดินเป็นส่วนหนึ่งของวัฏจักรน้ำที่ซึมสะสมและเคลื่อนตัวผ่านช่องว่างของดินและหิน",visual:"aquifer",cards:[
+ ["การซึมลงดิน (Infiltration)","น้ำจากฝนและน้ำผิวดินซึมผ่านผิวดิน ปริมาณขึ้นกับน้ำฝน เนื้อดิน การอัดแน่น พืชคลุม และสมบัติของวัสดุ"],
+ ["เขตไม่อิ่มตัว (Unsaturated zone)","ช่องว่างมีทั้งน้ำและอากาศ น้ำบางส่วนติดกับเม็ดดินให้รากพืชใช้ บางส่วนเคลื่อนลงสู่ชั้นลึกตามแรงโน้มถ่วง"],
+ ["เขตอิ่มตัว (Saturated zone)","ช่องว่างที่เชื่อมต่อในวัสดุมีน้ำเติมเต็ม น้ำบาดาลพบได้ในช่องว่างระหว่างอนุภาคและรอยแตกของหิน ส่วนใหญ่ไม่ใช่แม่น้ำหรือทะเลสาบขนาดใหญ่ใต้ดิน"],
+ ["ระดับน้ำใต้ดิน (Water table)","ผิวบนของเขตอิ่มตัวในชั้นน้ำไร้แรงดัน เมื่อมีการเติมน้ำมากกว่าการสูญเสียระดับอาจสูงขึ้น เมื่อสูบหรือไหลออกมากกว่าการเติมระดับอาจลดลง"],
+ ["น้ำใต้ดินกลับสู่ผิวโลก","น้ำใต้ดินไหลตามความต่างของระดับพลังงานน้ำ อาจไหลออกที่น้ำพุ น้ำซับ ลำธาร หรือทะเล ช่วยหล่อเลี้ยงลำน้ำในช่วงฝนตกน้อยได้"]
+ ],check:["ระดับน้ำใต้ดินคือก้นบ่อหรือไม่?","ไม่ใช่ เป็นผิวบนของเขตอิ่มตัวในชั้นน้ำไร้แรงดัน"]},
+ {title:"ชั้นหินอุ้มน้ำและความพรุน",lead:"ชั้นหินอุ้มน้ำ (aquifer) เก็บและส่งผ่านน้ำได้ในปริมาณที่เหมาะสมต่อการนำมาใช้",cards:[
+ ["ความพรุน (Porosity)","สัดส่วนปริมาตรช่องว่างเทียบกับปริมาตรวัสดุทั้งหมด เช่น วัสดุ 100 ซม³ มีช่องว่าง 30 ซม³ → ความพรุน 30%"],
+ ["การซึมผ่าน (Permeability)","บอกความง่ายที่น้ำไหลผ่านวัสดุ ขึ้นกับขนาดและการเชื่อมต่อของช่องว่าง รอยแตก และโครงสร้างของวัสดุ วัสดุพรุนสูงไม่จำเป็นต้องให้น้ำผ่านเร็ว"],
+ ["วัสดุที่เป็นชั้นอุ้มน้ำได้ดี","ทราย กรวด และหินที่มีรอยแตกหรือโพรงเชื่อมถึงกันมักส่งผ่านน้ำได้ ส่วนหินเนื้อแน่นไร้รอยแตกหรือดินเหนียวบางชนิดมักให้น้ำผ่านช้า"],
+ ["ชั้นน้ำไร้แรงดัน","ชั้นอุ้มน้ำด้านบนไม่ได้ถูกกักด้วยชั้นซึมผ่านต่ำต่อเนื่อง ผิวบนของน้ำอิสระคือระดับน้ำใต้ดิน"],
+ ["ชั้นน้ำมีแรงดัน","อยู่ระหว่างชั้นที่น้ำซึมผ่านยาก น้ำอาจมีความดันสูงกว่าที่คาดจากระดับความลึก หากเจาะถึงชั้นนั้นน้ำอาจสูงขึ้นในบ่อ และบางกรณีไหลออกเองเมื่อความดันเพียงพอ"]
+ ],table:{head:["วัสดุตัวอย่าง","ลักษณะช่องว่าง","การส่งผ่านน้ำโดยทั่วไป"],rows:[["กรวด/ทราย","ช่องค่อนข้างใหญ่เชื่อมต่อ","ดี"],["ดินเหนียวแน่น","ช่องเล็ก","ช้า"],["หินแน่นไร้รอยแตก","ช่องเชื่อมต่อน้อย","ต่ำ"],["หินแตกร้าว","ขึ้นกับการเชื่อมต่อรอยแตก","อาจดี"]]},check:["ดินเหนียวมีความพรุนสูงได้แต่ทำไมน้ำซึมผ่านช้า?","ช่องว่างส่วนใหญ่เล็กและการไหลผ่านมีความต้านทานสูง"]},
+ {title:"น้ำบาดาล การใช้ และผลกระทบ",lead:"น้ำบาดาลเป็นทรัพยากรที่ต้องรักษาสมดุลการเติม การสูบ และคุณภาพน้ำ",cards:[
+ ["การเติมน้ำ (Recharge)","เกิดเมื่อน้ำไหลซึมจากผิวลงสู่ชั้นอุ้มน้ำ พื้นที่รับน้ำอาจอยู่ไกลจากบ่อ และการเติมบางระบบใช้เวลานานขึ้นกับธรณีวิทยา"],
+ ["การใช้น้ำบาดาล","ใช้ในเกษตร ประปา และกิจกรรมอื่นโดยต้องคำนึงถึงปริมาณน้ำที่มี คุณภาพ และการจัดการอย่างเหมาะสม น้ำบาดาลอาจมีแร่ละลายหรือสารปนเปื้อน จึงไม่ควรถือว่าดื่มได้ทันที"],
+ ["ระดับน้ำลด","ถ้าสูบน้ำออกต่อเนื่องมากกว่าการเติม ระดับน้ำหรือความดันน้ำใกล้บ่ออาจลดลง ทำให้แหล่งน้ำอื่นได้รับผลและต้นทุนการสูบเพิ่มขึ้น"],
+ ["แผ่นดินทรุด","เมื่อความดันน้ำในช่องว่างตะกอนลดลง โครงสร้างตะกอนบางชนิดอาจอัดตัว ทำให้พื้นดินลดระดับ การคืนระดับน้ำไม่ได้ทำให้พื้นที่ทรุดย้อนกลับทั้งหมดเสมอ"],
+ ["น้ำเค็มรุก","พื้นที่ชายฝั่งที่สูบน้ำจืดใต้ดินมาก ระดับหรือแรงดันน้ำจืดลดลง อาจเปิดทางให้น้ำเค็มเคลื่อนเข้าสู่ชั้นน้ำจืด ส่งผลต่อคุณภาพน้ำ"],
+ ["การอนุรักษ์","ใช้ตามศักยภาพแหล่งน้ำ ติดตามระดับและคุณภาพ ป้องกันน้ำเสียไหลสู่ดิน และรักษาพื้นที่ที่น้ำซึมเติมได้"]
+ ],check:["บ่อบาดาลมีน้ำออกมากวันนี้ แสดงว่าน้ำมีไม่จำกัดหรือไม่?","ไม่ การใช้อย่างยั่งยืนต้องพิจารณาการเติมและการสูญเสียในระยะยาว"]},
+ {"title":"น้ำใต้ดินกับน้ำบาดาลต่างกันอย่างไร?","lead":"ในบทนี้ใช้คำว่า น้ำใต้ดิน ในความหมายกว้าง คือ น้ำทั้งหมดที่อยู่ใต้ผิวดิน ซึ่งแบ่งเป็นน้ำในดินและน้ำบาดาลตามสภาพความอิ่มตัวของช่องว่าง","visual":"aquifer","cards":[["น้ำใต้ดิน (ความหมายกว้าง)","เป็นคำรวมทั้งน้ำที่อยู่ในเขตไม่อิ่มตัวและน้ำในเขตอิ่มตัว ไม่ใช่แหล่งน้ำสองชนิดที่แยกจากกันโดยสิ้นเชิง"],["น้ำในดิน (Soil water)","มักกล่าวถึงน้ำในเขตไม่อิ่มตัวเหนือระดับน้ำบาดาล ช่องว่างมีทั้งน้ำและอากาศ น้ำบางส่วนถูกยึดไว้รอบอนุภาคดินและรากพืชดูดไปใช้ บางส่วนซึมต่อไปได้"],["น้ำบาดาล (Groundwater)","น้ำในเขตอิ่มตัว ช่องว่างและรอยแตกของดิน ทราย กรวดหรือหินมีน้ำเต็ม น้ำในชั้นอุ้มน้ำที่ส่งผ่านน้ำได้สามารถนำมาใช้ผ่านบ่อที่เหมาะสม"],["ระดับน้ำบาดาล","ขอบบนของเขตอิ่มตัวในชั้นน้ำไร้แรงดัน สามารถเปลี่ยนตามฤดูกาล การเติมน้ำ และการสูบ ไม่ใช่ระยะลึกตายตัว"],["ข้อสังเกตเรื่องคำศัพท์","เอกสารภาษาอังกฤษจำนวนมากใช้ groundwater หมายถึงน้ำในเขตอิ่มตัว ซึ่งตรงกับน้ำบาดาล ดังนั้นบางแหล่งใช้คำว่า น้ำใต้ดิน และ น้ำบาดาล แทนกัน ในบทนี้แยกความหมายเพื่อการเรียนรู้ตามแนวอธิบายของกรมทรัพยากรน้ำบาดาล"]],"table":{"head":["ลักษณะ","น้ำในดิน","น้ำบาดาล"],"rows":[["ตำแหน่ง","เขตไม่อิ่มตัวโดยทั่วไป","เขตอิ่มตัว"],["ช่องว่างในดิน/หิน","มีน้ำและอากาศ","มีน้ำเติมเต็ม"],["การเคลื่อนที่","บางส่วนถูกยึดรอบอนุภาค บางส่วนซึมต่อ","ไหลผ่านช่องว่างหรือรอยแตกที่เชื่อมกัน"],["ความสำคัญ","รากพืชใช้และเป็นทางเติมน้ำ","แหล่งสำรองน้ำและช่วยเติมลำน้ำ"],["การนำมาใช้","น้ำส่วนที่ถูกยึดไว้ไม่สามารถสูบเป็นปริมาณได้ง่าย","ขึ้นกับการส่งผ่านของชั้นอุ้มน้ำ"]]},"note":"จำง่าย: น้ำใต้ดิน (ความหมายกว้าง) = น้ำในดิน + น้ำบาดาล • ไม่ใช้แค่ความลึกตัดสิน เนื่องจากระดับน้ำเปลี่ยนได้","check":["น้ำทุกหยดที่อยู่ใต้ผิวดินเป็นน้ำบาดาลหรือไม่?","ไม่ ในความหมายกว้าง น้ำที่อยู่ในเขตไม่อิ่มตัวยังเป็นน้ำในดิน ส่วนที่อยู่ในเขตอิ่มตัวคือน้ำบาดาล"]},
+ {"title":"แหล่งน้ำบาดาล: ชั้นอุ้มน้ำ บ่อ และน้ำพุ","lead":"แหล่งน้ำบาดาลไม่ได้มีลักษณะเป็นทะเลสาบใต้โลกทั้งหมด น้ำส่วนใหญ่อยู่ในช่องว่างของตะกอนหรือรอยแตกของหิน และต้องพิจารณาการกักเก็บกับการไหลผ่าน","cards":[["ชั้นอุ้มน้ำในตะกอน","ทรายและกรวดที่มีช่องว่างเชื่อมต่อกันสามารถกักและส่งผ่านน้ำได้ดี น้ำอยู่ระหว่างอนุภาค ไม่ใช่เป็นช่องโหว่ขนาดใหญ่"],["ชั้นอุ้มน้ำในหิน","หินที่มีรอยแตก รอยแยก หรือโพรงเชื่อมกัน เช่น หินปูนบางพื้นที่ อาจให้น้ำเคลื่อนที่ได้ ส่วนหินแน่นไร้รอยแตกมักให้น้ำผ่านน้อย"],["ชั้นอุ้มน้ำไร้แรงดัน","ไม่มีชั้นกั้นด้านบนอย่างต่อเนื่อง น้ำฝนอาจซึมเติมโดยตรง ผิวบนของเขตอิ่มตัวคือระดับน้ำบาดาล"],["ชั้นอุ้มน้ำมีแรงดัน","ถูกคั่นด้วยชั้นที่น้ำซึมผ่านต่ำ น้ำภายในมีความดัน ระดับน้ำในบ่ออาจสูงกว่ายอดชั้นอุ้มน้ำ บางแห่งสูงกว่าผิวดินจึงไหลออกได้เอง"],["น้ำพุและน้ำซับ","เป็นจุดที่น้ำบาดาลไหลออกมาบนผิวโลกตามสภาพภูมิประเทศ/โครงสร้างหิน น้ำพุไม่จำเป็นต้องร้อน"],["การเติมและการสูญเสีย","น้ำฝนซึมเติมบางส่วน น้ำบาดาลอาจไหลออกหรือถูกสูบไปใช้ อัตราการเติมต่างกันตามพื้นที่และเวลา การสูบมากกว่าการเติมระยะยาวอาจทำให้ระดับน้ำลด น้ำเค็มรุก หรือแผ่นดินทรุดในบางพื้นที่"]],"table":{"head":["ชนิด","ตำแหน่งและสมบัติ","ตัวอย่าง"],"rows":[["ชั้นอุ้มน้ำไร้แรงดัน","ด้านบนสัมพันธ์โดยตรงกับเขตไม่อิ่มตัว","ชั้นทรายตื้นหลายแห่ง"],["ชั้นอุ้มน้ำมีแรงดัน","มีชั้นซึมผ่านต่ำคั่นและน้ำอยู่ภายใต้แรงดัน","ชั้นทรายระหว่างชั้นดินเหนียว"],["น้ำพุ/น้ำซับ","น้ำบาดาลไหลออกถึงผิวโลก","น้ำซึมออกตามเชิงเขาหรือรอยแตก"]]},"note":"น้ำบาดาลอาจมีแร่ละลายหรือสารปนเปื้อน ไม่ได้หมายความว่าน้ำดื่มได้ทันที การประเมินคุณภาพและการจัดการอย่างเหมาะสมจึงสำคัญ","check":["เหตุใดหินทรายและหินที่มีรอยแตกอาจเป็นแหล่งน้ำบาดาลได้?","เพราะช่องว่างหรือรอยแตกที่เชื่อมต่อกันสามารถกักเก็บและส่งผ่านน้ำได้"]}
+],
+[
+ {title:"น้ำท่วมและแผ่นดินถล่ม",lead:"ฝนหนักและความเปลี่ยนแปลงของพื้นที่ทำให้ความเสี่ยงภัยบนผิวโลกเพิ่มขึ้น",visual:"hazard",cards:[
+ ["น้ำท่วม","เกิดเมื่อน้ำสะสมมากเกินความสามารถของลำน้ำและระบบระบาย เช่น ฝนหนัก น้ำล้นตลิ่ง น้ำไหลบ่าจากต้นน้ำเข้าสู่พื้นที่ต่ำ หรือทางระบายน้ำอุดตัน"],
+ ["น้ำท่วมฉับพลัน","น้ำเพิ่มระดับรวดเร็วในระยะสั้น มักสัมพันธ์กับฝนหนักและลุ่มน้ำที่ตอบสนองเร็ว ส่วนพื้นที่ราบลุ่มอาจมีน้ำขังจากลำน้ำล้นและระบายช้านานกว่า"],
+ ["แผ่นดินถล่ม","ดิน หิน หรือเศษตะกอนเคลื่อนลงตามลาดด้วยแรงโน้มถ่วง เมื่อฝนตกหนัก ดินอิ่มน้ำ น้ำหนักเพิ่มและแรงยึดเหนี่ยวหรือเสถียรภาพบางส่วนลดลง จึงอาจเคลื่อนตัว"],
+ ["ปัจจัยเพิ่มความเสี่ยง","ความชันสูง หินแตก วัสดุเคยเลื่อนตัว ฝนสะสม การตัดลาดเขาไม่เหมาะสม และการสูญเสียพืชคลุมดิน ล้วนมีผลต่อโอกาสถล่ม แต่มิได้แปลว่าจะเกิดทุกครั้ง"],
+ ["ผลกระทบและการลดความเสี่ยง","อาจกระทบบ้านเรือน การเดินทาง พื้นที่เกษตรและคุณภาพน้ำ รักษาทางระบายและพืชคลุมพื้นที่ ติดตามคำเตือน หลีกเลี่ยงน้ำเชี่ยวและบริเวณลาดเขาที่เสี่ยง แจ้งผู้ใหญ่หรือเจ้าหน้าที่เมื่อมีความผิดปกติ"]
+ ],table:{head:["ภัย","ตัวการ/สภาพสำคัญ","ผลที่อาจสังเกต"],rows:[["น้ำท่วม","น้ำสะสมเกินระบบระบาย","พื้นที่ถูกน้ำปกคลุม"],["แผ่นดินถล่ม","ความไม่มั่นคงของลาดเขา","มวลดินหรือหินเคลื่อนลงต่ำ"]]},check:["ฝนตกเท่ากัน ทำไมพื้นที่เมืองปูคอนกรีตอาจท่วมเร็วกว่าพื้นที่ป่า?","น้ำซึมลงน้อยกว่าและไหลบ่ามากขึ้น หากระบายไม่ทันจึงสะสม"]},
+ {title:"การกัดเซาะชายฝั่ง",lead:"ชายฝั่งมีการเปลี่ยนตลอดเวลาจากคลื่น กระแสน้ำ ลม พายุ และสมดุลตะกอน",cards:[
+ ["กลไกการกัดเซาะ","คลื่นกระทบชายฝั่ง และคลื่นกับกระแสน้ำช่วยพาตะกอนออก เมื่อสูญเสียตะกอนมากกว่าที่ได้รับเป็นเวลานาน แนวชายฝั่งอาจถอยร่น"],
+ ["การสะสมตัวคู่กับการกร่อน","ชายหาดบางช่วงมีทรายเพิ่มเพราะกระแสน้ำนำตะกอนมา ส่วนบริเวณข้างเคียงอาจเสียทรายได้ การเปลี่ยนตามฤดูกาลไม่จำเป็นต้องเป็นการกัดเซาะถาวรเสมอ"],
+ ["ปัจจัยธรรมชาติและมนุษย์","ลักษณะคลื่น พายุ ความชัน ชนิดตะกอน พืชชายฝั่ง รวมถึงสิ่งก่อสร้างหรือการเปลี่ยนเส้นทางตะกอน อาจเปลี่ยนสมดุลตะกอนของหลายพื้นที่"],
+ ["ผลกระทบ","แนวชายหาดลดลง ที่ดินและโครงสร้างพื้นฐานได้รับความเสียหาย ระบบนิเวศชายฝั่งเปลี่ยนไป และชุมชนอาจต้องปรับตัว"],
+ ["การลดความเสี่ยง","ฟื้นฟูระบบนิเวศที่เหมาะกับพื้นที่ เช่น ป่าชายเลนในชายฝั่งโคลน สำรวจข้อมูลแนวชายฝั่งและตะกอนก่อนเลือกมาตรการ ผู้เรียนไม่ควรเข้าใกล้ชายฝั่งระหว่างคลื่นลมหรือพายุแรง"]
+ ],check:["ชายฝั่งเสียทรายติดต่อกันและแทบไม่ได้รับทรายเติม คาดว่าแนวชายฝั่งเป็นอย่างไร?","มีแนวโน้มถอยร่นเพราะสมดุลตะกอนติดลบ"]},
+ {title:"หลุมยุบและแผ่นดินทรุด",lead:"ทั้งสองทำให้ระดับผิวดินลดลง แต่กลไกและรูปแบบที่พบอาจแตกต่างกัน",visual:"hazard",cards:[
+ ["หลุมยุบ (Sinkhole)","เกิดเมื่อวัสดุใต้ดินเกิดโพรงหรือสูญเสียการรองรับ เช่น น้ำใต้ดินกรดอ่อนละลายหินปูนจนเกิดช่องว่าง วัสดุผิวบนยุบลงได้ทั้งแบบช้าและรวดเร็ว"],
+ ["การเกิดโพรงในหินปูน","น้ำที่มี CO₂ สามารถเกิดกรดคาร์บอนิกอ่อน ๆ ซึมผ่านรอยแตกและละลาย CaCO₃ เป็นเวลานาน ทำให้ช่องว่างขยาย และอาจเกิดภูมิประเทศแบบคาสต์"],
+ ["แผ่นดินทรุด (Land subsidence)","การลดระดับผิวดินแบบช้าหรือฉับพลันจากการเปลี่ยนแปลงใต้ผิว อาจเกิดจากการอัดตัวของตะกอนเมื่อสูบน้ำบาดาลมาก การสลายวัสดุอินทรีย์ หรือสาเหตุอื่น"],
+ ["สูบน้ำกับการอัดตัว","เมื่อแรงดันน้ำในช่องตะกอนลดลง เม็ดตะกอนรับแรงกดเพิ่มและอาจอัดแน่น ปริมาตรลด ผิวดินทรุด อาจกระทบอาคาร ท่อ และระบบระบายน้ำ"],
+ ["การเฝ้าระวัง","หากพบพื้นยุบหรือรอยแตกผิดปกติ ให้อยู่ห่างจากพื้นที่เสี่ยงและแจ้งผู้ใหญ่หรือเจ้าหน้าที่ การจัดการน้ำบาดาลและการสำรวจธรณีวิทยาช่วยลดความเสี่ยงบางสาเหตุ"]
+ ],table:{head:["เปรียบเทียบ","หลุมยุบ","แผ่นดินทรุดจากการสูบน้ำ"],rows:[["กลไกตัวอย่าง","โพรงใต้พื้นสูญเสียการรองรับ","ชั้นตะกอนอัดตัว"],["รูปแบบ","มักเป็นแอ่ง/หลุมเฉพาะจุด","อาจครอบคลุมพื้นที่กว้าง"],["สาเหตุเด่นตัวอย่าง","หินปูนละลาย","แรงดันน้ำในช่องว่างลด"]]},note:"ทางธรณีวิทยา หลุมยุบเป็นรูปแบบหนึ่งของการยุบตัวของแผ่นดิน แต่ในบทเรียนมักเปรียบเทียบแยกเพื่อเข้าใจกลไก",check:["หากพื้นยุบเป็นหลุมในพื้นที่หินปูน ควรสันนิษฐานเบื้องต้นว่าภัยใด?","หลุมยุบ แต่ต้องให้ผู้เชี่ยวชาญตรวจสอบสาเหตุจริง"]},
+ {title:"เชื่อมโยงเหตุ–ผลและลดความเสี่ยง",lead:"ภัยธรรมชาติขึ้นกับทั้งปรากฏการณ์ ขนาดความรุนแรง พื้นที่ที่เผชิญ และความเปราะบาง",cards:[
+ ["ก่อนเกิดภัย","ทำความรู้จักพื้นที่เสี่ยง วางแผนเส้นทางและติดตามประกาศของหน่วยงานท้องถิ่น โดยเฉพาะระหว่างฝนสะสม น้ำสูง และพายุ"],
+ ["ระหว่างเกิดภัย","ปฏิบัติตามคำเตือนและคำสั่งอพยพ ไม่เข้าใกล้น้ำเชี่ยว หน้าผา หลุมยุบ สายไฟที่เสียหาย หรือพื้นที่ดินเลื่อน"],
+ ["ลดความเสี่ยงตามสาเหตุ","รักษาทางระบายน้ำลดน้ำท่วม รักษาพืชคลุมและจัดการลาดเขาเพื่อลดการกร่อน สำรวจชายฝั่งก่อนเลือกมาตรการ และติดตามการสูบน้ำบาดาล"],
+ ["อ่านหลักฐานอย่างระวัง","ฝนหนักช่วยเพิ่มโอกาสภัยบางชนิดแต่ไม่ได้ยืนยันว่าจะเกิดเสมอ รอยแตกหรือพื้นต่ำอาจมีหลายสาเหตุ ควรใช้ข้อมูลพื้นที่และผู้เชี่ยวชาญร่วมด้วย"]
+ ],table:{head:["สถานการณ์","ภัยที่ควรเฝ้าระวัง"],rows:[["ฝนหนัก + ระบายไม่ทัน","น้ำท่วม"],["ฝนสะสม + ลาดเขาไม่มั่นคง","แผ่นดินถล่ม"],["คลื่นแรง + สูญเสียตะกอน","กัดเซาะชายฝั่ง"],["ช่องว่างใต้ผิว + สูญเสียแรงรองรับ","หลุมยุบ"],["สูบน้ำมาก + ตะกอนอัดตัว","แผ่นดินทรุด"]]},check:["ภัยชนิดใดเกี่ยวข้องโดยตรงกับสมดุลของตะกอนชายฝั่ง?","การกัดเซาะชายฝั่ง"]}
+],
+[
+ {title:"ทักษะอ่านภาพและแผนภาพ",lead:"อ่านชื่อภาพ สัญลักษณ์ ทิศทาง และหน่วยก่อนแปลผล ไม่สรุปจากสีอย่างเดียว",visual:"earth",cards:[
+ ["ภาพโครงสร้างโลก","เริ่มจากผิวโลกเข้าสู่ศูนย์กลาง อ่านเส้นชี้ว่าชี้ไปยังชั้นใด ระวังภาพที่ไม่ตามสัดส่วนจริง และแยกการแบ่งตามเคมีกับเชิงกล"],
+ ["ภาพหน้าตัดดิน","ดูสี ความลึก เศษหิน รากพืช และการชะล้าง ถ้าชี้ไปชั้นสีอ่อนระหว่าง A กับ B อาจเป็น E แต่ต้องพิจารณาสัญลักษณ์ด้วย"],
+ ["ภาพแหล่งน้ำ","จำแนกน้ำผิวดิน น้ำในเขตไม่อิ่มตัว และน้ำในเขตอิ่มตัว หากแนวผิวน้ำของชั้นไร้แรงดันถูกระบุให้เรียกระดับน้ำใต้ดิน"],
+ ["ภาพแม่น้ำและลุ่มน้ำ","ลูกศรแสดงทิศน้ำไหล สันปันน้ำแบ่งลุ่มน้ำ โค้งนอกมักกร่อน โค้งในมักทับถม อย่าสับสนการกร่อนกับการสะสมตัว"]
+ ],check:["ถ้าภาพแผนผังแม่น้ำใช้ลูกศรแสดงทิศทางน้ำ ควรดูอะไรเพิ่มเติมก่อนตอบตำแหน่งกร่อน?","ดูบริเวณโค้งด้านใน/นอก ความลาดและสภาพการไหล"]},
+ {title:"ตัวแปร การวัด และความน่าเชื่อถือ",lead:"ทดลองให้ยุติธรรมและตอบคำถามตามข้อมูลที่วัดจริง",cards:[
+ ["ตัวแปรต้น","สิ่งที่ผู้ทดลองตั้งใจเปลี่ยน เช่น ชนิดดิน ขนาดเม็ดหิน มุมลาดชัน หรือการมีพืชคลุม"],
+ ["ตัวแปรตาม","สิ่งที่วัดเป็นผล เช่น ปริมาตรน้ำผ่าน มวลตะกอนที่ถูกพัดออก มวลหินที่ลดลง หรือค่า pH"],
+ ["ตัวแปรควบคุม","สิ่งอื่นที่อาจมีผลและต้องทำให้เท่ากัน เช่น ปริมาตรน้ำ มวลดิน ภาชนะ เวลาและอุณหภูมิ"],
+ ["การทำซ้ำและความคลาดเคลื่อน","ทดลองหลายครั้งแล้วเปรียบเทียบผลหรือคำนวณค่าเฉลี่ย บันทึกหน่วย ใช้เครื่องมือเหมาะสม หากข้อมูลผิดปกติหาสาเหตุ ไม่เลือกเฉพาะผลที่ตรงความคาดหมาย"],
+ ["ข้อสรุป","ใช้ถ้อยคำให้สอดคล้องกับขอบเขตทดลอง เช่น ดิน A ให้น้ำไหลผ่านมากกว่า B ในเวลา 5 นาที ไม่สรุปว่า A มีความพรุนมากกว่าโดยอัตโนมัติ"]
+ ],table:{head:["คำถามศึกษาผล","ตัวแปรต้น","ตัวแปรตาม","ควบคุมตัวอย่าง"],rows:[["ความชันต่อการกร่อน","มุมถาด","มวลตะกอน","น้ำ ดิน เวลา"],["ชนิดดินต่อการซึม","ชนิดดิน","ปริมาตรน้ำผ่าน","มวล การอัดแน่น เวลา"],["พื้นที่ผิวต่อการผุพัง","ขนาดเม็ดหิน","มวลหินลด","มวลเริ่ม สารละลาย เวลา"]]},check:["ถ้าตั้งใจทดลองความชันแต่เปลี่ยนชนิดดินด้วย ข้อสรุปมีปัญหาอย่างไร?","แยกไม่ได้ว่าผลเกิดจากความชันหรือชนิดดิน"]},
+ {title:"อ่านตาราง กราฟ และคำนวณ",lead:"เน้นหน่วยและความหมายของค่าที่วัด หลีกเลี่ยงการคำนวณผิดฐาน",visual:"lab",cards:[
+ ["อ่านตารางน้ำไหลผ่าน","เทน้ำ 100 มล. เท่ากัน A ไหลออก 82 มล. B 51 มล. C 23 มล. ในเวลา 5 นาที A ให้น้ำผ่านมากที่สุด C เหลือน้ำในชุดทดลองมากที่สุด"],
+ ["อ่านกราฟ","กราฟปริมาณน้ำสะสมตามเวลา เส้นเพิ่มชันกว่าแสดงอัตราไหลผ่านมากกว่าในช่วงที่พิจารณา เส้นที่สูงกว่า ณ เวลาใดบอกปริมาณสะสมมากกว่าในเวลานั้น"],
+ ["มวลน้ำและความชื้น","ดินเปียก 180 กรัม − ดินแห้ง 150 กรัม = น้ำ 30 กรัม ความชื้นฐานแห้ง = 30/150 × 100 = 20% ถ้าฐานเปียก = 30/180 × 100 ≈ 16.7%"],
+ ["ระดับน้ำใต้ดิน","หากวัดความลึกจากพื้นผิวคงที่แล้วได้ 4, 6, 9 เมตรตามลำดับ หมายถึงผิวน้ำอยู่ลึกลง จึงมีแนวโน้มว่าระดับน้ำใต้ดินลดลง"],
+ ["pH","ดิน A 4.5, B 6.8, C 8.1: A เป็นกรดมากกว่า B ส่วน C เป็นเบส หากพืชต้องการ pH 6–7 เลือก B เมื่อพิจารณาเฉพาะ pH"]
+ ],table:{head:["ชุดทดลอง","น้ำเข้า","น้ำออก","น้ำค้าง"],rows:[["A","100","82","18"],["B","100","51","49"],["C","100","23","77"]]},check:["กราฟปริมาตรน้ำสะสม A สูงกว่า B หลัง 3 นาที แปลว่า A อุ้มน้ำได้มากกว่าใช่หรือไม่?","ไม่ กราฟบอกปริมาตรที่ไหลผ่านสะสม ไม่ใช่ปริมาณน้ำที่ค้างในดิน"]},
+ {title:"สรุปเหตุ–ผลจากหลักฐาน",lead:"ใช้ข้อสังเกตอย่างรอบคอบและหลีกเลี่ยงข้อสรุปที่เกินข้อมูล",cards:[
+ ["สังเกต vs ตีความ","น้ำขุ่นเป็นการสังเกต ส่วนตะกอนถูกพัดพามากอาจเป็นข้อสันนิษฐาน ต้องตรวจตัวอย่างเพื่อยืนยันว่าอนุภาคใดทำให้ขุ่น"],
+ ["ผุพังทางเคมี","หินปูนสัมผัสน้ำกรดอ่อนแล้วมีฟองและมวลลดสนับสนุนว่ามีปฏิกิริยาและการละลาย แต่ไม่ได้พิสูจน์ว่าหินทุกชนิดตอบสนองเหมือนกัน"],
+ ["การกร่อน","ถาดที่มีพืชคลุมให้ตะกอนน้อยกว่าภายใต้เงื่อนไขเท่ากัน สนับสนุนว่าพืชคลุมช่วยลดการกร่อนในชุดทดลอง"],
+ ["การประเมินภัย","ระดับน้ำสูงขึ้นและมีฝนหนักเป็นข้อมูลเฝ้าระวังน้ำท่วม; รอยแตกบนลาดหลังฝนหนักอาจบ่งชี้ความเสี่ยงดินถล่ม แต่ควรหลีกเลี่ยงพื้นที่และให้ผู้รับผิดชอบตรวจสอบ"]
+ ],check:["น้ำขุ่นสามารถสรุปค่า pH ได้ทันทีหรือไม่?","ไม่ได้ ต้องวัด pH ด้วยวิธีที่เหมาะสม"]}
+],
+[
+ {title:"แผนผังความรู้โลกทั้งหน่วย",lead:"เชื่อมโครงสร้างโลกกับการเปลี่ยนแปลงบนผิวโลก",visual:"review",cards:[
+ ["ภายในโลก","เปลือกโลก O–Si–Al; เนื้อโลกแร่ซิลิเกต O–Si–Mg–Fe; แก่นโลก Fe–Ni แก่นนอกเหลวและแก่นในแข็ง ธรณีภาค = เปลือกโลก + เนื้อโลกบนสุดที่แข็ง"],
+ ["แมกมากับหิน","แมกมาเกิดจากหินหลอมบางส่วนในเนื้อโลกตอนบนหรือเปลือกโลก เมื่อเย็นตัวเกิดหินอัคนี หินที่ผิวโลกผุพังเป็นตะกอน"],
+ ["การเปลี่ยนแปลงผิวโลก","ผุพัง → กร่อนและพัดพา → สะสมตัว น้ำ ลม คลื่น ธารน้ำแข็ง และแรงโน้มถ่วงสร้างภูมิลักษณ์ต่างกัน"],
+ ["ดินและน้ำ","หินผุร่วมกับอินทรียวัตถุเกิดดิน ดินมีช่องให้น้ำและอากาศ น้ำบางส่วนซึมเติมชั้นอุ้มน้ำ ส่วนที่เหลืออาจไหลบ่าสู่แม่น้ำ"],
+ ["มนุษย์กับภัยธรรมชาติ","การเปลี่ยนพืชคลุม การใช้ที่ดิน การสูบน้ำ และการจัดการตะกอนส่งผลต่อความเสี่ยงภัย ต้องใช้ข้อมูลพื้นที่และหลักฐานตัดสิน"]
+ ],check:["เรียงความสัมพันธ์ที่ถูกต้องจากหินสู่ดินและน้ำ","หินผุพังเกิดอนุภาคแร่ ผสมอินทรียวัตถุเป็นดิน ดินควบคุมการซึมและน้ำไหลบ่า"]},
+ {title:"ตารางเปรียบเทียบสิ่งที่มักสับสน",lead:"ทบทวนความต่างที่ต้องตอบให้ตรงคำถาม",cards:[
+ ["ชั้นโลก","ถ้าถาม 3 ชั้นตามองค์ประกอบตอบเปลือก เนื้อ แก่น; ถ้าถาม 5 ชั้นตามสมบัติเชิงกลตอบธรณี ฐานธรณี มัชฌิม แก่นนอก แก่นใน"],
+ ["ชั้นดิน","O ซากอินทรีย์ A ดินบน E ชะล้าง B สะสม C วัตถุต้นกำเนิด R หินพื้น ชั้นหน้าตัดจริงอาจไม่ครบ"],
+ ["ดินกับน้ำ","ดินทรายมักน้ำผ่านเร็ว อุ้มน้ำน้อย ดินเหนียวมักผ่านช้าและอุ้มน้ำมาก ความพรุนไม่เท่ากับการซึมผ่าน"],
+ ["แหล่งน้ำ","น้ำผิวดินอยู่บนผิวโลก น้ำใต้ดินอยู่ตามช่องว่างหรือรอยแตก ระดับน้ำใต้ดินเป็นผิวบนของเขตอิ่มตัวในชั้นไร้แรงดัน"]
+ ],table:{head:["หัวข้อ","จำแนก 1","จำแนก 2"],rows:[["หินหลอมเหลว","ใต้ผิว = แมกมา","ออกสู่ผิว = ลาวา"],["ผุพัง","กายภาพ = แตก ไม่เปลี่ยนแร่","เคมี = แร่เปลี่ยนหรือละลาย"],["โค้งน้ำ","นอก = มักกร่อน","ใน = มักสะสม"],["pH","ต่ำกว่า 7 = กรด","สูงกว่า 7 = เบส"],["ภัยใต้ผิว","หลุมยุบ = ช่องว่าง","ทรุดจากสูบน้ำ = ตะกอนอัดตัว"]]},check:["ธรณีภาคและเปลือกโลกเป็นชั้นเดียวกันหรือไม่?","ไม่ใช่ ธรณีภาครวมเปลือกโลกและเนื้อโลกบนสุดที่แข็ง"]},
+ {title:"ฝึกประยุกต์สถานการณ์และสูตรสำคัญ",lead:"โจทย์รวมเน้นหาสาเหตุ กระบวนการ ผลลัพธ์ แล้วอ่านเงื่อนไขข้อมูลให้ครบ",cards:[
+ ["สถานการณ์ที่ 1 — ป่าต้นน้ำถูกทำลาย","พืชคลุมและรากลดลง → น้ำไหลบ่าและการกร่อนอาจเพิ่ม → น้ำขุ่นและตะกอนสะสมในปลายน้ำ → ความเสี่ยงน้ำท่วมและดินถล่มอาจเพิ่มตามพื้นที่"],
+ ["สถานการณ์ที่ 2 — การสูบน้ำบาดาล","ใช้มากกว่าเติม → ระดับหรือความดันน้ำลด → ตะกอนอัดตัวได้ → ผิวดินทรุด; ในชายฝั่งอาจเกิดน้ำเค็มรุก"],
+ ["สถานการณ์ที่ 3 — หินปูน","น้ำมี CO₂ เกิดกรดคาร์บอนิกอ่อน → หินปูนละลาย → เกิดรอยช่องหรือโพรง → บางพื้นที่เสี่ยงหลุมยุบเมื่อสูญเสียแรงรองรับ"],
+ ["สูตรความชื้นดิน","มวลน้ำ = มวลเปียก − มวลแห้ง; ความชื้น (%) แบบมวลแห้ง = (มวลน้ำ ÷ มวลแห้ง) × 100; แบบมวลเปียกหารด้วยมวลเปียก"],
+ ["สูตรความพรุน","ความพรุน (%) = (ปริมาตรช่องว่าง ÷ ปริมาตรรวม) × 100; การกักน้ำในชุดทดลองประมาณได้จากน้ำเข้า − น้ำออก เมื่อไม่มีการสูญเสียอื่นที่สำคัญ"]
+ ],check:["ดินเปียก 250 g ดินแห้ง 200 g ความชื้นแบบมวลแห้งเท่าไร?","น้ำ 50 g; 50 ÷ 200 × 100 = 25%"]}
+]
+];
+const references=[
+[["สสวท. · โครงสร้างภายในโลก","https://www.ipst.ac.th/knowledge/104035/word.html"],["USGS · โครงสร้างโลก","https://pubs.usgs.gov/gip/dynamic/inside.html"],["USGS · องค์ประกอบธาตุเปลือกโลก","https://pubs.usgs.gov/gip/2005/17/gip-17.pdf"],["Physical Geology · อุณหภูมิภายในโลก","https://opentextbc.ca/physicalgeology2ed/chapter/9-2-the-temperature-of-earths-interior/"],["USGS · แมกมาและลาวา","https://www.usgs.gov/faqs/what-difference-between-magma-and-lava"],["National Geographic · แก่นโลก","https://education.nationalgeographic.org/resource/core/"]],
+[["NPS · Weathering and Erosion","https://www.nps.gov/articles/000/weathering-erosion.htm"]],
+[["NPS · Weathering and Erosion","https://www.nps.gov/articles/000/weathering-erosion.htm"]],
+[["USDA NRCS · What is Soil?","https://www.nrcs.usda.gov/resources/education-and-teaching-materials/what-is-soil"],["USDA NRCS · Soil Survey Manual","https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf"]],
+[["USDA NRCS · Soil Survey Manual","https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf"]],
+[["USGS · Surface Runoff and the Water Cycle","https://www.usgs.gov/water-science-school/science/surface-runoff-and-water-cycle"]],
+[["USGS · Aquifers and Groundwater","https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"],["USGS · Groundwater Flow and the Water Cycle","https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle"]],
+[["USGS · Sinkholes and Land Subsidence","https://www.usgs.gov/faqs/what-difference-between-a-sinkhole-and-land-subsidence?qt-news_science_products=0"]],
+[],[]
+];
+references[3].push(["กรมพัฒนาที่ดิน · สีและสมบัติของดิน","https://e-library.ldd.go.th/library/Ebook/bib3843.pdf"],["USDA NRCS · Soil Survey Field and Laboratory Methods Manual","https://www.nrcs.usda.gov/sites/default/files/2023-01/SSIR51.pdf"]);
+references[5].push(["USGS · Water Cycle","https://www.usgs.gov/special-topics/water-science-school/water-cycle"]);
+references[6].push(["กรมทรัพยากรน้ำบาดาล · ความหมายของน้ำใต้ดินและน้ำบาดาล","https://gdf.dgr.go.th/public/upload/files/projectsupport/2558/20200214113252HERFW.pdf#page=56"],["USGS · Infiltration and the Water Cycle","https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"]);
+U[3].lesson.push(["สีของดินและแร่","ดำ/เข้มมักเกี่ยวกับฮิวมัส; แดงมักสัมพันธ์กับเฮมาไทต์; เหลืองมักสัมพันธ์กับเกอไทต์; เทาอาจบ่งชี้น้ำขัง; ขาวอาจมีแร่สีอ่อนหรือถูกชะล้าง"],["อายุและสภาพการเกิดดิน","สีแดงอาจพบในดินที่ผุพังนานและระบายน้ำดี แต่สีดินไม่บอกอายุหรือความอุดมสมบูรณ์ได้แน่นอน"]);
+U[5].lesson.push(["วัฏจักรน้ำครบเส้นทาง","ระเหยและคายน้ำ → ควบแน่น → หยาดน้ำฟ้า → ไหลบ่าหรือซึมลงดิน → เติมชั้นอุ้มน้ำ → ไหลออกสู่ทางน้ำหรือทะเล"]);
+U[6].lesson.push(["น้ำใต้ดินและน้ำบาดาลต่างกัน","ในความหมายกว้าง น้ำใต้ดินรวมทั้งน้ำในดินเขตไม่อิ่มตัว และน้ำบาดาลในเขตอิ่มตัว ไม่ใช่แบ่งด้วยระยะความลึกตายตัว"],["แหล่งน้ำบาดาล","ชั้นทราย กรวด และหินแตกร้าวที่เก็บและส่งผ่านน้ำได้ อาจเป็นชั้นไร้แรงดันหรือมีแรงดัน น้ำอาจไหลออกเป็นน้ำพุ"]);
+const $=s=>document.querySelector(s),app=$("#app"),STORE="KPC_EARTH_EXPLORER_M2_R20261223";
+const L=["ก","ข","ค","ง"],pattern=[1,3,0,2,3,1,2,0,2,0,3,1,0,2,1,3,1,0,3,2];
+U.forEach((u,j)=>{u.q=u.quiz.trim().split("\n").map((line,i)=>{let [ask,right,b,c,d,why]=line.split("|");let pos=pattern[(i+j*3)%20],opts=[b,c,d];if((i+j)%2)opts.reverse();opts.splice(pos,0,right);return{ask,opts,pos,why}})});
+let state={units:{},sound:true};try{let raw=JSON.parse(localStorage.getItem(STORE)||"null");if(raw&&raw.units)state=raw}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function rec(j){return state.units[j]||(state.units[j]={answers:Array(20).fill(null),index:0,seen:false,best:null,attempts:0})}
+function answered(j){return rec(j).answers.filter(a=>a!==null).length}
+function score(j){return rec(j).answers.reduce((n,a,i)=>n+(a===U[j].q[i].pos),0)}
+function complete(j){return answered(j)===20}
+let active=0,view="home",index=0,ac;function scrolltop(){window.scrollTo({top:0,behavior:"instant"})}function sound(good){if(!state.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();let t=ac.currentTime;[good?660:220,good?880:160].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.1,t+i*.12);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.2);o.connect(g);g.connect(ac.destination);o.start(t+i*.12);o.stop(t+i*.12+.21)})}catch(e){}}
+function toggleSound(){state.sound=!state.sound;save();$("#soundBtn").textContent=state.sound?"🔊 เสียง":"🔇 ปิดเสียง"}
+$("#soundBtn").textContent=state.sound?"🔊 เสียง":"🔇 ปิดเสียง";
+function full(){try{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast("อุปกรณ์นี้อาจไม่รองรับเต็มจอ"));else toast("บน iPad ใช้เพิ่มไปยังหน้าจอโฮมเพื่อเปิดเต็มจอ")}catch(e){toast("อุปกรณ์นี้ไม่รองรับเต็มจอ")}}
+function toast(msg){document.querySelector(".toast")?.remove();let div=document.createElement("div");div.className="toast";div.textContent=msg;document.body.append(div);setTimeout(()=>div.remove(),2400)}
+function home(){view="home";let finished=U.filter((_,j)=>rec(j).best!==null).length;let total=U.reduce((n,_,j)=>n+(rec(j).best??0),0);let completed=U.reduce((n,_,j)=>n+answered(j),0);
+app.innerHTML=`<section class="hero"><div class="herotext"><p class="eyebrow">SCIENCE · M.2</p><h1>EARTH<br>EXPLORER</h1><h2>โลกและการเปลี่ยนแปลง</h2><p>สำรวจโลกผ่านบทเรียนฉบับละเอียด ${D.reduce((n,p)=>n+p.length,0)} หัวข้อ พร้อมสรุปทบทวน 10 หน่วย · ข้อสอบ 200 ข้อ</p><button class="primary" onclick="goCatalog()">เริ่มสำรวจ ↓</button></div><div class="globe" aria-hidden="true"><i class="land l1"></i><i class="land l2"></i><i class="land l3"></i><i class="land l4"></i></div></section><div class="stats"><div class="stat"><b>${finished}/10</b><span>หน่วยที่ทำครบ</span></div><div class="stat"><b>${completed}/200</b><span>ข้อที่ตอบรอบปัจจุบัน</span></div><div class="stat"><b>${total}/200</b><span>คะแนนดีที่สุดรวม</span></div></div><div class="sectionhead" id="catalog" style="scroll-margin-top:75px"><div><h2>สารบัญบทเรียน</h2><p>เลือกหน่วยได้ตามต้องการ ไม่จำเป็นต้องเรียนตามลำดับ</p></div><button class="flat" onclick="report()">📊 สรุปผลรวม</button></div><div class="grid">${U.map((u,j)=>{let r=rec(j),n=answered(j);return `<button class="unit" style="--uc:${u.color}" onclick="lesson(${j})"><div class="unitTop"><span class="unitIcon">${u.icon}</span><span class="tag">${String(j+1).padStart(2,"0")} · ${u.tag}</span></div><h3>${u.title}</h3><div class="meta">เนื้อหา ${D[j].length} หัวข้อ + สรุป · ข้อสอบ 20 ข้อ</div><div class="unitfoot"><span class="pill ${r.best!==null?"done":""}">${r.best!==null?"✓ สูงสุด "+r.best+"/20":n?"ทำแล้ว "+n+"/20":r.seen?"เปิดบทเรียนแล้ว":"ยังไม่เริ่ม"}</span><span class="arrow">›</span></div><div class="bar" style="margin-top:9px"><i style="width:${n*5}%"></i></div></button>`}).join("")}</div><p class="note">เนื้อหาเรียบเรียงตามหัวข้อ <a href="https://proj14.ipst.ac.th/m2/m2-sci-book2/" target="_blank" rel="noopener">สสวท. Project 14 ม.2 เล่ม 2 หน่วยที่ 7</a> โดยแบ่งเป็น 10 บทเรียนเพื่อการฝึกซ้อม ข้อสอบแต่งใหม่ • ไม่จับเวลา • ความคืบหน้าบันทึกบนเบราว์เซอร์นี้</p>`;scrolltop()}
+function goCatalog(){if(view!=="home")home();const catalog=document.getElementById("catalog");if(!catalog)return;const header=document.querySelector("header");catalog.style.scrollMarginTop=((header?header.getBoundingClientRect().height:70)+12)+"px";catalog.scrollIntoView({behavior:"auto",block:"start"})}
+function head(j,step){let u=U[j];document.documentElement.style.setProperty("--accent",u.color);return `<div class="crumb"><button class="flat" onclick="goCatalog()">← กลับสารบัญ</button><span>หน่วย ${j+1} / 10</span></div><div class="lessonHead"><div><p class="eyebrow">${u.tag}</p><h1>${u.title}</h1><p>${u.intro}</p></div><div class="bigIcon">${u.icon}</div></div><div class="stage"><button class="${step==="lesson"?"active":""}" onclick="lesson(${j})">📖 บทเรียน</button><button class="${step==="quiz"?"active":""}" onclick="startQuiz(${j})">🎯 ข้อสอบ 20 ข้อ</button><button class="${step==="result"?"active":""}" onclick="result(${j})">📊 ผลการเรียน</button></div>`}
+const captions={soilcolors:"ตัวอย่างเฉดสีดินและสารที่มักเกี่ยวข้อง (ภาพจำลอง ไม่ใช่แผ่นสีมาตรฐาน Munsell)",watercycle:"วัฏจักรน้ำ: กระบวนการบนผิวดินและเส้นทางการเติมน้ำใต้ดิน",crust:"เปรียบเทียบเปลือกโลกทวีปและเปลือกโลกมหาสมุทร (ความหนาในภาพไม่ตามสัดส่วนจริง)",magma:"ตัวอย่างบริเวณที่หินหลอมบางส่วนและแมกมาเคลื่อนขึ้นสู่เปลือกโลก",mechanical:"แผนภาพจับคู่การแบ่งตามองค์ประกอบเคมีกับสมบัติเชิงกล (ไม่ตามสัดส่วนจริง)",earth:"ภาพตัดขวางโลก (สัดส่วนไม่ตรงตามจริง) · แก่นนอกเหลว แก่นในแข็ง",weather:"กลไกการผุพังทางกายภาพและทางเคมี",river:"บริเวณโค้งด้านนอกมักกร่อน ส่วนด้านในมักสะสมตัว",soil:"ตัวอย่างชั้นหน้าตัดดินที่มีครบทุกชั้น",texture:"การเปรียบเทียบอนุภาคและการระบายน้ำ (แผนภาพ)",water:"พื้นที่ลุ่มน้ำและทิศทางการไหลจากที่สูงลงสู่ลำน้ำ",aquifer:"ตัวอย่างการซึมลงสู่ชั้นน้ำใต้ดินและระดับน้ำใต้ดิน",hazard:"ภาพเปรียบเทียบภูมิลักษณ์และภัยธรรมชาติบนผิวโลก",lab:"ผลทดลองตัวอย่าง: เทน้ำ 100 มล. ลงดินแต่ละชนิด",review:"ความสัมพันธ์ของหิน ดิน น้ำ และการเปลี่ยนแปลงผิวโลก"};
+let lessonIndex=0;
+function detailTable(t){return `<section class="detailtable"><h3>ตารางเปรียบเทียบ / ข้อมูลสำคัญ</h3><div class="tableScroll"><table class="dataTable"><thead><tr>${t.head.map(c=>"<th>"+c+"</th>").join("")}</tr></thead><tbody>${t.rows.map(row=>"<tr>"+row.map(val=>"<td>"+val+"</td>").join("")+"</tr>").join("")}</tbody></table></div></section>`}
+function lesson(j,p){active=j;view="lesson";let u=U[j],r=rec(j),pages=D[j];lessonIndex=Number.isInteger(p)?Math.max(0,Math.min(p,pages.length)):Math.max(0,Math.min(r.lessonPage||0,pages.length));r.seen=true;r.lessonPage=lessonIndex;save();let recap=lessonIndex===pages.length,pg=recap?null:pages[lessonIndex];let v=recap?u.visual:pg.visual;
+let nav=`<div class="lessonMap"><div class="mapheading"><div><h2>สารบัญย่อย · หน่วย ${j+1}</h2><small>เลือกหัวข้อเรียน หรือกดถัดไปทีละหน้า</small></div><span class="pageCount">${lessonIndex+1}/${pages.length+1}</span></div><div class="detailTabs">${pages.map((d,k)=>`<button class="detailTab ${lessonIndex===k?"on":""}" onclick="lesson(${j},${k})"><span>${k+1}</span>${d.title}</button>`).join("")}<button class="detailTab ${recap?"on":""}" onclick="lesson(${j},${pages.length})"><span>✓</span>สรุปก่อนสอบ</button></div></div>`;
+let body=recap?`<div class="detailHeader"><div><div class="detailEyebrow">ทบทวนก่อนสอบ</div><h2>สรุปประเด็นสำคัญของหน่วย</h2><p>ทบทวนคำสำคัญ แล้วเริ่มข้อสอบ 20 ข้อ</p></div></div>`:`<div class="detailHeader"><div><div class="detailEyebrow">หัวข้อ ${lessonIndex+1} จาก ${pages.length}</div><h2>${pg.title}</h2><p>${pg.lead}</p></div></div>`;
+if(v)body+=`<figure class="visualbox detailVisual"><canvas id="diagram" width="1000" height="420" role="img" aria-label="${captions[v]}"></canvas><figcaption>${captions[v]}</figcaption></figure>`;
+if(!recap&&pg.table)body+=detailTable(pg.table);
+if(!recap&&pg.note)body+=`<aside class="learnnote"><strong>ข้อควรจำ</strong><div>${pg.note}</div></aside>`;
+body+=`<div class="cards deepCards">${(recap?u.lesson:pg.cards).map(([h,t])=>`<article class="lessoncard"><h3>${h}</h3><p>${t}</p></article>`).join("")}</div>`;
+if(!recap&&pg.check){body+=`<details class="checkCard"><summary>🧠 ลองคิด: ${pg.check[0]}</summary><div><strong>คำตอบ</strong> ${pg.check[1]}</div></details>`}
+body+=`<div class="lessonEnd detailEnd"><button class="flat" onclick="lesson(${j},${lessonIndex-1})" ${lessonIndex===0?"disabled":""}>← หน้าก่อน</button><div><h3>${recap?"พร้อมทดสอบความเข้าใจหรือยัง?":"เรียนต่อหัวข้อถัดไป"}</h3><p>${recap?"20 ข้อ · เฉลยพร้อมเหตุผลทันที · ไม่จับเวลา":lessonIndex===pages.length-1?"ทบทวนสรุปก่อนทำข้อสอบ":pages[lessonIndex+1].title}</p></div><button class="primary" onclick="${recap?`startQuiz(${j})`:`lesson(${j},${lessonIndex+1})`}">${recap?(complete(j)?"ดูผลล่าสุด":answered(j)?"ทำข้อสอบต่อ":"เริ่มทำข้อสอบ"):"ถัดไป"} →</button></div>`;
+let refs=references[j]||[];
+body+=`<p class="note">อ้างอิงหัวข้อการเรียนรู้: <a href="https://proj14.ipst.ac.th/m2/m2-sci-book2/" target="_blank" rel="noopener">สสวท. Project 14 · ม.2 เล่ม 2</a>${refs.length?" · "+refs.map(([title,href])=>`<a href="${href}" target="_blank" rel="noopener">${title}</a>`).join(" · "):""} · เนื้อหาและโจทย์เรียบเรียงใหม่เพื่อการสอน</p>`;
+app.innerHTML=head(j,"lesson")+nav+body;
+if(v&&$("#diagram"))diagram($("#diagram"),v);scrolltop()}
+function startQuiz(j){active=j;if(complete(j)){result(j);return}let r=rec(j);index=r.index||0;if(r.answers[index]!==null){let next=r.answers.findIndex(a=>a===null);if(next>=0)index=next}quiz();scrolltop()}
+function quizMedia(j,i){if(j!==8)return"";if([0,1,2,7,13,18].includes(i))return '<div class="quizmedia"><canvas width="1000" height="420" id="qdiagram" role="img" aria-label="ภาพประกอบคำถาม"></canvas></div>';if([4,5].includes(i))return table(["ดิน","น้ำที่เท (มล.)","น้ำไหลออกใน 5 นาที (มล.)"],[["A",100,82],["B",100,51],["C",100,23]]);if([9,10].includes(i))return table(["ดิน","pH"],[["A",4.5],["B",6.8],["C",8.1]]);if(i===14)return table(["เดือน","ความลึกจากผิวดิน (ม.)"],[["1",4],["2",6],["3",9]]);return ""}
+function table(cols,rows){return `<div class="quizmedia"><table class="dataTable"><thead><tr>${cols.map(c=>"<th>"+c+"</th>").join("")}</tr></thead><tbody>${rows.map(row=>"<tr>"+row.map(val=>"<td>"+val+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`}
+function quiz(){view="quiz";let j=active,u=U[j],r=rec(j),q=u.q[index],selected=r.answers[index],done=selected!==null,good=done&&selected===q.pos;r.index=index;save();app.innerHTML=head(j,"quiz")+`<div class="quiztop"><h2>ข้อที่ ${index+1} / 20</h2><span class="pill">ตอบแล้ว ${answered(j)}/20 · ถูก ${score(j)} ข้อ</span></div><div class="bar"><i style="width:${answered(j)*5}%"></i></div><div class="qcard"><h2>${q.ask}</h2>${quizMedia(j,index)}<div class="choices">${q.opts.map((v,k)=>`<button class="choice ${done?(k===q.pos?"correct":k===selected?"wrong":"faded"):""}" ${done?"disabled":""} onclick="answer(${k})"><span class="letter">${L[k]}</span><span>${v}</span></button>`).join("")}</div>${done?`<div class="feedback ${good?"good":"bad"}" role="status"><strong>${good?"✓ ถูกต้อง เยี่ยมมาก!":"✗ ยังไม่ถูก ไม่เป็นไร ลองจำเหตุผลนี้นะ"}</strong>${!good?"คำตอบที่ถูก: "+L[q.pos]+". "+q.opts[q.pos]+"<br>":""}${q.why}</div>`:""}</div><div class="qnav"><button class="flat" onclick="jump(${index-1})" ${index===0?"disabled":""}>← ย้อนข้อ</button><button class="primary" onclick="nextQ()" ${!done?"disabled":""}>${complete(j)?"ดูสรุปคะแนน":index===19?"ไปข้อที่ยังไม่ได้ตอบ": "ข้อถัดไป →"}</button></div><div class="qnums" aria-label="เลือกข้อ">${u.q.map((qq,k)=>`<button class="qnum ${r.answers[k]===null?"":r.answers[k]===qq.pos?"right":"bad"} ${k===index?"active":""}" onclick="jump(${k})">${k+1}</button>`).join("")}</div>`;
+if($("#qdiagram"))diagram($("#qdiagram"),({0:"earth",1:"soil",2:"river",7:"aquifer",13:"graph",18:"water"})[index],true)}
+function answer(k){let r=rec(active);if(r.answers[index]!==null)return;r.answers[index]=k;sound(k===U[active].q[index].pos);if(complete(active)){let s=score(active);r.best=Math.max(r.best??0,s);r.attempts++}save();let y=window.scrollY;quiz();window.scrollTo(0,y);document.querySelector(".feedback")?.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function jump(k){if(k<0||k>19)return;index=k;quiz();document.querySelector(".quiztop")?.scrollIntoView({behavior:"smooth",block:"start"})}
+function nextQ(){if(complete(active)){result(active);return}let r=rec(active);let nx=(index+1)%20;while(r.answers[nx]!==null){nx=(nx+1)%20}jump(nx)}
+function retry(j){if(answered(j)&&!confirm("เริ่มรอบใหม่? คำตอบรอบนี้จะถูกล้าง แต่คะแนนดีที่สุดยังเก็บไว้"))return;let r=rec(j);r.answers=Array(20).fill(null);r.index=0;save();startQuiz(j)}
+function result(j){active=j;view="result";let r=rec(j),s=score(j),n=answered(j);app.innerHTML=head(j,"result")+`<div class="result"><h1>${n===20?"ภารกิจสำเร็จ!":"สรุปความคืบหน้า"}</h1><div class="ring" style="--pc:${s*5}%"><div>${s}/20<small>${s*5}%</small></div></div><p>ตอบแล้ว ${n} ข้อ · ถูก ${s} · ผิด ${n-s} · ยังไม่ตอบ ${20-n}</p><p>คะแนนดีที่สุด: ${r.best===null?"ยังไม่มีผลรอบสมบูรณ์":r.best+"/20"} · ทำครบแล้ว ${r.attempts} รอบ</p><div class="actions">${n<20?`<button class="primary" onclick="startQuiz(${j})">ทำข้อสอบต่อ</button>`:""}<button class="flat" onclick="retry(${j})">↻ เริ่มรอบใหม่</button><button class="flat" onclick="lesson(${j})">ทบทวนเนื้อหา</button><button class="flat" onclick="window.print()">พิมพ์ / PDF</button>${j<9?`<button class="primary" onclick="lesson(${j+1})">หน่วยถัดไป →</button>`:'<button class="primary" onclick="report()">สรุปผลรวม →</button>'}</div></div><h2>ทบทวนคำตอบรอบปัจจุบัน</h2><div class="review">${U[j].q.map((q,k)=>r.answers[k]===null?"":`<details class="revitem" ${r.answers[k]!==q.pos?"open":""}><summary>${r.answers[k]===q.pos?"✅":"❌"} ข้อ ${k+1} · ${q.ask}</summary><p>คำตอบของคุณ: ${q.opts[r.answers[k]]}</p><p><b>เฉลย:</b> ${q.opts[q.pos]}</p><p>${q.why}</p></details>`).join("")||"<p>ยังไม่มีคำตอบในรอบนี้</p>"}</div>`;scrolltop()}
+function report(){view="report";let n=U.reduce((a,u,j)=>a+(rec(j).best!==null),0),s=U.reduce((a,u,j)=>a+(rec(j).best??0),0);app.innerHTML=`<div class="crumb"><button class="flat" onclick="goCatalog()">← กลับสารบัญ</button></div><div class="result"><h1>รายงานผล Earth Explorer</h1><div class="ring" style="--pc:${s/2}%"><div>${s}/200<small>${s/2}%</small></div></div><p>ทำครบ ${n} จาก 10 หน่วย · คะแนนรวมจากคะแนนดีที่สุดของแต่ละหน่วย</p><div class="actions"><button class="primary" onclick="window.print()">พิมพ์ / บันทึก PDF</button><button class="flat" onclick="copyReport()">คัดลอกสรุปผล</button></div></div><table class="summaryTable"><thead><tr><th>หน่วย</th><th>รอบปัจจุบัน</th><th>คะแนนสูงสุด</th><th>ทำครบ</th></tr></thead><tbody>${U.map((u,j)=>`<tr><td><button class="flat" onclick="result(${j})">${j+1}. ${u.title}</button></td><td>${answered(j)}/20 ข้อ</td><td>${rec(j).best===null?"—":rec(j).best+"/20"}</td><td>${rec(j).attempts} รอบ</td></tr>`).join("")}</tbody></table><p class="note">ความคืบหน้าถูกบันทึกบนเบราว์เซอร์และอุปกรณ์นี้ ไม่ส่งข้อมูลไปยังระบบออนไลน์</p>`;scrolltop()}
+async function copyReport(){let s="KPC Earth Explorer ม.2\n"+U.map((u,j)=>`${j+1}. ${u.title}: ${rec(j).best===null?"ยังไม่ทำครบ":rec(j).best+"/20"}`).join("\n")+"\nรวมคะแนนดีที่สุด: "+U.reduce((a,u,j)=>a+(rec(j).best??0),0)+"/200";try{await navigator.clipboard.writeText(s);toast("คัดลอกผลเรียบร้อย")}catch(e){let el=document.createElement("textarea");el.value=s;document.body.append(el);el.select();let ok=document.execCommand("copy");el.remove();toast(ok?"คัดลอกผลเรียบร้อย":"ไม่สามารถคัดลอกอัตโนมัติ ใช้พิมพ์ / PDF ได้")}}
+function diagram(canvas,type,question=false){
+const c=canvas.getContext("2d");const W=1000,H=420;c.clearRect(0,0,W,H);c.fillStyle="#eef8f8";c.fillRect(0,0,W,H);
+const rect=(x,y,w,h,fill)=>{c.fillStyle=fill;c.fillRect(x,y,w,h)};
+const circ=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()};
+const line=(x,y,a,b,col="#205466",w=4)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+const text=(str,x,y,size=25,color="#204754",align="left",bold=true)=>{c.font=(bold?"700 ":"400 ")+size+"px Tahoma, Arial, sans-serif";c.textAlign=align;c.textBaseline="middle";c.fillStyle=color;c.fillText(str,x,y)};
+const arrow=(x,y,a,b,col="#0d83a4",w=5)=>{line(x,y,a,b,col,w);let ang=Math.atan2(b-y,a-x);c.fillStyle=col;c.beginPath();c.moveTo(a,b);c.lineTo(a-14*Math.cos(ang-.45),b-14*Math.sin(ang-.45));c.lineTo(a-14*Math.cos(ang+.45),b-14*Math.sin(ang+.45));c.closePath();c.fill()};
+const poly=(p,col)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill()};
+const label=(s,x,y,bg="#104e60")=>{let width=Math.max(58,s.length*16+22);c.fillStyle=bg;c.beginPath();c.roundRect(x-width/2,y-20,width,40,10);c.fill();text(s,x,y,23,"#fff","center")};
+const mark=(x,y)=>{circ(x,y,20,"#0e3b50");text("X",x,y+1,25,"#fff","center")};
+const heading=(s)=>text(s,500,32,27,"#163d4a","center");
+const rock=(x,y,s,col="#96988b")=>poly([[x,y+s*.8],[x+s*.08,y+s*.35],[x+s*.43,y],[x+s*.82,y+s*.1],[x+s,y+s*.64],[x+s*.7,y+s],[x+s*.2,y+s]],col);
+if(type==="earth"){
+ heading(question?"ภาพตัดขวางโลก":"โครงสร้างภายในโลก");
+ let x=300,y=225;circ(x,y,166,"#237b9d");circ(x,y,155,"#d77239");circ(x,y,83,"#f6b84c");circ(x,y,39,"#fff0a5");
+ c.beginPath();c.arc(x,y,165,0,Math.PI*2);c.strokeStyle="#164b72";c.lineWidth=3;c.stroke();
+ if(question){mark(350,228);text("X อยู่ในชั้นสีเหลืองส้ม",530,228,28);text("แผนภาพไม่แสดงสัดส่วนจริง",530,271,21,"#527480","left",false)}
+ else {const labels=[[455,170,123,"เปลือกโลก","#237b9d"],[405,205,191,"เนื้อโลก","#d77239"],[362,224,263,"แก่นโลกชั้นนอก (เหลว)","#d9a238"],[300,225,335,"แก่นโลกชั้นใน (แข็ง)","#b19a45"]];labels.forEach(([a,b,y,s,col])=>{line(a,b,507,y,col,3);circ(522,y,7,col);text(s,545,y,26)})}
+}
+else if(type==="crust"){
+ heading("เปลือกโลกทวีป และเปลือกโลกมหาสมุทร");
+ rect(35,65,930,325,"#dceef0");
+ rect(35,235,930,155,"#c57a49");text("เนื้อโลก — Mantle",500,362,30,"#fff7e9","center");
+ // Continent is thicker than ocean crust; sea is not part of crust.
+ poly([[35,182],[102,143],[151,92],[201,146],[257,132],[335,177],[440,181],[520,218],[520,275],[35,310]],"#deb879");
+ poly([[35,182],[102,143],[151,92],[201,146],[257,132],[335,177],[440,181],[520,218],[35,218]],"#75ab67");
+ rect(520,200,445,36,"#586f79");rect(520,132,445,68,"#71b9db");
+ text("ทะเล / มหาสมุทร",742,161,25,"#154764","center");
+ text("เปลือกโลกทวีป",270,242,28,"#573b2c","center");text("แกรนิต · Si, Al เด่นกว่า",270,276,22,"#573b2c","center");
+ text("เปลือกโลกมหาสมุทร",742,96,26,"#204754","center");line(742,112,742,200,"#204754",3);
+ text("บะซอลต์ / แกบโบร",742,219,20,"#fff","center");text("Mg, Fe เด่นกว่า",742,262,22,"#fff4e8","center");
+ line(485,192,485,281,"#754b2b",3);line(474,192,496,192,"#754b2b",3);line(474,281,496,281,"#754b2b",3);
+ text("30–70 กม.",335,318,22,"#fff7e9","center");
+ line(946,200,946,236,"#173d49",3);line(935,200,956,200,"#173d49",3);line(935,236,956,236,"#173d49",3);
+ text("5–10 กม.",785,291,24,"#fff7e9","center");
+}
+else if(type==="magma"){
+ heading("แมกมาเกิดจากหินหลอมบางส่วน");
+ rect(40,75,920,300,"#daeef0");rect(40,200,920,100,"#c4a177");rect(40,300,920,78,"#c77d49");
+ poly([[40,200],[285,200],[414,112],[450,132],[478,111],[591,200],[960,200],[960,235],[40,235]],"#a68c73");
+ poly([[415,112],[445,125],[478,111],[460,148],[448,186],[432,215],[415,200],[425,160]],"#e55d35");
+ c.beginPath();c.ellipse(442,265,80,25,0,0,2*Math.PI);c.fillStyle="#de5534";c.fill();
+ poly([[430,240],[435,220],[448,183],[455,170],[455,215],[465,239]],"#e65e35");
+ for(let i=0;i<7;i++){circ(348+(i*31)%160,333+(i*17)%22,9,"#ed5b39")}
+ arrow(426,334,438,291,"#ae3522",5);
+ line(520,265,643,265,"#633e2e",3);text("แหล่งสะสมแมกมา",650,254,23,"#5f3927");text("ในเปลือกโลก",650,282,20,"#5f3927");
+ line(496,335,638,335,"#713f29",3);text("หินหลอมบางส่วน",650,324,23,"#fff9f0");text("เนื้อโลกตอนบน",650,350,20,"#fff9f0");
+ text("ลาวาเมื่อออกสู่ผิว",110,105,23,"#8b3e28");arrow(300,111,414,126,"#b3482e",4);
+ text("เปลือกโลก",93,260,24,"#5f3927");text("เนื้อโลก",83,324,23,"#fff9f0");text("ส่วนใหญ่เป็นหินแข็ง",83,352,19,"#fff9f0");
+ text("ภาพตัวอย่าง ไม่ได้แสดงว่ามีแมกมาในทุกบริเวณ",500,399,17,"#456776","center",false);
+}
+else if(type==="mechanical"){
+ heading("แบ่งตามองค์ประกอบทางเคมี  vs  สมบัติเชิงกล");
+ text("ตามองค์ประกอบ · 3 ชั้น",240,66,24,"#163d4a","center");text("ตามสมบัติเชิงกล · 5 ชั้น",740,66,24,"#163d4a","center");
+ let left=[[89,40,"#267e9c","เปลือกโลก"],[129,153,"#c67f49","เนื้อโลก"],[282,116,"#d9ac4e","แก่นโลก"]];
+ let right=[[89,70,"#237e9b","ธรณีภาค (แข็ง)"],[159,52,"#d8a35c","ฐานธรณีภาค"],[211,71,"#bf7648","มัชฌิมภาค"],[282,64,"#e8b54a","แก่นโลกชั้นนอก (เหลว)"],[346,52,"#f5d778","แก่นโลกชั้นใน (แข็ง)"]];
+ left.forEach(([y,h,col,s])=>{rect(45,y,390,h,col);text(s,240,y+h/2,27,y===282?"#5b471d":"#fff","center")});
+ right.forEach(([y,h,col,s])=>{rect(565,y,390,h,col);text(s,760,y+h/2,24,y===159||y>=282?"#5b471d":"#fff","center")});
+ line(435,129,565,159,"#456876",3);line(435,282,565,282,"#456876",3);text("รวมเปลือก",500,110,17,"#234c5c","center");text("+ เนื้อบนสุด",500,139,17,"#234c5c","center");
+}
+else if(type==="soil"){
+ heading(question?"ชั้นหน้าตัดดินตัวอย่าง":"ชั้นหน้าตัดดิน");
+ let layers=[["O","#493c31",38,"อินทรียวัตถุ"],["A","#74503b",74,"ดินบน / ฮิวมัส"],["E","#ccb48a",43,"ชั้นชะล้าง"],["B","#ad7044",80,"ชั้นสะสม"],["C","#d5a578",58,"เศษหินและวัตถุต้นกำเนิด"],["R","#767c80",53,"หินพื้น"]],y=65;
+ rect(95,57,500,9,"#668f44");
+ layers.forEach(([n,col,h,s],i)=>{rect(95,y,500,h,col);for(let k=0;k<25;k++){let xx=107+((k*77+i*43)%465),yy=y+8+((k*23)%(h-14));circ(xx,yy,i===5?5:2,i===2?"#e7d2ad":"#ffffff30")}if(!question){text(n,620,y+h/2,27,"#143947","center");text(s,660,y+h/2,24)}y+=h});
+ for(let k=0;k<7;k++){let x=130+k*64;line(x,58,x-9,37,"#6aa04a",5);line(x,57,x+12,40,"#448544",5);line(x,67,x+13,125,"#b8955d",3)}
+ if(question){arrow(750,105,570,84,"#143947",5);mark(776,105)}
+}
+else if(type==="river"){
+ heading(question?"ภาพมองจากด้านบน":"แม่น้ำโค้ง");
+ c.fillStyle="#cce6b3";c.fillRect(40,64,920,333);c.beginPath();c.moveTo(125,385);c.bezierCurveTo(80,18,920,18,875,385);c.lineWidth=108;c.strokeStyle="#d8bb82";c.stroke();c.lineWidth=82;c.strokeStyle="#4fafd1";c.stroke();
+ arrow(156,250,195,187,"#ffffff",5);arrow(800,190,846,250,"#ffffff",5);
+ if(question)mark(500,70);else {line(500,70,500,49,"#8f4a35",4);label("ด้านนอก: กร่อน",500,72,"#9f5138");poly([[410,168],[500,143],[590,168],[566,190],[433,190]],"#e4c88c");label("ด้านใน: สะสม",500,218,"#8c6d3c");text("ทิศทางการไหล →",500,367,22,"#2d6b75","center")}
+}
+else if(type==="weather"){
+ heading("การผุพัง: เปลี่ยนแปลงที่เดิม");
+ rect(45,70,435,315,"#dcebef");rect(520,70,435,315,"#f4ead9");
+ rock(150,120,210);c.beginPath();c.moveTo(260,125);c.lineTo(245,177);c.lineTo(272,214);c.lineTo(250,290);c.strokeStyle="#19475a";c.lineWidth=8;c.stroke();poly([[249,169],[269,166],[277,214],[250,234]],"#7bd7fa");arrow(253,200,210,200);arrow(265,200,305,200);label("น้ำแข็งขยายตัว",263,338);text("ทางกายภาพ",263,95,24,"#214e65","center");
+ rock(631,160,198,"#cac4aa");[0,1,2,3].forEach(i=>{circ(675+i*29,200+(i%2)*30,13,"#a76e48");circ(680+i*32,147-i%2*13,7,"#fff4c7")});[0,1,2].forEach(i=>arrow(670+i*75,100,670+i*75,150,"#348fb8"));
+ label("น้ำ + กรดอ่อน",740,338,"#a06941");text("ทางเคมี",740,95,24,"#8b593e","center");
+}
+else if(type==="texture"){
+ heading("เปรียบเทียบเนื้อดิน");
+ let names=["ดินทราย","ดินร่วน","ดินเหนียว"],colors=["#d3ad77","#996b47","#b27655"],rad=[14,9,5],speeds=["ระบายเร็ว","สมดุล","ระบายช้า"],amount=[90,65,32];for(let j=0;j<3;j++){let x=50+j*320;rect(x,82,260,205,"#e1f1f1");rect(x+12,118,236,125,"#f8f0de");let rr=rad[j];for(let yy=126;yy<241;yy+=rr*2+3)for(let xx=x+25;xx<x+239;xx+=rr*2+3)circ(xx,yy,rr,colors[j]);arrow(x+130,80,x+130,112,"#2e8bb5");rect(x+30,300,200,53,"#c7dfe8");rect(x+30,353-amount[j]*.45,200,amount[j]*.45,"#3d9ec4");text(names[j],x+130,270,26,"#184959","center");text(speeds[j],x+130,378,23,"#184959","center")}
+}
+else if(type==="water"){
+ heading("พื้นที่ลุ่มน้ำและสันปันน้ำ");rect(40,65,920,325,"#cfe8bc");poly([[40,318],[190,100],[350,300],[480,83],[660,310],[820,112],[960,315],[960,390],[40,390]],"#7da867");poly([[100,273],[190,100],[236,169],[190,146],[170,195]],"#d9edc9");poly([[400,200],[480,83],[540,160],[480,135],[460,167]],"#d9edc9");
+ c.beginPath();c.moveTo(175,180);c.quadraticCurveTo(265,290,285,310);c.quadraticCurveTo(327,346,350,390);c.lineWidth=22;c.strokeStyle="#399bc0";c.stroke();c.beginPath();c.moveTo(825,185);c.quadraticCurveTo(690,265,720,320);c.quadraticCurveTo(735,350,650,390);c.stroke();arrow(476,136,362,234,"#135e91");arrow(492,136,615,234,"#135e91");line(480,83,480,370,"#ffffff",3);
+ if(!question){label("สันปันน้ำ",480,82);label("ลุ่มน้ำ A",230,320);label("ลุ่มน้ำ B",765,320)}else mark(480,83)
+}
+else if(type==="aquifer"){
+ heading(question?"ภาพตัดขวางแหล่งน้ำใต้ดิน":"น้ำใต้ดินและน้ำบาดาล");rect(45,70,910,350,"#dcb783");poly([[45,112],[190,95],[400,120],[600,93],[780,113],[955,100],[955,143],[45,143]],"#6e9c51");rect(45,225,910,117,"#79bdd1");rect(45,342,910,48,"#9d8e7b");
+ for(let i=0;i<200;i++){let x=56+(i*73)%890,y=146+(i*31)%188;circ(x,y,3,y>225?"#c8debc":"#a58560")}
+ line(45,225,955,225,"#126498",4);for(let x of [150,240,325])arrow(x,62,x,172,"#1984a9",4);rect(735,125,26,188,"#385965");rect(741,125,14,188,"#e5f6f7");rect(742,225,12,85,"#1b8bb8");arrow(750,285,750,145,"#2e8aad",5);
+ if(question){mark(450,225);line(470,225,565,225,"#0e3b50",4)}else{label("น้ำฝนซึมลง",215,73);label("เขตไม่อิ่มตัว",510,173,"#885f38");label("ระดับน้ำใต้ดิน",500,225);label("ชั้นอุ้มน้ำ (เขตอิ่มตัว)",458,285);label("ชั้นซึมผ่านต่ำ",474,367,"#6c625a");text("บ่อ",790,150,24)}
+}
+else if(type==="soilcolors"){
+ heading("สีดินและเบาะแสขององค์ประกอบ");
+ let a=[["ดำ / น้ำตาลเข้ม","ฮิวมัส","#332b22","#fff"],["แดง","เฮมาไทต์","#a94e36","#fff"],["เหลือง","เกอไทต์","#d2a03f","#322b20"],["น้ำตาล","แร่เหล็ก + อินทรียวัตถุ","#865c3c","#fff"],["เทา","อาจน้ำขัง / ออกซิเจนต่ำ","#879397","#172b34"],["ขาว / อ่อน","แร่สีอ่อนหรือการชะล้าง","#ede5d1","#3a3428"]];
+ a.forEach(([name,desc,bg,fg],i)=>{let x=34+(i%3)*315,y=74+Math.floor(i/3)*155;rect(x,y,302,135,bg);text(name,x+151,y+48,25,fg,"center");text(desc,x+151,y+91,19,fg,"center",false)});
+ text("สีเป็นเบาะแสเท่านั้น ต้องตรวจสมบัติอื่นร่วมด้วย",500,396,22,"#204754","center");
+}
+else if(type==="watercycle"){
+ heading("วัฏจักรน้ำ: ผิวโลก บรรยากาศ และใต้ดิน");
+ const node=(x,y,w,h,title,sub,bg)=>{c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,h,12);c.fill();text(title,x+w/2,y+26,21,"#fff","center");text(sub,x+w/2,y+53,17,"#e5f5f7","center",false)};
+ node(31,76,210,86,"ระเหย / คายน้ำ","น้ำ → ไอน้ำ","#287ea2");
+ node(278,76,210,86,"ควบแน่น","ไอน้ำ → เมฆ","#4b7297");
+ node(525,76,210,86,"หยาดน้ำฟ้า","ฝน / หิมะ","#3c628f");
+ node(759,76,210,86,"น้ำถึงผิวดิน","น้ำไหลบ่าหรือซึม","#4d8a67");
+ arrow(241,119,277,119);arrow(488,119,524,119);arrow(735,119,758,119);
+ node(759,224,210,76,"ซึมลงดิน","น้ำเคลื่อนลงลึก","#8c7953");
+ node(490,224,210,76,"เติมน้ำบาดาล","ชั้นอุ้มน้ำ","#277e92");
+ node(221,224,210,76,"น้ำบาดาลไหลออก","น้ำพุ / ลำธาร","#2b8092");
+ node(31,336,260,64,"แหล่งน้ำผิวดิน","ลำธาร / ทะเล","#245e91");
+ arrow(864,162,864,223);arrow(759,262,701,262);arrow(490,262,432,262);arrow(280,300,220,336);
+ line(948,162,985,181,"#287e9d",3);line(985,181,985,367,"#287e9d",3);arrow(985,367,292,367,"#287e9d",3);text("ไหลบ่า",735,347,19,"#205466","center");
+ line(75,336,15,316,"#0d83a4",3);line(15,316,15,119,"#0d83a4",3);arrow(15,119,30,119,"#0d83a4",3);
+ text("พลังงานจากดวงอาทิตย์",175,55,18,"#ad6f20","center");
+}
+else if(type==="hazard"){
+ heading("ภัยธรรมชาติและสภาพพื้นที่");let items=["น้ำท่วม","แผ่นดินถล่ม","กัดเซาะชายฝั่ง","หลุมยุบ","แผ่นดินทรุด"];
+ for(let i=0;i<5;i++){let x=20+i*196;rect(x,76,180,252,"#d7e8e8");if(i===0){rect(x+8,220,164,95,"#53a9c8");rect(x+52,174,74,80,"#fbefdb");poly([[x+42,174],[x+89,130],[x+136,174]],"#9b5a42");rect(x+8,229,164,26,"#6cb8d5")}else if(i===1){poly([[x+8,310],[x+70,112],[x+172,310]],"#749954");poly([[x+67,129],[x+84,201],[x+144,273],[x+123,296],[x+56,230]],"#a47552");arrow(x+80,175,x+132,275,"#c14438")}else if(i===2){rect(x+8,200,164,115,"#57a9c8");poly([[x+8,118],[x+104,118],[x+83,236],[x+8,315]],"#bc9667");arrow(x+155,197,x+85,205,"#fff",4);arrow(x+145,243,x+82,251,"#fff",4)}else if(i===3){rect(x+8,170,164,145,"#c9a57c");c.beginPath();c.ellipse(x+90,253,51,43,0,0,Math.PI*2);c.fillStyle="#5c493c";c.fill();poly([[x+66,165],[x+90,250],[x+114,165]],"#d7e8e8");arrow(x+91,86,x+91,162,"#ad4c40")}else {rect(x+8,194,164,121,"#a3a397");rect(x+8,262,164,20,"#8bb7c4");line(x+9,193,x+171,193,"#513c2e",4);line(x+9,142,x+171,142,"#997a59",2);arrow(x+30,125,x+30,191,"#a44836");arrow(x+150,125,x+150,191,"#a44836");rect(x+65,149,54,44,"#faf0d8");poly([[x+58,149],[x+92,120],[x+126,149]],"#995747")}text(items[i],x+90,352,21,"#294e58","center")}
+}
+else if(type==="lab"||type==="graph"){
+ heading(type==="lab"?"ปริมาณน้ำไหลออกใน 5 นาที":"กราฟตัวอย่างปริมาณน้ำสะสมที่ไหลผ่าน");let x0=120,y0=340;line(x0,70,x0,y0,"#3a626b",3);line(x0,y0,900,y0,"#3a626b",3);for(let v=0;v<=100;v+=20){let y=y0-v*2.5;line(x0,y,900,y,"#c8dadd",1);text(String(v),104,y,18,"#486b73","right")}text("มล.",95,57,19,"#486b73","right");
+ if(type==="lab"){[82,51,23].forEach((v,i)=>{let x=230+235*i;rect(x,y0-v*2.5,102,v*2.5,["#277fa4","#379d97","#a8784b"][i]);text(v+" มล.",x+51,y0-v*2.5-17,22,"#244b57","center");text(["A","B","C"][i],x+51,368,23,"#244b57","center")})}
+ else{let a=[[120,340],[280,248],[440,174],[600,122],[760,93]],b=[[120,340],[280,310],[440,278],[600,234],[760,205]];[a,b].forEach((p,k)=>{for(let j=1;j<p.length;j++)line(...p[j-1],...p[j],k?"#b97742":"#207eac",5);p.forEach(pt=>circ(...pt,6,k?"#b97742":"#207eac"))});text("A",798,92,25,"#207eac","center");text("B",798,205,25,"#b97742","center");[0,1,2,3,4].forEach((v,i)=>text(String(v),120+i*160,365,18,"#486b73","center"));text("เวลา (นาที)",500,396,20,"#486b73","center")}
+}
+else {
+heading("ระบบโลกที่เชื่อมโยงกัน");
+const blocks=[["หิน","ผุพัง","#a97852"],["ตะกอน","กร่อน / พัดพา","#c2914e"],["สะสมตัว","เกิดภูมิลักษณ์","#3f8e8b"],["ดิน","แร่ + อินทรียวัตถุ","#7d9454"],["น้ำผิวดิน / ใต้ดิน","ไหลบ่า / ซึม","#3f9bc0"],["ภัยธรรมชาติ","ประเมินความเสี่ยง","#bb6755"]];
+blocks.forEach(([a,b,col],i)=>{let x=65+(i%3)*312,y=88+Math.floor(i/3)*165;c.fillStyle=col;c.beginPath();c.roundRect(x,y,245,112,16);c.fill();text(a,x+122,y+38,24,"white","center");text(b,x+122,y+76,20,"white","center");if(i%3!==2)arrow(x+252,y+56,x+300,y+56,"#386b72",4)});arrow(187,205,187,242,"#386b72");arrow(499,205,499,242,"#386b72");arrow(811,205,811,242,"#386b72");
+}
+}
+let boardC=$("#boardcanvas"),bc=boardC.getContext("2d"),strokes=[],drawing=null,erasing=false,boardKey="",boardNotes={};function setPen(v){erasing=v;$("#pen").classList.toggle("sel",!v);$("#erase").classList.toggle("sel",v)}
+function openBoard(){boardKey=view==="home"?"home":view==="quiz"?"q-"+active+"-"+index:view==="lesson"?"lesson-"+active+"-"+lessonIndex:view+"-"+active;strokes=boardNotes[boardKey]||[];$("#boardOverlay").classList.add("open");document.body.style.overflow="hidden";resizeBoard()}
+function closeBoard(){boardNotes[boardKey]=strokes;$("#boardOverlay").classList.remove("open");document.body.style.overflow="";drawing=null}
+function resizeBoard(){let r=boardC.getBoundingClientRect();if(!r.width||!r.height)return;let d=Math.min(window.devicePixelRatio||1,2);boardC.width=Math.round(r.width*d);boardC.height=Math.round(r.height*d);bc.setTransform(d,0,0,d,0,0);paint()}
+function paint(){let w=boardC.clientWidth,h=boardC.clientHeight;bc.clearRect(0,0,w,h);strokes.forEach(s=>{if(!s.pts.length)return;bc.save();bc.globalCompositeOperation=s.erase?"destination-out":"source-over";bc.strokeStyle=s.color;bc.fillStyle=s.color;bc.lineWidth=s.size;bc.lineJoin="round";bc.lineCap="round";let p=s.pts[0];bc.beginPath();bc.moveTo(p[0]*w,p[1]*h);s.pts.slice(1).forEach(([x,y])=>bc.lineTo(x*w,y*h));if(s.pts.length===1){bc.arc(p[0]*w,p[1]*h,s.size/2,0,Math.PI*2);bc.fill()}else bc.stroke();bc.restore()})}
+function boardPoint(e){let r=boardC.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+boardC.addEventListener("pointerdown",e=>{if(drawing)return;e.preventDefault();boardC.setPointerCapture(e.pointerId);drawing={id:e.pointerId,erase:erasing,color:$("#ink").value,size:erasing?28:+$("#thickness").value,pts:[boardPoint(e)]};strokes.push(drawing);paint()});
+boardC.addEventListener("pointermove",e=>{if(!drawing||drawing.id!==e.pointerId)return;e.preventDefault();let pts=e.getCoalescedEvents?.()||[e];if(!pts.length)pts=[e];for(let p of pts)drawing.pts.push(boardPoint(p));paint()});
+["pointerup","pointercancel","lostpointercapture"].forEach(t=>boardC.addEventListener(t,e=>{if(drawing?.id===e.pointerId){drawing=null;boardNotes[boardKey]=strokes}}));boardC.addEventListener("contextmenu",e=>e.preventDefault());function undoInk(){strokes.pop();paint()}function clearInk(){if(strokes.length&&confirm("ล้างกระดานหน้านี้?")){strokes.length=0;paint()}}window.addEventListener("resize",()=>{if($("#boardOverlay").classList.contains("open"))resizeBoard()});
+home();
+</script></body></html>
